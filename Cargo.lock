@@ -3482,6 +3482,7 @@ dependencies = [
  "php2rs-doctrine-collections",
  "php2rs-doctrine-dbal",
  "php2rs-doctrine-event-manager",
+ "php2rs-doctrine-migrations",
  "php2rs-doctrine-orm",
  "php2rs-doctrine-persistence",
  "php2rs-nyholm-psr7",
@@ -3688,6 +3689,18 @@ version = "0.1.0+3.0.3"
 source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#125144079f6d22ad07c99bf105cc77ea51a66920"
 dependencies = [
  "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-doctrine-migrations"
+version = "0.1.0+3.10.0"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-dbal",
+ "php2rs-rustfony-console",
+ "rstest",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]

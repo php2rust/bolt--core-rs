@@ -26,6 +26,7 @@ mod extensions;
 mod info;
 mod packages;
 mod secret;
+mod setup;
 mod users;
 
 /// `Command::SUCCESS`.
@@ -253,6 +254,7 @@ pub fn application(site: &Application) -> Result<ConsoleApplication> {
         extensions::definitions(),
         info::definitions(),
         secret::definitions(),
+        setup::definitions(),
         users::definitions(),
     ];
     for definition in definitions.into_iter().flatten() {

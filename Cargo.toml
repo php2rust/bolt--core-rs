@@ -1,14 +1,16 @@
 [workspace]
-members = ["crates/build", "site"]
+members = ["crates/build", "crates/doctrine-migrations", "site"]
 
 [workspace.dependencies]
 bolt_build = { package = "php2rs-bolt-build", path = "crates/build" }
 php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "dom-html", "hash", "regex", "value"] }
+php2rs-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", features = ["console", "pdo_mysql", "pdo_pgsql"] }
 nyholm-psr7 = { package = "php2rs-nyholm-psr7", git = "https://github.com/php2rust/nyholm--psr7-rs", branch = "main" }
 psr-container = { package = "php2rs-php-fig-container", git = "https://github.com/php2rust/php-fig--container-rs", branch = "main" }
 psr-http-client = { package = "php2rs-php-fig-http-client", git = "https://github.com/php2rust/php-fig--http-client-rs", branch = "main" }
 psr-http-factory = { package = "php2rs-php-fig-http-factory", git = "https://github.com/php2rust/php-fig--http-factory-rs", branch = "main" }
 psr-http-message = { package = "php2rs-php-fig-http-message", git = "https://github.com/php2rust/php-fig--http-message-rs", branch = "main" }
+rstest = { version = "0.29.1", default-features = false }
 symfony-asset = { package = "php2rs-rustfony-asset", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-cache = { package = "php2rs-rustfony-cache", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-doctrine-bridge = { package = "php2rs-rustfony-doctrine-bridge", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["security"] }
@@ -42,6 +44,7 @@ symfony-validator = { package = "php2rs-rustfony-validator", git = "https://gith
 symfony-web-link = { package = "php2rs-rustfony-web-link", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-yaml = { package = "php2rs-rustfony-yaml", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["console"] }
 symfony_twig_bridge = { package = "php2rs-rustfony-twig-bridge", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+tempfile = "3"
 tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread"] }
 twig = { package = "php2rs-twigphp-twig", git = "https://github.com/php2rust/twigphp--Twig-rs", branch = "main" }
 twig_html_extra = { package = "php2rs-twigphp-html-extra", git = "https://github.com/php2rust/twigphp--Twig-rs", branch = "main" }
@@ -76,10 +79,11 @@ path = "tests/main.rs"
 workspace = true
 
 [dependencies]
+doctrine_migrations = { package = "php2rs-doctrine-migrations", path = "crates/doctrine-migrations" }
 # The ported packages, by branch "main"; Cargo.lock records the commits.
 php2rs-compatibility-tools.workspace = true
 php2rs-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", branch = "main" }
-php2rs-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", features = ["console", "pdo_mysql", "pdo_pgsql"] }
+php2rs-doctrine-dbal.workspace = true
 php2rs-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
 php2rs-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main", features = ["console"] }
 php2rs-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
@@ -157,7 +161,7 @@ xml = "1.4.0"
 bolt_build.workspace = true
 
 [dev-dependencies]
-rstest = { version = "0.29.1", default-features = false }
+rstest.workspace = true
 
 # The Google Rust style guide, as lints: https://google.github.io/styleguide/rustguide.html
 # From php2rust/symfony--symfony-rs; the notes on hits are of that repository.

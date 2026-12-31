@@ -9,7 +9,7 @@ BOLT_PHP_CONSOLE is the command that starts `bin/console` of a site, such as
 that of the port. BOLT_PHP_FOLDER and BOLT_RUST_FOLDER are the folders of their
 sites, with the database in `var/data/bolt.sqlite`. Before each case the program
 makes both folders the same as BOLT_START_FOLDER, without `vendor` and the
-caches. Do not give it the folder of a site that you use.
+caches; the port gets the migrations as SQL files. Do not give it the folder of a site that you use.
 """
 
 import argparse
@@ -47,13 +47,22 @@ CHANGING = [
     (re.compile(r"Symfony [\d.]+.*"), "Symfony"),
     # The RFC that an address must obey.
     (re.compile(r"RFC (2822|5322)"), "RFC"),
+    # The commands for migrations: options that choose a file with settings, a
+    # connection or the form of the PHP code, and the folder of the site.
+    (re.compile(r" *\[--(configuration|em|conn|namespace|formatted|nowdoc|line-length|check-database-platform)\b[^\]]*\]+"), ""),
+    (re.compile(r'"[^"]*(?=/migrations/Version)'), '"SITE'),
     # Proposed passwords, hashes and used resources.
     (re.compile(r"(?m)(?<=^ Password \(input is hidden\) \[).*(?=\]:)"), "PASSWORD"),
     (re.compile(r"\$2y\$\d\d\$[\w./]{53}"), "HASH"),
-    (re.compile(r"[\d.]+ ms( / Consumed memory: [\d.]+(\n // | )MB)?"), "RESOURCES"),
+    (re.compile(r"(Version(20\d{12}))\.(php|sql)"), r"\1.FILE"),
+    (re.compile(r"took [\d.]+ms(, used \S+ memory)?"), "took TIME"),
+    (re.compile(r"(?<=File Generated on ).*"), "TIME"),
+    (re.compile(r"finished in [\d.]+ms, used \S+ memory,"), "finished in TIME,"),
+    (re.compile(r"finished in [\d.]+ms,"), "finished in TIME,"),
+    (re.compile(r"[\d.]+ ms( / Consumed memory: [\d.]+\s+(// )?MB)?"), "RESOURCES"),
 ]
 # The options that all commands have.
-GENERAL_OPTION = re.compile(r"  (-\w(\|vv\|vvv)?,|   ) --(help|quiet|silent|version|ansi|no-interaction|verbose|env|no-debug|profile)\b")
+GENERAL_OPTION = re.compile(r"  (-\w(\|vv\|vvv)?,|   ) --(help|quiet|silent|version|ansi|no-interaction|verbose|env|no-debug|profile|configuration|em|conn|namespace|formatted|nowdoc|line-length|check-database-platform)\b")
 # The order of the classes is that of the files in PHP, which is any order.
 UNORDERED = ("doctrine:mapping:info", "doctrine:schema:create --dump-sql", "doctrine:schema:drop --dump-sql")
 # Different for a good reason, which PLAN.md gives.
@@ -74,15 +83,31 @@ KNOWN = {
     "help bolt:list-users --format=json": "The general options.",
     "list bolt": "The general options, and the text of `bolt:server`.",
     "bolt:delete-user nobody -v": "The port has no lines of PHP files.",
+    "doctrine:migrations:migrate -n -v": "The port has no lines of PHP files, for the migration that fails.",
 }
 HASH = re.compile(r"^\$2y\$\d\d\$[\w./]{53}$")
 SECRET = re.compile(r"(APP_SECRET=)\w+")
-STAMP = re.compile(r"\b20\d{12}\b")
+# The version of a new migration, but not those of MIGRATIONS.
+STAMP = re.compile(r"(?<=Version)20\d{12}(?<!00000\d)")
 NOW = re.compile(r"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$")
 
 
-def case(line, answers=None):
-    return line, answers
+# More migrations for the commands that run them: the description, whether it
+# has a transaction, and the statements of both directions.
+MIGRATIONS = {
+    "Version20270101000001": ("", True, ["CREATE TABLE extra_a (id INTEGER NOT NULL)"], ["DROP TABLE extra_a"]),
+    "Version20270101000002": ("Add the names; 'x'", True, ["ALTER TABLE extra_a ADD name CLOB DEFAULT 'a;''b' NOT NULL", "INSERT INTO extra_a VALUES (1, 'it''s')"], ["ALTER TABLE extra_a DROP name"]),
+    "Version20270101000003": ("Nothing to do", True, [], []),
+    "Version20270101000004": ("No transaction", False, ["CREATE INDEX extra_i ON extra_a (id)"], ["DROP INDEX extra_i"]),
+}
+# One that fails after its first statement.
+WRONG = {"Version20270101000001": ("Wrong", True, ["CREATE TABLE extra_a (id INTEGER)", "DROP TABLE nothing"], [])}
+
+
+def case(line, answers=None, migrations=None):
+    """Commands with `&&` between them, the input of each command, and the
+    migrations that are in the folder of the site before the commands."""
+    return line, answers, migrations or {}
 
 
 USERS = [
@@ -182,11 +207,61 @@ PACKAGES = [
     case("mailer:test"),
     case("mailer:test -n"),
 ]
+DM = "doctrine:migrations"
+FIRST, SECOND, LAST = (rf"'DoctrineMigrations\Version2027010100000{number}'" for number in (1, 2, 4))
+SETUP = [
+    *(
+        case(line, None, MIGRATIONS)
+        for line in [
+            f"{DM}:status", f"{DM}:list", f"{DM}:up-to-date", f"{DM}:up-to-date -l", f"{DM}:up-to-date -u",
+            f"{DM}:current", f"{DM}:latest", f"{DM}:sync-metadata-storage",
+            f"{DM}:migrate -n", f"{DM}:migrate -n -v", f"{DM}:migrate -n -vv", f"{DM}:migrate -n --dry-run",
+            f"{DM}:migrate -n --dry-run --query-time", f"{DM}:migrate -n --query-time", f"{DM}:migrate -n next",
+            f"{DM}:migrate -n current+2", f"{DM}:migrate -n current+9", f"{DM}:migrate -n current",
+            f"{DM}:migrate -n nothing", f"{DM}:migrate -n {FIRST}", f"{DM}:migrate -n --all-or-nothing",
+            f"{DM}:migrate -n {SECOND} --all-or-nothing", f"{DM}:migrate -n --all-or-nothing --no-all-or-nothing",
+            f"{DM}:migrate -n --write-sql=out.sql", f"{DM}:migrate -n --write-sql=nothing/out.sql",
+            f"{DM}:migrate -n --write-sql=out.sql --dry-run -v", f"{DM}:migrate -n first --dry-run",
+            f"{DM}:migrate -n && {DM}:migrate -n", f"{DM}:migrate -n && {DM}:migrate -n next",
+            f"{DM}:migrate -n && {DM}:migrate -n prev", f"{DM}:migrate -n && {DM}:migrate -n {FIRST} -vv",
+            f"{DM}:migrate -n && {DM}:migrate -n current-2 && {DM}:status",
+            f"{DM}:migrate -n && {DM}:up-to-date && {DM}:status", f"{DM}:migrate -n && {DM}:current",
+            f"{DM}:execute -n {FIRST}", f"{DM}:execute -n {FIRST} {SECOND} --up", f"{DM}:execute -n nothing",
+            f"{DM}:execute -n {FIRST} --dry-run", f"{DM}:execute -n {FIRST} --write-sql=out.sql", f"{DM}:execute -n",
+            f"{DM}:migrate -n && {DM}:execute -n {SECOND} --down", f"{DM}:execute -n {SECOND} --down",
+            f"{DM}:version -n --add {FIRST}", f"{DM}:version -n --add --all", f"{DM}:version -n --delete --all",
+            f"{DM}:version -n --delete {FIRST}", f"{DM}:version -n --add {FIRST} && {DM}:version -n --add {FIRST}",
+            f"{DM}:version -n --add --range-from={FIRST} --range-to={SECOND} && {DM}:list",
+            f"{DM}:version -n --add --range-from={FIRST}", f"{DM}:version -n --add --all --range-from={FIRST}",
+            f"{DM}:version -n --add", f"{DM}:version -n {FIRST}", f"{DM}:version -n --add nothing",
+            f"{DM}:version -n --delete nothing", f"{DM}:rollup -n", f"{DM}:diff -n", f"{DM}:dump-schema -n",
+            f"{DM}:diff -n --from-empty-schema",
+        ]
+    ),
+    *(case(f"{DM}:{line}", answers, MIGRATIONS) for line in ["migrate", "execute " + FIRST, "version --add --all", "diff --from-empty-schema"] for answers in ["yes\n", "no\n", ""]),
+    *(case(f"{DM}:{line}", None, WRONG) for line in ["migrate -n", "migrate -n -v", "migrate -n --all-or-nothing", f"execute -n {FIRST}"]),
+    *(
+        case(line)
+        for line in [
+            f"{DM}:status", f"{DM}:list", f"{DM}:up-to-date", f"{DM}:latest", f"{DM}:generate", f"{DM}:diff",
+            f"{DM}:diff --allow-empty-diff", f"{DM}:diff --from-empty-schema",
+            f"{DM}:diff --from-empty-schema --filter-expression=/user/", f"{DM}:diff --filter-expression=/user/",
+            f"{DM}:migrate -n", f"{DM}:migrate -n first", f"{DM}:migrate -n first -vv", f"{DM}:rollup -n",
+            "doctrine:schema:drop --force --full-database && doctrine:migrations:status",
+            "doctrine:schema:drop --force --full-database && doctrine:migrations:list",
+            "doctrine:schema:drop --force --full-database && doctrine:migrations:version -n --add --all",
+            "doctrine:schema:drop --force --full-database && doctrine:migrations:diff",
+            "doctrine:schema:drop --force --full-database && doctrine:migrations:dump-schema",
+            "doctrine:schema:drop --force --full-database && doctrine:migrations:migrate -n",
+        ]
+    ),
+]
 COMMANDS = [
     "bolt:add-user", "bolt:copy-assets", "bolt:copy-themes", "bolt:delete-user", "bolt:info", "bolt:list-users",
     "bolt:reset-password", "bolt:reset-secret", "bolt:update-list-format", "bolt:welcome", "cache:clear",
     "cache:list-format-clear", "cache:thumbs", "dbal:run-sql", "doctrine:mapping:info", "doctrine:query:dql",
     "doctrine:schema:create", "doctrine:schema:drop", "doctrine:schema:update", "doctrine:schema:validate",
+    *(f"doctrine:migrations:{name}" for name in ("diff", "migrate", "execute", "status", "list", "up-to-date", "current", "latest", "version", "generate", "rollup", "dump-schema", "sync-metadata-storage")),
     "extensions:configure", "extensions:list", "extensions:show", "lint:xliff", "lint:yaml", "mailer:test",
     "security:hash-password",
 ]
@@ -202,7 +277,7 @@ GENERAL = [
     case("list bolt"),
     case("b:list-users"),
 ]
-CASES = USERS + SITE + PACKAGES + GENERAL
+CASES = USERS + SITE + PACKAGES + SETUP + GENERAL
 
 
 def errors(lines):
@@ -232,6 +307,8 @@ def rows(path):
         found.update(f"table {name}: {sql}" for name, sql in tables)
         for name in database.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall():
             for row in database.execute(f'SELECT * FROM "{name[0]}"'):
+                # The time of a migration is that of the computer.
+                row = [*row[:2], "MS"] if name[0].startswith("doctrine_migration") and row[2] is not None else row
                 found.add(f"{name[0]} {[readable(cell) for cell in row]}")
     return found
 
@@ -239,12 +316,15 @@ def rows(path):
 def readable(cell):
     if isinstance(cell, str) and HASH.match(cell):
         return "HASH"
-    return "TIME" if isinstance(cell, str) and NOW.match(cell) else cell
+    if isinstance(cell, str) and NOW.match(cell):
+        return "TIME"
+    return cell
 
 
 def text(output):
     for pattern, replacement in CHANGING:
         output = pattern.sub(replacement, output)
+    output = STAMP.sub("STAMP", output)
     # A box is as wide as its text, and a changed value moves the borders.
     return [line.rstrip() for line in output.splitlines()]
 
@@ -260,6 +340,61 @@ def files(folder):
                 about = (path / name).lstat()
                 found[relative] = (about.st_size, about.st_mtime_ns)
     return found
+
+
+def php_text(text):
+    return "'" + text.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def php_migration(name, about):
+    description, transactional, up, down = about
+    up, down = ("\n".join(f"$this->addSql({php_text(each)});" for each in side) for side in (up, down))
+    return f"""<?php
+namespace DoctrineMigrations;
+final class {name} extends \\Doctrine\\Migrations\\AbstractMigration {{
+public function getDescription(): string {{ return {php_text(description)}; }}
+public function isTransactional(): bool {{ return {str(transactional).lower()}; }}
+public function up(\\Doctrine\\DBAL\\Schema\\Schema $schema): void {{ {up} }}
+public function down(\\Doctrine\\DBAL\\Schema\\Schema $schema): void {{ {down} }}
+}}
+"""
+
+
+def sql_migration(about):
+    description, transactional, up, down = about
+    up, down = ("".join(f"{each};\n" for each in side) for side in (up, down))
+    transactional = "" if transactional else "-- transactional: no\n"
+    return f"-- description: {description}\n{transactional}\n-- up\n{up}\n-- down\n{down}"
+
+
+def statements(path):
+    """The statements of a migration, of both directions."""
+    held = path.read_text()
+    if path.suffix == ".php":
+        sides = held.partition("function down")[::2]
+        return [[re.sub(r"\\(.)", r"\1", each) for each in re.findall(r"addSql\('((?:[^'\\]|\\.)*)'\)", side)] for side in sides]
+    sides = held.partition("\n-- down")[::2]
+    return [re.findall(r"(?m)^(?!--)(.+);$", side) for side in sides]
+
+
+def new_migrations(folder, extra):
+    """The migrations that the commands made."""
+    known = {path.stem for path in (START / "migrations").glob("Version*")} | extra.keys()
+    paths = sorted(path for path in (folder / "migrations").glob("Version*") if path.stem not in known)
+    return [f"{direction} {each}" for path in paths for direction, side in zip(("up", "down"), statements(path)) for each in side or ["nothing"]]
+
+
+def add_migrations(side, folder, extra):
+    """PHP has classes, and the port SQL files."""
+    extra = dict(extra)
+    folder = folder / "migrations"
+    if side == 1:
+        for path in folder.glob("*.php"):
+            extra[path.stem] = ("", True, *statements(path))
+            path.unlink()
+    for name, about in extra.items():
+        written = php_migration(name, about) if side == 0 else sql_migration(about)
+        (folder / f"{name}{('.php', '.sql')[side]}").write_text(written)
 
 
 def reset(folder):
@@ -284,7 +419,7 @@ def changed_files(folder):
     lines = []
     before, after = files(START), files(folder)
     for name in sorted(before.keys() | after.keys()):
-        if name.startswith(DATABASE):
+        if name.startswith((DATABASE, "migrations/Version")):
             continue
         if name not in after:
             lines.append(f"- {name}")
@@ -303,31 +438,49 @@ def comparable(line, output):
     """The output without what is different in all commands."""
     if line in UNORDERED:
         return sorted(output)
+    if line == f"{DM}:status":
+        # The port has no classes to show, and the columns follow their length.
+        shown = [re.sub(r"^\| (Storage|Database)\b", "|", re.sub(r"[ -]+", " ", row)) for row in output]
+        return [row for row in shown if not re.match(r"^\| \| (Type|Driver) |^\\| Migration Namespaces", row)]
     if not line.startswith("help "):
         return output
     # The widths of the columns follow the longest option.
+    # Commands with only general options say so in PHP.
+    output = [row.removesuffix(" [options]") for row in output if row]
     shown = [re.sub(r"(?<=\S)  +", "  ", row) for row in output if not GENERAL_OPTION.match(row)]
     return shown
 
 
-def start(side, line, answers):
-    folder = FOLDERS[side]
-    reset(folder)
-    arguments = shlex.split(line)
+def run(side, line, answers):
     result = subprocess.run(
-        [*CONSOLES[side], *arguments], input=(answers or "").encode(), capture_output=True, timeout=120, check=False
+        [*CONSOLES[side], *shlex.split(line)],
+        input=(answers or "").encode(),
+        capture_output=True,
+        timeout=120,
+        check=False,
     )
-    before, after = rows(START / DATABASE), rows(folder / DATABASE)
-    changes = sorted(f"- {row}" for row in before - after) + sorted(f"+ {row}" for row in after - before)
     return [
         f"exit code {result.returncode}",
         *comparable(line, text(result.stdout.decode(errors="replace"))),
         "errors:",
         *errors(text(result.stderr.decode(errors="replace"))),
+    ]
+
+
+def start(side, line, answers, migrations):
+    folder = FOLDERS[side]
+    reset(folder)
+    add_migrations(side, folder, migrations)
+    output = [row for each in line.split(" && ") for row in run(side, each, answers)]
+    before, after = rows(START / DATABASE), rows(folder / DATABASE)
+    changes = sorted(f"- {row}" for row in before - after) + sorted(f"+ {row}" for row in after - before)
+    return [
+        *output,
         "database:",
         *changes,
         "files:",
         *changed_files(folder),
+        *new_migrations(folder, migrations),
     ]
 
 
@@ -340,8 +493,8 @@ def main():
     cases = [each for each in CASES if options.only in each[0]]
     different = known = 0
     with concurrent.futures.ThreadPoolExecutor(2) as both:
-        for line, answers in cases:
-            php, rust = both.map(lambda side: start(side, line, answers), (0, 1))
+        for line, answers, migrations in cases:
+            php, rust = both.map(lambda side: start(side, line, answers, migrations), (0, 1))
             if php == rust:
                 continue
             if line in KNOWN and not options.known:
