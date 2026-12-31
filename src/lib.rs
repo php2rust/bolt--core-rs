@@ -1,14 +1,34 @@
 //! An unofficial port of the Bolt CMS core (`bolt/core` 6.1.10) to Rust, on
 //! the ported Symfony, Doctrine and Twig packages.
 
+// The compiled templates name the functions of `twig` as `::bolt::twig`.
+extern crate self as bolt;
+
+pub mod canonical;
 pub mod configuration;
+pub mod controller;
 pub mod doctrine;
 pub mod entity;
 pub mod error;
+pub mod excerpt;
+pub mod extension;
+pub mod kernel;
+pub mod locale;
 mod markdown;
+pub mod menu;
+pub mod presentation;
 pub mod repository;
+pub mod routing;
 mod sanitiser;
+pub mod server;
+pub mod services;
 pub mod site;
 pub mod storage;
 pub mod support;
+pub mod template_chooser;
+pub mod templates;
+pub mod templating;
 mod thumbnail;
+pub mod translations;
+pub mod twig;
+pub mod widget;

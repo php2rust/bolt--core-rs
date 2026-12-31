@@ -12,6 +12,7 @@ use crate::configuration::Config;
 use crate::entity::Outcome;
 use crate::error::FieldError;
 use crate::sanitiser::Sanitiser;
+use crate::services::Services;
 use crate::support::arr;
 
 /// Renders a text with Twig code, with a record as the variable `record`.
@@ -27,6 +28,7 @@ pub struct Site {
     host_url: String,
     page: i64,
     renderer: Option<TextRenderer>,
+    services: Option<Arc<Services>>,
 }
 
 impl fmt::Debug for Site {
@@ -50,6 +52,7 @@ impl Site {
             host_url: host_url.to_owned(),
             page: 1,
             renderer: None,
+            services: None,
         }
     }
 
@@ -57,6 +60,13 @@ impl Site {
     #[must_use]
     pub fn with_locale(mut self, locale: &str) -> Self {
         self.locale = Some(locale.to_owned());
+        self
+    }
+
+    /// Sets the address, when the request gives it.
+    #[must_use]
+    pub fn with_host_url(mut self, host_url: &str) -> Self {
+        host_url.clone_into(&mut self.host_url);
         self
     }
 
@@ -71,6 +81,13 @@ impl Site {
     #[must_use]
     pub fn with_renderer(mut self, renderer: TextRenderer) -> Self {
         self.renderer = Some(renderer);
+        self
+    }
+
+    /// Adds the services of a request.
+    #[must_use]
+    pub fn with_services(mut self, services: Arc<Services>) -> Self {
+        self.services = Some(services);
         self
     }
 
@@ -110,6 +127,11 @@ impl Site {
         &self.host_url
     }
 
+    /// The services of the request.
+    pub fn services(&self) -> Outcome<Arc<Services>> {
+        Ok(self.services.clone().ok_or(FieldError::NoRequest)?)
+    }
+
     /// `Sanitiser::clean()`.
     pub fn sanitise(&self, html: &str) -> String {
         self.sanitiser.clean(html)
@@ -145,4 +167,11 @@ impl Drop for Guard {
 pub fn current() -> Outcome<Arc<Site>> {
     let site = CURRENT.with(|current| current.borrow().clone());
     Ok(site.ok_or(FieldError::NoSite)?)
+}
+
+/// Sets the locale of the request in the current site.
+pub fn set_locale(locale: &str) -> Outcome<()> {
+    let site = Site::clone(&*current()?).with_locale(locale);
+    CURRENT.with(|current| current.replace(Some(Arc::new(site))));
+    Ok(())
 }

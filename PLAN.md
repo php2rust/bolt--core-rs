@@ -6,9 +6,11 @@ editors, and themes with about 30 templates.
 
 ## Phases
 
-1. **Public pages.** Configuration files and database entities (ready), content
+1. **Public pages** (ready). Configuration files, database entities, content
    queries with `{% setcontent %}`, routes, and the pages of the theme
-   `base-2021`: homepage, lists, records, taxonomies, search, errors.
+   `base-2021`: homepage, lists, records, taxonomies, search, errors. The
+   functions of the packages that `bolt/core` adds to Twig, such as
+   `jasny/twig-extensions`, come later.
 2. **Sign-in and dashboard.** Sign-in, remember-me, permissions, the menus and
    the lists of records.
 3. **Editor.** All field types, storage with translations, status changes,
@@ -32,6 +34,10 @@ site with test content, and each remaining difference has a reason.
   yet. This is off by default in Bolt.
 - **HTML and SVG clean-up** uses Rust libraries, because the licences of the
   original libraries do not permit a translation under the MIT licence.
+- **A repeated code in a date format**, such as `MMMM`, gives a repeated text. In
+  PHP this gives another text for some languages, because the library there
+  reads the format a second time.
+- **Notifications for the editors** have no list of PHP functions.
 - **The Redactor editor** is a commercial product and is not included. A plain
   editor takes its place.
 - **Extensions in PHP** cannot run. An extension must be ported too.

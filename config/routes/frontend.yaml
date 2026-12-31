@@ -1,0 +1,108 @@
+# The routes in `src/Controller/Frontend/`, written by scripts/record/routes.php.
+record:
+    path: '/{contentTypeSlug}/{slugOrId}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        contentTypeSlug: null
+        _controller: 'Bolt\Controller\Frontend\DetailController::record'
+    requirements:
+        contentTypeSlug: '%bolt.requirement.contenttypes%'
+record_locale:
+    path: '/{_locale}/{contentTypeSlug}/{slugOrId}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        contentTypeSlug: null
+        _locale: null
+        _controller: 'Bolt\Controller\Frontend\DetailController::record'
+    requirements:
+        contentTypeSlug: '%bolt.requirement.contenttypes%'
+        _locale: '%app_locales%'
+homepage:
+    path: /
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\HomepageController::homepage'
+homepage_locale:
+    path: '/{_locale}/'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\HomepageController::homepage'
+    requirements:
+        _locale: '%app_locales%'
+listing:
+    path: '/{contentTypeSlug}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\ListingController::listing'
+    requirements:
+        contentTypeSlug: '%bolt.requirement.contenttypes%'
+listing_locale:
+    path: '/{_locale}/{contentTypeSlug}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _locale: null
+        _controller: 'Bolt\Controller\Frontend\ListingController::listing'
+    requirements:
+        contentTypeSlug: '%bolt.requirement.contenttypes%'
+        _locale: '%app_locales%'
+bolt_content_edit_preview:
+    path: '/preview/{id}'
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\PreviewController::preview'
+    requirements:
+        id: \d+
+bolt_content_edit_get:
+    path: '/preview/{id}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\PreviewController::previewThroughGet'
+    requirements:
+        id: \d+
+search:
+    path: /search
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\SearchController::search'
+search_locale:
+    path: '/{_locale}/search'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\SearchController::search'
+taxonomy:
+    path: '/{taxonomyslug}/{slug}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\TaxonomyController::listing'
+    requirements:
+        taxonomyslug: '%bolt.requirement.taxonomies%'
+taxonomy_locale:
+    path: '/{_locale}/{taxonomyslug}/{slug}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Frontend\TaxonomyController::listing'
+    requirements:
+        taxonomyslug: '%bolt.requirement.taxonomies%'
+        _locale: '%app_locales%'

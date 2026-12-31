@@ -1,3 +1,10 @@
 /target
 /compare/out
 /.cargo
+/site/var/*
+!/site/var/data
+/site/var/data/*
+!/site/var/data/.gitkeep
+/site/.env.local
+/site/public/files/*
+!/site/public/files/.gitkeep

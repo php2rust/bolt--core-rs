@@ -13,6 +13,7 @@ mod source;
 use crate::doctrine::Manager;
 use crate::entity::{Content, Entity, Outcome};
 use crate::repository::Pager;
+use crate::repository::pager::check_page;
 use crate::site;
 use crate::storage::directives::Directives;
 use crate::storage::select::SelectQuery;
@@ -88,8 +89,27 @@ impl ContentQuery {
         Ok(Self { select, directives })
     }
 
+    /// Runs the query for a page of a list: `setMaxPerPage()` and
+    /// `setCurrentPage()` on its result.
+    pub fn fetch_page(self, page: i64, per_page: i64) -> Outcome<Found> {
+        if self.select.returns_single() {
+            return self.fetch();
+        }
+        // PHP first makes the page that the request asks for.
+        check_page(self.page()?, i64::MAX)?;
+        let query = self.select.into_builder().get_query()?;
+        Pager::new(query, page, per_page).map(Found::Many)
+    }
+
+    fn page(&self) -> Outcome<i64> {
+        self.directives
+            .page()
+            .map_or_else(|| Ok(site::current()?.page()), Ok)
+    }
+
     /// Runs the query.
     pub fn fetch(self) -> Outcome<Found> {
+        let page = self.page()?;
         let returns_single = self.select.returns_single();
         let mut builder = self.select.into_builder();
         if returns_single {
@@ -97,10 +117,6 @@ impl ContentQuery {
             let found = run_now(builder.get_query()?.get_one_or_null_result(None))?;
             return Ok(Found::One(Content::of_value(&found)));
         }
-        let page = match self.directives.page() {
-            Some(page) => page,
-            None => site::current()?.page(),
-        };
         Pager::clamped(builder.get_query()?, page, self.directives.limit()).map(Found::Many)
     }
 

@@ -51,8 +51,14 @@ pub fn slug(text: &str) -> String {
 }
 
 /// `Str::makeSafe($text, true)`: a text for the name of a field.
-pub fn make_safe_strict(text: &str) -> String {
-    slugify::slugify(&text.replace("&amp;", "&"), Characters::Name, "").replace(' ', "-")
+pub fn make_safe_strict(text: &str, more: &str) -> String {
+    slugify::slugify(&text.replace("&amp;", "&"), Characters::Name(more), "").replace(' ', "-")
+}
+
+/// `Str::makeSafe($text)`: the text without special characters, but with
+/// those in `more`.
+pub fn make_safe(text: &str, more: &str) -> String {
+    slugify::slugify(&text.replace("&amp;", "&"), Characters::Text(more), "")
 }
 
 /// `Str::cleanWhitespace()`: one space for each group of white space.

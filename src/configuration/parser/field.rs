@@ -95,7 +95,7 @@ impl FieldParser<'_> {
         field: &mut PhpArray,
         group: &mut Value,
     ) -> Result<(), ConfigurationError> {
-        let name = str::make_safe_strict(&arr::key_text(key)).replace('-', "_");
+        let name = str::make_safe_strict(&arr::key_text(key), "").replace('-', "_");
         if arr::is_empty(field, "type") {
             return Err(ConfigurationError::invalid(format!(
                 "Field \"{name}\" has no \"type\" set."

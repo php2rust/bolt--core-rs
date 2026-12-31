@@ -60,18 +60,7 @@ impl Pager {
             Overflow::LastPage => page.min(last),
             Overflow::Error => page,
         };
-        if page < 1 {
-            return Err(error("LessThan1CurrentPageException", "Current page"));
-        }
-        if page > last {
-            return Err(Thrown::new(
-                "Pagerfanta\\Exception\\OutOfRangeCurrentPageException",
-                format!(
-                    "Page \"{page}\" does not exist. The currentPage must be inferior to \"{last}\""
-                ),
-                0,
-            ));
-        }
+        check_page(page, last)?;
         paginator
             .get_query()
             .set_first_result((page - 1).saturating_mul(per_page));
@@ -82,6 +71,32 @@ impl Pager {
             per_page,
             total,
         })
+    }
+
+    /// A page of an array: `ArrayAdapter`.
+    pub fn of_array(items: &PhpArray, page: i64, per_page: i64) -> Outcome<Self> {
+        if per_page < 1 {
+            return Err(error("LessThan1MaxPerPageException", "Max per page"));
+        }
+        let mut pager = Self {
+            items: PhpArray::new(),
+            page,
+            per_page,
+            total: i64::try_from(items.len()).unwrap_or(i64::MAX),
+        };
+        check_page(page, pager.pages())?;
+        let count = |number: i64| usize::try_from(number).unwrap_or(usize::MAX);
+        let entries = items
+            .iter()
+            .skip(count((page - 1).saturating_mul(per_page)))
+            .take(count(per_page));
+        for (key, value) in entries {
+            match key {
+                Key::Int(_) => drop(pager.items.push(value.clone())),
+                Key::Str(_) => pager.items.insert(key.clone(), value.clone()),
+            }
+        }
+        Ok(pager)
     }
 
     /// A page without results.
@@ -145,6 +160,24 @@ impl Pager {
             _ => return None,
         })
     }
+}
+
+/// `setCurrentPage()`: a page that does not exist is an exception.
+/// Whether a list with `last` pages has this page.
+pub fn check_page(page: i64, last: i64) -> Outcome<()> {
+    if page < 1 {
+        return Err(error("LessThan1CurrentPageException", "Current page"));
+    }
+    if page > last {
+        return Err(Thrown::new(
+            "Pagerfanta\\Exception\\OutOfRangeCurrentPageException",
+            format!(
+                "Page \"{page}\" does not exist. The currentPage must be inferior to \"{last}\""
+            ),
+            0,
+        ));
+    }
+    Ok(())
 }
 
 /// What to do with the number of a page that does not exist.

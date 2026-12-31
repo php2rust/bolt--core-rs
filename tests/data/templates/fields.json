@@ -1,0 +1,23 @@
+{
+    "label_of_field": "Title",
+    "type": "text",
+    "type_image": "image",
+    "date": "March 5, 2024 10:11",
+    "date_format": "05/03/2024",
+    "date_zone": "2024-03-05T19:11:12+09:00",
+    "date_null": "[year]",
+    "translate": "Debitis aut quia fugit.",
+    "find_translations": "{\"en\":{}}",
+    "find_translations_locale": "null",
+    "taxonomy_options": "[{\"key\":\"\",\"value\":\"\"},{\"key\":\"news\",\"value\":\"news\"},{\"key\":\"events\",\"value\":\"events\"},{\"key\":\"movies\",\"value\":\"movies\"},{\"key\":\"music\",\"value\":\"music\"},{\"key\":\"books\",\"value\":\"books\"},{\"key\":\"life\",\"value\":\"life\"},{\"key\":\"love\",\"value\":\"love\"},{\"key\":\"fun\",\"value\":\"fun\"}]",
+    "taxonomy_options_tags": "2",
+    "taxonomy_values": "[[\"movies\",\"news\"],[0,0]]",
+    "image": "stock/photo-1.jpg Iure natus ipsum magnam. /files/stock/photo-1.jpg",
+    "image_text": "/files/stock/photo-1.jpg",
+    "image_json": "{\"name\":\"image\"}",
+    "image_extension": "jpg",
+    "html": "<ol>\n<li>Modi qui nihil quibusdam voluptatibus.</li>\n<li>Sint fugit praesentium voluptatum tenetur.</li>\n<li>Provident eius et consequatur quia ut.</li>\n</ol>",
+    "html_text": "Cupiditate molestiae ut.|CUPIDITATE MOLESTIAE UT.|24",
+    "escaped": "<b>&</b>",
+    "empty": "filled"
+}

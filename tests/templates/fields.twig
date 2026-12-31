@@ -1,0 +1,98 @@
+{# Compared with PHP, block by block: tests/templates.rs. #}
+{% block label_of_field %}
+    {% set entry = 29|record %}
+    {{ (entry.field('title'))|label }}
+{% endblock %}
+
+{% block type %}
+    {% set entry = 29|record %}
+    {{ (entry.field('title'))|type }}
+{% endblock %}
+
+{% block type_image %}
+    {% set entry = 29|record %}
+    {{ (entry.field('image'))|type }}
+{% endblock %}
+
+{% block date %}
+    {{ '2024-03-05 10:11:12'|date }}
+{% endblock %}
+
+{% block date_format %}
+    {{ '2024-03-05 10:11:12'|date('d/m/Y') }}
+{% endblock %}
+
+{% block date_zone %}
+    {{ '2024-03-05 10:11:12'|date('c', 'Asia/Tokyo') }}
+{% endblock %}
+
+{% block date_null %}
+    [{{ null|date('Y') matches '/^\\d{4}$/' ? 'year' : 'other' }}]
+{% endblock %}
+
+{% block translate %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|translate('nl') }}
+{% endblock %}
+
+{% block find_translations %}
+    {% set entry = 29|record %}
+    {{ find_translations(entry.field('title'))|json_encode|raw }}
+{% endblock %}
+
+{% block find_translations_locale %}
+    {% set entry = 29|record %}
+    {{ find_translations(entry.field('title'), 'nl')|json_encode|raw }}
+{% endblock %}
+
+{% block taxonomy_options %}
+    {{ taxonomy_options(config.get('taxonomies/categories'))|json_encode|raw }}
+{% endblock %}
+
+{% block taxonomy_options_tags %}
+    {{ taxonomy_options(config.get('taxonomies/tags'))|length }}
+{% endblock %}
+
+{% block taxonomy_values %}
+    {% set entry = 29|record %}
+    {{ taxonomy_values(entry.taxonomies('categories'), config.get('taxonomies/categories'))|json_encode|raw }}
+{% endblock %}
+
+{% block image %}
+    {% set entry = 29|record %}
+    {{ entry.image.filename }} {{ entry.image.alt }} {{ entry.image.path }}
+{% endblock %}
+
+{% block image_text %}
+    {% set entry = 29|record %}
+    {{ entry.image }}
+{% endblock %}
+
+{% block image_json %}
+    {% set entry = 29|record %}
+    {{ entry.image|json_encode|raw }}
+{% endblock %}
+
+{% block image_extension %}
+    {% set entry = 29|record %}
+    {{ entry.image.extension|default('none') }}
+{% endblock %}
+
+{% block html %}
+    {% set page = 1|record %}
+    {{ page.introduction }}
+{% endblock %}
+
+{% block html_text %}
+    {% set page = 1|record %}
+    {{ page.title }}|{{ page.title|upper }}|{{ page.title|length }}
+{% endblock %}
+
+{% block escaped %}
+    {{ '<b>&</b>' }}
+{% endblock %}
+
+{% block empty %}
+    {% set entry = 29|record %}
+    {{ entry.title is empty ? 'empty' : 'filled' }}
+{% endblock %}

@@ -4,3 +4,4 @@ mod configuration;
 mod queries;
 mod records;
 mod reference;
+mod templates;

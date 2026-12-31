@@ -1,0 +1,76 @@
+{# Compared with PHP, block by block: tests/templates.rs. #}
+{% block order %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {% for item in entries|order('-id') %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block order_title %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {% for item in entries|order('title') %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block order_two %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {% for item in entries|order('status', '-id') %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block order_default %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {% for item in entries|order %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block shuffle %}
+    {{ [3, 1, 2]|shuffle|sort|join(',') }}
+{% endblock %}
+
+{% block length %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {{ entries|length }} {{ [1, 2]|length }} {{ 'héé'|length }} {{ null|length }} {{ 5|length }}
+{% endblock %}
+
+{% block paginate %}
+    {% for item in paginate([1, 2, 3, 4, 5], 2) %}{{ item }} {% endfor %}
+{% endblock %}
+
+{% block paginate_pager %}
+    {{ paginate([1, 2, 3, 4, 5], 2).nbPages }} {{ paginate([1, 2, 3, 4, 5], 2).haveToPaginate|json_encode }}
+{% endblock %}
+
+{% block pager %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {{ pager(entries) }}
+{% endblock %}
+
+{% block pager_class %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {{ pager(entries, class='pages') }}
+{% endblock %}
+
+{% block pager_bootstrap %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {{ pager(entries, '@bolt/helpers/_pager_bootstrap.html.twig') }}
+{% endblock %}
+
+{% block pager_surround %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {{ pager(entries, surround=1) }}
+{% endblock %}
+
+{% block pager_none %}
+    [{{ pager() }}]
+{% endblock %}
+
+{% block first %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {{ (entries|first).id }}
+{% endblock %}
+
+{% block total %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {{ entries.nbResults }} {{ entries.currentPage }} {{ entries.nbPages }}
+{% endblock %}
+
+{% block slice %}
+    {% setcontent entries = 'entries' limit 4 order 'id' %}
+    {% for item in entries|slice(1, 2) %}{{ item.id }} {% endfor %}
+{% endblock %}

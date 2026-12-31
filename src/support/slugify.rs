@@ -51,19 +51,31 @@ impl Rules {
 
 /// The characters that stay in a slug.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Characters {
+pub enum Characters<'a> {
     /// The pattern `[^A-Za-z0-9]+` finds the others.
     LettersAndDigits,
-    /// The pattern `[^a-z0-9_ -]+` finds the others.
-    Name,
+    /// The pattern `[^a-z0-9_ -]+` finds the others, with more characters
+    /// that stay.
+    Name(&'a str),
+    /// The pattern `[^a-zA-Z0-9_., -]+` finds the others, with more
+    /// characters that stay. Upper case letters stay too.
+    Text(&'a str),
 }
 
-impl Characters {
-    const fn keep(self, c: char) -> bool {
+impl Characters<'_> {
+    fn keep(self, c: char) -> bool {
         match self {
             Self::LettersAndDigits => c.is_ascii_alphanumeric(),
-            Self::Name => {
-                c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '_' | ' ' | '-')
+            Self::Name(more) => {
+                c.is_ascii_lowercase()
+                    || c.is_ascii_digit()
+                    || matches!(c, '_' | ' ' | '-')
+                    || more.contains(c)
+            }
+            Self::Text(more) => {
+                c.is_ascii_alphanumeric()
+                    || matches!(c, '_' | '.' | ',' | ' ' | '-')
+                    || more.contains(c)
             }
         }
     }
@@ -71,10 +83,14 @@ impl Characters {
 
 /// `Slugify::slugify()`: `separator` replaces each group of other characters,
 /// but not at the start and at the end.
-pub fn slugify(text: &str, characters: Characters, separator: &str) -> String {
+pub fn slugify(text: &str, characters: Characters<'_>, separator: &str) -> String {
     let mut result = String::with_capacity(text.len());
     let mut in_gap = false;
-    for c in RULES.apply(text).to_lowercase().chars() {
+    let mut text = RULES.apply(text);
+    if !matches!(characters, Characters::Text(_)) {
+        text = text.to_lowercase();
+    }
+    for c in text.chars() {
         let keep = characters.keep(c);
         if keep {
             result.push(c);

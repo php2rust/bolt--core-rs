@@ -1,9 +1,12 @@
 //! `src/Utils/Sanitiser.php`, with the crate `ammonia` in the place of HTML
-//! Purifier: removes what is not permitted from the HTML of an editor.
+//! Purifier: removes what is not permitted from the HTML of an editor. It puts
+//! the rows of a table in a `tbody`, which HTML Purifier does not.
 
 use std::collections::{HashMap, HashSet};
 
 use ammonia::Builder;
+use lol_html::errors::RewritingError;
+use lol_html::{RewriteStrSettings, element, rewrite_str};
 
 use crate::configuration::Config;
 use crate::support::arr;
@@ -93,6 +96,62 @@ impl Sanitiser {
             builder
                 .tag_attribute_values(HashMap::from([("a", HashMap::from([("target", targets)]))]));
         }
-        builder.clean(html).to_string()
+        let clean = builder.clean(html).to_string();
+        in_purifier_form(&clean).unwrap_or(clean)
     }
+}
+
+/// Writes the permitted HTML in the form of HTML Purifier: with `rel` for a
+/// link that opens a window, without an image that has no file, and with the
+/// width of a cell as a style.
+fn in_purifier_form(html: &str) -> Result<String, RewritingError> {
+    let settings = RewriteStrSettings::new()
+        .append_element_content_handler(element!("a[target]", |link| {
+            link.set_attribute("rel", "noreferrer noopener")?;
+            Ok(())
+        }))
+        .append_element_content_handler(element!("img:not([src])", |image| {
+            image.remove();
+            Ok(())
+        }))
+        .append_element_content_handler(element!("iframe[allowfullscreen]", |frame| {
+            frame.remove_attribute("allowfullscreen");
+            Ok(())
+        }))
+        .append_element_content_handler(element!("[style]", |element| {
+            if let Some(style) = element.get_attribute("style") {
+                element.set_attribute("style", &style_of(&style))?;
+            }
+            Ok(())
+        }))
+        .append_element_content_handler(element!("td[width], th[width]", |cell| {
+            if let Some(width) = cell.get_attribute("width") {
+                let unit = if width.ends_with('%') { "" } else { "px" };
+                let style = cell.get_attribute("style").unwrap_or_default();
+                cell.remove_attribute("width");
+                cell.set_attribute("style", &format!("width:{width}{unit};{style}"))?;
+            }
+            Ok(())
+        }));
+    // The purifier writes this character as it is.
+    Ok(rewrite_str(html, settings)?.replace("&nbsp;", "\u{a0}"))
+}
+
+/// A style with a semicolon after each property, and the code of a colour in
+/// the place of its name.
+fn style_of(style: &str) -> String {
+    let properties = style
+        .split(';')
+        .filter_map(|property| property.split_once(':'));
+    let properties = properties.map(|(name, value)| {
+        let is_name = value.bytes().all(|byte| byte.is_ascii_alphabetic());
+        let colour = csscolorparser::parse(value).ok();
+        let colour = colour.filter(|_| is_name && name.ends_with("color"));
+        let value = colour.map_or_else(
+            || value.to_owned(),
+            |colour| colour.to_css_hex().to_string().to_ascii_uppercase(),
+        );
+        format!("{name}:{value};")
+    });
+    properties.collect()
 }
