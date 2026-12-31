@@ -107,6 +107,7 @@ pub fn extension() -> Extension {
         default_config: Some(include_str!("notices_config.yaml")),
         menu: None,
         widget: Some(|| Arc::new(Notices)),
+        install: None,
     }
 }
 

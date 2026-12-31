@@ -12,14 +12,17 @@ use php2rs_doctrine_orm::entity_manager_interface::EntityManagerInterface;
 use php2rs_doctrine_orm::events;
 use php2rs_doctrine_orm::exception::from_dbal;
 use php2rs_doctrine_orm::mapping::driver::AttributeDriver;
+use php2rs_doctrine_orm::mapping::driver::attribute_driver::Paths;
 use php2rs_doctrine_orm::mapping::naming_strategy::UnderscoreNamingStrategy;
 use php2rs_doctrine_orm::tools::SchemaTool;
+use php2rs_doctrine_persistence::mapping::driver::ClassNames;
 
 pub mod dialect;
 mod functions;
 pub(crate) mod listeners;
 pub mod registry;
 mod table_prefix;
+pub mod version;
 
 use crate::doctrine::table_prefix::TablePrefix;
 use crate::entity::{self, Outcome};
@@ -59,8 +62,8 @@ pub fn connect(url: &str) -> Outcome<Arc<Connection>> {
 pub fn manager(connection: Arc<Connection>, prefix: &str) -> Outcome<Manager> {
     entity::declare();
     let configuration = Configuration::new();
-    configuration
-        .set_metadata_driver_impl(Arc::new(AttributeDriver::new(Vec::<String>::new(), true)?));
+    let classes = Paths::Locator(Arc::new(ClassNames::new(entity::classes())));
+    configuration.set_metadata_driver_impl(Arc::new(AttributeDriver::new(classes, true)?));
     configuration.enable_native_lazy_objects(true)?;
     configuration.set_naming_strategy(Arc::new(UnderscoreNamingStrategy::default()));
     functions::register(&configuration);

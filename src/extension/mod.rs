@@ -10,6 +10,7 @@ use crate::backend_menu::Item;
 use crate::configuration::Config;
 use crate::entity::Outcome;
 use crate::files::failed;
+use crate::kernel::Application;
 use crate::support::collection::{COLLECTION, Collection};
 use crate::support::str::slug;
 use crate::widget::Widget;
@@ -74,6 +75,8 @@ pub struct Extension {
     pub menu: Option<AddToMenu>,
     /// Makes the widget that it adds to the pages.
     pub widget: Option<fn() -> Arc<dyn Widget>>,
+    /// `install()`: what `extensions:configure` does for the extension.
+    pub install: Option<fn(&Application) -> Outcome<()>>,
 }
 
 impl Extension {

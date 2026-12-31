@@ -643,6 +643,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "cfg_aliases"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2981,6 +2987,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 
 [[package]]
+name = "nix"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
+dependencies = [
+ "bitflags 2.13.4",
+ "cfg-if",
+ "cfg_aliases",
+ "libc",
+]
+
+[[package]]
 name = "no_std_io2"
 version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3482,8 +3500,11 @@ dependencies = [
  "php2rs-doctrine-collections",
  "php2rs-doctrine-dbal",
  "php2rs-doctrine-event-manager",
+ "php2rs-doctrine-fixtures",
+ "php2rs-doctrine-migrations",
  "php2rs-doctrine-orm",
  "php2rs-doctrine-persistence",
+ "php2rs-faker",
  "php2rs-nyholm-psr7",
  "php2rs-php-fig-container",
  "php2rs-php-fig-http-client",
@@ -3535,11 +3556,13 @@ dependencies = [
  "serde-saphyr",
  "serde_json",
  "svg-hush",
+ "tempfile",
  "thiserror 2.0.28",
  "tokio",
  "tower-http",
  "ua-parser",
  "xml",
+ "zip",
 ]
 
 [[package]]
@@ -3548,11 +3571,16 @@ version = "0.1.0"
 dependencies = [
  "php2rs-bolt-build",
  "php2rs-bolt-core",
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-dbal",
+ "php2rs-doctrine-orm",
  "php2rs-rustfony-twig-bridge",
  "php2rs-twigphp-html-extra",
  "php2rs-twigphp-intl-extra",
  "php2rs-twigphp-string-extra",
  "php2rs-twigphp-twig",
+ "rstest",
+ "tempfile",
  "tokio",
 ]
 
@@ -3576,7 +3604,7 @@ dependencies = [
 [[package]]
 name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b0fc2c1eb6dcca14de26297d7754fd2fdff1e569"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#1c13c1a7539278ae965500eeca8fb34cd2507ae2"
 dependencies = [
  "crc32fast",
  "curl",
@@ -3636,7 +3664,7 @@ dependencies = [
 [[package]]
 name = "php2rs-doctrine-dbal"
 version = "0.1.0+4.6.0"
-source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#b01b82f725aa78d204756f91497c531cd2c9af15"
+source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#5fc2d54f97bb4bf904d17baf786dc453e9f127a4"
 dependencies = [
  "bytes",
  "fallible-iterator 0.2.0",
@@ -3646,6 +3674,7 @@ dependencies = [
  "php2rs-compatibility-tools",
  "php2rs-doctrine-deprecations",
  "php2rs-php-fig-log",
+ "php2rs-rustfony-console",
  "php2rs-rustfony-service-contracts",
  "postgres-protocol",
  "rusqlite",
@@ -3674,6 +3703,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-doctrine-fixtures"
+version = "0.1.0+2.3.0"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-dbal",
+ "php2rs-doctrine-orm",
+ "php2rs-doctrine-persistence",
+ "php2rs-rustfony-console",
+ "rstest",
+]
+
+[[package]]
 name = "php2rs-doctrine-inflector"
 version = "0.1.0+2.1.1"
 source = "git+https://github.com/php2rust/doctrine--inflector-rs?branch=main#be016da67f53fe584dc1c93d74d734aeb6ff8ebf"
@@ -3690,9 +3731,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-doctrine-migrations"
+version = "0.1.0+3.10.0"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-dbal",
+ "php2rs-rustfony-console",
+ "rstest",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
 name = "php2rs-doctrine-orm"
 version = "0.1.0+3.8.0"
-source = "git+https://github.com/php2rust/doctrine--orm-rs?branch=main#c187af40a38fe268a1743b16f4fbbdc53ebd2b9b"
+source = "git+https://github.com/php2rust/doctrine--orm-rs?branch=main#e12e9352971c9d2a7edda1935e25e51a1c288762"
 dependencies = [
  "md-5",
  "php2rs-compatibility-tools",
@@ -3703,7 +3756,9 @@ dependencies = [
  "php2rs-doctrine-inflector",
  "php2rs-doctrine-lexer",
  "php2rs-doctrine-persistence",
+ "php2rs-rustfony-console",
  "sha1 0.11.0",
+ "tokio",
 ]
 
 [[package]]
@@ -3770,6 +3825,15 @@ dependencies = [
  "jiff 1.1.1",
  "php2rs-compatibility-tools",
  "writeable",
+]
+
+[[package]]
+name = "php2rs-faker"
+version = "0.1.0+1.24.1"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "rstest",
+ "serde_json",
 ]
 
 [[package]]
@@ -4382,6 +4446,7 @@ dependencies = [
  "md-5",
  "php2rs-compatibility-tools",
  "php2rs-php-fig-log",
+ "php2rs-rustfony-console",
  "php2rs-rustfony-deprecation-contracts",
  "php2rs-rustfony-event-dispatcher",
  "php2rs-rustfony-event-dispatcher-contracts",
@@ -4432,6 +4497,7 @@ dependencies = [
  "hmac",
  "md-5",
  "php2rs-compatibility-tools",
+ "php2rs-rustfony-console",
  "php2rs-rustfony-deprecation-contracts",
  "sha-crypt",
  "sha1 0.11.0",
@@ -4639,6 +4705,7 @@ dependencies = [
  "php2rs-compatibility-tools",
  "php2rs-php-fig-log",
  "php2rs-rustfony-config",
+ "php2rs-rustfony-console",
  "php2rs-rustfony-finder",
  "php2rs-rustfony-translation-contracts",
  "php2rs-rustfony-var-exporter",
@@ -4789,6 +4856,7 @@ version = "0.1.0+8.2.2"
 source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#408e37c9d93179475c9dc7a7fe341041bf8b80f1"
 dependencies = [
  "php2rs-compatibility-tools",
+ "php2rs-rustfony-console",
  "regex",
 ]
 
@@ -6418,6 +6486,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6af6ae20167a9ece4bcb41af5b80f8a1f1df981f6391189ce00fd257af04126a"
 
 [[package]]
+name = "typed-path"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9ce898823d8cd0f028662d2f349694b1af0a5cc9be83f1d213a00d3147445e1e"
+
+[[package]]
 name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7083,6 +7157,25 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.14",
+]
+
+[[package]]
+name = "zip"
+version = "9.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2818a6b0a5ec71ca380f55ac6af397b26bfdb8e3764115e2e628245e096a6611"
+dependencies = [
+ "constant_time_eq",
+ "crc32fast",
+ "flate2",
+ "getrandom 0.4.4",
+ "indexmap",
+ "libc",
+ "memchr",
+ "nix",
+ "typed-path",
+ "windows-sys 0.101.0",
+ "zeroize",
 ]
 
 [[package]]

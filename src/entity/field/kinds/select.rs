@@ -39,9 +39,16 @@ pub fn options(field: &Field) -> Outcome<Value> {
     field.setting("values")
 }
 
+/// `getContentType()`: the content type whose records the user can choose.
+pub fn selected_type(field: &Field) -> Outcome<Option<String>> {
+    field
+        .setting("values")
+        .map(|options| content_type(&options))
+}
+
 /// `isContentSelect()`.
 pub fn is_content_select(field: &Field) -> Outcome<bool> {
-    Ok(content_type(&field.setting("values")?).is_some())
+    selected_type(field).map(|name| name.is_some())
 }
 
 impl FieldKind for Select {

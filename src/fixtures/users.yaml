@@ -1,0 +1,35 @@
+# `getUserData()` of UserFixtures.php. A user without a password gets a random
+# one.
+- displayname: Admin
+  username: admin
+  password: admin%1
+  email: admin@example.org
+  roles: [ROLE_DEVELOPER, ROLE_WEBSERVICE]
+  status: enabled
+- displayname: Crazy Steve
+  username: steve
+  email: henkie@example.org
+  roles: [ROLE_EDITOR, ROLE_EXTRA_1, ROLE_EXTRA_2, ROLE_USER_FRONTEND_GROUP1]
+  status: disabled
+- displayname: Jane Doe
+  username: jane_chief
+  password: jane%1
+  email: jane_admin@example.org
+  roles: [ROLE_CHIEF_EDITOR]
+  status: enabled
+- displayname: Tom Doe
+  username: tom_admin
+  email: tom_admin@example.org
+  roles: [ROLE_ADMIN]
+  status: disabled
+- displayname: John Doe
+  username: john_editor
+  password: john%1
+  email: john_user@example.org
+  roles: [ROLE_EDITOR]
+  status: enabled
+- displayname: Eddie Enduser
+  username: eddie
+  email: eddie@example.org
+  roles: [ROLE_USER]
+  status: disabled

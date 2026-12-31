@@ -2,18 +2,21 @@
 //! to start a new site.
 //!
 //! `bolt-site [ADDRESS]` starts the web server, in the folder of the site or
-//! in that of the variable `BOLT_PROJECT_FOLDER`.
+//! in that of the variable `BOLT_PROJECT_FOLDER`. `bolt-site COMMAND` runs a
+//! command as `bin/console` does, and `bolt-site list` shows all commands.
 
 use std::error::Error;
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
+use std::process::ExitCode;
 use std::{env, io};
 
 use bolt::configuration::{SiteOptions, environment};
 use bolt::extension::{news, notices, weather};
 use bolt::kernel::{Application, Settings};
 use bolt::rich_text::RichText;
-use bolt::server;
+use bolt::{console, server};
+use tokio::runtime::Runtime;
 
 mod theme;
 
@@ -47,16 +50,16 @@ fn settings(project: PathBuf) -> Result<Settings, Box<dyn Error>> {
     })
 }
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn Error>> {
+fn main() -> Result<ExitCode, Box<dyn Error>> {
     let project = env::var_os("BOLT_PROJECT_FOLDER").map(PathBuf::from);
     let project = project.unwrap_or_else(|| Path::new(".").to_owned());
-    let project = project.canonicalize()?;
-    let address: SocketAddr = env::args()
-        .nth(1)
-        .unwrap_or_else(|| ADDRESS.to_owned())
-        .parse()?;
-    let application = Application::new(settings(project)?)?;
-    server::serve(application, address).await?;
+    let application = Application::new(settings(project.canonicalize()?)?)?;
+    let argument = env::args().nth(1);
+    let address = argument.as_deref().unwrap_or(ADDRESS);
+    let Ok(address) = address.parse::<SocketAddr>() else {
+        let code = console::run(&application)?;
+        return Ok(ExitCode::from(u8::try_from(code).unwrap_or(u8::MAX)));
+    };
+    Runtime::new()?.block_on(server::serve(application, address))?;
     Err(io::Error::other("The server stopped").into())
 }

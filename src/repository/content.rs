@@ -1,6 +1,6 @@
 //! Port of `src/Repository/ContentRepository.php`.
 
-use php2rs_compatibility_tools::value::{PhpArray, Value, json};
+use php2rs_compatibility_tools::value::{PhpArray, Value, json, ops};
 use php2rs_doctrine_orm::run_now::run_now;
 
 use crate::doctrine::Manager;
@@ -136,6 +136,12 @@ fn encoded(term: &str) -> String {
 pub fn by_id(manager: &Manager, id: i64) -> Outcome<Option<Content>> {
     let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.id = :id";
     one(&query(manager, dql, vec![("id", id.into())]))
+}
+
+/// `findAll()`.
+pub fn everything(manager: &Manager) -> Outcome<Vec<Content>> {
+    let dql = "SELECT content FROM Bolt\\Entity\\Content content";
+    all(&query(manager, dql, Vec::new()))
 }
 
 /// `findBy(['author' => $user])`.
@@ -287,4 +293,41 @@ pub fn stored_formats(
     let query = query(manager, &dql, vec![("cts", list(content_types))]);
     query.set_max_results(Some(limit));
     run_now(query.get_array_result()).map(|rows| arr::cast(&rows))
+}
+
+/// `ListFormatHelper::clearColumns()`: forgets the stored titles.
+pub fn clear_formats(manager: &Manager) -> Outcome<()> {
+    let dql =
+        "UPDATE Bolt\\Entity\\Content content SET content.title = '', content.listFormat = ''";
+    let query = query(manager, dql, Vec::new());
+    run_now(query.execute(None, None)).map(|_| ())
+}
+
+/// The condition for the records without a stored title.
+const WITHOUT_FORMAT: &str = "Bolt\\Entity\\Content content \
+    WHERE content.title = '' OR content.title IS NULL OR content.listFormat = ''";
+
+/// The number of records without a stored title.
+pub fn count_without_format(manager: &Manager) -> Outcome<i64> {
+    let dql = format!("SELECT COUNT(content.id) FROM {WITHOUT_FORMAT}");
+    let query = query(manager, &dql, Vec::new());
+    run_now(query.get_single_scalar_result()).map(|count| ops::to_int(&count))
+}
+
+/// `ListFormatHelper::updateColumns()`: stores the titles of `limit` records.
+/// Gives how many times it wrote to the database before the last time.
+pub fn update_formats(manager: &Manager, limit: i64) -> Outcome<usize> {
+    const RECORDS_PER_STEP: usize = 21;
+    let dql = format!("SELECT content FROM {WITHOUT_FORMAT}");
+    let query = query(manager, &dql, Vec::new());
+    query.set_max_results(Some(limit));
+    let records: Vec<Content> = all(&query)?;
+    for step in records.chunks(RECORDS_PER_STEP) {
+        for record in step {
+            record.set_list_format()?;
+            manager.persist(record.object())?;
+        }
+        run_now(manager.flush())?;
+    }
+    Ok(records.len() / RECORDS_PER_STEP)
 }

@@ -1,0 +1,5 @@
+The <info>%command.name%</info> command clears and warms up the application cache for a given environment
+and debug mode:
+
+  <info>%command.full_name% --env=dev</info>
+  <info>%command.full_name% --env=prod --no-debug</info>

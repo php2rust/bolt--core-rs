@@ -39,6 +39,7 @@ pub fn extension() -> Extension {
         default_config: Some(include_str!("weather.yaml")),
         menu: None,
         widget: Some(|| Arc::new(Weather)),
+        install: None,
     }
 }
 

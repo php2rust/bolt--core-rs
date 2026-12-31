@@ -1,0 +1,1 @@
+The <info>%command.name%</info> command clears the `thumbs/` folder, that's used to efficiently store and serve thumbnail images.

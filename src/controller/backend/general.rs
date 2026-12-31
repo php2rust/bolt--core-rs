@@ -4,17 +4,13 @@
 
 use std::env::consts::OS;
 use std::fs;
-use std::path::Path;
 
 use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
-use php2rs_doctrine_orm::exception::from_dbal;
-use php2rs_doctrine_orm::run_now::run_now;
 use symfony_console::exception::ConsoleError;
 use symfony_console::input::input::Input;
 use symfony_console::output::output::BufferedOutput;
 use symfony_console::style::symfony_style::SymfonyStyle;
-use symfony_filesystem::{Error as FileError, Filesystem};
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_kernel::controller_resolver::Class;
 use symfony_http_kernel::kernel::VERSION as SYMFONY;
@@ -23,14 +19,13 @@ use crate::controller::backend::{deny_access_unless_granted, page, services};
 use crate::controller::{
     BACKEND_ZONE, Page, action, add_flash, class as class_of, page_number, throwable,
 };
-use crate::doctrine::Manager;
-use crate::doctrine::dialect::Dialect;
-use crate::entity::Outcome;
+use crate::doctrine::version;
 use crate::files::failed;
 use crate::repository::{content, log};
-use crate::site;
 use crate::support::arr;
 use crate::support::str::ucfirst;
+use crate::version::INSTALL_TYPE;
+use crate::{cache, site};
 
 /// The messages on the page with examples.
 const EXAMPLES: [(&str, &str); 4] = [
@@ -76,34 +71,13 @@ pub(super) fn classes() -> [Class; 3] {
     ]
 }
 
-/// `Doctrine\Version::getPlatform()`.
-fn platform(manager: &Manager) -> Outcome<PhpArray> {
-    let connection = manager.get_connection();
-    let version = run_now(async {
-        connection
-            .get_server_version()
-            .await
-            .map_err(|e| from_dbal(&e))
-    })?;
-    let driver = match Dialect::of(&**manager) {
-        Dialect::Sqlite => "sqlite",
-        Dialect::MySql => "mysql",
-        Dialect::PostgreSql => "pgsql",
-    };
-    Ok(php_array![
-        "driver_name" => driver,
-        "server_version" => version,
-        "connection_status" => "",
-    ])
-}
-
 /// `about()`. It does not have the settings of PHP.
 fn about() -> Page {
     deny_access_unless_granted("about", &Value::Null)?;
     let release = fs::read_to_string("/proc/sys/kernel/osrelease").unwrap_or_default();
-    let platform = platform(services()?.manager()).map_err(throwable)?;
+    let platform = version::platform(services()?.manager()).map_err(throwable)?;
     let parameters = php_array![
-        "installType" => "Rust program",
+        "installType" => INSTALL_TYPE,
         "platform" => platform,
         "symfony" => format!("v{SYMFONY}"),
         "os_name" => ucfirst(OS),
@@ -148,20 +122,6 @@ fn log_viewer(request: &RequestHandle) -> Page {
     )
 }
 
-/// Removes the caches as `cache:clear` does: under another name first, so that
-/// another request never sees a half of them.
-fn remove_caches(folder: &Path) -> Result<(), FileError> {
-    let old = folder.with_extension("old");
-    let (folder, old) = (folder.to_string_lossy(), old.to_string_lossy());
-    let (folder, old) = (folder.as_bytes(), old.as_bytes());
-    Filesystem.remove(&[old])?;
-    if Filesystem.exists(&[folder])? {
-        Filesystem.rename(folder, old, false)?;
-    }
-    Filesystem.mkdir(folder, 0o777)?;
-    Filesystem.remove(&[old])
-}
-
 /// The output of the command `cache:clear --no-warmup`.
 fn report() -> Result<String, ConsoleError> {
     let input = Input::array(PhpArray::new(), None)?;
@@ -178,7 +138,7 @@ fn report() -> Result<String, ConsoleError> {
 /// `ClearCacheController::index()`.
 fn clear_cache(request: &RequestHandle) -> Page {
     deny_access_unless_granted("clearcache", &Value::Null)?;
-    remove_caches(services()?.cache_folder()).map_err(|error| throwable(failed(&error)))?;
+    cache::clear(services()?.cache_folder()).map_err(|error| throwable(failed(&error)))?;
     let output = report()
         .map_err(|error| throwable(Thrown::new("RuntimeException", error.to_string(), 0)))?;
     add_flash(request, "success", "label.cache_cleared")?;

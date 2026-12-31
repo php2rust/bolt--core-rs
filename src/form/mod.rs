@@ -4,8 +4,6 @@
 use std::sync::Arc;
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
-use symfony_doctrine_bridge::validator::constraints::unique_entity::UniqueEntity;
-use symfony_doctrine_bridge::validator::constraints::unique_entity_validator::UniqueEntityValidator;
 use symfony_form::exception::Error;
 use symfony_form::extension::core::core_extension::{CoreExtension, CoreLoader};
 use symfony_form::extension::csrf::csrf_extension::csrf_extension;
@@ -21,17 +19,12 @@ use symfony_http_kernel::exception::Throwable;
 use symfony_security_csrf::values::token_manager_value;
 use symfony_translation_contracts::TranslatorInterface;
 use symfony_validator::constraint::ConstraintRef;
-use symfony_validator::constraint_validator_factory::{
-    ConstraintValidatorFactory, ConstraintValidatorRef,
-};
 use symfony_validator::constraints::not_blank::{NotBlank, NotBlankOptions};
-use symfony_validator::validation;
 use symfony_validator::validator::ConstraintObject;
 
 use crate::controller::throwable;
-use crate::doctrine::registry::Registry;
 use crate::services::Services;
-use crate::validation::user::UserLoader;
+use crate::validation;
 
 pub mod login;
 pub mod reset_password;
@@ -43,15 +36,7 @@ const DOMAIN: &str = "validators";
 /// The forms of a request.
 pub fn factory(services: &Services) -> Result<FormFactoryRef, Error> {
     let translator = services.shared_translator();
-    let registry = Arc::new(Registry(Arc::clone(services.manager())));
-    let unique: ConstraintValidatorRef = Arc::new(UniqueEntityValidator::new(registry));
-    let validators = [(UniqueEntity::SERVICE.to_owned(), unique)];
-    let mut validator = validation::create_validator_builder();
-    validator
-        .set_constraint_validator_factory(Arc::new(ConstraintValidatorFactory::new(validators)))
-        .add_loader(Arc::new(UserLoader))
-        .set_translator(Arc::clone(&translator))
-        .set_translation_domain(Some(DOMAIN));
+    let validator = validation::user::validator(services);
     let types: Vec<FormTypeRef> = vec![
         Arc::new(login::LoginType::new(services)),
         Arc::new(login::PasswordWithPreviewType),
@@ -73,7 +58,7 @@ pub fn factory(services: &Services) -> Result<FormFactoryRef, Error> {
             Some(DOMAIN),
         )))
         .add_extension(Arc::new(validator_extension(
-            validator.get_validator(),
+            validator,
             None,
             None,
             Some(translator),

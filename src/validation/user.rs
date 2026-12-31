@@ -4,7 +4,11 @@
 use std::sync::Arc;
 
 use symfony_doctrine_bridge::validator::constraints::unique_entity::UniqueEntity;
+use symfony_doctrine_bridge::validator::constraints::unique_entity_validator::UniqueEntityValidator;
 use symfony_validator::constraint::ConstraintRef;
+use symfony_validator::constraint_validator_factory::{
+    ConstraintValidatorFactory, ConstraintValidatorRef,
+};
 use symfony_validator::constraints::email::{Email, EmailOptions};
 use symfony_validator::constraints::length::{Length, LengthOptions};
 use symfony_validator::constraints::not_blank::{NotBlank, NotBlankOptions};
@@ -13,8 +17,13 @@ use symfony_validator::constraints::{Common, Normalizer};
 use symfony_validator::exception::Error;
 use symfony_validator::mapping::class_metadata::ClassMetadata;
 use symfony_validator::mapping::loader::LoaderInterface;
+use symfony_validator::validation;
+use symfony_validator::validator::recursive_validator::RecursiveValidator;
 
+use crate::doctrine::registry::Registry;
 use crate::entity::{Entity, User};
+use crate::services::Services;
+use crate::validation::DOMAIN;
 
 /// The group for a new user.
 pub const ADD: &str = "add_user";
@@ -46,6 +55,20 @@ impl LoaderInterface for UserLoader {
         }
         Ok(true)
     }
+}
+
+/// `ValidatorInterface` of the site: checks users.
+pub fn validator(services: &Services) -> Arc<RecursiveValidator> {
+    let registry = Arc::new(Registry(Arc::clone(services.manager())));
+    let unique: ConstraintValidatorRef = Arc::new(UniqueEntityValidator::new(registry));
+    let validators = [(UniqueEntity::SERVICE.to_owned(), unique)];
+    let mut builder = validation::create_validator_builder();
+    builder
+        .set_constraint_validator_factory(Arc::new(ConstraintValidatorFactory::new(validators)))
+        .add_loader(Arc::new(UserLoader))
+        .set_translator(services.shared_translator())
+        .set_translation_domain(Some(DOMAIN));
+    builder.get_validator()
 }
 
 /// The constraints of the properties.
