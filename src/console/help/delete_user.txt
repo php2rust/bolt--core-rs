@@ -1,0 +1,8 @@
+The <info>%command.name%</info> command deletes users from the database:
+
+  <info>%command.full_name%</info> <comment>username</comment>
+
+If you omit the argument, the command will ask you to
+provide the missing value:
+
+  <info>%command.full_name%</info>

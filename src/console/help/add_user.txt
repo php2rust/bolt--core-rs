@@ -1,0 +1,20 @@
+The <info>%command.name%</info> command creates new users and saves them in the database:
+
+  <info>%command.full_name%</info> <comment>username password email</comment>
+
+By default the command creates regular users. To create administrator users,
+add the <comment>--admin</comment> option:
+
+  <info>%command.full_name%</info> username password email <comment>--admin</comment>
+
+If you omit any of the three required arguments, the command will ask you to
+provide the missing values:
+
+  # command will ask you for the email
+  <info>%command.full_name%</info> <comment>username password</comment>
+
+  # command will ask you for the email and password
+  <info>%command.full_name%</info> <comment>username</comment>
+
+  # command will ask you for all arguments
+  <info>%command.full_name%</info>

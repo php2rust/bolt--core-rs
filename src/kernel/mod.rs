@@ -3,7 +3,7 @@
 
 use std::cell::RefCell;
 use std::fmt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, PoisonError, RwLock};
 use std::time::SystemTime;
 
@@ -134,6 +134,26 @@ impl Application {
         Ok(loaded)
     }
 
+    /// The folder of the site.
+    pub fn project_folder(&self) -> &Path {
+        &self.settings.options.project
+    }
+
+    /// The folder of the caches.
+    pub fn cache_folder(&self) -> PathBuf {
+        self.project_folder().join(CACHE)
+    }
+
+    /// The transport of the mails: `MAILER_DSN`.
+    pub fn mailer(&self) -> String {
+        self.variable("MAILER_DSN")
+    }
+
+    /// The extensions of the site.
+    pub fn extensions(&self) -> &[Extension] {
+        &self.settings.extensions
+    }
+
     /// The folder with the files that visitors can read.
     pub fn public_folder(&self) -> PathBuf {
         let options = &self.settings.options;
@@ -147,19 +167,24 @@ impl Application {
         Ok(u64::try_from(size).unwrap_or_default())
     }
 
-    fn variable(&self, name: &str) -> String {
+    pub(crate) fn variable(&self, name: &str) -> String {
         let environment = &self.settings.options.environment;
         environment.get(name).cloned().unwrap_or_default()
     }
 
-    /// The kernel for one request, with a new connection to the database of
-    /// `DATABASE_URL`.
+    /// The kernel for one request, with a new connection to the database.
     pub fn kernel(&self) -> Outcome<Arc<Kernel>> {
+        self.kernel_with(self.manager()?)
+    }
+
+    /// The entity manager for a new connection to the database of
+    /// `DATABASE_URL`.
+    pub fn manager(&self) -> Outcome<Arc<Manager>> {
         let url = self.variable("DATABASE_URL");
         let url = environment::resolve(&url, &self.settings.options.project);
         let connection = doctrine::connect(&url)?;
         let manager = doctrine::manager(connection, &self.settings.table_prefix)?;
-        self.kernel_with(Arc::new(manager))
+        Ok(Arc::new(manager))
     }
 
     /// The kernel for one request, with this entity manager.
@@ -303,6 +328,16 @@ impl Kernel {
         let environment = templating::environment(&site, &self.services, self.theme);
         templating::set(Some(environment?));
         Ok(site.enter())
+    }
+
+    /// Calls a function with the services and the site, for a command of the
+    /// console.
+    pub fn with_services<T>(&self, run: impl FnOnce(&Services) -> Outcome<T>) -> Outcome<T> {
+        let guard = self.enter(&RequestHandle::new(Request::default()))?;
+        let result = run(&self.services);
+        templating::set(None);
+        drop(guard);
+        result
     }
 
     /// Calls a function with the Twig environment of a request that no

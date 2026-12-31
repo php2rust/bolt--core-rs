@@ -45,6 +45,7 @@ pub fn extension() -> Extension {
         default_config: None,
         menu: None,
         widget: Some(|| Arc::new(News)),
+        install: None,
     }
 }
 

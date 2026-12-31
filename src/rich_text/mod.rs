@@ -13,7 +13,7 @@ use php2rs_compatibility_tools::value::json::{
     self, JSON_HEX_APOS, JSON_HEX_QUOT, JSON_PRETTY_PRINT,
 };
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
-use symfony_filesystem::Path;
+use symfony_filesystem::{Filesystem, MirrorOptions, Path};
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
 use twig::Environment;
@@ -22,6 +22,8 @@ use twig::runtime::Context;
 use crate::configuration::parser;
 use crate::entity::{Content, Outcome};
 use crate::extension::{Extension, Package};
+use crate::files::failed;
+use crate::kernel::Application;
 use crate::routing::Target as AddressOf;
 use crate::services::Services;
 use crate::site;
@@ -110,7 +112,27 @@ impl RichText {
                 Self::Article => || Arc::new(Injector(Self::Article)),
                 Self::Redactor => || Arc::new(Injector(Self::Redactor)),
             }),
+            install: Some(match self {
+                Self::Article => |site| Self::Article.install(site),
+                Self::Redactor => |site| Self::Redactor.install(site),
+            }),
         }
+    }
+
+    /// `install()`: copies the files of the editor from `vendor`, when the
+    /// site has the package.
+    fn install(self, site: &Application) -> Outcome<()> {
+        let source = format!("vendor/bolt/{}/assets", self.name());
+        let source = site.project_folder().join(source);
+        if !source.is_dir() {
+            return Ok(());
+        }
+        let target = site.public_folder().join("assets");
+        let (source, target) = (source.to_string_lossy(), target.to_string_lossy());
+        let options = MirrorOptions::default();
+        Filesystem
+            .mirror(source.as_bytes(), target.as_bytes(), None, options)
+            .map_err(|error| failed(&error))
     }
 
     /// Whether the site has the files of the editor.

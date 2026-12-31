@@ -109,6 +109,13 @@ impl fmt::Debug for Services {
     }
 }
 
+/// The makers of the hashes of passwords: `password_hashers` of
+/// `config/packages/security.yaml`.
+pub fn password_hashers() -> PasswordHasherFactory {
+    let hasher = HasherConfig::options(php_array!["algorithm" => "auto"]);
+    PasswordHasherFactory::new([(User::CLASS, hasher)])
+}
+
 impl Services {
     /// The services for the requests of a stack.
     pub fn new(shared: Shared, manager: Arc<Manager>, requests: RequestStack, urls: Urls) -> Self {
@@ -119,7 +126,6 @@ impl Services {
         let csrf_storage = Arc::new(SessionTokenStorage::new(requests.clone(), None));
         let namespace = Namespace::RequestStack(requests.clone());
         let csrf = CsrfTokenManager::new(None, Some(csrf_storage.clone()), namespace);
-        let hasher = HasherConfig::options(php_array!["algorithm" => "auto"]);
         Self {
             shared,
             manager,
@@ -137,7 +143,7 @@ impl Services {
             csrf: Arc::new(csrf),
             csrf_storage,
             forms: OnceLock::new(),
-            hashers: Arc::new(PasswordHasherFactory::new([(User::CLASS, hasher)])),
+            hashers: Arc::new(password_hashers()),
             encore: Encore::default(),
         }
     }
@@ -265,6 +271,11 @@ impl Services {
     /// The requests that the kernel handles now.
     pub const fn requests(&self) -> &RequestStack {
         &self.requests
+    }
+
+    /// What the site gives to all its requests.
+    pub const fn shared(&self) -> &Shared {
+        &self.shared
     }
 
     /// The entity manager.

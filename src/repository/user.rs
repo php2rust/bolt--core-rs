@@ -60,6 +60,14 @@ pub fn search(manager: &Manager, like: &str, order: &str) -> Outcome<Vec<User>> 
     all(&query(manager, &dql, parameters))
 }
 
+/// `findBy([], ['username' => 'ASC'], $limit)`.
+pub fn first(manager: &Manager, limit: i64) -> Outcome<Vec<User>> {
+    let dql = "SELECT user FROM Bolt\\Entity\\User user ORDER BY user.username ASC";
+    let query = query(manager, dql, Vec::new());
+    query.set_max_results(Some(limit));
+    all(&query)
+}
+
 /// `getFirstAdminUser()`.
 pub fn first_admin(manager: &Manager) -> Outcome<Option<User>> {
     let dql = "SELECT user FROM Bolt\\Entity\\User user WHERE user.roles LIKE :admin";

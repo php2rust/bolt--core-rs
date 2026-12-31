@@ -1,0 +1,1 @@
+The <info>%command.name%</info> command shows some information and resources to get started with your Bolt project.
