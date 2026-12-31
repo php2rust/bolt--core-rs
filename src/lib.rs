@@ -18,6 +18,7 @@ pub mod excerpt;
 pub mod extension;
 pub mod files;
 pub mod form;
+pub mod image;
 pub mod journal;
 pub mod kernel;
 pub mod locale;

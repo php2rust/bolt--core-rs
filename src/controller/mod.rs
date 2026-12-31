@@ -33,6 +33,7 @@ use crate::templating::{self, RenderError};
 mod backend;
 pub mod error;
 pub mod frontend;
+mod image;
 mod redirect;
 
 /// `FrontendZoneInterface`: the controllers of the public pages.
@@ -69,6 +70,7 @@ pub fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
     }
     frontend::declare(classes)?;
     backend::declare(classes)?;
+    image::declare(classes)?;
     redirect::declare(classes)?;
     error::declare(classes)
 }
