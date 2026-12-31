@@ -32,7 +32,7 @@ use symfony_twig_bridge::extension::{
     AssetExtension, CsrfExtension, FormExtension, HttpFoundationExtension, HttpKernelExtension,
     RoutingExtension, SecurityExtension, TranslationExtension, WebLinkExtension,
 };
-pub use translations::{core_translations, translations};
+pub use translations::core_translations;
 use twig::compiler::{self, Compiler};
 use twig::environment::Autoescape;
 use twig::expression_parser::ExpressionParser;

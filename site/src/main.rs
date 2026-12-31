@@ -34,7 +34,6 @@ fn settings(project: PathBuf) -> Result<Settings, Box<dyn Error>> {
             locales: LOCALES.to_owned(),
         },
         theme: theme::TEMPLATES,
-        translations: include_str!(concat!(env!("OUT_DIR"), "/translations.json")),
         table_prefix: "bolt_".to_owned(),
         backend_url: "/bolt".to_owned(),
         remember_lifetime: 2_592_000,

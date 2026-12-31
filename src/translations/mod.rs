@@ -1,6 +1,9 @@
 //! The translator of the user interface: `framework.translator` of
 //! `config/packages/translation.yaml`.
 
+pub mod files;
+pub mod messages;
+
 use std::sync::Arc;
 
 use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, json};
@@ -12,28 +15,36 @@ use symfony_translation_contracts::TranslatorInterface;
 
 use crate::entity::Outcome;
 use crate::support::arr;
+use crate::translations::files::Folder;
 
 /// The translations of Bolt, as JSON that `build.rs` writes.
-pub const CORE: &str = include_str!(concat!(env!("OUT_DIR"), "/translations.json"));
+const CORE: &str = include_str!(concat!(env!("OUT_DIR"), "/translations.json"));
 
 /// `framework.translator.fallbacks`.
 const FALLBACK: &str = "en";
 
-/// The translator for texts of `bolt_build::translations()`. The messages of a
-/// later text replace those of the texts before it.
-pub fn translator(texts: &[&str], default_locale: &str) -> Outcome<Translator> {
+/// The translator for the messages of Bolt and those of a site, which replace
+/// them.
+pub fn translator(site: &Folder, default_locale: &str) -> Outcome<Translator> {
     let translator = Translator::new(default_locale, None, None, false, PhpArray::new())?;
     translator.set_fallback_locales(&[FALLBACK])?;
     translator.add_loader("array", Arc::new(ArrayLoader));
-    for text in texts {
-        let locales = json::decode_assoc(text.as_bytes(), 512, false).map_err(|error| {
-            Thrown::new("InvalidArgumentException", error.message().to_owned(), 0)
-        })?;
-        for (locale, domains) in &arr::cast(&locales) {
-            for (domain, messages) in &arr::cast(domains) {
-                let (locale, domain) = (arr::key_text(locale), arr::key_text(domain));
-                translator.add_resource("array", messages.clone(), &locale, Some(&domain))?;
-            }
+    let locales = json::decode_assoc(CORE.as_bytes(), 512, false)
+        .map_err(|error| Thrown::new("LogicException", error.message().to_owned(), 0))?;
+    for (locale, domains) in &arr::cast(&locales) {
+        for (domain, messages) in &arr::cast(domains) {
+            let (locale, domain) = (arr::key_text(locale), arr::key_text(domain));
+            translator.add_resource("array", messages.clone(), &locale, Some(&domain))?;
+        }
+    }
+    let loaders = files::loaders();
+    for (format, loader) in &loaders {
+        translator.add_loader(format, Arc::clone(loader));
+    }
+    for file in site.files() {
+        if loaders.iter().any(|(format, _)| *format == file.format) {
+            let path = file.path.to_string_lossy().into_owned();
+            translator.add_resource(&file.format, path.into(), &file.locale, Some(&file.domain))?;
         }
     }
     Ok(translator)

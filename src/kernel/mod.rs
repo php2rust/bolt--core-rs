@@ -5,6 +5,7 @@ use std::cell::RefCell;
 use std::fmt;
 use std::path::PathBuf;
 use std::sync::{Arc, PoisonError, RwLock};
+use std::time::SystemTime;
 
 use php2rs_compatibility_tools::value::{Handle, PhpArray, Thrown, Value, ops};
 use symfony_event_dispatcher::EventDispatcher;
@@ -30,6 +31,7 @@ use crate::services::{Services, Shared};
 use crate::site::{Guard, Site};
 use crate::support::arr;
 use crate::templating::{self, Theme};
+use crate::translations::files::Folder;
 use crate::translations::{self, RequestTranslator};
 
 mod headers;
@@ -45,9 +47,6 @@ pub struct Settings {
     pub options: SiteOptions,
     /// The templates of the theme.
     pub theme: Theme,
-    /// The translations of the site, as `bolt_build::translations()` writes
-    /// them.
-    pub translations: &'static str,
     /// `bolt.table_prefix`: the start of the names of the tables.
     pub table_prefix: String,
     /// `bolt.backend_url`: the path of the control panel.
@@ -63,6 +62,9 @@ pub struct Settings {
 struct Loaded {
     config: Arc<Config>,
     routes: Table,
+    translator: Arc<dyn TranslatorInterface>,
+    /// The state of the files with the translations of the site.
+    translated: Vec<(PathBuf, u64, Option<SystemTime>)>,
 }
 
 impl Loaded {
@@ -74,9 +76,14 @@ impl Loaded {
         let routes = routing::routes(&parameters, &settings.backend_url)
             .and_then(|routes| Table::new(&routes, &options.default_locale))
             .map_err(|error| routing::thrown(&error))?;
+        let folder = Folder::of(&options.project);
+        let translated = folder.state();
+        let translator = translations::translator(&folder, &options.default_locale)?;
         Ok(Self {
             config: Arc::new(config),
             routes,
+            translator: Arc::new(translator),
+            translated,
         })
     }
 }
@@ -87,7 +94,6 @@ pub struct Application {
     settings: Settings,
     loaded: Arc<RwLock<Arc<Loaded>>>,
     classes: Arc<ClassRegistry>,
-    translator: Arc<dyn TranslatorInterface>,
 }
 
 impl fmt::Debug for Application {
@@ -108,12 +114,9 @@ impl Application {
         let loaded = Loaded::new(&settings)?;
         let mut classes = ClassRegistry::new();
         controller::declare(&mut classes).map_err(|error| thrown("LogicException", &error))?;
-        let texts = [translations::CORE, settings.translations];
-        let translator = translations::translator(&texts, &settings.options.default_locale)?;
         Ok(Self {
             loaded: Arc::new(RwLock::new(Arc::new(loaded))),
             classes: Arc::new(classes),
-            translator: Arc::new(translator),
             settings,
         })
     }
@@ -122,7 +125,8 @@ impl Application {
     /// different.
     fn loaded(&self) -> Outcome<Arc<Loaded>> {
         let held = Arc::clone(&self.loaded.read().unwrap_or_else(PoisonError::into_inner));
-        if !held.config.is_outdated() {
+        let translations = Folder::of(&self.settings.options.project);
+        if !held.config.is_outdated() && held.translated == translations.state() {
             return Ok(held);
         }
         let loaded = Arc::new(Loaded::new(&self.settings)?);
@@ -164,10 +168,11 @@ impl Application {
         let requests = RequestStack::default();
         let context = Handle::new(RequestContext::default());
         let options = &self.settings.options;
-        let translator = RequestTranslator::new(Arc::clone(&self.translator), requests.clone());
+        let translator = RequestTranslator::new(Arc::clone(&loaded.translator), requests.clone());
         let cache = options.project.join(CACHE);
         let shared = Shared {
             translator: Arc::new(translator),
+            translations: Folder::of(&options.project),
             locales: options.locales.split('|').map(str::to_owned).collect(),
             public_folder: self.public_folder(),
             cache_folder: cache.clone(),

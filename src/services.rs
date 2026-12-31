@@ -38,6 +38,7 @@ use crate::entity::{Entity, Outcome, User};
 use crate::extension::Extension;
 use crate::routing::Urls;
 use crate::security::{Access, user_entity};
+use crate::translations::files::Folder;
 use crate::widget::Widgets;
 use crate::{form, mailer};
 
@@ -46,6 +47,8 @@ use crate::{form, mailer};
 pub struct Shared {
     /// The translator of the user interface.
     pub translator: Arc<dyn TranslatorInterface>,
+    /// The files with the translations of the site.
+    pub translations: Folder,
     /// `app_locales`: all locales of the site.
     pub locales: Vec<String>,
     /// The folder of the public files.
@@ -277,6 +280,11 @@ impl Services {
     /// The widgets of the page.
     pub const fn widgets(&self) -> &Widgets {
         &self.widgets
+    }
+
+    /// The files with the translations of the site.
+    pub fn translations(&self) -> &Folder {
+        &self.shared.translations
     }
 
     /// The translator of the user interface.

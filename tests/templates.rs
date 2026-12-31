@@ -33,7 +33,6 @@ pub fn kernel() -> Arc<bolt::kernel::Kernel> {
     let application = Application::new(Settings {
         options: options("project"),
         theme: compiled::TEMPLATES,
-        translations: "{}",
         table_prefix: "bolt_".to_owned(),
         backend_url: "/bolt".to_owned(),
         remember_lifetime: 2_592_000,

@@ -565,6 +565,12 @@ fn record_filters() -> Vec<TwigCallable> {
         filter("feature", "record::feature", vec![required("record")]),
         filter("record", "record::by_id", vec![required("id")]),
         filter("current", "page::is_current", vec![required("item")]),
+        // `CodeExtension` of Symfony.
+        filter(
+            "file_link",
+            "page::file_link",
+            vec![required("file"), required("line")],
+        ),
     ]
 }
 

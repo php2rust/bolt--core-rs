@@ -4,7 +4,8 @@
 
 use std::path::PathBuf;
 
-use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
+use symfony_error_handler::error_renderer::file_link_formatter::FileLinkFormatter;
 use symfony_twig_bridge::extension::asset_extension::AssetExtension;
 use symfony_twig_bridge::service::{extension_of, thrown};
 use twig::runtime::{Call, Context, R};
@@ -146,6 +147,17 @@ pub fn widget(call: &Call<'_>, arguments: Vec<Value>) -> R {
             .widgets()
             .render_name(call.env, &arguments.text(0)?, &arguments.array(1))?;
     Ok(html.into())
+}
+
+/// `framework.ide` of `bolt/project`: the program that opens the files.
+const IDE: &[u8] = b"phpstorm";
+
+/// `CodeExtension::getFileLink()` of Symfony: the address of a line in a file.
+pub fn file_link(_: &Call<'_>, arguments: Vec<Value>) -> R {
+    let arguments = Arguments(arguments);
+    let line = ops::to_int(arguments.value(1));
+    let link = FileLinkFormatter::new(Some(IDE)).format(arguments.text(0)?.as_bytes(), line);
+    Ok(link.map_or(Value::Bool(false), Value::from))
 }
 
 /// `isCurrent()`: whether a record, an entry of a menu or a locale is that

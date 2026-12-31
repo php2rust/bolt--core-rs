@@ -21,6 +21,7 @@ mod general;
 mod listing;
 mod media;
 mod reset_password;
+mod translation;
 mod user;
 
 /// Declares the controllers.
@@ -30,6 +31,7 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
         bulk::class(),
         media::class(),
         reset_password::class(),
+        translation::class(),
     ]
     .into_iter();
     let all = single.chain(content_edit::classes());
