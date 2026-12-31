@@ -1,0 +1,3 @@
+{
+    "error": "In content type <code>pages</code>, neither 'name' nor 'slug' is set. Please edit <code>contenttypes.yaml</code>, and correct this."
+}

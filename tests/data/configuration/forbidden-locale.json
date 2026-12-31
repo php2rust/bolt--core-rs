@@ -1,0 +1,3 @@
+{
+    "error": "The <code>tlh, xx</code> locale was requested, but permitted locales are <code>en, nl, es, fr, de, pl, it, hu, pt_BR, ja, nb, nn, nl_NL, nl_BE, is, ru, cs, bg</code>. Please check your services.yaml app_locales setting."
+}

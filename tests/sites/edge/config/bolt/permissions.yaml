@@ -1,0 +1,2 @@
+assignable_roles: [ROLE_X]
+global: { about: [ROLE_EDITOR] }

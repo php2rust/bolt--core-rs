@@ -1,0 +1,1 @@
+pages: { singular_name: Page, fields: { title: { type: text } } }

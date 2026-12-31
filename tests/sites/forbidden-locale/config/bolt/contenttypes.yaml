@@ -1,0 +1,1 @@
+pages: { name: Pages, singular_name: Page, locales: [en, tlh, xx], fields: { title: { type: text } } }

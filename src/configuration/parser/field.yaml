@@ -1,0 +1,34 @@
+# The definition that each field has when `contenttypes.yaml` does not say
+# more. From `FieldType::defaults()` of bolt/core 6.1.10 (MIT).
+slug: ''
+type: ''
+class: ''
+group: ''
+label: ''
+variant: ''
+mode: ''
+postfix: ''
+prefix: ''
+placeholder: false
+sort: ''
+default: ~
+allow_twig: false
+allow_html: false
+info: ''
+sanitise: false
+localize: false
+separator: false
+required: false
+readonly: false
+error: false
+pattern: false
+hidden: false
+default_locale: en
+height: '10'
+icon: ''
+maxlength: ''
+autocomplete: true
+values: []
+min: 0
+max: 100000
+extra: []

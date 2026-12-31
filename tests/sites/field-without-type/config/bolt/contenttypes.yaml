@@ -1,0 +1,1 @@
+pages: { name: Pages, singular_name: Page, fields: { Main-Title: { label: Title } } }

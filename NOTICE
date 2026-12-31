@@ -1,0 +1,16 @@
+This project is a port of bolt/core 6.1.10 (https://github.com/bolt/core) from
+PHP to Rust.
+
+  Copyright (c) 2015-2021 Bob den Otter. MIT licence: LICENSE.
+
+It also has ports of parts of these packages:
+
+  bolt/common 3.0.7 (https://github.com/bolt/common), in src/support
+    Copyright (c) 2017 Bolt. MIT licence: licenses/bolt-common.txt.
+  cocur/slugify 4.8.0 (https://github.com/cocur/slugify), in src/support/slugify.rs
+  and data/slugify
+    Copyright (c) 2012-2017 Florian Eckerstorfer. MIT licence:
+    licenses/cocur-slugify.txt.
+
+tests/sites has configuration files of bolt/core and bolt/project (MIT,
+Copyright (c) 2015-2021 Bob den Otter).

@@ -1,0 +1,9 @@
+sitename: Edge
+theme: none
+query_search: false
+notfound: ~
+maintenance: page/1
+thumbnails: { quality: 50, default_image: ~ }
+htmlcleaner: ~
+accept_file_types: [png, webp, PNG, txt]
+records_per_page: ~
