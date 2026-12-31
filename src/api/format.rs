@@ -225,8 +225,14 @@ pub fn of_request(
         }
     };
     let address = of_address(request);
-    negotiate(header(request).as_deref(), address.as_deref(), formats)
-        .map_err(|refusal| refused(refusal).throwable())
+    let format = negotiate(header(request).as_deref(), address.as_deref(), formats)
+        .map_err(|refusal| refused(refusal).throwable())?;
+    // An answer without a type, such as that of the firewall, gets this one.
+    request.with_mut(|request| {
+        request.set_format(format.name, format.types.iter().copied());
+        request.set_request_format(Some(format.name.into()));
+    });
+    Ok(format)
 }
 
 /// Whether an error has the words of Hydra, for a request that another format
@@ -239,6 +245,26 @@ pub fn is_error_in_hydra(request: &RequestHandle) -> bool {
     let format = negotiate(accept.as_deref(), address, ERRORS);
     let format = format.or_else(|_| negotiate(None, address, ERRORS));
     format.is_ok_and(|format| format == JSON_LD)
+}
+
+/// `getInputFormat()`: the format of the document in a request, `None` when the
+/// request does not say it.
+pub fn of_content(request: &RequestHandle, formats: &[Format]) -> Result<Option<Format>, Throwable> {
+    let stated = request.with(|request| request.headers().get("Content-Type", None));
+    let stated = stated.map_or_default(|stated| stated.to_string_lossy().into_owned());
+    if stated.is_empty() {
+        return Ok(None);
+    }
+    let media_type = stated.split(';').next().unwrap_or_default().trim();
+    let found = formats.iter().find(|format| format.types.contains(&media_type));
+    found.copied().map(Some).ok_or_else(|| {
+        let types: Vec<&str> = formats.iter().flat_map(|format| format.types).copied().collect();
+        let message = format!(
+            "The content-type \"{stated}\" is not supported. Supported MIME types are \"{}\".",
+            types.join("\", \"")
+        );
+        HttpException::unsupported_media_type(HttpArgs::message(message)).throwable()
+    })
 }
 
 #[cfg(test)]

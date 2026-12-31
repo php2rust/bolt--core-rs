@@ -12,7 +12,7 @@ use crate::api::answer::{self, Headers, Problem};
 use crate::api::format::{
     self, DOCUMENTATION, Format, HTML, JSON_LD, OPEN_API, OPEN_API_YAML, RESOURCES,
 };
-use crate::api::{PREFIX, Resource, documents, output, reader};
+use crate::api::{PREFIX, Resource, documents, output, reader, writer};
 use crate::controller::backend::{deny_access_unless_granted, services};
 use crate::controller::{Page, action, class, not_found, render, throwable};
 
@@ -33,6 +33,12 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
         }),
         action("item", id(), |arguments| {
             item(&arguments.request()?, &arguments.text(1))
+        }),
+        action("replace", id(), |arguments| {
+            replace(&arguments.request()?, &arguments.text(1))
+        }),
+        action("remove", id(), |arguments| {
+            remove(&arguments.request()?, &arguments.text(1))
         }),
         action("documentation", Vec::new(), |arguments| {
             documentation(&arguments.request()?)
@@ -93,12 +99,36 @@ fn item(request: &RequestHandle, id: &str) -> Page {
     let resource = resource(request)?;
     let format = format::of_request(request, RESOURCES)?;
     deny_access_unless_granted("api:get", &Value::Null)?;
-    let services = services()?;
-    // As in PHP, `3abc` is the number 3.
-    let id = ops::to_int(&id.into());
-    let entity = reader::item(services.manager(), resource, id).map_err(throwable)?;
-    let entity = entity.ok_or_else(|| not_found("Not Found"))?;
+    let (id, entity) = find(resource, id)?;
     shown(request, resource, format, id, &entity)
+}
+
+/// The thing with an id. As in PHP, `3abc` is the number 3.
+fn find(resource: Resource, id: &str) -> Result<(i64, Value), Throwable> {
+    let id = ops::to_int(&id.into());
+    let entity = reader::item(services()?.manager(), resource, id).map_err(throwable)?;
+    let entity = entity.ok_or_else(|| not_found("Not Found"))?;
+    Ok((id, entity))
+}
+
+/// Changes a thing, and shows it.
+fn replace(request: &RequestHandle, id: &str) -> Page {
+    let resource = resource(request)?;
+    let format = format::of_request(request, RESOURCES)?;
+    let input = format::of_content(request, RESOURCES)?;
+    deny_access_unless_granted("api:post", &Value::Null)?;
+    let (id, entity) = find(resource, id)?;
+    writer::change(services()?.manager(), request, input, resource, (id, &entity))?;
+    shown(request, resource, format, id, &entity)
+}
+
+fn remove(request: &RequestHandle, id: &str) -> Page {
+    let resource = resource(request)?;
+    format::of_request(request, RESOURCES)?;
+    deny_access_unless_granted("api:delete", &Value::Null)?;
+    let (_, entity) = find(resource, id)?;
+    writer::remove(services()?.manager(), &entity).map_err(throwable)?;
+    answer::empty(request, ITEM)
 }
 
 /// One thing.

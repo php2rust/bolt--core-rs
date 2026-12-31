@@ -207,7 +207,7 @@ fn hydra(
     pager: &Pager,
     list: &str,
 ) -> Outcome<PhpArray> {
-    let mut found = PhpArray::new();
+    let mut found = Vec::new();
     for entity in pager.items().values() {
         let mut member = php_array![
             "@id" => address(resource, entity)?,
@@ -220,7 +220,7 @@ fn hydra(
     }
     let mut document = linked(resource, list, "hydra:Collection");
     document.insert("hydra:totalItems", pager.total().into());
-    document.insert("hydra:member", found.into());
+    document.insert("hydra:member", PhpArray::list(found).into());
     let address = Address::of_request(request);
     let pages = pages(pager);
     if pages.is_paginated() || address.has_filters() {
@@ -253,7 +253,7 @@ fn json_api(request: &RequestHandle, resource: Resource, pager: &Pager) -> Outco
         }
     }
     let entities: Vec<Value> = pager.items().values().cloned().collect();
-    let mut found = PhpArray::new();
+    let mut found = Vec::new();
     for entity in &entities {
         found.push(data(resource, entity)?.into());
     }
@@ -264,7 +264,7 @@ fn json_api(request: &RequestHandle, resource: Resource, pager: &Pager) -> Outco
             "itemsPerPage" => pager.per_page(),
             "currentPage" => pager.page(),
         ],
-        "data" => found,
+        "data" => PhpArray::list(found),
     ];
     include(&mut document, request, resource, &entities)?;
     Ok(document)
@@ -283,10 +283,10 @@ pub fn collection(
     } else if format == JSON_API {
         json_api(request, resource, pager)
     } else {
-        let mut found = PhpArray::new();
+        let mut found = Vec::new();
         for entity in pager.items().values() {
             found.push(members(resource, entity)?.into());
         }
-        Ok(found)
+        Ok(PhpArray::list(found))
     }
 }

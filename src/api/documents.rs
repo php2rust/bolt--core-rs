@@ -61,7 +61,7 @@ fn with_vocabulary(document: &mut PhpArray, request: &RequestHandle) {
     if context.get_bytes(b"@vocab").is_some() {
         context.insert("@vocab", vocabulary.into());
     } else {
-        let mut parts = PhpArray::new();
+        let mut parts = Vec::new();
         for part in context.values() {
             let mut part = arr::cast(part);
             if part.get_bytes(b"@vocab").is_some() {
@@ -69,7 +69,7 @@ fn with_vocabulary(document: &mut PhpArray, request: &RequestHandle) {
             }
             parts.push(part.into());
         }
-        context = parts;
+        context = PhpArray::list(parts);
     }
     document.insert("@context", context.into());
 }

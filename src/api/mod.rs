@@ -17,6 +17,7 @@ pub mod format;
 mod links;
 pub mod output;
 pub mod reader;
+pub mod writer;
 
 /// The start of all addresses of the API.
 pub const PREFIX: &str = "/api";
