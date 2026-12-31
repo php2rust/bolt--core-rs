@@ -4,7 +4,7 @@
 use std::fmt::Write as _;
 
 use php2rs_compatibility_tools::value::ops::to_int;
-use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, numeric};
 
 use crate::doctrine::dialect::Dialect;
 use crate::entity::Outcome;
@@ -93,7 +93,12 @@ impl Directives {
             let (name, value) = waiting.values.remove(0);
             match name.as_str() {
                 "limit" => {
-                    select.builder_mut().set_max_results(Some(to_int(&value)))?;
+                    let limit = int_argument("LimitDirective", &value)?;
+                    select.builder_mut().set_max_results(Some(limit))?;
+                }
+                // The handler of the query uses it; PHP checks its type.
+                "page" => {
+                    int_argument("PageDirective", &value)?;
                 }
                 "order" => order::apply(select, &arr::text(&value))?,
                 "latest" => waiting.set("order", "-publishedAt".into()),
@@ -107,6 +112,22 @@ impl Directives {
         }
         Ok(())
     }
+}
+
+/// The parameter `int` of a directive.
+fn int_argument(class: &str, value: &Value) -> Outcome<i64> {
+    let number = match value {
+        Value::String(text) => numeric::int_argument(text.as_bytes()),
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
+        value => Some(to_int(value)),
+    };
+    number.ok_or_else(|| {
+        let message = format!(
+            "Bolt\\Storage\\Directive\\{class}::__invoke(): Argument #2 must be of type int, {} given",
+            value.gettype()
+        );
+        Thrown::new("TypeError", message, 0)
+    })
 }
 
 /// `RandomDirectiveHandler`.

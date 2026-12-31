@@ -30,14 +30,16 @@ fn path(name: &str) -> String {
     format!("::bolt::twig::{name}")
 }
 
-// The second argument is the PHP callable. Without one, Twig refuses named
-// arguments.
 fn function(name: &str, rust: &str, parameters: Vec<Parameter>) -> TwigCallable {
-    TwigCallable::function(name, Some(rust)).rust(&path(rust), parameters)
+    TwigCallable::function(name, None)
+        .rust(&path(rust), parameters)
+        .with_defaults()
 }
 
 fn filter(name: &str, rust: &str, parameters: Vec<Parameter>) -> TwigCallable {
-    TwigCallable::filter(name, Some(rust)).rust(&path(rust), parameters)
+    TwigCallable::filter(name, None)
+        .rust(&path(rust), parameters)
+        .with_defaults()
 }
 
 /// A callable whose result is HTML.

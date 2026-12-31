@@ -18,6 +18,7 @@ use symfony_http_foundation::session::session_factory::SessionFactory;
 use symfony_http_foundation::session::session_factory_interface::SessionFactoryInterface;
 use symfony_http_foundation::session::storage::native_session_storage_factory::NativeSessionStorageFactory;
 use symfony_http_kernel::controller_resolver::ClassRegistry;
+use symfony_http_kernel::debug_handlers_listener::DebugHandlersListener;
 use symfony_http_kernel::error_listener::ErrorListener;
 use symfony_http_kernel::event::{ControllerEvent, ExceptionEvent, RequestEvent, ResponseEvent};
 use symfony_http_kernel::exception::{HttpArgs, HttpException, Throwable, to_thrown};
@@ -172,7 +173,8 @@ fn symfony(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outcome<()> {
         Vec::new(),
         Vec::new(),
     );
-    let subscribers: [Arc<dyn EventSubscriber>; 6] = [
+    let subscribers: [Arc<dyn EventSubscriber>; 7] = [
+        Arc::new(DebugHandlersListener::new(None, None)),
         Arc::new(ValidateRequestListener),
         Arc::new(session),
         Arc::new(router),

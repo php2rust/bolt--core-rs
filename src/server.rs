@@ -13,12 +13,13 @@ use axum::response::{IntoResponse, Response};
 use symfony_http_foundation::request::Request as PageRequest;
 use symfony_http_foundation::sapi::Ini;
 use symfony_http_kernel::exception::Throwable;
+use symfony_runtime::error_handler::SymfonyErrorHandler;
 use symfony_runtime::http_kernel_runner::RunnableKernel;
 use symfony_runtime::server::{FrontController, ServerConfig};
 use tokio::net::TcpListener;
 use tower_http::services::ServeDir;
 
-use crate::kernel::Application;
+use crate::kernel::{self, Application};
 
 /// The files of a theme that a visitor may read.
 const PUBLIC_EXTENSIONS: [&str; 30] = [
@@ -66,15 +67,19 @@ pub fn router(application: Application, address: SocketAddr) -> Router {
         server_software: "bolt".into(),
         ..ServerConfig::default()
     };
-    let kernel = move || -> Result<Arc<dyn RunnableKernel>, Throwable> {
+    let make_kernel = move || -> Result<Arc<dyn RunnableKernel>, Throwable> {
         let kernel = application.kernel();
         kernel
             .map(|kernel| kernel as Arc<dyn RunnableKernel>)
             .map_err(|error| Arc::new(error) as Throwable)
     };
-    let front = FrontController::new(config, Ini::default(), Arc::new(kernel))
-        // `framework.http_method_override`.
-        .with_bootstrap(Arc::new(PageRequest::enable_http_method_parameter_override));
+    let front = FrontController::new(config, Ini::default(), Arc::new(make_kernel))
+        .with_bootstrap(Arc::new(|| {
+            SymfonyErrorHandler::register(false);
+            // `framework.http_method_override`.
+            PageRequest::enable_http_method_parameter_override();
+        }))
+        .with_shutdown(Arc::new(kernel::shut_down));
     let front = Arc::new(front);
     let files = ServeDir::new(public_folder)
         .append_index_html_on_directories(false)

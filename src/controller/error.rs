@@ -17,7 +17,7 @@ use twig::runtime::Context;
 use crate::controller::{
     ERROR_ZONE, Page, action, class, frontend, render_template, response, throwable,
 };
-use crate::site::{self, Site};
+use crate::site;
 use crate::support::arr;
 use crate::templating::{self, RenderError};
 
@@ -71,7 +71,7 @@ fn show(own: &RequestHandle, exception: &Value, throwable: &Throwable) -> Page {
     };
     let pages = site.config().get(&format!("general/{setting}"));
     for page in pages.as_ref().map_or_default(arr::cast).values() {
-        if let Some(page) = attempt(&site, &request, &arr::text(page))? {
+        if let Some(page) = attempt(&request, &arr::text(page))? {
             return Ok(page);
         }
     }
@@ -81,7 +81,6 @@ fn show(own: &RequestHandle, exception: &Value, throwable: &Throwable) -> Page {
 
 /// `attemptToRender()`: a record such as `page/not-found`, or a template.
 fn attempt(
-    _site: &Site,
     request: &RequestHandle,
     item: &str,
 ) -> Result<Option<symfony_http_kernel::controller::ResponseHandle>, Throwable> {

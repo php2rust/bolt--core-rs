@@ -1,6 +1,7 @@
 //! The program of a site: `src/Kernel.php`, with the parts of Symfony that
 //! the packages of `config/packages` set up.
 
+use std::cell::RefCell;
 use std::fmt;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -25,7 +26,7 @@ use crate::entity::Outcome;
 use crate::extension::Extension;
 use crate::routing::{self, Parameters, Table};
 use crate::services::{Services, Shared};
-use crate::site::Site;
+use crate::site::{Guard, Site};
 use crate::support::arr;
 use crate::templating::{self, Theme};
 use crate::translations::{self, RequestTranslator};
@@ -170,6 +171,20 @@ impl Application {
     }
 }
 
+thread_local! {
+    /// The site of a request that ended with an error, until [`shut_down`].
+    static KEPT: RefCell<Option<Guard>> = const { RefCell::new(None) };
+}
+
+/// Forgets the site of a request that ended with an error. The thread has to
+/// do this before it ends.
+pub fn shut_down() {
+    if let Some(guard) = KEPT.take() {
+        drop(guard);
+        templating::set(None);
+    }
+}
+
 /// Answers one request.
 pub struct Kernel {
     inner: Arc<HttpKernel>,
@@ -193,6 +208,7 @@ impl HttpKernelInterface for Kernel {
         request_type: i64,
         catch: bool,
     ) -> Result<ResponseHandle, Throwable> {
+        shut_down();
         let host = request
             .with_mut(Request::get_scheme_and_http_host)
             .map_or_default(|host| host.to_string_lossy().into_owned());
@@ -203,8 +219,13 @@ impl HttpKernelInterface for Kernel {
         templating::set(Some(environment.map_err(controller::throwable)?));
         let guard = site.enter();
         let response = self.inner.handle(request, request_type, catch);
-        drop(guard);
-        templating::set(None);
+        if response.is_ok() {
+            drop(guard);
+            templating::set(None);
+        } else {
+            // `terminateWithException()` can still make a page.
+            KEPT.set(Some(guard));
+        }
         response
     }
 }
@@ -214,6 +235,9 @@ impl RunnableKernel for Kernel {}
 /// The options of `framework.session`.
 fn session_options() -> PhpArray {
     let mut options = PhpArray::new();
+    // The default values of FrameworkBundle.
+    options.insert("cache_limiter", "0".into());
+    options.insert("gc_probability", Value::Int(1));
     options.insert("cookie_lifetime", Value::Int(1_209_600));
     options.insert("cookie_secure", Value::Bool(true));
     options.insert("cookie_httponly", Value::Bool(true));

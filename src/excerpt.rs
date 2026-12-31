@@ -113,8 +113,8 @@ fn relevant(focus: &str, text: &str, length: i64) -> String {
     let end = (start + length).min(characters.len());
     let mut part: String = characters[start..end].iter().collect();
     if end < characters.len() {
-        let space = part.rfind(' ').filter(|_| !part.ends_with(' '));
-        part.truncate(space.unwrap_or(part.len()));
+        // PHP looks for the last word here, but finds the space that it has
+        // just added, so the text stays as it is.
         part.push(ELLIPSIS);
     }
     if start != 0 {

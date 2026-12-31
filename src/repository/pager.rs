@@ -163,7 +163,8 @@ impl Pager {
 }
 
 /// `setCurrentPage()`: a page that does not exist is an exception.
-fn check_page(page: i64, last: i64) -> Outcome<()> {
+/// Whether a list with `last` pages has this page.
+pub fn check_page(page: i64, last: i64) -> Outcome<()> {
     if page < 1 {
         return Err(error("LessThan1CurrentPageException", "Current page"));
     }
