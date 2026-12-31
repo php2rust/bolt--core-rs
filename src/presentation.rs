@@ -255,6 +255,21 @@ fn extra(content: &Content, name: &str) -> Outcome<String> {
     })
 }
 
+/// The title in `getExtras()`.
+pub fn extra_title(content: &Content) -> Outcome<String> {
+    any_title(content, 80)
+}
+
+/// The text for lists in `getExtras()`.
+pub fn extra_list_format(content: &Content) -> Outcome<String> {
+    let definition = content.definition()?.unwrap_or_default();
+    let list_format = arr::isset(&definition, "list_format").map_or_else(
+        || "[{contenttype} Nº {id} - {status}] {title}".to_owned(),
+        arr::text,
+    );
+    formatted(content, &list_format, None)
+}
+
 /// `getExtras()`: what the API adds to a record. The links of the control
 /// panel are only for a user who has signed in.
 pub fn extras(content: &Content) -> Outcome<PhpArray> {
@@ -263,19 +278,15 @@ pub fn extras(content: &Content) -> Outcome<PhpArray> {
         Some(image) => image.values()?.into(),
         None => Value::Null,
     };
-    let list_format = arr::isset(&definition, "list_format").map_or_else(
-        || "[{contenttype} Nº {id} - {status}] {title}".to_owned(),
-        arr::text,
-    );
     let user_link = |kind| user_link(content, kind).map(or_null);
     let entries: [(&str, Value); 14] = [
-        ("title", any_title(content, 80)?.into()),
+        ("title", extra_title(content)?.into()),
         ("image", image),
         (
             "excerpt",
             excerpt_of(content, &ExcerptOptions::default())?.into(),
         ),
-        ("listFormat", formatted(content, &list_format, None)?.into()),
+        ("listFormat", extra_list_format(content)?.into()),
         ("link", or_null(link(content, Address::Path, None)?)),
         ("editLink", user_link(UserLink::Edit)?),
         ("statusLink", user_link(UserLink::Status)?),
@@ -463,7 +474,7 @@ pub fn is_special(content: &Content, setting: &str) -> Outcome<bool> {
         }
         let id = content.id()?.map_or_default(|id| id.to_string());
         if let Some(wanted) = id_or_slug
-            && (wanted == id || wanted == content.slug(None)?)
+            && (wanted == id || wanted == content.slug(None)?.unwrap_or_default())
         {
             return Ok(true);
         }
@@ -500,7 +511,12 @@ fn route(content: &Content, locale: Option<&str>) -> Outcome<Link> {
         "contentTypeSlug",
         content.content_type_singular_slug()?.into(),
     );
-    parameters.insert("slugOrId", content.slug(Some(&locale))?.into());
+    parameters.insert(
+        "slugOrId",
+        content
+            .slug(Some(&locale))?
+            .map_or(Value::Null, Value::from),
+    );
     parameters.insert("_locale", locale.into());
     Ok(Link {
         route: arr::text_of(&definition, "record_route"),

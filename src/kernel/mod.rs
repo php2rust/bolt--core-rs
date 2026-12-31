@@ -155,6 +155,7 @@ impl Application {
         let services = Services::new(shared, manager, requests.clone(), urls);
         let services = Arc::new(services);
         let dispatcher = Arc::new(EventDispatcher::new());
+        services.set_dispatcher(&dispatcher);
         let parts = listeners::Parts {
             services: &services,
             matcher: self.routes.matcher(context.clone()),

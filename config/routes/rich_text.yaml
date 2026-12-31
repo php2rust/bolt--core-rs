@@ -1,0 +1,43 @@
+# The routes of the controllers of bolt/article and bolt/redactor.
+bolt_article_images:
+    path: /article_images
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Article\Controller\Images::getImagesList'
+bolt_article_files:
+    path: /article_files
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Article\Controller\Images::getFilesList'
+bolt_article_image_upload:
+    path: /bolt_article_image_upload
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Article\Controller\Upload::handleImageUpload'
+bolt_article_file_upload:
+    path: /bolt_article_file_upload
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Article\Controller\Upload::handleFileUpload'
+bolt_redactor_images:
+    path: /redactor_images
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Redactor\Controller\Images::getImagesList'
+bolt_redactor_files:
+    path: /redactor_files
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Redactor\Controller\Images::getFilesList'
+bolt_redactor_upload:
+    path: /redactor_upload
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Redactor\Controller\Upload::handleUpload'

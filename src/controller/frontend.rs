@@ -1,5 +1,6 @@
 //! Port of `src/Controller/Frontend`: the public pages.
 
+use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::numeric::is_numeric;
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
 use symfony_http_foundation::request::Request;
@@ -12,14 +13,19 @@ use twig::runtime::Context;
 
 use crate::canonical::Link;
 use crate::configuration::content::{content_type, taxonomy_type};
+use crate::controller::backend::content_edit::{dispatch, form_data, record as record_of};
+use crate::controller::backend::{deny_access_unless_granted, services};
 use crate::controller::{
     Arguments, FRONTEND_ZONE, Page, action, class, clean_parameter, forward, foundation, not_found,
-    page_number, parameter, redirect_to_route, render, set_locale, throwable,
+    page_number, parameter, redirect_to_route, render, set_locale, throwable, validate_csrf,
 };
+use crate::editing::Editor;
 use crate::entity::{Content, Entity, Outcome, status};
+use crate::events::ContentEvent;
 use crate::repository::Pager;
 use crate::repository::content::{self as contents, Page as PageOf};
 use crate::repository::relation::Visibility;
+use crate::security::voters::content as voters;
 use crate::storage::{ContentQuery, Found, Scope};
 use crate::support::arr;
 use crate::support::collection::{CONTENT_TYPE, Collection, TAXONOMY_TYPE};
@@ -58,6 +64,21 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
         homepage(&arguments.request()?)
     });
     classes.declare_class(page("Homepage", homepage))?;
+    let previews = vec![
+        action("preview", vec![Parameter::new("id")], |arguments| {
+            preview(&arguments.request()?, record_of(arguments)?)
+        }),
+        action(
+            "previewThroughGet",
+            vec![Parameter::new("id")],
+            |arguments| {
+                let id = arguments.value(1).clone();
+                redirect_to_route("bolt_content_edit", php_array!["id" => id])
+            },
+        ),
+    ];
+    let name = "Bolt\\Controller\\Frontend\\PreviewController";
+    classes.declare_class(class(name, zone, previews))?;
     let listing = action(
         "listing",
         vec![Parameter::new("contentTypeSlug"), optional("_locale")],
@@ -80,6 +101,25 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
         |arguments| render(&[arguments.text(1)], Context::new()),
     );
     classes.declare_class(page("Template", template))
+}
+
+/// `PreviewController::preview()`: the page of a record with the values of the
+/// editor, which are not stored.
+fn preview(request: &RequestHandle, record: Content) -> Page {
+    validate_csrf(request, "editrecord")?;
+    let services = services()?;
+    let apply = || {
+        let site = site::current()?;
+        let editor = Editor {
+            manager: services.manager(),
+            site: &site,
+        };
+        editor.apply(&record, &form_data(request))
+    };
+    apply().map_err(throwable)?;
+    deny_access_unless_granted(voters::VIEW, &record.value())?;
+    dispatch(&services, &record, ContentEvent::ON_PREVIEW)?;
+    render_single(request, Some(record), false, Vec::new())
 }
 
 /// `DetailController::record()`: the page of one record.

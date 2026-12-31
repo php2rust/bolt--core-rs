@@ -44,6 +44,7 @@ fn to_json(value: &Value) -> String {
 #[case::project("project")]
 #[case::core("core")]
 #[case::edge("edge")]
+#[case::forms("forms")]
 fn configuration_is_the_same_as_in_php(#[case] site: &str) {
     let config = Config::load(&options(site)).unwrap();
 

@@ -1,0 +1,94 @@
+# The content types for tests/editing.rs: fields in fields, languages,
+# relations, taxonomies and constraints.
+pages:
+    name: Pages
+    singular_name: Page
+    locales: [ en, nl, es ]
+    fields:
+        heading: { type: text, localize: true }
+        slug: { type: slug, uses: heading, localize: true }
+        photo: { type: image }
+        set:
+            type: set
+            fields:
+                title: { type: text, localize: true }
+                year: { type: number }
+        list:
+            type: collection
+            fields:
+                line: { type: text, localize: true }
+                photo: { type: image }
+entries:
+    name: Entries
+    singular_name: Entry
+    title_format: "{title}"
+    fields:
+        title: { type: text }
+        slug: { type: slug, uses: title }
+        body: { type: html }
+        choice: { type: select, values: [ foo, bar, baz ], multiple: true }
+        files: { type: filelist }
+        date: { type: date }
+        done: { type: checkbox }
+        set:
+            type: set
+            fields:
+                title: { type: text }
+                text: { type: textarea }
+        list:
+            type: collection
+            fields:
+                set:
+                    type: set
+                    fields:
+                        title: { type: text }
+                        text: { type: textarea }
+                line: { type: text }
+    relations:
+        pages: { multiple: true }
+    taxonomy: [ categories, tags ]
+blocks:
+    name: Blocks
+    singular_name: Block
+    fields:
+        title:
+            type: text
+            constraints:
+                - Length:
+                    min: 5
+                    max: 20
+                    minMessage: 'At least {{ limit }} characters'
+        slug: { type: slug, uses: title }
+        content:
+            type: text
+            constraints:
+                - NotBlank: ~
+                - Regex: { pattern: '/^[a-z ]*$/' }
+        set:
+            type: set
+            fields:
+                title:
+                    type: text
+                    constraints:
+                        - Length: { min: 2, max: 10 }
+        list:
+            type: collection
+            fields:
+                line:
+                    type: text
+                    constraints:
+                        - Email: ~
+                set:
+                    type: set
+                    fields:
+                        title:
+                            type: text
+                            constraints:
+                                - Length: { min: 3 }
+            count_constraint:
+                min: 1
+                max: 2
+    relations:
+        pages:
+            multiple: true
+            count_constraint: { min: 1, max: 2 }

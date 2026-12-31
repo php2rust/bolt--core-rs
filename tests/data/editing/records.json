@@ -1,0 +1,350 @@
+{
+    "all_kinds_of_fields": {
+        "id": 104,
+        "title": "A title",
+        "status": "published",
+        "published": "2026-03-04T05:06:07+00:00",
+        "depublished": "2030-01-02T01:04:05+00:00",
+        "fields": {
+            "title": "A <b>title</b>",
+            "slug": "a-title",
+            "body": "<p>Text <script>alert(1)</script></p>",
+            "choice": [
+                "foo",
+                "baz"
+            ],
+            "files": [
+                {
+                    "filename": "a.pdf",
+                    "path": "/files/a.pdf",
+                    "fieldname": "0",
+                    "url": "http://:/files/a.pdf",
+                    "extension": "pdf",
+                    "title": "A",
+                    "media": ""
+                }
+            ],
+            "date": "2026-05-06",
+            "done": true,
+            "set": {
+                "title": "In the set",
+                "text": "Text"
+            },
+            "list": [
+                {
+                    "name": "set",
+                    "type": "set",
+                    "value": {
+                        "title": "First",
+                        "text": "x"
+                    }
+                },
+                {
+                    "name": "set",
+                    "type": "set",
+                    "value": {
+                        "title": "Second"
+                    }
+                },
+                {
+                    "name": "line",
+                    "type": "text",
+                    "value": "Third"
+                }
+            ]
+        },
+        "taxonomies": [
+            "categories/love",
+            "categories/movies",
+            "tags/action",
+            "tags/brand-new"
+        ],
+        "relations": [
+            3,
+            2
+        ],
+        "errors": []
+    },
+    "change_of_a_record": {
+        "id": 26,
+        "title": "Changed",
+        "status": "published",
+        "depublished": null,
+        "fields": {
+            "title": "Changed",
+            "slug": "eos-praesentium-voluptatem-illo",
+            "body": "<p>Voluptatum optio sapiente aperiam omnis consequatur sit. Eum autem sunt repellendus repellat officiis labore sed. Suscipit et velit cumque fugiat eligendi vero sed. Quis in maiores laborum incidunt voluptatem. Adipisci architecto sed alias sed laboriosam. Recusandae repudiandae esse et deserunt qui recusandae. Repellat qui enim nam minima consequatur vero. Soluta error temporibus voluptas sint quisquam facilis illum. Dolor est et beatae minus nobis unde omnis dicta. Sit id nihil a ex provident deleniti exercitationem. Ut molestias quam nemo aspernatur sit ut. Voluptatem quos nihil doloremque blanditiis odio quis. Ea non id autem ut nemo aut ut. Nulla dolor odio natus rerum.</p>\n<blockquote>\n<p>Magni officiis cum alias quis quo.\nCumque rem error dignissimos eligendi dolores in.\nQuo commodi autem iure.</p>\n</blockquote>\n<ol>\n<li>Minus voluptas pariatur ipsum aut suscipit.</li>\n<li>Nostrum ut magni porro.</li>\n<li>Itaque porro est molestiae molestiae.</li>\n</ol>\n<p>Facilis excepturi sapiente minus culpa modi id temporibus. Perspiciatis enim aliquam dolor et. Incidunt dicta et voluptas corporis corporis sapiente illo. Aut consectetur nostrum sint ea. Est quo consectetur et aspernatur delectus asperiores est. Veritatis numquam repellendus magni cum. Qui et a cupiditate sequi. Sed odio autem quasi aliquam alias. Modi vel ea architecto velit velit autem cum. Aut ex in ea rerum facilis. Voluptatem incidunt rerum aut quibusdam. Nisi error quis corrupti beatae quia magni iusto. Praesentium ut ad veniam voluptatum ut est neque. Illo architecto aut quas ex rem. Perspiciatis sint sit cupiditate accusamus expedita iste. Voluptatem quasi aliquam facere. Officia voluptatum suscipit porro. Voluptas facilis explicabo et delectus quas alias. Aliquid placeat itaque sequi exercitationem. Similique minima qui quia omnis. Libero sequi nobis fuga veniam velit quibusdam porro at. Ab cumque corrupti consequatur qui soluta nemo fugiat sapiente. Suscipit provident ea et saepe fugiat rerum quaerat.</p>\n<p>Qui delectus et assumenda suscipit quibusdam. Ut placeat et rerum nisi voluptates fugit. Eaque a aperiam ullam quia earum reiciendis ipsa. Adipisci excepturi modi quis eligendi est et. Voluptatibus itaque consequuntur quo odio nobis qui. Omnis accusamus ex commodi magnam culpa eos. Est nostrum quia doloremque iste aut facilis modi. Hic asperiores quo minima dolorem. Dolorem qui earum dolorum modi. Magnam maiores quisquam sequi. Officiis rerum rem in qui reprehenderit sit. Unde repudiandae omnis sapiente sit est nihil. Quis maiores maxime est et laboriosam sunt quam. Nihil ut sint explicabo dolor. Dolorem et omnis mollitia minus. Minus est quibusdam ratione dolorum. Et illo iure iste totam. Enim et unde iste. Nulla et sed nostrum consequatur.</p>\n<p>Beatae dolorem vitae velit adipisci earum tenetur. Odit non perspiciatis et. Autem voluptatum ratione sunt voluptatum. Maxime sed consequatur libero voluptatum nisi. Voluptas et minima voluptatem veniam rerum id. Doloremque id doloribus qui voluptatibus suscipit doloremque quis. Est sint eligendi expedita omnis optio. Officia harum qui ex itaque nesciunt. Consequuntur repellendus dolores aut et. Impedit voluptas alias saepe facere dolor laboriosam cumque magnam.</p>\n<p>Quo reprehenderit consequatur similique qui. Est sit debitis aut delectus earum facere. Distinctio doloribus culpa est libero consequuntur ut. Dolor delectus id harum atque alias praesentium in. Saepe ipsa exercitationem dicta nesciunt placeat. Quo est et repellat. Qui quia ratione ipsam error eum.</p>\n<p>Et aut laborum eum qui eius unde nam. Officia minus sed reprehenderit esse. Natus omnis rerum error facere enim quidem sit. Et voluptate id culpa iure. Illum sed repudiandae rerum earum maiores ipsum. Eum et quaerat laborum consequuntur praesentium sint.</p>\n<p>Et est itaque laborum quia. Libero pariatur quam quidem facere quam tempore.</p>\n<blockquote>\n<p>Saepe minus architecto asperiores repellendus cupiditate et laborum.\nQuo molestiae eius sed quia aut.\nIllo consequatur fuga voluptates et enim.</p>\n</blockquote>",
+            "choice": [
+                null
+            ],
+            "files": [],
+            "date": null,
+            "done": null,
+            "set": [],
+            "list": []
+        },
+        "taxonomies": [
+            "groups/other",
+            "tags/action"
+        ],
+        "relations": [
+            10,
+            2
+        ],
+        "errors": []
+    },
+    "only_the_general_fields": {
+        "id": 21,
+        "title": "Tempore non fuga.",
+        "status": "draft",
+        "depublished": null,
+        "fields": {
+            "title": "Tempore non fuga.",
+            "slug": "tempore-non-fuga",
+            "body": "<p>Perspiciatis quos sequi est numquam voluptates. Sit voluptates officia voluptates qui est corporis. Alias debitis ut et sit aspernatur ipsum. Facilis sed rerum eligendi quaerat molestiae nisi. Incidunt inventore vitae omnis iste eos impedit sequi. Eum earum et pariatur sed voluptas qui. Ad et est rerum. Non laudantium natus ut voluptatem et. Eaque voluptatem iste aperiam est voluptas. Omnis et rerum in quia nesciunt voluptatem ea ullam. Iusto quia alias esse. Deleniti doloremque ut delectus occaecati et. Qui earum aut doloribus et autem. Exercitationem architecto laboriosam ipsa nam fugit aperiam hic. Suscipit et cumque corrupti nisi alias aliquam. In temporibus excepturi illo et minima vitae. Tenetur omnis sunt optio ab. Quis soluta nihil similique non. Dolorem ut velit quidem sit quidem. Omnis quia asperiores odio vel mollitia explicabo. Fugiat temporibus illo velit nemo harum. Laboriosam voluptatem id quos sapiente enim quisquam. Consequatur quidem eius et non ipsam. Aut aut facere illum est aut sunt expedita. Quaerat corrupti aut quia quasi perferendis ut. Rerum eius voluptatum voluptas aut quia voluptas. Ex ut laborum explicabo ducimus et reprehenderit voluptates facere. Tempora ad dolorum non eos illo aut tempora. Porro a enim magni ex doloribus. Quasi voluptas veniam voluptas error suscipit aut eligendi. Ut voluptatem saepe autem deleniti.</p>\n<ol>\n<li>Est voluptatem voluptatum eos autem.</li>\n<li>Magni quae nostrum ipsum repellat at qui ipsum.</li>\n<li>At vero qui corrupti assumenda.</li>\n</ol>\n<p>Quod nesciunt enim vel. Consequuntur voluptates at impedit eos ea a eum laboriosam. Iste temporibus eveniet culpa voluptas consequuntur. Voluptatibus nam dolores quae eos ipsam. Odit harum dolor accusantium. Et enim quos omnis recusandae sequi architecto. Voluptatem ab nesciunt quia fugiat praesentium ullam est. Molestias cupiditate et vero. Repellendus nihil sunt modi reiciendis. Voluptatem quaerat omnis at distinctio qui. Perferendis earum doloribus et quia cum nisi. Quas laboriosam doloribus eius eum vitae est. Et accusamus dolor enim temporibus dignissimos quia dolorem. Sit nihil doloribus eum magnam maxime in. Pariatur excepturi placeat similique quis. Est possimus tenetur dolor qui odit dolorem nulla. Nam autem repellat eaque consequatur. Molestias nostrum in dolore qui atque voluptatibus reiciendis exercitationem. Voluptate repellat in laudantium quo dolor architecto expedita. Soluta sunt quod illo vel provident. Deleniti quos qui aut. Eius quisquam esse dolores quod.</p>\n<p>Et labore et eos eaque. Quos dolorum officia voluptatibus. Error velit molestias ipsa reiciendis est. Ut quos dolor sed. Quae distinctio et soluta a cum. Nulla nihil et ullam est itaque. Quos commodi dolores dolorem reprehenderit nam laudantium fuga. Quia reiciendis ipsum sequi ipsum totam laudantium explicabo. Adipisci et praesentium suscipit. Recusandae sit quae animi quos quis vitae mollitia. Est qui recusandae ea et molestiae atque. Reiciendis est sunt nulla blanditiis amet. Repellendus minima nihil ab velit sit. Dolor et magni aut velit suscipit. Perferendis et debitis sit id ab earum. Quia aperiam eligendi voluptatem minima. Velit ex esse quae nesciunt. Velit natus distinctio et eligendi dolorum possimus corporis. Deleniti est sint hic illum. Quibusdam rerum et odio dolore excepturi harum perspiciatis. Accusantium ducimus ipsum tempora sed numquam. Delectus sit harum voluptatem distinctio. Minus cum repellat est consequatur facere.</p>\n<p>Harum aperiam porro molestias nihil. Veniam temporibus aut totam. Pariatur et sunt fugiat vero exercitationem ipsum ratione. Quod suscipit ut velit quam et id nihil. Cumque repellat similique excepturi pariatur. Et dolorum earum reiciendis et accusantium eaque est voluptatum. Culpa illum ex exercitationem est voluptate dolorum. Accusantium vero ut voluptas ipsum facere cupiditate non. Laborum animi saepe consectetur totam culpa voluptas. Dolore doloribus quaerat at. Tempore molestias sed nihil ut. Quae eveniet est sunt consequatur nam ipsa asperiores et.</p>\n<p>Reprehenderit qui neque provident eligendi sunt fuga rerum labore. Quibusdam aut voluptate et delectus facere. Et quae quia nam error. Corporis qui voluptatem non ea est numquam est vel. Voluptatem natus sequi nam soluta reiciendis. Quas asperiores saepe rerum veritatis. Dolorem iure qui repellendus nostrum. Aut rerum aliquam dolore velit dolorem. Similique non et ab voluptatem aspernatur nihil et.</p>\n<ul>\n<li>Quisquam ipsam quam quo corrupti.</li>\n<li>Soluta rerum laboriosam recusandae qui.</li>\n<li>Id aut ratione in.</li>\n</ul>\n<p>Aperiam ea officia nihil deleniti quas esse. Consequatur totam dolor rem eos. Alias quam perferendis ducimus mollitia. Est autem nemo nemo aliquam id. Sapiente nihil repellendus qui ipsa incidunt id. Nam quidem in assumenda.</p>\n<p>Consequatur aut assumenda qui expedita odit quasi et. Sit sunt voluptatum consequatur aut exercitationem deserunt. Repellat repellat autem voluptatem cupiditate iste et inventore. In voluptate recusandae facilis error voluptatum quia.</p>\n<p>Fuga est at ut in suscipit. Amet quos non placeat natus id.</p>\n<blockquote>\n<p>Aut recusandae sed est tenetur rerum quo nemo quisquam.\nNam voluptatem molestias accusantium ea libero.\nNulla explicabo qui aliquam expedita beatae quo.</p>\n</blockquote>\n<ol>\n<li>Omnis pariatur repellendus minima consequatur velit.</li>\n<li>Et sed consequatur quis vel occaecati commodi ea ipsum.</li>\n<li>Alias porro nesciunt maiores occaecati.</li>\n</ol>",
+            "choice": [
+                null
+            ],
+            "files": [],
+            "date": null,
+            "done": null,
+            "set": [],
+            "list": []
+        },
+        "taxonomies": [
+            "categories/books",
+            "categories/life",
+            "groups/other",
+            "tags/drama",
+            "tags/fun",
+            "tags/murder",
+            "tags/rock"
+        ],
+        "relations": [],
+        "errors": []
+    },
+    "first_language": {
+        "id": 2,
+        "title": "English",
+        "status": "held",
+        "depublished": null,
+        "fields": {
+            "heading": {
+                "en": "English"
+            },
+            "slug": {
+                "en": "english"
+            },
+            "photo": {
+                "filename": "a.jpg",
+                "path": "/files/a.jpg",
+                "media": "",
+                "thumbnail": "/thumbs/400×400/a.jpg",
+                "fieldname": "photo",
+                "alt": "A",
+                "extra": [],
+                "url": "http://:/files/a.jpg",
+                "extension": "jpg"
+            },
+            "set": {
+                "title": {
+                    "en": "English"
+                },
+                "year": 2020
+            },
+            "list": [
+                {
+                    "name": "line",
+                    "type": "text",
+                    "value": {
+                        "en": "One"
+                    }
+                },
+                {
+                    "name": "photo",
+                    "type": "image",
+                    "value": {
+                        "filename": "b.jpg",
+                        "path": "/files/b.jpg",
+                        "media": "",
+                        "thumbnail": "/thumbs/400×400/b.jpg",
+                        "fieldname": "photo",
+                        "alt": "B",
+                        "extra": [],
+                        "url": "http://:/files/b.jpg",
+                        "extension": "jpg"
+                    }
+                }
+            ]
+        },
+        "taxonomies": [
+            "groups/other"
+        ],
+        "relations": [],
+        "errors": []
+    },
+    "second_language": {
+        "id": 2,
+        "title": "English",
+        "status": "published",
+        "depublished": null,
+        "fields": {
+            "heading": {
+                "en": "English",
+                "nl": "Nederlands"
+            },
+            "slug": {
+                "en": "english",
+                "nl": "nederlands"
+            },
+            "photo": {
+                "filename": "a.jpg",
+                "path": "/files/a.jpg",
+                "media": "",
+                "thumbnail": "/thumbs/400×400/a.jpg",
+                "fieldname": "photo",
+                "alt": "A",
+                "extra": [],
+                "url": "http://:/files/a.jpg",
+                "extension": "jpg"
+            },
+            "set": {
+                "title": {
+                    "en": "English",
+                    "nl": "Nederlands"
+                },
+                "year": 2021
+            },
+            "list": []
+        },
+        "taxonomies": [
+            "groups/other"
+        ],
+        "relations": [],
+        "errors": []
+    },
+    "good": {
+        "id": 105,
+        "title": "A good title",
+        "status": "published",
+        "depublished": null,
+        "fields": {
+            "title": "A good title",
+            "slug": "block-2",
+            "content": "abc",
+            "set": {
+                "title": "Good"
+            },
+            "list": [
+                {
+                    "name": "line",
+                    "type": "text",
+                    "value": "a@example.org"
+                }
+            ]
+        },
+        "taxonomies": [],
+        "relations": [
+            3
+        ],
+        "errors": []
+    },
+    "wrong": {
+        "id": 106,
+        "title": "Bad",
+        "status": "published",
+        "depublished": null,
+        "fields": {
+            "title": "Bad",
+            "slug": "block-3",
+            "content": "ABC",
+            "set": {
+                "title": "x"
+            },
+            "list": [
+                {
+                    "name": "line",
+                    "type": "text",
+                    "value": "no address"
+                },
+                {
+                    "name": "set",
+                    "type": "set",
+                    "value": {
+                        "title": "x"
+                    }
+                },
+                {
+                    "name": "line",
+                    "type": "text",
+                    "value": "a@example.org"
+                }
+            ]
+        },
+        "taxonomies": [],
+        "relations": [
+            3,
+            4,
+            5
+        ],
+        "errors": [
+            [
+                "[fields][title]",
+                "At least 5 characters"
+            ],
+            [
+                "[fields][content]",
+                "This value is not valid."
+            ],
+            [
+                "[fields][set][title]",
+                "This value is too short. It should have 2 characters or more."
+            ],
+            [
+                "[fields][list]",
+                "This collection should contain 2 elements or less."
+            ],
+            [
+                "[relations][pages]",
+                "This collection should contain 2 elements or less."
+            ]
+        ]
+    },
+    "nothing": {
+        "id": 107,
+        "title": "(untitled)",
+        "status": "published",
+        "depublished": null,
+        "fields": {
+            "title": "",
+            "slug": "block-4",
+            "content": null,
+            "set": [],
+            "list": []
+        },
+        "taxonomies": [],
+        "relations": [],
+        "errors": [
+            [
+                "[fields][title]",
+                "At least 5 characters"
+            ],
+            [
+                "[fields][content]",
+                "This value should not be blank."
+            ],
+            [
+                "[fields][set][title]",
+                "This field is missing."
+            ],
+            [
+                "[fields][list]",
+                "This collection should contain 1 element or more."
+            ],
+            [
+                "[relations][pages]",
+                "This field is missing."
+            ]
+        ]
+    }
+}

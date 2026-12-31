@@ -60,6 +60,11 @@ impl PathResolver {
         self.resolve_in(path, true, &mut Vec::new())
     }
 
+    /// `resolve()` without `$absolute`: a path without `%name%` stays relative.
+    pub fn resolve_relative(&self, path: &str) -> Result<String, ConfigurationError> {
+        self.resolve_in(path, false, &mut Vec::new())
+    }
+
     /// `resolve()` with `$additional`: a path below a folder.
     pub fn resolve_below(
         &self,

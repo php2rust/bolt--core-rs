@@ -16,6 +16,8 @@ use symfony_asset::version_strategy::{
     EmptyVersionStrategy, JsonManifestVersionStrategy, VersionStrategyInterface,
 };
 use symfony_asset::{Package, PackageInterface, Packages, PathPackage};
+use symfony_http_foundation::request_object::RequestObject;
+use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_foundation::url_helper::UrlHelper;
 use symfony_http_kernel::fragment::{FragmentHandler, InlineFragmentRenderer};
 use symfony_twig_bridge::app_variable::AppVariable;
@@ -38,6 +40,7 @@ use twig_intl_extra::IntlExtension;
 use twig_string_extra::StringExtension;
 
 use crate::configuration::Config;
+use crate::controller::parameter;
 use crate::entity::Outcome;
 use crate::services::Services;
 use crate::site::Site;
@@ -70,7 +73,7 @@ impl PhpObject for ConfigObject {
     }
 
     fn methods(&self) -> Vec<String> {
-        vec!["get".to_owned(), "has".to_owned()]
+        ["get", "getMaxUpload", "has"].map(str::to_owned).to_vec()
     }
 
     fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
@@ -80,6 +83,7 @@ impl PhpObject for ConfigObject {
                 let default = arguments.get(1).cloned().unwrap_or(Value::Null);
                 wrap(self.0.get(&path).unwrap_or(default))
             }
+            "getmaxupload" => Value::Int(self.0.max_upload()),
             "has" => Value::Bool(self.0.has(&path)),
             _ => return None,
         };
@@ -109,14 +113,88 @@ fn packages(config: &Config, services: &Services) -> Outcome<Packages> {
     Ok(Packages::new(Some(theme), named))
 }
 
+/// The variable `app` of Symfony 6.4: its request has the method `get()`.
+#[derive(Debug)]
+struct App(AppVariable);
+
+impl PhpObject for App {
+    fn class(&self) -> &str {
+        self.0.class()
+    }
+
+    fn properties(&self) -> PhpArray {
+        self.0.properties()
+    }
+
+    fn methods(&self) -> Vec<String> {
+        self.0.methods()
+    }
+
+    fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
+        let result = self.0.call_method(name, arguments)?;
+        if !name.eq_ignore_ascii_case("getrequest") {
+            return Some(result);
+        }
+        Some(result.map(|request| match RequestObject::handle(&request) {
+            Some(handle) => Value::new_object(OldRequest { handle, request }),
+            None => request,
+        }))
+    }
+}
+
+/// The request with `get()`, which Symfony 8 does not have: the templates of
+/// Bolt and of themes use it.
+#[derive(Debug)]
+struct OldRequest {
+    handle: RequestHandle,
+    request: Value,
+}
+
+impl OldRequest {
+    fn object(&self) -> Option<&dyn PhpObject> {
+        self.request.as_object().map(|object| &**object)
+    }
+}
+
+impl PhpObject for OldRequest {
+    /// Its own name, because Twig keeps the methods of a class.
+    fn class(&self) -> &'static str {
+        "Bolt\\Twig\\Request"
+    }
+
+    fn properties(&self) -> PhpArray {
+        self.object().map_or_default(PhpObject::properties)
+    }
+
+    fn methods(&self) -> Vec<String> {
+        let mut methods = self.object().map_or_default(PhpObject::methods);
+        methods.push("get".to_owned());
+        methods
+    }
+
+    fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
+        if !name.eq_ignore_ascii_case("get") {
+            return self.object()?.call_method(name, arguments);
+        }
+        let key = arguments.first().map_or_default(arr::text);
+        let default = || arguments.get(1).cloned().unwrap_or_default();
+        Some(Ok(parameter(&self.handle, &key).unwrap_or_else(default)))
+    }
+
+    fn instance_of(&self, class: &str) -> bool {
+        self.object()
+            .is_some_and(|object| object.instance_of(class))
+    }
+}
+
 /// The variable `app`.
-fn app(services: &Services) -> AppVariable {
+fn app(services: &Services) -> App {
     let app = AppVariable::new();
     app.set_request_stack(services.requests().clone());
     app.set_token_storage(services.tokens().clone());
     app.set_environment("prod");
     app.set_debug(false);
-    app
+    App(app)
 }
 
 /// Makes the environment for the current request. The templates of the theme

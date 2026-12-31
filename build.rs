@@ -7,7 +7,7 @@ use std::{env, fs};
 use bolt_build::{Folder, compile, core_translations};
 
 fn main() -> Result<(), Box<dyn Error>> {
-    for folder in ["templates", "translations", "tests/templates"] {
+    for folder in ["templates", "extensions", "translations", "tests/templates"] {
         println!("cargo:rerun-if-changed={folder}");
     }
     let out = PathBuf::from(env::var("OUT_DIR")?);
@@ -16,7 +16,17 @@ fn main() -> Result<(), Box<dyn Error>> {
         prefixes: &["", "@bolt/"],
         skipped: &[],
     };
-    fs::write(out.join("templates.rs"), compile(&[core])?)?;
+    let extension = |path, prefixes| Folder {
+        path: Path::new(path),
+        prefixes,
+        skipped: &[],
+    };
+    let article = extension("extensions/article/templates", &["@article/"]);
+    let redactor = extension("extensions/redactor/templates", &["@redactor/"]);
+    fs::write(
+        out.join("templates.rs"),
+        compile(&[core, article, redactor])?,
+    )?;
     let tests = Folder {
         path: Path::new("tests/templates"),
         prefixes: &["tests/"],

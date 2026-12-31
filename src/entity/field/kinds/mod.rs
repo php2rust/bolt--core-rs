@@ -8,7 +8,7 @@ use crate::entity::field::kind::{FieldKind, Role};
 mod file;
 mod repeater;
 mod scalar;
-mod select;
+pub mod select;
 
 /// The full name of a class of `src/Entity/Field`.
 macro_rules! class {

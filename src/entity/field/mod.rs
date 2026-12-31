@@ -16,7 +16,7 @@ use twig::markup::Markup;
 
 pub mod definition;
 pub mod kind;
-mod kinds;
+pub(crate) mod kinds;
 
 use crate::entity::content::Content;
 use crate::entity::declaration::{EntityClass, Type, cascade, column, nullable, text};
@@ -322,6 +322,12 @@ impl Field {
         Ok(result.into())
     }
 
+    /// `getValueForEditor()` of a set: a field for each entry of its
+    /// definition.
+    pub fn values_for_editor(&self) -> Outcome<PhpArray> {
+        self.kind().values_for_editor(self)
+    }
+
     /// `__toString()`.
     pub fn text(&self) -> Outcome<String> {
         self.kind().text(self)
@@ -484,6 +490,16 @@ impl Field {
         self.find_translation(&self.default_locale()?, false)
     }
 
+    /// `addTranslation()`.
+    pub fn add_translation(&self, translation: &FieldTranslation) -> Outcome<()> {
+        run_now(collection_object::set(
+            &self.collection("translations")?,
+            translation.locale()?.as_str(),
+            translation.value(),
+        ))?;
+        translation.set_translatable(self)
+    }
+
     /// `mergeNewTranslations()`.
     pub fn merge_new_translations(&self) -> Outcome<()> {
         let translations = self.collection("translations")?;
@@ -492,12 +508,7 @@ impl Field {
             let value = translation.value();
             let is_known = run_now(collection_object::contains(&translations, &value))?;
             if !is_known && !translation.is_empty()? {
-                run_now(collection_object::set(
-                    &translations,
-                    translation.locale()?.as_str(),
-                    value.clone(),
-                ))?;
-                translation.set_translatable(self)?;
+                self.add_translation(&translation)?;
                 run_now(collection_object::remove_element(&new, &value))?;
             }
         }
@@ -781,6 +792,14 @@ fn register_locales() {
     });
     on::<Field>("useDefaultLocale", |field, _| {
         field.uses_default_locale().map(Value::Bool)
+    });
+    on::<Field>("setUseDefaultLocale", |field, call| {
+        field.set_uses_default_locale(call.argument(0).is_truthy())?;
+        Ok(Value::Null)
+    });
+    on::<Field>("setDefaultLocale", |field, call| {
+        field.set_default_locale(&arr::text(&call.argument(0)))?;
+        Ok(Value::Null)
     });
     on::<Field>("getTranslations", |field, _| {
         field.collection("translations")

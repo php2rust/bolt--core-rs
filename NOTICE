@@ -31,6 +31,11 @@ It also has ports of parts of these packages:
   src/security/user_agent.rs
     Copyright (c) 2011-2012 Dave Olsen. MIT licence:
     licenses/ua-parser-uap-php.txt.
+  bolt/article 3.0.1 (https://github.com/bolt/article) and bolt/redactor 3.0.0
+  (https://github.com/bolt/redactor), in src/rich_text and extensions, without
+  the editors Article and Redactor of Imperavi, which are commercial products
+    Copyright (c) Bob den Otter. MIT licence: licenses/bolt-article.txt and
+    licenses/bolt-redactor.txt.
 
 resources/uap-core/regexes.yaml is a copy from ua-parser/uap-core
 (https://github.com/ua-parser/uap-core), Copyright 2009 Google Inc., under the

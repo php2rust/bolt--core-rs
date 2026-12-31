@@ -1,6 +1,7 @@
 //! The integration tests, as one binary.
 
 mod configuration;
+mod editing;
 mod permissions;
 mod queries;
 mod records;

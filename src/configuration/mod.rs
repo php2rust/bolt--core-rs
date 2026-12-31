@@ -136,6 +136,25 @@ impl Config {
         arr::get(&self.data, path).is_some()
     }
 
+    /// `getMaxUpload()`: the largest size of a file in bytes. PHP has two more
+    /// settings for it, in `php.ini`.
+    pub fn max_upload(&self) -> i64 {
+        let size = self.text("general/accept_upload_size");
+        size_to_bytes(if size.is_empty() { "8M" } else { &size })
+    }
+
+    /// `ConfigTrait::getConfig()` of an extension: its files in
+    /// `config/extensions`, `None` when there is none.
+    pub fn extension(&self, name: &str) -> Result<Option<PhpArray>, ConfigurationError> {
+        let mut files = Files::new(self.paths.resolve("extensions_config")?);
+        let main = files.read_optional(format!("{name}.yaml"))?;
+        let local = files.read_optional(format!("{name}_local.yaml"))?;
+        Ok(match (main, local) {
+            (Some(main), Some(local)) => Some(PhpArray::merge(&[&main, &local])),
+            (main, local) => main.or(local),
+        })
+    }
+
     /// All settings.
     pub const fn data(&self) -> &PhpArray {
         &self.data

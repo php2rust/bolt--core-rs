@@ -1,0 +1,1590 @@
+{
+    "general": {
+        "sitename": "Bolt Project Website",
+        "records_per_page": 8,
+        "records_on_dashboard": 5,
+        "theme": "base-2021",
+        "listing_template": "listing.twig",
+        "listing_records": 6,
+        "listing_sort": "datepublish DESC",
+        "enforce_ssl": false,
+        "thumbnails": {
+            "default_thumbnail": [
+                320,
+                240
+            ],
+            "default_image": [
+                1000,
+                750
+            ],
+            "quality": 80,
+            "cropping": "crop",
+            "notfound_image": "bolt_assets://img/default_notfound.png",
+            "error_image": "bolt_assets://img/default_error.png",
+            "only_aliases": false,
+            "save_files": true,
+            "allow_upscale": false
+        },
+        "accept_file_types": [
+            "yaml",
+            "twig",
+            "html",
+            "js",
+            "css",
+            "scss",
+            "gif",
+            "jpg",
+            "jpeg",
+            "png",
+            "ico",
+            "zip",
+            "tgz",
+            "txt",
+            "md",
+            "doc",
+            "docx",
+            "pdf",
+            "epub",
+            "xls",
+            "xlsx",
+            "ppt",
+            "pptx",
+            "mp3",
+            "ogg",
+            "wav",
+            "m4a",
+            "mp4",
+            "m4v",
+            "ogv",
+            "wmv",
+            "avi",
+            "webm",
+            "svg",
+            "webp",
+            "avif"
+        ],
+        "accept_media_types": [
+            "gif",
+            "jpg",
+            "jpeg",
+            "png",
+            "svg",
+            "pdf",
+            "mp3",
+            "tiff",
+            "avif",
+            "webp"
+        ],
+        "accept_upload_size": "8M",
+        "upload_location": "{contenttype}/{year}/{month}/",
+        "maintenance_mode": false,
+        "headers": {
+            "allow_floc": false,
+            "powered_by": true,
+            "allow-floc": false
+        },
+        "htmlcleaner": {
+            "allowed_tags": [
+                "div",
+                "span",
+                "p",
+                "br",
+                "hr",
+                "s",
+                "u",
+                "strong",
+                "em",
+                "i",
+                "b",
+                "li",
+                "ul",
+                "ol",
+                "mark",
+                "blockquote",
+                "cite",
+                "pre",
+                "code",
+                "tt",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "dd",
+                "dl",
+                "dt",
+                "table",
+                "tbody",
+                "thead",
+                "tfoot",
+                "th",
+                "td",
+                "tr",
+                "a",
+                "img",
+                "address",
+                "abbr",
+                "iframe",
+                "caption",
+                "sub",
+                "sup",
+                "figure",
+                "figcaption",
+                "article",
+                "section",
+                "small"
+            ],
+            "allowed_attributes": [
+                "id",
+                "class",
+                "style",
+                "name",
+                "value",
+                "href",
+                "src",
+                "alt",
+                "title",
+                "width",
+                "height",
+                "frameborder",
+                "allowfullscreen",
+                "scrolling",
+                "target",
+                "colspan",
+                "rowspan",
+                "rel",
+                "download",
+                "hreflang"
+            ],
+            "allowed_frame_targets": [
+                "_blank",
+                "_self",
+                "_parent",
+                "_top"
+            ]
+        },
+        "notfound": [
+            "blocks/404-not-found",
+            "helpers/page_404.html.twig"
+        ],
+        "maintenance": [
+            "blocks/503-maintenance-mode",
+            "helpers/page_503.html.twig"
+        ],
+        "forbidden": [
+            "blocks/403-forbidden",
+            "helpers/page_403.html.twig"
+        ],
+        "internal_server_error": [
+            "helpers/page_500.html.twig"
+        ],
+        "localization": {
+            "fallback_when_missing": true,
+            "remove_default_locale_on_canonical": true
+        },
+        "omit_backgrounds": false,
+        "omit_meta_generator_tag": false,
+        "omit_canonical_link": false,
+        "user_avatar": {
+            "upload_path": "avatars",
+            "extensions_allowed": [
+                "png",
+                "jpeg",
+                "jpg",
+                "gif"
+            ],
+            "default_avatar": ""
+        },
+        "user_show_sort&filter": false,
+        "caching": {
+            "related_options": 3600,
+            "options_preparse": null,
+            "canonical": 60,
+            "formatter": 60,
+            "selectoptions": 3600,
+            "content_array": null,
+            "frontend_menu": 3600,
+            "backend_menu": 3600,
+            "files_index": null,
+            "list_format": null
+        },
+        "payoff": "The amazing payoff goes here",
+        "secret": "%env(APP_SECRET)%",
+        "date_format": "F j, Y H:i",
+        "canonical": "%env(default::BOLT_CANONICAL)%",
+        "homepage": "homepage",
+        "homepage_template": "index.twig",
+        "record_template": "record.twig",
+        "query_search": {
+            "enable": true,
+            "ignore_empty": false
+        },
+        "maximum_listing_select": 1000,
+        "search_results_template": "search.twig",
+        "search_results_records": 10,
+        "filepermissions": {
+            "folders": 509,
+            "files": 436
+        },
+        "curl_options": {
+            "verify_peer": true
+        },
+        "validator_options": {
+            "enable": true
+        },
+        "reset_password_settings": {
+            "show_already_requested_password_notice": true,
+            "mail_from": "do-not-reply@example.org",
+            "mail_name": "Bolt CMS",
+            "mail_subject": "Your password reset request",
+            "mail_template": "reset_password/email.html.twig"
+        },
+        "timezone": "UTC"
+    },
+    "taxonomies": {
+        "tags": {
+            "slug": "tags",
+            "singular_slug": "tag",
+            "behaves_like": "tags",
+            "postfix": "Add some freeform tags. Start a new tag by typing a comma or space.",
+            "allow_spaces": false,
+            "required": false,
+            "name": "Tags",
+            "singular_name": "Tag",
+            "has_sortorder": false,
+            "prefix": "",
+            "multiple": true,
+            "options": [],
+            "tagcloud": true
+        },
+        "groups": {
+            "slug": "groups",
+            "singular_slug": "group",
+            "behaves_like": "grouping",
+            "options": {
+                "main": "The main group",
+                "meta": "Meta group",
+                "other": "The other stuff"
+            },
+            "has_sortorder": true,
+            "required": false,
+            "name": "Groups",
+            "singular_name": "Group",
+            "allow_spaces": false,
+            "prefix": "",
+            "postfix": "",
+            "multiple": false,
+            "tagcloud": false
+        },
+        "categories": {
+            "name": "Categories",
+            "slug": "categories",
+            "singular_name": "Category",
+            "singular_slug": "category",
+            "behaves_like": "categories",
+            "multiple": true,
+            "options": {
+                "news": "news",
+                "events": "events",
+                "movies": "movies",
+                "music": "music",
+                "books": "books",
+                "life": "life",
+                "love": "love",
+                "fun": "fun"
+            },
+            "required": false,
+            "has_sortorder": false,
+            "allow_spaces": false,
+            "prefix": "",
+            "postfix": "",
+            "tagcloud": false
+        }
+    },
+    "contenttypes": {
+        "pages": {
+            "name": "Pages",
+            "singular_name": "Page",
+            "locales": [
+                "en",
+                "nl",
+                "es"
+            ],
+            "fields": {
+                "heading": {
+                    "slug": "heading",
+                    "type": "text",
+                    "class": "",
+                    "group": "content",
+                    "label": "Heading",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": true,
+                    "info": "",
+                    "sanitise": true,
+                    "localize": true,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": []
+                },
+                "slug": {
+                    "slug": "slug",
+                    "type": "slug",
+                    "class": "",
+                    "group": "content",
+                    "label": "Slug",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": true,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "uses": [
+                        "heading"
+                    ]
+                },
+                "photo": {
+                    "slug": "photo",
+                    "type": "image",
+                    "class": "",
+                    "group": "content",
+                    "label": "Photo",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "extensions": [
+                        "gif",
+                        "jpg",
+                        "jpeg",
+                        "png",
+                        "svg",
+                        "avif",
+                        "webp"
+                    ],
+                    "upload": "{contenttype}/{year}/{month}/"
+                },
+                "set": {
+                    "slug": "set",
+                    "type": "set",
+                    "class": "",
+                    "group": "content",
+                    "label": "Set",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "localize": true,
+                            "label": "Title",
+                            "allow_html": true,
+                            "sanitise": true,
+                            "group": "content",
+                            "default_locale": "en"
+                        },
+                        "year": {
+                            "type": "number",
+                            "label": "Year",
+                            "allow_html": false,
+                            "sanitise": false,
+                            "localize": false,
+                            "group": "content",
+                            "default_locale": "en"
+                        }
+                    }
+                },
+                "list": {
+                    "slug": "list",
+                    "type": "collection",
+                    "class": "",
+                    "group": "content",
+                    "label": "List",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "fields": {
+                        "line": {
+                            "type": "text",
+                            "localize": true,
+                            "label": "Line",
+                            "allow_html": true,
+                            "sanitise": true,
+                            "group": "content",
+                            "default_locale": "en"
+                        },
+                        "photo": {
+                            "type": "image",
+                            "extensions": [
+                                "gif",
+                                "jpg",
+                                "jpeg",
+                                "png",
+                                "svg",
+                                "avif",
+                                "webp"
+                            ],
+                            "upload": "{contenttype}/{year}/{month}/",
+                            "label": "Photo",
+                            "allow_html": false,
+                            "sanitise": false,
+                            "localize": false,
+                            "group": "content",
+                            "default_locale": "en"
+                        }
+                    }
+                }
+            },
+            "inferred_slug": null,
+            "slug": "pages",
+            "singular_slug": "page",
+            "show_on_dashboard": true,
+            "show_in_menu": true,
+            "default_status": "published",
+            "viewless": false,
+            "viewless_listing": false,
+            "searchable": true,
+            "icon_one": "fa-file",
+            "icon_many": "fa-copy",
+            "allow_numeric_slugs": false,
+            "singleton": false,
+            "record_template": "page.twig",
+            "listing_template": "pages.twig",
+            "record_route": "record_locale",
+            "listing_records": 6,
+            "records_per_page": 8,
+            "groups": {
+                "content": "content"
+            },
+            "order": "-createdAt",
+            "title_format": "{heading}",
+            "list_format": "[{contenttype} Nº {id} - {status}] {title}",
+            "taxonomy": [],
+            "relations": []
+        },
+        "entries": {
+            "name": "Entries",
+            "singular_name": "Entry",
+            "title_format": "{title}",
+            "fields": {
+                "title": {
+                    "slug": "title",
+                    "type": "text",
+                    "class": "",
+                    "group": "content",
+                    "label": "Title",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": true,
+                    "info": "",
+                    "sanitise": true,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": []
+                },
+                "slug": {
+                    "slug": "slug",
+                    "type": "slug",
+                    "class": "",
+                    "group": "content",
+                    "label": "Slug",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "uses": [
+                        "title"
+                    ]
+                },
+                "body": {
+                    "slug": "body",
+                    "type": "html",
+                    "class": "",
+                    "group": "content",
+                    "label": "Body",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": true,
+                    "info": "",
+                    "sanitise": true,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": []
+                },
+                "choice": {
+                    "slug": "choice",
+                    "type": "select",
+                    "class": "",
+                    "group": "content",
+                    "label": "Choice",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": {
+                        "foo": "foo",
+                        "bar": "bar",
+                        "baz": "baz"
+                    },
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "multiple": true
+                },
+                "files": {
+                    "slug": "files",
+                    "type": "filelist",
+                    "class": "",
+                    "group": "content",
+                    "label": "Files",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "extensions": [
+                        "yaml",
+                        "twig",
+                        "html",
+                        "js",
+                        "css",
+                        "scss",
+                        "gif",
+                        "jpg",
+                        "jpeg",
+                        "png",
+                        "ico",
+                        "zip",
+                        "tgz",
+                        "txt",
+                        "md",
+                        "doc",
+                        "docx",
+                        "pdf",
+                        "epub",
+                        "xls",
+                        "xlsx",
+                        "ppt",
+                        "pptx",
+                        "mp3",
+                        "ogg",
+                        "wav",
+                        "m4a",
+                        "mp4",
+                        "m4v",
+                        "ogv",
+                        "wmv",
+                        "avi",
+                        "webm",
+                        "svg",
+                        "webp",
+                        "avif"
+                    ],
+                    "upload": "{contenttype}/{year}/{month}/"
+                },
+                "date": {
+                    "slug": "date",
+                    "type": "date",
+                    "class": "",
+                    "group": "content",
+                    "label": "Date",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": []
+                },
+                "done": {
+                    "slug": "done",
+                    "type": "checkbox",
+                    "class": "",
+                    "group": "content",
+                    "label": "Done",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": []
+                },
+                "set": {
+                    "slug": "set",
+                    "type": "set",
+                    "class": "",
+                    "group": "content",
+                    "label": "Set",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "allow_html": true,
+                            "sanitise": true,
+                            "localize": false,
+                            "group": "content",
+                            "default_locale": "en"
+                        },
+                        "text": {
+                            "type": "textarea",
+                            "label": "Text",
+                            "allow_html": true,
+                            "sanitise": true,
+                            "localize": false,
+                            "group": "content",
+                            "default_locale": "en"
+                        }
+                    }
+                },
+                "list": {
+                    "slug": "list",
+                    "type": "collection",
+                    "class": "",
+                    "group": "content",
+                    "label": "List",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "fields": {
+                        "set": {
+                            "slug": "set",
+                            "type": "set",
+                            "class": "",
+                            "group": "content",
+                            "label": "Set",
+                            "variant": "",
+                            "mode": "",
+                            "postfix": "",
+                            "prefix": "",
+                            "placeholder": false,
+                            "sort": "",
+                            "default": null,
+                            "allow_twig": false,
+                            "allow_html": false,
+                            "info": "",
+                            "sanitise": false,
+                            "localize": false,
+                            "separator": false,
+                            "required": false,
+                            "readonly": false,
+                            "error": false,
+                            "pattern": false,
+                            "hidden": false,
+                            "default_locale": "en",
+                            "height": "10",
+                            "icon": "",
+                            "maxlength": "",
+                            "autocomplete": true,
+                            "values": [],
+                            "min": 0,
+                            "max": 100000,
+                            "extra": [],
+                            "fields": {
+                                "title": {
+                                    "type": "text",
+                                    "label": "Title",
+                                    "allow_html": true,
+                                    "sanitise": true,
+                                    "localize": false,
+                                    "group": "content",
+                                    "default_locale": "en"
+                                },
+                                "text": {
+                                    "type": "textarea",
+                                    "label": "Text",
+                                    "allow_html": true,
+                                    "sanitise": true,
+                                    "localize": false,
+                                    "group": "content",
+                                    "default_locale": "en"
+                                }
+                            }
+                        },
+                        "line": {
+                            "type": "text",
+                            "label": "Line",
+                            "allow_html": true,
+                            "sanitise": true,
+                            "localize": false,
+                            "group": "content",
+                            "default_locale": "en"
+                        }
+                    }
+                }
+            },
+            "relations": {
+                "pages": {
+                    "multiple": true,
+                    "required": false
+                }
+            },
+            "taxonomy": [
+                "categories",
+                "tags"
+            ],
+            "inferred_slug": null,
+            "slug": "entries",
+            "singular_slug": "entry",
+            "show_on_dashboard": true,
+            "show_in_menu": true,
+            "default_status": "published",
+            "viewless": false,
+            "viewless_listing": false,
+            "searchable": true,
+            "icon_one": "fa-file",
+            "icon_many": "fa-copy",
+            "allow_numeric_slugs": false,
+            "singleton": false,
+            "record_template": "entry.twig",
+            "listing_template": "entries.twig",
+            "record_route": "record",
+            "listing_records": 6,
+            "records_per_page": 8,
+            "locales": [],
+            "groups": {
+                "content": "content",
+                "0": "Relations"
+            },
+            "order": "-createdAt",
+            "list_format": "[{contenttype} Nº {id} - {status}] {title}"
+        },
+        "blocks": {
+            "name": "Blocks",
+            "singular_name": "Block",
+            "fields": {
+                "title": {
+                    "slug": "title",
+                    "type": "text",
+                    "class": "",
+                    "group": "content",
+                    "label": "Title",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": true,
+                    "info": "",
+                    "sanitise": true,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "constraints": [
+                        {
+                            "Length": {
+                                "min": 5,
+                                "max": 20,
+                                "minMessage": "At least {{ limit }} characters"
+                            }
+                        }
+                    ]
+                },
+                "slug": {
+                    "slug": "slug",
+                    "type": "slug",
+                    "class": "",
+                    "group": "content",
+                    "label": "Slug",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "uses": [
+                        "title"
+                    ]
+                },
+                "content": {
+                    "slug": "content",
+                    "type": "text",
+                    "class": "",
+                    "group": "content",
+                    "label": "Content",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": true,
+                    "info": "",
+                    "sanitise": true,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "constraints": [
+                        {
+                            "NotBlank": null
+                        },
+                        {
+                            "Regex": {
+                                "pattern": "/^[a-z ]*$/"
+                            }
+                        }
+                    ]
+                },
+                "set": {
+                    "slug": "set",
+                    "type": "set",
+                    "class": "",
+                    "group": "content",
+                    "label": "Set",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "constraints": [
+                                {
+                                    "Length": {
+                                        "min": 2,
+                                        "max": 10
+                                    }
+                                }
+                            ],
+                            "label": "Title",
+                            "allow_html": true,
+                            "sanitise": true,
+                            "localize": false,
+                            "group": "content",
+                            "default_locale": "en"
+                        }
+                    }
+                },
+                "list": {
+                    "slug": "list",
+                    "type": "collection",
+                    "class": "",
+                    "group": "content",
+                    "label": "List",
+                    "variant": "",
+                    "mode": "",
+                    "postfix": "",
+                    "prefix": "",
+                    "placeholder": false,
+                    "sort": "",
+                    "default": null,
+                    "allow_twig": false,
+                    "allow_html": false,
+                    "info": "",
+                    "sanitise": false,
+                    "localize": false,
+                    "separator": false,
+                    "required": false,
+                    "readonly": false,
+                    "error": false,
+                    "pattern": false,
+                    "hidden": false,
+                    "default_locale": "en",
+                    "height": "10",
+                    "icon": "",
+                    "maxlength": "",
+                    "autocomplete": true,
+                    "values": [],
+                    "min": 0,
+                    "max": 100000,
+                    "extra": [],
+                    "fields": {
+                        "line": {
+                            "type": "text",
+                            "constraints": [
+                                {
+                                    "Email": null
+                                }
+                            ],
+                            "label": "Line",
+                            "allow_html": true,
+                            "sanitise": true,
+                            "localize": false,
+                            "group": "content",
+                            "default_locale": "en"
+                        },
+                        "set": {
+                            "slug": "set",
+                            "type": "set",
+                            "class": "",
+                            "group": "content",
+                            "label": "Set",
+                            "variant": "",
+                            "mode": "",
+                            "postfix": "",
+                            "prefix": "",
+                            "placeholder": false,
+                            "sort": "",
+                            "default": null,
+                            "allow_twig": false,
+                            "allow_html": false,
+                            "info": "",
+                            "sanitise": false,
+                            "localize": false,
+                            "separator": false,
+                            "required": false,
+                            "readonly": false,
+                            "error": false,
+                            "pattern": false,
+                            "hidden": false,
+                            "default_locale": "en",
+                            "height": "10",
+                            "icon": "",
+                            "maxlength": "",
+                            "autocomplete": true,
+                            "values": [],
+                            "min": 0,
+                            "max": 100000,
+                            "extra": [],
+                            "fields": {
+                                "title": {
+                                    "type": "text",
+                                    "constraints": [
+                                        {
+                                            "Length": {
+                                                "min": 3
+                                            }
+                                        }
+                                    ],
+                                    "label": "Title",
+                                    "allow_html": true,
+                                    "sanitise": true,
+                                    "localize": false,
+                                    "group": "content",
+                                    "default_locale": "en"
+                                }
+                            }
+                        }
+                    },
+                    "count_constraint": {
+                        "min": 1,
+                        "max": 2
+                    }
+                }
+            },
+            "relations": {
+                "pages": {
+                    "multiple": true,
+                    "count_constraint": {
+                        "min": 1,
+                        "max": 2
+                    },
+                    "required": false
+                }
+            },
+            "inferred_slug": null,
+            "slug": "blocks",
+            "singular_slug": "block",
+            "show_on_dashboard": true,
+            "show_in_menu": true,
+            "default_status": "published",
+            "viewless": false,
+            "viewless_listing": false,
+            "searchable": true,
+            "icon_one": "fa-file",
+            "icon_many": "fa-copy",
+            "allow_numeric_slugs": false,
+            "singleton": false,
+            "record_template": "block.twig",
+            "listing_template": "blocks.twig",
+            "record_route": "record",
+            "listing_records": 6,
+            "records_per_page": 8,
+            "locales": [],
+            "groups": {
+                "content": "content",
+                "0": "Relations"
+            },
+            "order": "-createdAt",
+            "title_format": "{title}",
+            "list_format": "[{contenttype} Nº {id} - {status}] {title}",
+            "taxonomy": []
+        }
+    },
+    "menu": {
+        "main": [
+            {
+                "label": "Home",
+                "title": "This is the <b>first<b> menu item.",
+                "link": "homepage",
+                "class": "homepage",
+                "submenu": null,
+                "uri": ""
+            },
+            {
+                "label": "About",
+                "title": "",
+                "link": "page/2",
+                "class": "",
+                "submenu": [
+                    {
+                        "label": "Sub 1",
+                        "title": "",
+                        "link": "entry/39",
+                        "class": "",
+                        "submenu": null,
+                        "uri": ""
+                    },
+                    {
+                        "label": "Sub 2",
+                        "title": "",
+                        "link": "entry/40",
+                        "class": "menu-item-class",
+                        "submenu": null,
+                        "uri": ""
+                    },
+                    {
+                        "label": "",
+                        "title": "",
+                        "link": "entry/41",
+                        "class": "",
+                        "submenu": null,
+                        "uri": ""
+                    },
+                    {
+                        "label": "",
+                        "title": "",
+                        "link": "page/42",
+                        "class": "sub-class",
+                        "submenu": null,
+                        "uri": ""
+                    }
+                ],
+                "uri": ""
+            },
+            {
+                "label": "All pages",
+                "title": "",
+                "link": "pages/",
+                "class": "",
+                "submenu": null,
+                "uri": ""
+            },
+            {
+                "label": "The Bolt site",
+                "title": "Visit the excellent Bolt website!",
+                "link": "https://boltcms.io",
+                "class": "bolt-site",
+                "submenu": null,
+                "uri": ""
+            }
+        ]
+    },
+    "theme": {
+        "template_directory": "./"
+    },
+    "permissions": {
+        "assignable_roles": [
+            "ROLE_DEVELOPER",
+            "ROLE_ADMIN",
+            "ROLE_CHIEF_EDITOR",
+            "ROLE_EDITOR",
+            "ROLE_USER",
+            "ROLE_WEBSERVICE"
+        ],
+        "global": {
+            "about": [
+                "ROLE_EDITOR"
+            ],
+            "clearcache": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "dashboard": [
+                "IS_AUTHENTICATED_REMEMBERED"
+            ],
+            "extensions": [
+                "ROLE_ADMIN"
+            ],
+            "managefiles:config": [
+                "ROLE_ADMIN"
+            ],
+            "managefiles:files": [
+                "ROLE_EDITOR"
+            ],
+            "managefiles:themes": [
+                "ROLE_ADMIN"
+            ],
+            "editprofile": [
+                "IS_AUTHENTICATED_FULLY"
+            ],
+            "translation": [
+                "ROLE_ADMIN"
+            ],
+            "user:list": [
+                "ROLE_ADMIN"
+            ],
+            "user:add": [
+                "ROLE_ADMIN"
+            ],
+            "user:status": [
+                "ROLE_ADMIN"
+            ],
+            "user:delete": [
+                "ROLE_ADMIN"
+            ],
+            "user:edit": [
+                "ROLE_ADMIN"
+            ],
+            "maintenance-mode": [
+                "ROLE_EDITOR"
+            ],
+            "systemlog": [
+                "ROLE_ADMIN"
+            ],
+            "api_admin": [
+                "ROLE_ADMIN"
+            ],
+            "bulk_operations": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "kitchensink": [
+                "ROLE_ADMIN"
+            ],
+            "upload": [
+                "ROLE_EDITOR"
+            ],
+            "extensionmenus": [
+                "IS_AUTHENTICATED_REMEMBERED"
+            ],
+            "media_edit": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "fetch_embed_data": [
+                "ROLE_EDITOR"
+            ],
+            "list_files:config": [
+                "ROLE_ADMIN"
+            ],
+            "list_files:files": [
+                "ROLE_EDITOR"
+            ],
+            "list_files:themes": [
+                "ROLE_ADMIN"
+            ],
+            "api:get": [
+                "PUBLIC_ACCESS"
+            ],
+            "api:post": [
+                "ROLE_WEBSERVICE"
+            ],
+            "api:delete": [
+                "ROLE_WEBSERVICE"
+            ]
+        },
+        "contenttype-base": {
+            "edit": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "create": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "change-status": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "delete": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "change-ownership": [
+                "ROLE_CHIEF_EDITOR"
+            ],
+            "view": [
+                "ROLE_CHIEF_EDITOR"
+            ]
+        },
+        "contenttype-default": {
+            "edit": [
+                "ROLE_EDITOR",
+                "CONTENT_OWNER"
+            ],
+            "create": [
+                "ROLE_EDITOR"
+            ],
+            "change-ownership": [
+                "CONTENT_OWNER"
+            ],
+            "view": [
+                "ROLE_EDITOR"
+            ]
+        },
+        "contenttypes": null
+    }
+}

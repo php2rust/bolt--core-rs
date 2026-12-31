@@ -177,8 +177,10 @@ pub fn list(choice: Choice) -> Outcome<Vec<PhpArray>> {
             let mut locale = info(code)?;
             let mut link = link.clone();
             if let (Some(content), Some(link)) = (&content, &mut link) {
-                link.parameters
-                    .insert("slugOrId", content.slug(Some(code))?.into());
+                link.parameters.insert(
+                    "slugOrId",
+                    content.slug(Some(code))?.map_or(Value::Null, Value::from),
+                );
             }
             let address = match link {
                 Some(link) => translated_link(&services, link, &arr::text_of(&locale, "code"))?,

@@ -1,6 +1,8 @@
 //! Port of `src/Json.php` of `bolt/common`, the parts that Bolt uses.
 
-use php2rs_compatibility_tools::value::{Value, json};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, json};
+
+use crate::entity::Outcome;
 
 /// The largest depth that PHP reads.
 const DEPTH: usize = 512;
@@ -50,6 +52,24 @@ pub fn find_scalar(value: &Value) -> Value {
                 .first()
                 .map_or(Value::Null, |(_, first)| first.clone()),
             _ => return value,
+        };
+    }
+}
+
+/// `Json::findArray()`: the first list that is not in JSON.
+pub fn find_array(value: &Value) -> Outcome<PhpArray> {
+    let mut value = value.clone();
+    loop {
+        value = match (&value, decode(&value)) {
+            (_, Some(decoded)) => decoded,
+            (Value::Array(items), None) => match items.first() {
+                Some((_, first)) if is_json(first) => first.clone(),
+                _ => return Ok(items.clone()),
+            },
+            _ => {
+                let message = "Can't find an array in provided input";
+                return Err(Thrown::new("Exception", message, 0));
+            }
         };
     }
 }

@@ -70,7 +70,12 @@ pub struct Reference {
 impl Reference {
     /// Makes the database and makes the site the current one of the thread.
     pub fn new(locale: &str) -> Self {
-        let config = Arc::new(Config::load(&options("project")).unwrap());
+        Self::with_configuration("project", locale)
+    }
+
+    /// The same with the configuration of another folder in `tests/sites`.
+    pub fn with_configuration(site: &str, locale: &str) -> Self {
+        let config = Arc::new(Config::load(&options(site)).unwrap());
         let site = Site::new(config, "en", HOST).with_locale(locale).enter();
         Self {
             manager: manager(),

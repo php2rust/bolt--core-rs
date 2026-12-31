@@ -44,6 +44,11 @@ pub fn text_of(array: &PhpArray, key: &str) -> String {
     isset(array, key).map_or_default(text)
 }
 
+/// The array in the entry `key`, an empty one when there is none.
+pub fn part(array: &PhpArray, key: &str) -> PhpArray {
+    isset(array, key).map_or_default(cast)
+}
+
 /// `implode($separator, $array)`.
 pub fn implode(separator: &str, array: &PhpArray) -> String {
     array.values().map(text).collect::<Vec<_>>().join(separator)

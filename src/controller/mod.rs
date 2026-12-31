@@ -18,7 +18,9 @@ use symfony_http_kernel::controller_resolver::{
 use symfony_http_kernel::exception::{HttpArgs, HttpException, Throwable};
 use symfony_http_kernel::http_kernel::HttpKernelInterface;
 use symfony_security_core::authentication::token::storage::token_storage::TokenStorageInterface;
+use symfony_security_core::exception::{Class as ErrorClass, Error as SecurityError};
 use symfony_security_core::user::user_interface::user_value;
+use symfony_security_csrf::CsrfToken;
 
 use crate::entity::Outcome;
 use crate::routing::Target;
@@ -171,6 +173,21 @@ fn set_flash(request: &RequestHandle, kind: &str, message: &str) -> Result<(), T
         .map_err(foundation)
 }
 
+/// `CsrfTrait::validateCsrf()`: refuses a request without the token of the
+/// session.
+fn validate_csrf(request: &RequestHandle, id: &str) -> Result<(), Throwable> {
+    let token = parameter(request, "_csrf_token").or_else(|| parameter(request, "token"));
+    let token = CsrfToken::new(id, token.as_ref().map(arr::text).as_deref());
+    let services = site::current().and_then(|site| site.services());
+    let services = services.map_err(throwable)?;
+    let is_valid = services.csrf().is_token_valid(&token);
+    if is_valid.map_err(|error| Arc::new(error) as Throwable)? {
+        return Ok(());
+    }
+    let error = SecurityError::new(ErrorClass::InvalidCsrfToken, "");
+    Err(Arc::new(error))
+}
+
 /// `$request->setLocale()`.
 pub fn set_locale(request: &RequestHandle, locale: &str) -> Outcome<()> {
     request.with_mut(|request| request.set_locale(locale));
@@ -211,14 +228,19 @@ fn response(content: Vec<u8>, status: i64) -> Page {
     Ok(ResponseHandle::new(response))
 }
 
-/// `redirectToRoute()`.
-fn redirect_to_route(name: &str, parameters: PhpArray) -> Page {
+/// `generateUrl()`.
+fn url(name: &str, parameters: PhpArray) -> Result<String, Throwable> {
     let services = site::current().and_then(|site| site.services());
-    let services = services.map_err(throwable)?;
-    let url = services
+    services
+        .map_err(throwable)?
         .urls()
         .generate(name, parameters, Target::Path)
-        .map_err(|error| Arc::new(error) as Throwable)?;
+        .map_err(|error| Arc::new(error) as Throwable)
+}
+
+/// `redirectToRoute()`.
+fn redirect_to_route(name: &str, parameters: PhpArray) -> Page {
+    let url = url(name, parameters)?;
     let redirect = RedirectResponse::new(url, 302, [("", ""); 0]).map_err(foundation)?;
     Ok(ResponseHandle::new(redirect.into()))
 }

@@ -2,7 +2,9 @@
 
 use php2rs_compatibility_tools::date::object::{DateTime, date_of};
 use php2rs_compatibility_tools::date::{DateTimeImmutable, DateTimeZone};
-use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+
+use crate::entity::Outcome;
 
 /// `new DateTime()`.
 pub fn now() -> Value {
@@ -45,4 +47,22 @@ pub fn to_utc(value: &Value) -> Value {
     } else {
         Value::Null
     }
+}
+
+/// `new Carbon($text)`.
+pub fn parse(text: &str) -> Outcome<Value> {
+    DateTimeImmutable::new(text, None)
+        .map(DateTime::object)
+        .map_err(|error| {
+            Thrown::new(
+                "Carbon\\Exceptions\\InvalidFormatException",
+                error.to_string(),
+                0,
+            )
+        })
+}
+
+/// The time of a date in seconds, `None` when there is no date.
+pub fn timestamp(value: &Value) -> Option<i64> {
+    date_of(value).map(|date| date.get_timestamp())
 }

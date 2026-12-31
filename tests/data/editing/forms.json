@@ -1,0 +1,101 @@
+{
+    "all_kinds_of_fields": {
+        "type": "entries",
+        "form": {
+            "_edit_locale": "en",
+            "status": "[\"published\"]",
+            "publishedAt": "2026-03-04 05:06:07",
+            "depublishedAt": "2030-01-02T03:04:05+02:00",
+            "fields": {
+                "title": "A <b>title</b>",
+                "slug": "a-title",
+                "body": "<p>Text <script>alert(1)</script></p>",
+                "choice": "[\"foo\",\"baz\"]",
+                "files": {"0": {"filename": "a.pdf", "title": "A", "media": ""}},
+                "date": "2026-05-06",
+                "done": "true"
+            },
+            "sets": {"set": {"title": "In the set", "text": "Text", "unknown": "x"}},
+            "collections": {
+                "list": {
+                    "order": ["7", "3", "5"],
+                    "set": {"3": {"title": "Second"}, "7": {"title": "First", "text": "x"}},
+                    "line": {"5": "Third"}
+                }
+            },
+            "taxonomy": {
+                "categories": ["[\"love\",\"movies\"]"],
+                "tags": ["[\"action\",\"Brand new\"]"]
+            },
+            "relationship": {"pages": ["[3,2]"]}
+        }
+    },
+    "change_of_a_record": {
+        "id": 26,
+        "form": {
+            "status": "[\"nothing\"]",
+            "fields": {"title": "Changed"},
+            "taxonomy": {"categories": ["[]"], "tags": ["[\"action\"]"]},
+            "relationship": {"pages": ["[2,10]"]}
+        }
+    },
+    "only_the_general_fields": {
+        "id": 21,
+        "form": {"_edit_locale": "en", "status": "[\"draft\"]"}
+    },
+    "first_language": {
+        "id": 2,
+        "form": {
+            "_edit_locale": "en",
+            "status": "[\"held\"]",
+            "fields": {"heading": "English", "slug": "english", "photo": {"filename": "a.jpg", "alt": "A"}},
+            "sets": {"set": {"title": "English", "year": "2020"}},
+            "collections": {
+                "list": {
+                    "order": ["1", "2"],
+                    "line": {"1": "One"},
+                    "photo": {"2": {"filename": "b.jpg", "alt": "B"}}
+                }
+            }
+        }
+    },
+    "second_language": {
+        "id": 2,
+        "form": {
+            "_edit_locale": "nl",
+            "status": "[\"published\"]",
+            "fields": {"heading": "Nederlands", "slug": "nederlands"},
+            "sets": {"set": {"title": "Nederlands", "year": "2021"}}
+        }
+    },
+    "good": {
+        "type": "blocks",
+        "form": {
+            "status": "[\"published\"]",
+            "fields": {"title": "A good title", "content": "abc"},
+            "sets": {"set": {"title": "Good"}},
+            "collections": {"list": {"order": ["1"], "line": {"1": "a@example.org"}}},
+            "relationship": {"pages": ["[3]"]}
+        }
+    },
+    "wrong": {
+        "type": "blocks",
+        "form": {
+            "status": "[\"published\"]",
+            "fields": {"title": "Bad", "content": "ABC"},
+            "sets": {"set": {"title": "x"}},
+            "collections": {
+                "list": {
+                    "order": ["1", "2", "3"],
+                    "line": {"1": "no address", "3": "a@example.org"},
+                    "set": {"2": {"title": "x"}}
+                }
+            },
+            "relationship": {"pages": ["[3,4,5]"]}
+        }
+    },
+    "nothing": {
+        "type": "blocks",
+        "form": {"status": "[\"published\"]", "fields": {"title": ""}}
+    }
+}

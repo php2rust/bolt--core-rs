@@ -244,15 +244,19 @@ impl FieldKind for Set {
 
     fn register_methods(&self) {
         on_class::<Field>(self.class(), "getValueForEditor", |field, _| {
-            let defined = Self::defined(field)?;
-            let mut held = PhpArray::new();
-            for (key, child) in &children(field)? {
-                if defined.contains_key(key) {
-                    held.insert(key.clone(), child.clone());
-                }
-            }
-            let defaults = arr::cast(&field.default_value()?);
-            Ok(PhpArray::merge(&[&defined, &defaults, &held]).into())
+            field.values_for_editor().map(Value::Array)
         });
+    }
+
+    fn values_for_editor(&self, field: &Field) -> Outcome<PhpArray> {
+        let defined = Self::defined(field)?;
+        let mut held = PhpArray::new();
+        for (key, child) in &children(field)? {
+            if defined.contains_key(key) {
+                held.insert(key.clone(), child.clone());
+            }
+        }
+        let defaults = arr::cast(&field.default_value()?);
+        Ok(PhpArray::merge(&[&defined, &defaults, &held]))
     }
 }

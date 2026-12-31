@@ -1,6 +1,5 @@
 //! Port of `src/Controller/Backend`: the pages of the control panel.
 
-use std::iter;
 use std::sync::Arc;
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
@@ -13,26 +12,32 @@ use crate::services::Services;
 use crate::site;
 
 mod authentication;
+mod bulk;
+pub(super) mod content_edit;
 mod listing;
 
 /// Declares the controllers.
 pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
-    let lists = listing::classes();
-    for class in iter::once(authentication::class()).chain(lists) {
+    let single = [authentication::class(), bulk::class()].into_iter();
+    let all = single.chain(content_edit::classes());
+    for class in all.chain(listing::classes()) {
         classes.declare_class(class)?;
     }
     Ok(())
 }
 
 /// The services of the request.
-fn services() -> Result<Arc<Services>, Throwable> {
+pub(super) fn services() -> Result<Arc<Services>, Throwable> {
     site::current()
         .and_then(|site| site.services())
         .map_err(throwable)
 }
 
 /// `denyAccessUnlessGranted()`.
-fn deny_access_unless_granted(attribute: &str, subject: &Value) -> Result<(), Throwable> {
+pub(super) fn deny_access_unless_granted(
+    attribute: &str,
+    subject: &Value,
+) -> Result<(), Throwable> {
     if services()?
         .is_granted(attribute, subject)
         .map_err(throwable)?

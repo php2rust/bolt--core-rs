@@ -98,6 +98,11 @@ pub trait FieldKind: Send + Sync {
         field.defined_default()
     }
 
+    /// `getValueForEditor()`, which only a set has.
+    fn values_for_editor(&self, field: &Field) -> Outcome<PhpArray> {
+        field.values()
+    }
+
     /// `__toString()`.
     fn text(&self, field: &Field) -> Outcome<String> {
         field.plain_text()

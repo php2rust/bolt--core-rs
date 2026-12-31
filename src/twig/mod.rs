@@ -12,6 +12,7 @@ use crate::support::arr;
 use crate::support::collection::unwrap;
 use crate::{notifications, site};
 
+pub mod choice;
 pub mod extension;
 pub mod field;
 pub mod image;
@@ -21,6 +22,7 @@ pub mod page;
 pub mod php_syntax;
 pub mod record;
 pub mod related;
+pub mod rich_text;
 pub mod text;
 
 /// The arguments of a call. The compiler has put them in the order of the

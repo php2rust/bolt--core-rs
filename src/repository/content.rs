@@ -246,3 +246,39 @@ pub fn adjacent(
     dql = format!("{dql} ORDER BY content.{column} {direction}");
     one(&query(manager, &dql, parameters))
 }
+
+/// `ListFormatHelper::fixOrder()`: the column and the direction for the
+/// setting `order`.
+fn stored_order(order: &str) -> (&'static str, &'static str) {
+    let (name, direction) = sort_by(order);
+    let column = match name.to_lowercase().as_str() {
+        "id" => "id",
+        "content_type" => "contentType",
+        "status" => "status",
+        "created" | "createdat" | "created_at" | "datecreated" => "createdAt",
+        "modified" | "modifiedat" | "modified_at" | "datechanged" => "modifiedAt",
+        "published" | "publishedat" | "published_at" | "datepublish" => "publishedAt",
+        "list_format" => "listFormat",
+        _ => "title",
+    };
+    (column, direction)
+}
+
+/// `ListFormatHelper::getSelect()` and `getRelated()`: the records as the
+/// entries of a list, with the texts that the database has.
+pub fn stored_formats(
+    manager: &Manager,
+    content_types: &[String],
+    order: &str,
+    limit: i64,
+) -> Outcome<PhpArray> {
+    let (column, direction) = stored_order(order);
+    let dql = format!(
+        "SELECT content.id AS key, content.listFormat AS value \
+         FROM Bolt\\Entity\\Content content WHERE content.contentType IN (:cts) \
+         ORDER BY content.{column} {direction}"
+    );
+    let query = query(manager, &dql, vec![("cts", list(content_types))]);
+    query.set_max_results(Some(limit));
+    run_now(query.get_array_result()).map(|rows| arr::cast(&rows))
+}

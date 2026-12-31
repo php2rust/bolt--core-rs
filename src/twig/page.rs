@@ -176,7 +176,7 @@ fn is_current_record(call: &Call<'_>, content: &Content) -> Outcome<bool> {
     let Some(link) = crate::canonical::route_of(&request) else {
         return Ok(false);
     };
-    let mut slug = content.slug(None)?;
+    let mut slug = content.slug(None)?.unwrap_or_default();
     if slug.is_empty() {
         slug = content.id()?.map_or_default(|id| id.to_string());
     }

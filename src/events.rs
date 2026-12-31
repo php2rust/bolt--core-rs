@@ -12,7 +12,7 @@ use symfony_http_kernel::exception::Throwable;
 use symfony_security_core::authentication_events;
 use symfony_security_http::security_events;
 
-use crate::entity::Outcome;
+use crate::entity::{Content, Outcome};
 
 /// Adds a function that is called for an event of the type `E`.
 pub fn listen<E: EventObject>(
@@ -77,4 +77,49 @@ pub fn subscribe(
 ) -> Outcome<()> {
     let added = dispatcher.add_subscriber(Arc::new(Named(subscriber)));
     added.map_err(|error| refused(&error))
+}
+
+/// Port of `src/Event/ContentEvent.php`: something happens to a record.
+#[derive(Clone, Debug)]
+pub struct ContentEvent {
+    content: Content,
+}
+
+impl ContentEvent {
+    /// Before a record is stored.
+    pub const PRE_SAVE: &str = "bolt.pre_save";
+    /// After a record is stored.
+    pub const POST_SAVE: &str = "bolt.post_save";
+    /// Before the editor shows a record.
+    pub const ON_EDIT: &str = "bolt.pre_edit";
+    /// Before the preview of a record. It has the same name as [`ON_EDIT`].
+    ///
+    /// [`ON_EDIT`]: Self::ON_EDIT
+    pub const ON_PREVIEW: &str = "bolt.pre_edit";
+    /// Before the editor shows a copy of a record.
+    pub const ON_DUPLICATE: &str = "bolt.on_duplicate";
+    /// Before a new status is stored.
+    pub const PRE_STATUS_CHANGE: &str = "bolt.pre_status_change";
+    /// After a new status is stored.
+    pub const POST_STATUS_CHANGE: &str = "bolt.post_status_change";
+    /// Before a record is removed.
+    pub const PRE_DELETE: &str = "bolt.pre_delete";
+    /// After a record is removed.
+    pub const POST_DELETE: &str = "bolt.post_delete";
+
+    /// The event for a record.
+    pub const fn new(content: Content) -> Self {
+        Self { content }
+    }
+
+    /// `getContent()`.
+    pub const fn content(&self) -> &Content {
+        &self.content
+    }
+}
+
+impl EventObject for ContentEvent {
+    fn class(&self) -> &'static str {
+        "Bolt\\Event\\ContentEvent"
+    }
 }
