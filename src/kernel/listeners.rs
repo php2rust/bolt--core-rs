@@ -147,6 +147,12 @@ pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outco
             check_maintenance(&event.get_request(), &classes, &services).map_err(throwable)
         },
     )?;
+    listen(
+        dispatcher,
+        KernelEvents::EXCEPTION,
+        -96,
+        crate::api::answer::on_error,
+    )?;
     listen(dispatcher, KernelEvents::EXCEPTION, 512, |event| {
         convert_page_errors(event);
         Ok(())

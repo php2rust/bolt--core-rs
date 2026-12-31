@@ -44,6 +44,11 @@ impl Pager {
         Self::read(query, page, per_page, Overflow::LastPage)
     }
 
+    /// The same, but a page after the last one is empty.
+    pub fn unchecked(query: Query, page: i64, per_page: i64) -> Outcome<Self> {
+        Self::read(query, page, per_page, Overflow::Empty)
+    }
+
     fn read(query: Query, page: i64, per_page: i64, overflow: Overflow) -> Outcome<Self> {
         if per_page < 1 {
             return Err(error("LessThan1MaxPerPageException", "Max per page"));
@@ -58,9 +63,11 @@ impl Pager {
         let last = (total / per_page + i64::from(total % per_page != 0)).max(1);
         let page = match overflow {
             Overflow::LastPage => page.min(last),
-            Overflow::Error => page,
+            Overflow::Error | Overflow::Empty => page,
         };
-        check_page(page, last)?;
+        if !matches!(overflow, Overflow::Empty) {
+            check_page(page, last)?;
+        }
         paginator
             .get_query()
             .set_first_result((page - 1).saturating_mul(per_page));
@@ -185,6 +192,7 @@ pub fn check_page(page: i64, last: i64) -> Outcome<()> {
 enum Overflow {
     Error,
     LastPage,
+    Empty,
 }
 
 fn error(class: &str, name: &str) -> Thrown {

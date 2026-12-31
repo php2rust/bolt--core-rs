@@ -1,0 +1,30 @@
+{
+    "@context": {
+        "@vocab": "http://localhost/api/docs.jsonld#",
+        "hydra": "http://www.w3.org/ns/hydra/core#",
+        "name": "Field/name",
+        "sortorder": "Field/sortorder",
+        "version": "Field/version",
+        "content": {
+            "@id": "Field/content",
+            "@type": "@id"
+        },
+        "parent": "Field/parent",
+        "fieldTypeDefinition": "Field/fieldTypeDefinition",
+        "useDefaultLocale": "Field/useDefaultLocale",
+        "sanitiser": "Field/sanitiser",
+        "twig": "Field/twig",
+        "definition": "Field/definition",
+        "value": "Field/value",
+        "defaultValue": "Field/defaultValue",
+        "new": "Field/new",
+        "parsedValue": "Field/parsedValue",
+        "twigValue": "Field/twigValue",
+        "locale": "Field/locale",
+        "label": "Field/label",
+        "type": "Field/type",
+        "contentSelect": "Field/contentSelect",
+        "translatable": "Field/translatable",
+        "translationEntityClass": "Field/translationEntityClass"
+    }
+}

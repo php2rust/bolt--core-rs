@@ -24,7 +24,10 @@ pub(super) fn add(response: &mut Response) -> Result<(), Error> {
         &PAGE
     };
     for (name, value) in ALL.iter().chain(page) {
-        response.headers_mut().set(name.as_bytes(), *value, true)?;
+        // An answer of the API has its own header `X-Frame-Options`.
+        if !response.headers().has(name) {
+            response.headers_mut().set(name.as_bytes(), *value, true)?;
+        }
     }
     Ok(())
 }

@@ -22,7 +22,7 @@ use crate::entity::{Entity, Outcome};
 use crate::support::arr;
 
 /// A query with its parameters.
-fn query(manager: &Manager, dql: &str, parameters: Vec<(&str, Value)>) -> Query {
+pub(crate) fn query(manager: &Manager, dql: &str, parameters: Vec<(&str, Value)>) -> Query {
     let query = manager.create_query(dql);
     for (name, value) in parameters {
         query.set_parameter(name, value, None);

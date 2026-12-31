@@ -3,7 +3,7 @@ members = ["crates/build", "site"]
 
 [workspace.dependencies]
 bolt_build = { package = "php2rs-bolt-build", path = "crates/build" }
-php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "dom-html", "regex", "value"] }
+php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "dom-html", "hash", "regex", "value"] }
 nyholm-psr7 = { package = "php2rs-nyholm-psr7", git = "https://github.com/php2rust/nyholm--psr7-rs", branch = "main" }
 psr-container = { package = "php2rs-php-fig-container", git = "https://github.com/php2rust/php-fig--container-rs", branch = "main" }
 psr-http-client = { package = "php2rs-php-fig-http-client", git = "https://github.com/php2rust/php-fig--http-client-rs", branch = "main" }

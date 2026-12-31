@@ -1,0 +1,125 @@
+# The routes that API Platform makes for the entities of Bolt, before the prefix
+# `/api` of `config/routes/api_platform.yaml` of a Bolt project.
+api_doc:
+    path: /docs.{_format}
+    methods: [GET, HEAD]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::documentation
+        _api_respond: true
+api_genid:
+    path: /.well-known/genid/{id}
+    methods: [GET, HEAD]
+    defaults:
+        _controller: Bolt\Api\Controller::notExposed
+        _api_respond: true
+api_jsonld_context:
+    path: /contexts/{shortName}.{_format}
+    methods: [GET, HEAD]
+    defaults:
+        _format: jsonld
+        _controller: Bolt\Api\Controller::context
+        _api_respond: true
+    requirements:
+        shortName: '[^.]+'
+        _format: jsonld
+_api_errors:
+    path: /errors/{status}.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::error
+        _api_respond: true
+    requirements:
+        status: '\d+'
+_api_/contents{._format}_get_collection:
+    path: /contents.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::collection
+        _api_resource: contents
+_api_/contents/{id}{._format}_get:
+    path: /contents/{id}.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::item
+        _api_resource: contents
+_api_/contents/{id}{._format}_put:
+    path: /contents/{id}.{_format}
+    methods: [PUT]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::replace
+        _api_resource: contents
+_api_/contents/{id}{._format}_delete:
+    path: /contents/{id}.{_format}
+    methods: [DELETE]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::remove
+        _api_resource: contents
+_api_/fields{._format}_get_collection:
+    path: /fields.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::collection
+        _api_resource: fields
+_api_/fields/{id}{._format}_get:
+    path: /fields/{id}.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::item
+        _api_resource: fields
+_api_/fields/{id}{._format}_put:
+    path: /fields/{id}.{_format}
+    methods: [PUT]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::replace
+        _api_resource: fields
+_api_/fields/{id}{._format}_delete:
+    path: /fields/{id}.{_format}
+    methods: [DELETE]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::remove
+        _api_resource: fields
+_api_/contents/{contentId}/fields.{_format}_get_collection:
+    path: /contents/{contentId}/fields.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::fieldsOfContent
+        _api_resource: fields
+_api_/relations/{id}{._format}_get:
+    path: /relations/{id}.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::item
+        _api_resource: relations
+_api_/relations/{id}{._format}_put:
+    path: /relations/{id}.{_format}
+    methods: [PUT]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::replace
+        _api_resource: relations
+_api_/relations/{id}{._format}_delete:
+    path: /relations/{id}.{_format}
+    methods: [DELETE]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::remove
+        _api_resource: relations
+_api_/relations{._format}_get_collection:
+    path: /relations.{_format}
+    methods: [GET]
+    defaults:
+        _format: null
+        _controller: Bolt\Api\Controller::collection
+        _api_resource: relations

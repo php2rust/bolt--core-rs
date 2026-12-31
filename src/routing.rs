@@ -23,6 +23,7 @@ use symfony_routing::route_collection::RouteCollection;
 use symfony_routing::url_generator::{ReferenceType, UrlGeneratorInterface};
 use symfony_yaml::Flags;
 
+use crate::api;
 use crate::configuration::Config;
 use crate::support::arr;
 
@@ -30,7 +31,8 @@ use crate::support::arr;
 const FRONTEND: &str = include_str!("../config/routes/frontend.yaml");
 const BACKEND: &str = include_str!("../config/routes/backend.yaml");
 const ASYNC: &str = include_str!("../config/routes/async.yaml");
-const API: &str = include_str!("../config/routes/api.yaml");
+const API: &str = include_str!("../config/routes/api_platform.yaml");
+const API_ENTRY: &str = include_str!("../config/routes/api.yaml");
 const TRANSLATION: &str = include_str!("../config/routes/translation.yaml");
 /// The extensions `bolt/article` and `bolt/redactor`.
 const RICH_TEXT: &str = include_str!("../config/routes/rich_text.yaml");
@@ -105,7 +107,8 @@ fn read(yaml: &str, parameters: &Parameters) -> Result<RouteCollection, Error> {
 pub fn routes(parameters: &Parameters, backend: &str) -> Result<RouteCollection, Error> {
     let mut all = RouteCollection::new();
     for (yaml, prefix) in [
-        (API, backend.to_owned()),
+        (API, api::PREFIX.to_owned()),
+        (API_ENTRY, backend.to_owned()),
         (BACKEND, backend.to_owned()),
         (ASYNC, format!("{backend}/async")),
         (RICH_TEXT, format!("{backend}/async")),

@@ -2,4 +2,4 @@
 api_entrypoint:
     path: /api
     defaults:
-        _controller: api_platform.action.documentation
+        _controller: Bolt\Api\Controller::documentation
