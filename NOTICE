@@ -18,8 +18,13 @@ It also has ports of parts of these packages:
   (https://github.com/symfony/webpack-encore-bundle), in src/encore.rs
     Copyright (c) 2004-2018 Fabien Potencier. MIT licence:
     licenses/symfony-webpack-encore-bundle.txt.
+  jasny/twig-extensions 1.3.1 (https://github.com/jasny/twig-extensions), in
+  crates/twig-extensions
+    Copyright (c) Arnold Daniels. MIT licence:
+    licenses/jasny-twig-extensions.txt.
   squirrelphp/twig-php-syntax 1.13
   (https://github.com/squirrelphp/twig-php-syntax), in src/twig/php_syntax.rs
+  and crates/build/src/loops.rs
     Copyright (c) 2020 Andreas Leathley. MIT licence:
     licenses/squirrelphp-twig-php-syntax.txt.
   php-translation/symfony-bundle 0.16.1

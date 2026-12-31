@@ -5,7 +5,10 @@ use std::fmt;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
+use base64::Engine;
+use base64::prelude::BASE64_STANDARD as STANDARD;
 use php2rs_compatibility_tools::hash::{Output, hash};
+use php2rs_compatibility_tools::value::random::random_bytes;
 use php2rs_compatibility_tools::value::{Thrown, Value, php_array};
 use symfony_cache::FilesystemAdapter;
 use symfony_event_dispatcher::{ContractsEventDispatcherInterface, EventDispatcher, EventObject};
@@ -28,6 +31,7 @@ use symfony_security_csrf::CsrfTokenManagerRef;
 use symfony_security_csrf::csrf_token_manager::{CsrfTokenManager, Namespace};
 use symfony_security_csrf::token_storage::SessionTokenStorage;
 use symfony_security_http::http_utils::HttpUtils;
+use symfony_security_http::logout::LogoutUrlGenerator;
 use symfony_translation_contracts::TranslatorInterface;
 
 use crate::canonical::{Canonical, Link};
@@ -37,10 +41,14 @@ use crate::encore::Encore;
 use crate::entity::{Entity, Outcome, User};
 use crate::extension::Extension;
 use crate::routing::Urls;
+use crate::security::logout::generator;
 use crate::security::{Access, user_entity};
 use crate::translations::files::Folder;
 use crate::widget::Widgets;
 use crate::{form, mailer};
+
+/// The length of [`Services::nonce`] before its encoding.
+const NONCE_BYTES: i64 = 16;
 
 /// What a site gives to all its requests.
 #[derive(Clone)]
@@ -99,6 +107,8 @@ pub struct Services {
     forms: OnceLock<FormFactoryRef>,
     hashers: Arc<PasswordHasherFactory>,
     encore: Encore,
+    nonce: OnceLock<String>,
+    logout_urls: Arc<LogoutUrlGenerator>,
 }
 
 impl fmt::Debug for Services {
@@ -126,6 +136,7 @@ impl Services {
         let csrf_storage = Arc::new(SessionTokenStorage::new(requests.clone(), None));
         let namespace = Namespace::RequestStack(requests.clone());
         let csrf = CsrfTokenManager::new(None, Some(csrf_storage.clone()), namespace);
+        let logout_urls = generator(requests.clone(), urls.clone(), tokens.clone());
         Self {
             shared,
             manager,
@@ -145,6 +156,8 @@ impl Services {
             forms: OnceLock::new(),
             hashers: Arc::new(password_hashers()),
             encore: Encore::default(),
+            nonce: OnceLock::new(),
+            logout_urls: Arc::new(logout_urls),
         }
     }
 
@@ -256,6 +269,21 @@ impl Services {
     /// The scripts and styles of the control panel.
     pub const fn encore(&self) -> &Encore {
         &self.encore
+    }
+
+    /// The addresses that end a session.
+    pub const fn logout_urls(&self) -> &Arc<LogoutUrlGenerator> {
+        &self.logout_urls
+    }
+
+    /// `NonceGenerator`: the random text that names the scripts of this
+    /// request in a content security policy.
+    pub fn nonce(&self) -> Outcome<String> {
+        if let Some(nonce) = self.nonce.get() {
+            return Ok(nonce.clone());
+        }
+        let nonce = STANDARD.encode(random_bytes(NONCE_BYTES)?);
+        Ok(self.nonce.get_or_init(|| nonce).clone())
     }
 
     /// `bolt.remember_lifetime`.

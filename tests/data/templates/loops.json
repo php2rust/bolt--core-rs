@@ -1,0 +1,13 @@
+{
+    "foreach": "12|a1b2.",
+    "foreach_else": "none",
+    "foreach_three_names": "a1-",
+    "foreach_restores": "before",
+    "foreach_operator_name": "12",
+    "break": "12",
+    "break_two": "11 12 13 /21 end",
+    "break_in_else": "e",
+    "continue": "22 44",
+    "continue_all_with_else": "else",
+    "same": "true false true true true"
+}

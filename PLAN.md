@@ -8,9 +8,7 @@ editors, and themes with about 30 templates.
 
 1. **Public pages** (ready). Configuration files, database entities, content
    queries with `{% setcontent %}`, routes, and the pages of the theme
-   `base-2021`: homepage, lists, records, taxonomies, search, errors. The
-   functions of the packages that `bolt/core` adds to Twig, such as
-   `jasny/twig-extensions`, come later.
+   `base-2021`: homepage, lists, records, taxonomies, search, errors.
 2. **Sign-in and dashboard** (ready). Sign-in, remember-me, permissions, the
    menus and the lists of records.
 3. **Editor** (ready). All field types, storage with translations, status changes,
@@ -33,7 +31,14 @@ site with test content, and each remaining difference has a reason.
   when the program is built. A theme is a part of the build, so a change of a
   theme in the browser needs a new build. Twig code in the content of a field
   (`allow_twig: true`) needs an interpreter, which the Twig port does not have
-  yet. This is off by default in Bolt.
+  yet. This is off by default in Bolt. For the same reason,
+  `template_from_string()` works only with a text that the template itself has.
+- **Functions of Twig.** Themes have all functions, filters, tags and tests of
+  Bolt and its packages, except for these: `knp_menu_*`, `backtrace`, the filters
+  of the profiler of Symfony (such as `abbr_class` and `file_excerpt`) and the
+  `doctrine_*` filters. `redirect()` gives an answer with the headers of all
+  other pages, where PHP stops the program. An empty list as YAML is `{}`, as in
+  Symfony 8, not `{  }`.
 - **HTML and SVG clean-up** uses Rust libraries, because the licences of the
   original libraries do not permit a translation under the MIT licence.
 - **A repeated code in a date format**, such as `MMMM`, gives a repeated text. In

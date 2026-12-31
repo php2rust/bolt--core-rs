@@ -61,6 +61,15 @@ struct Used {
     addresses: Vec<(Kind, String)>,
 }
 
+impl Used {
+    fn entries(&mut self, folder: &Path) -> Outcome<&PhpArray> {
+        match &mut self.entries {
+            Some(entries) => Ok(entries),
+            entries @ None => Ok(entries.insert(read(folder)?)),
+        }
+    }
+}
+
 /// `TagRenderer` with its `EntrypointLookup`, for one page.
 #[derive(Debug, Default)]
 pub struct Encore(Mutex<Used>);
@@ -88,14 +97,18 @@ fn read(folder: &Path) -> Outcome<PhpArray> {
 }
 
 impl Encore {
-    /// The files of an entry that the page does not have yet.
-    fn files(&self, folder: &Path, entry: &str, kind: Kind) -> Outcome<Vec<String>> {
+    /// `encore_entry_exists()`.
+    pub fn exists(&self, folder: &Path, entry: &str) -> Outcome<bool> {
         let mut used = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        let entries = match &used.entries {
-            Some(entries) => entries.clone(),
-            None => used.entries.insert(read(folder)?).clone(),
-        };
-        let Some(files) = arr::isset(&entries, entry).map(arr::cast) else {
+        Ok(arr::isset(used.entries(folder)?, entry).is_some())
+    }
+
+    /// `encore_entry_js_files()` and `encore_entry_css_files()`: the files of
+    /// an entry that the page does not have yet.
+    pub fn files(&self, folder: &Path, entry: &str, kind: Kind) -> Outcome<Vec<String>> {
+        let mut used = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        let entries = used.entries(folder)?;
+        let Some(files) = arr::isset(entries, entry).map(arr::cast) else {
             let known: Vec<String> = entries.keys().map(arr::key_text).collect();
             let message = format!(
                 "Could not find the entry \"{entry}\" in \"{}\". Found: {}.",

@@ -57,6 +57,7 @@ These crates do not depend on Bolt:
 | `crates/doctrine-migrations` | The commands of Doctrine Migrations, with SQL files |
 | `crates/doctrine-fixtures` | Doctrine Fixtures and its command |
 | `crates/faker` | The English texts, names and numbers of Faker, with the same values as PHP for a seed |
+| `crates/twig-extensions` | The filters of `jasny/twig-extensions` for arrays, regular expressions and texts |
 
 ## Tests
 

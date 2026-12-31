@@ -76,7 +76,8 @@ fn render_blocks(environment: &Environment, name: &str) -> PhpArray {
                 PhpString::from(text.trim_ascii()).into()
             }
             Err(error) => {
-                let message = error.previous().unwrap_or(&error).to_string();
+                let error = error.previous().unwrap_or(&error);
+                let message = String::from_utf8_lossy(error.raw_message()).into_owned();
                 PhpArray::from_iter([("error", Value::from(message))]).into()
             }
         };
@@ -88,10 +89,13 @@ fn render_blocks(environment: &Environment, name: &str) -> PhpArray {
 #[rstest]
 #[case::fields("fields")]
 #[case::images("images")]
+#[case::jasny("jasny")]
 #[case::lists("lists")]
+#[case::loops("loops")]
 #[case::pages("pages")]
 #[case::records("records")]
 #[case::related("related")]
+#[case::symfony("symfony")]
 #[case::text("text")]
 fn blocks_are_the_same_as_in_php(#[case] name: &str) {
     let kernel = kernel();

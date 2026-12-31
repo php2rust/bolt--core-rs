@@ -10,11 +10,13 @@ use php2rs_doctrine_orm::exception::from_dbal;
 use php2rs_doctrine_orm::run_now::run_now;
 use symfony_event_dispatcher::{EventDispatcher, EventSubscriber};
 use symfony_http_foundation::exception::Error as FoundationError;
+use symfony_http_foundation::redirect_response::RedirectResponse;
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_foundation::session::session_factory::SessionFactory;
 use symfony_http_foundation::session::session_factory_interface::SessionFactoryInterface;
 use symfony_http_foundation::session::storage::native_session_storage_factory::NativeSessionStorageFactory;
+use symfony_http_kernel::controller::ResponseHandle;
 use symfony_http_kernel::controller_resolver::ClassRegistry;
 use symfony_http_kernel::debug_handlers_listener::DebugHandlersListener;
 use symfony_http_kernel::error_listener::ErrorListener;
@@ -42,6 +44,7 @@ use crate::routing::RouteMatcher;
 use crate::security::{self, SecurityOptions};
 use crate::services::Services;
 use crate::support::arr;
+use crate::twig::page::REDIRECT;
 use crate::widget::{Canonical, Header, MaintenanceMode, Snippet, Target, ZONE, Zone};
 use crate::{mailer, site, templating};
 
@@ -153,6 +156,7 @@ pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outco
         -96,
         crate::api::answer::on_error,
     )?;
+    listen(dispatcher, KernelEvents::EXCEPTION, 1024, redirect_page)?;
     listen(dispatcher, KernelEvents::EXCEPTION, 512, |event| {
         convert_page_errors(event);
         Ok(())
@@ -415,6 +419,19 @@ fn check_maintenance(
         let message = "Service Unavailable (Maintenance Mode)";
         let error = HttpException::new(503, HttpArgs::message(message));
         return Err(to_thrown(&*error.throwable()));
+    }
+    Ok(())
+}
+
+/// Answers with the redirect that `redirect()` in a template asks for.
+fn redirect_page(event: &mut ExceptionEvent) -> Result<(), Throwable> {
+    let thrown = to_thrown(&**event.get_throwable());
+    let mut errors = std::iter::successors(Some(&thrown), |error| error.previous.as_deref());
+    if let Some(asked) = errors.find(|error| error.class == REDIRECT) {
+        let address = asked.message.to_string_lossy();
+        let answer = RedirectResponse::new(&*address, 302, [("", ""); 0]);
+        let answer = answer.map_err(|error| Arc::new(error) as Throwable)?;
+        event.set_response(ResponseHandle::new(answer.into()));
     }
     Ok(())
 }

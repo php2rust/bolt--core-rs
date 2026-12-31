@@ -25,6 +25,7 @@ workspace = true
 bolt = { package = "php2rs-bolt-core", path = ".." }
 tokio.workspace = true
 # The compiled templates name them.
+jasny_twig_extensions.workspace = true
 twig.workspace = true
 twig_html_extra.workspace = true
 twig_intl_extra.workspace = true

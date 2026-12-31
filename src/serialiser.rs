@@ -6,6 +6,10 @@ use std::sync::{Arc, LazyLock};
 use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 use symfony_doctrine_bridge::entity_classes;
+use symfony_serializer::encoder::JsonEncoder;
+use symfony_serializer::encoder::csv_encoder::CsvEncoder;
+use symfony_serializer::encoder::xml_encoder::XmlEncoder;
+use symfony_serializer::encoder::yaml_encoder::YamlEncoder;
 use symfony_serializer::mapping::factory::ClassMetadataFactory;
 use symfony_serializer::mapping::loader::AttributeLoader;
 use symfony_serializer::normalizer::{
@@ -13,7 +17,7 @@ use symfony_serializer::normalizer::{
     ObjectNormalizerArgs,
 };
 use symfony_serializer::php::attribute::{self, Attribute, ClassAttributes};
-use symfony_serializer::{Error, Serializer};
+use symfony_serializer::{Component, Error, Serializer};
 
 use crate::entity::{Content, Entity, Field, Outcome, Relation, Taxonomy, User};
 use crate::presentation;
@@ -136,9 +140,27 @@ fn create() -> Result<Arc<Serializer>, Error> {
             )?),
             Arc::new(objects),
         ],
-        Vec::new(),
+        vec![
+            Arc::new(XmlEncoder::default()),
+            Arc::new(JsonEncoder::default()),
+            Arc::new(YamlEncoder::new(&PhpArray::new())?),
+            Arc::new(CsvEncoder::default()),
+        ],
         PhpArray::new(),
     )
+}
+
+fn serializer() -> Outcome<&'static Arc<Serializer>> {
+    static SERIALIZER: LazyLock<Result<Arc<Serializer>, Thrown>> =
+        LazyLock::new(|| create().map_err(|error| error.to_thrown()));
+    SERIALIZER.as_ref().map_err(Clone::clone)
+}
+
+/// `serializer`: what the filters `serialize` and `normalize` of the
+/// templates use.
+pub fn component() -> Outcome<Component> {
+    let serializer: Component = Arc::clone(serializer()?) as _;
+    Ok(serializer)
 }
 
 /// `NormalizerInterface::normalize()` with groups.
@@ -161,10 +183,7 @@ pub fn member(value: &Value, group: &str, name: &str) -> Outcome<Value> {
 }
 
 fn with_context(value: &Value, context: &PhpArray) -> Outcome<Value> {
-    static SERIALIZER: LazyLock<Result<Arc<Serializer>, Thrown>> =
-        LazyLock::new(|| create().map_err(|error| error.to_thrown()));
-    let serializer = SERIALIZER.as_ref().map_err(Clone::clone)?;
-    serializer
+    serializer()?
         .normalize(value, None, context)
         .map_err(|error| error.to_thrown())
 }
