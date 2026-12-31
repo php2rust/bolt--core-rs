@@ -4,7 +4,7 @@
 use std::cell::RefCell;
 use std::fmt;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, PoisonError, RwLock};
 
 use php2rs_compatibility_tools::value::{Handle, PhpArray, Thrown, Value, ops};
 use symfony_event_dispatcher::EventDispatcher;
@@ -36,7 +36,7 @@ mod headers;
 mod listeners;
 
 /// The folder of the caches in the folder of the site.
-const CACHE: &str = "var/cache/prod/pools/app";
+const CACHE: &str = "var/cache/prod";
 
 /// What a site gives to make its program.
 #[derive(Clone)]
@@ -59,12 +59,33 @@ pub struct Settings {
     pub extensions: Vec<Extension>,
 }
 
+/// What the files of the configuration say.
+struct Loaded {
+    config: Arc<Config>,
+    routes: Table,
+}
+
+impl Loaded {
+    fn new(settings: &Settings) -> Outcome<Self> {
+        let options = &settings.options;
+        let config = Config::load(options)
+            .map_err(|error| thrown("Bolt\\Exception\\ConfigurationException", &error))?;
+        let parameters = Parameters::new(&config, &options.locales);
+        let routes = routing::routes(&parameters, &settings.backend_url)
+            .and_then(|routes| Table::new(&routes, &options.default_locale))
+            .map_err(|error| routing::thrown(&error))?;
+        Ok(Self {
+            config: Arc::new(config),
+            routes,
+        })
+    }
+}
+
 /// A site that can answer requests.
 #[derive(Clone)]
 pub struct Application {
     settings: Settings,
-    config: Arc<Config>,
-    routes: Table,
+    loaded: Arc<RwLock<Arc<Loaded>>>,
     classes: Arc<ClassRegistry>,
     translator: Arc<dyn TranslatorInterface>,
 }
@@ -72,8 +93,7 @@ pub struct Application {
 impl fmt::Debug for Application {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Application")
-            .field("config", &self.config)
-            .field("routes", &self.routes)
+            .field("options", &self.settings.options)
             .finish_non_exhaustive()
     }
 }
@@ -85,29 +105,29 @@ fn thrown(class: &str, error: &dyn std::error::Error) -> Thrown {
 impl Application {
     /// Reads the configuration, and makes what all requests share.
     pub fn new(settings: Settings) -> Outcome<Self> {
-        let options = &settings.options;
-        let config = Config::load(options)
-            .map_err(|error| thrown("Bolt\\Exception\\ConfigurationException", &error))?;
-        let parameters = Parameters::new(&config, &options.locales);
-        let routes = routing::routes(&parameters, &settings.backend_url)
-            .and_then(|routes| Table::new(&routes, &options.default_locale))
-            .map_err(|error| routing::thrown(&error))?;
+        let loaded = Loaded::new(&settings)?;
         let mut classes = ClassRegistry::new();
         controller::declare(&mut classes).map_err(|error| thrown("LogicException", &error))?;
         let texts = [translations::CORE, settings.translations];
-        let translator = translations::translator(&texts, &options.default_locale)?;
+        let translator = translations::translator(&texts, &settings.options.default_locale)?;
         Ok(Self {
-            config: Arc::new(config),
-            routes,
+            loaded: Arc::new(RwLock::new(Arc::new(loaded))),
             classes: Arc::new(classes),
             translator: Arc::new(translator),
             settings,
         })
     }
 
-    /// The configuration.
-    pub const fn config(&self) -> &Arc<Config> {
-        &self.config
+    /// The configuration, which is read again when one of its files is
+    /// different.
+    fn loaded(&self) -> Outcome<Arc<Loaded>> {
+        let held = Arc::clone(&self.loaded.read().unwrap_or_else(PoisonError::into_inner));
+        if !held.config.is_outdated() {
+            return Ok(held);
+        }
+        let loaded = Arc::new(Loaded::new(&self.settings)?);
+        *self.loaded.write().unwrap_or_else(PoisonError::into_inner) = Arc::clone(&loaded);
+        Ok(loaded)
     }
 
     /// The folder with the files that visitors can read.
@@ -133,33 +153,37 @@ impl Application {
 
     /// The kernel for one request, with this entity manager.
     pub fn kernel_with(&self, manager: Arc<Manager>) -> Outcome<Arc<Kernel>> {
+        let loaded = self.loaded()?;
         let requests = RequestStack::default();
         let context = Handle::new(RequestContext::default());
         let options = &self.settings.options;
         let translator = RequestTranslator::new(Arc::clone(&self.translator), requests.clone());
+        let cache = options.project.join(CACHE);
         let shared = Shared {
             translator: Arc::new(translator),
             locales: options.locales.split('|').map(str::to_owned).collect(),
             public_folder: self.public_folder(),
+            cache_folder: cache.clone(),
+            backend_url: self.settings.backend_url.clone(),
             secret: self.variable("APP_SECRET"),
             mailer: self.variable("MAILER_DSN"),
             extensions: self.settings.extensions.clone(),
-            config: Arc::clone(&self.config),
+            config: Arc::clone(&loaded.config),
             remember_lifetime: self.settings.remember_lifetime,
         };
         let security = SecurityOptions {
             backend_url: self.settings.backend_url.clone(),
             locales: options.locales.clone(),
-            cache_folder: options.project.join(CACHE).to_string_lossy().into_owned(),
+            cache_folder: cache.join("pools/app").to_string_lossy().into_owned(),
         };
-        let urls = self.routes.urls(context.clone());
+        let urls = loaded.routes.urls(context.clone());
         let services = Services::new(shared, manager, requests.clone(), urls);
         let services = Arc::new(services);
         let dispatcher = Arc::new(EventDispatcher::new());
         services.set_dispatcher(&dispatcher);
         let parts = listeners::Parts {
             services: &services,
-            matcher: self.routes.matcher(context.clone()),
+            matcher: loaded.routes.matcher(context.clone()),
             context,
             classes: &self.classes,
             default_locale: &options.default_locale,
@@ -179,7 +203,7 @@ impl Application {
         );
         services.set_kernel(&(Arc::clone(&http_kernel) as KernelRef));
         Ok(Arc::new(Kernel {
-            site: Site::new(Arc::clone(&self.config), &options.default_locale, "")
+            site: Site::new(Arc::clone(&loaded.config), &options.default_locale, "")
                 .with_services(Arc::clone(&services)),
             services,
             theme: self.settings.theme,
@@ -240,11 +264,27 @@ impl HttpKernelInterface for Kernel {
 }
 
 impl Kernel {
-    /// Makes the site and the templates the current ones of the thread.
-    fn enter(&self, request: &RequestHandle) -> Outcome<Guard> {
-        let host = request
+    /// `FileExtrasTrait::getHost()`: the address of a request, with the host
+    /// name of the setting `general/canonical`.
+    fn host_url(&self, request: &RequestHandle) -> String {
+        let own = request
             .with_mut(Request::get_scheme_and_http_host)
             .map_or_default(|host| host.to_string_lossy().into_owned());
+        let canonical = self.site.config().text("general/canonical");
+        // The setting can be without a scheme.
+        let address = canonical.rsplit("://").next().unwrap_or_default();
+        let name = address.split(['/', ':']).next().unwrap_or_default();
+        if name.is_empty() {
+            return own;
+        }
+        let (scheme, host) = own.split_once("://").unwrap_or(("http", &own));
+        let port = host.rsplit_once(':').map(|(_, port)| format!(":{port}"));
+        format!("{scheme}://{name}{}", port.unwrap_or_default())
+    }
+
+    /// Makes the site and the templates the current ones of the thread.
+    fn enter(&self, request: &RequestHandle) -> Outcome<Guard> {
+        let host = self.host_url(request);
         let page = request
             .with(|request| arr::isset(request.query().all(), "page").map_or(1, ops::to_int));
         let site = self.site.clone().with_host_url(&host).with_page(page);

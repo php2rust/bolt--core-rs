@@ -6,6 +6,8 @@
 //! puts them in `public/assets/article` and `public/assets/redactor`. Without
 //! them, such a field is a plain box with HTML.
 
+use std::sync::Arc;
+
 use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::json::{
     self, JSON_HEX_APOS, JSON_HEX_QUOT, JSON_PRETTY_PRINT,
@@ -19,6 +21,7 @@ use twig::runtime::Context;
 
 use crate::configuration::parser;
 use crate::entity::{Content, Outcome};
+use crate::extension::{Extension, Package};
 use crate::routing::Target as AddressOf;
 use crate::services::Services;
 use crate::site;
@@ -80,6 +83,33 @@ impl RichText {
                 include_str!("redactor_config.yaml"),
                 include_str!("redactor.yaml"),
             ),
+        }
+    }
+
+    /// The extension, for the list `extensions` of a site.
+    pub fn extension(self) -> Extension {
+        let (class, field, version) = match self {
+            Self::Article => ("Bolt\\Article\\Extension", "Article", "3.0.1"),
+            Self::Redactor => ("Bolt\\Redactor\\Extension", "Redactor", "3.0.0"),
+        };
+        let name = format!("Bolt Extension to add the {field} FieldType");
+        Extension {
+            package: Some(Package {
+                name: format!("bolt/{}", self.name()),
+                description: format!("📝 {name}"),
+                authors: vec!["Bob den Otter".to_owned()],
+                version: version.to_owned(),
+                source: format!("https://github.com/bolt/{}.git", self.name()),
+                dependencies: Vec::new(),
+            }),
+            class: class.to_owned(),
+            name,
+            default_config: Some(self.files().0),
+            menu: None,
+            widget: Some(match self {
+                Self::Article => || Arc::new(Injector(Self::Article)),
+                Self::Redactor => || Arc::new(Injector(Self::Redactor)),
+            }),
         }
     }
 

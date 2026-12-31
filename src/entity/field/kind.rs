@@ -163,6 +163,11 @@ pub fn of_class(class: &str) -> Kind {
         .map_or_else(|| Arc::clone(&GENERIC), Arc::clone)
 }
 
+/// Whether there is a type with this name.
+pub fn exists(name: &str) -> bool {
+    !Arc::ptr_eq(&of_name(name), &GENERIC)
+}
+
 /// `FieldRepository::getFieldClassname()`: the first type whose class ends
 /// with the name of the type and `Field`.
 pub fn of_name(name: &str) -> Kind {

@@ -23,10 +23,14 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     let article = extension("extensions/article/templates", &["@article/"]);
     let redactor = extension("extensions/redactor/templates", &["@redactor/"]);
-    fs::write(
-        out.join("templates.rs"),
-        compile(&[core, article, redactor])?,
-    )?;
+    let news = extension("extensions/news-widget/templates", &["@news-widget/"]);
+    let weather = extension("extensions/weather-widget/templates", &["@weather-widget/"]);
+    let notices = extension(
+        "extensions/configuration-notices-widget/templates",
+        &["@configuration-notices-widget/"],
+    );
+    let folders = [core, article, redactor, news, weather, notices];
+    fs::write(out.join("templates.rs"), compile(&folders)?)?;
     let tests = Folder {
         path: Path::new("tests/templates"),
         prefixes: &["tests/"],

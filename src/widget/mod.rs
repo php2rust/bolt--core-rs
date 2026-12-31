@@ -4,11 +4,15 @@
 use std::fmt;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use php2rs_compatibility_tools::value::{PhpArray, Thrown};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use symfony_cache_contracts::CacheInterface;
 use symfony_http_foundation::response::Response;
 use twig::Environment;
 
+use crate::controller::throwable;
 use crate::entity::Outcome;
+use crate::site;
+use crate::support::arr;
 use crate::support::str::slug;
 
 mod bolt;
@@ -83,6 +87,12 @@ pub trait Widget: Send + Sync {
     /// The order in one place, the lowest number first.
     fn priority(&self) -> i64 {
         0
+    }
+
+    /// `CacheTrait`: for how many seconds the HTML stays in the cache, `None`
+    /// for a widget that is not in the cache.
+    fn lifetime(&self) -> Option<i64> {
+        None
     }
 
     /// The HTML, `None` for a widget that writes nothing.
@@ -176,7 +186,10 @@ impl Widgets {
         if let Some(html) = held {
             return Ok(html);
         }
-        let html = widget.render(twig, parameters)?;
+        let html = match widget.lifetime() {
+            Some(lifetime) => cached(widget, lifetime, || widget.render(twig, parameters))?,
+            None => widget.render(twig, parameters)?,
+        };
         if let Some(html) = &html {
             rendered().push((widget.name().to_owned(), html.clone()));
         }
@@ -197,6 +210,33 @@ impl Widgets {
     }
 }
 
+/// `CacheTrait::__invoke()`: the HTML in the cache, which `render` makes when
+/// there is none.
+fn cached(
+    widget: &dyn Widget,
+    lifetime: i64,
+    render: impl Fn() -> Outcome<Option<String>>,
+) -> Outcome<Option<String>> {
+    let key = format!(
+        "{}-{}-{lifetime}",
+        slug(widget.name()),
+        widget.zone().name()
+    );
+    let pool = site::current()?.services()?.cache()?;
+    let html = pool.get(
+        key.as_bytes(),
+        &mut |item, _| {
+            item.expires_after_value(&lifetime.into())?;
+            let html = render().map_err(throwable)?;
+            Ok(html.map_or(Value::Null, Value::from))
+        },
+        None,
+        &mut PhpArray::new(),
+    );
+    let html = html.map_err(|error| Thrown::new("RuntimeException", error.to_string(), 0))?;
+    Ok((!html.is_null()).then(|| arr::text(&html)))
+}
+
 /// The HTML of a widget with the element that `BaseWidget::run()` puts around
 /// it.
 pub(crate) fn boxed(name: &str, html: &str) -> String {
@@ -205,6 +245,6 @@ pub(crate) fn boxed(name: &str, html: &str) -> String {
 }
 
 /// The error of a response as a PHP exception.
-fn thrown(error: &symfony_http_foundation::exception::Error) -> Thrown {
+pub(crate) fn thrown(error: &symfony_http_foundation::exception::Error) -> Thrown {
     Thrown::new(error.class().name(), error.message().clone(), 0)
 }

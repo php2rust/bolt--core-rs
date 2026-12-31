@@ -7,7 +7,7 @@ use std::sync::{Arc, PoisonError, RwLock};
 use php2rs_compatibility_tools::value::compare::loose_equals;
 use php2rs_compatibility_tools::value::iteration::{PairsIterator, PhpIterator};
 use php2rs_compatibility_tools::value::{
-    Key, Object, PhpArray, PhpObject, PhpString, Thrown, Value,
+    Key, Object, PhpArray, PhpObject, PhpString, Thrown, Value, ops,
 };
 
 /// The class of the parts of the configuration.
@@ -107,6 +107,11 @@ impl Collection {
                 let needle = argument(0);
                 Value::Bool(items.values().any(|item| loose_equals(item, &needle)))
             }
+            "slice" => {
+                let length = argument(1);
+                let length = (!length.is_null()).then(|| ops::to_int(&length));
+                new(items.slice(ops::to_int(&argument(0)), length, true))
+            }
             "implode" => {
                 let glue = argument(0).to_php_string().unwrap_or_default();
                 super::arr::implode(&glue.to_string_lossy(), &items).into()
@@ -195,6 +200,7 @@ impl PhpObject for Collection {
             "isNotEmpty",
             "keys",
             "last",
+            "slice",
             "toArray",
             "values",
         ]

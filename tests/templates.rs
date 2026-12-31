@@ -5,6 +5,7 @@
 use std::sync::Arc;
 
 use bolt::kernel::{Application, Settings};
+use bolt::rich_text::RichText;
 use bolt::site;
 use php2rs_compatibility_tools::value::{PhpArray, PhpString, Value};
 use rstest::rstest;
@@ -36,7 +37,9 @@ pub fn kernel() -> Arc<bolt::kernel::Kernel> {
         table_prefix: "bolt_".to_owned(),
         backend_url: "/bolt".to_owned(),
         remember_lifetime: 2_592_000,
-        extensions: Vec::new(),
+        extensions: [RichText::Article, RichText::Redactor]
+            .map(RichText::extension)
+            .to_vec(),
     });
     application
         .unwrap()

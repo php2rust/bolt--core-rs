@@ -7,6 +7,7 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
 use php2rs_compatibility_tools::hash::{Output, hash};
 use php2rs_compatibility_tools::value::{Thrown, Value, php_array};
+use symfony_cache::FilesystemAdapter;
 use symfony_event_dispatcher::{ContractsEventDispatcherInterface, EventDispatcher, EventObject};
 use symfony_form::exception::Error as FormError;
 use symfony_form::form_factory_interface::FormFactoryRef;
@@ -49,6 +50,10 @@ pub struct Shared {
     pub locales: Vec<String>,
     /// The folder of the public files.
     pub public_folder: PathBuf,
+    /// The folder of the caches, which "Clear the cache" removes.
+    pub cache_folder: PathBuf,
+    /// `bolt.backend_url`: the path of the control panel.
+    pub backend_url: String,
     /// `APP_SECRET`.
     pub secret: String,
     /// `MAILER_DSN`: how mails are sent.
@@ -292,6 +297,23 @@ impl Services {
     /// The folder of the public files.
     pub const fn public_folder(&self) -> &PathBuf {
         &self.shared.public_folder
+    }
+
+    /// The path of the control panel.
+    pub fn backend_url(&self) -> &str {
+        &self.shared.backend_url
+    }
+
+    /// `cache.app`: the cache of the program, in files.
+    pub fn cache(&self) -> Outcome<FilesystemAdapter> {
+        let folder = self.shared.cache_folder.join("pools/app");
+        FilesystemAdapter::create(b"app", 0, Some(folder.to_string_lossy().as_bytes()), None)
+            .map_err(|error| Thrown::new("RuntimeException", error.to_string(), 0))
+    }
+
+    /// The folder of the caches.
+    pub const fn cache_folder(&self) -> &PathBuf {
+        &self.shared.cache_folder
     }
 
     /// `CommonExtension::generateSecret()`: the code in the address of the

@@ -15,7 +15,9 @@ mod asynchronous;
 mod authentication;
 mod bulk;
 pub(super) mod content_edit;
+mod extensions;
 mod files;
+mod general;
 mod listing;
 mod media;
 mod reset_password;
@@ -33,6 +35,7 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
     let all = single.chain(content_edit::classes());
     let all = all.chain(listing::classes()).chain(user::classes());
     let all = all.chain(files::classes()).chain(asynchronous::classes());
+    let all = all.chain(general::classes()).chain([extensions::class()]);
     for class in all {
         classes.declare_class(class)?;
     }
