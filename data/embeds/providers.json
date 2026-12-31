@@ -1,0 +1,1528 @@
+{
+    "http://www.23hq.com/23/oembed": [
+        "^https?://www\\.23hq\\.com/.*/photo/.*$"
+    ],
+    "https://playout.3qsdn.com/oembed": [
+        "^https?://playout\\.3qsdn\\.com/embed/.*$"
+    ],
+    "https://api.abraia.me/oembed": [
+        "^https?://store\\.abraia\\.me/.*$"
+    ],
+    "https://oembed.acast.com/v1/embed-player": [
+        "^https?://play\\.acast\\.com/s/.*$"
+    ],
+    "https://secure.actblue.com/cf/oembed": [
+        "^https?://secure\\.actblue\\.com/donate/.*$"
+    ],
+    "https://adilo.bigcommand.com/web/oembed": [
+        "^https?://adilo\\.bigcommand\\.com/watch/.*$"
+    ],
+    "https://openapi.afreecatv.com/oembed/embedinfo": [
+        "^https?://vod\\.afreecatv\\.com/player/$",
+        "^https?://v\\.afree\\.ca/ST/$",
+        "^https?://vod\\.afreecatv\\.com/ST/$",
+        "^https?://vod\\.afreecatv\\.com/PLAYER/STATION/$",
+        "^https?://play\\.afreecatv\\.com/$"
+    ],
+    "https://viewer.altium.com/shell/oembed": [
+        "^https?://altium\\.com/viewer/.*$"
+    ],
+    "https://api.altrulabs.com/api/v1/social/oembed": [
+        "^https?://app\\.altrulabs\\.com/.*/.*\\?answer_id\\=.*$",
+        "^https?://app\\.altrulabs\\.com/player/.*$"
+    ],
+    "https://live.amcharts.com/oembed": [
+        "^https?://live\\.amcharts\\.com/.*$"
+    ],
+    "https://api.amtraker.com/v3/oembed": [
+        "^https?://amtraker\\.com/trains/.*$",
+        "^https?://amtraker\\.com/trains/.*/.*$",
+        "^https?://.*\\.amtraker\\.com/trains/.*$",
+        "^https?://.*\\.amtraker\\.com/trains/.*/.*$"
+    ],
+    "https://animatron.com/oembed/json": [
+        "^https?://www\\.animatron\\.com/project/.*$",
+        "^https?://animatron\\.com/project/.*$"
+    ],
+    "http://animoto.com/oembeds/create": [
+        "^https?://animoto\\.com/play/.*$"
+    ],
+    "https://api.anniemusic.app/api/v1/oembed": [
+        "^https?://anniemusic\\.app/t/.*$",
+        "^https?://anniemusic\\.app/p/.*$"
+    ],
+    "https://us-central1-themerax-cc903.cloudfunctions.net/playgroundApi/oembed": [
+        "^https?://appforcestudio\\.com/playground/.*$"
+    ],
+    "https://podcasts.apple.com/api/oembed": [
+        "^https?://podcasts\\.apple\\.com/.*$"
+    ],
+    "https://storymaps.arcgis.com/oembed": [
+        "^https?://storymaps\\.arcgis\\.com/stories/.*$"
+    ],
+    "https://app.archivos.digital/oembed/": [
+        "^https?://app\\.archivos\\.digital/app/view/.*$"
+    ],
+    "https://studio.assemblrworld.com/api/oembed": [
+        "^https?://.*\\.studio\\.assemblrworld\\.com/creation/.*$",
+        "^https?://studio\\.assemblrworld\\.com/creation/.*$",
+        "^https?://.*\\.app\\-edu\\.assemblrworld\\.com/Creation/.*$",
+        "^https?://app\\-edu\\.assemblrworld\\.com/Creation/.*$",
+        "^https?://assemblr\\.world/.*$",
+        "^https?://editor\\.assemblrworld\\.com/.*$",
+        "^https?://.*\\.assemblrworld\\.com/creation/.*$",
+        "^https?://.*\\.assemblrworld\\.com/Creation/.*$"
+    ],
+    "https://api.audio.com/oembed": [
+        "^https?://audio\\.com/.*$",
+        "^https?://www\\.audio\\.com/.*$"
+    ],
+    "https://audioboom.com/publishing/oembed.json": [
+        "^https?://audioboom\\.com/channels/.*$",
+        "^https?://audioboom\\.com/channel/.*$",
+        "^https?://audioboom\\.com/playlists/.*$",
+        "^https?://audioboom\\.com/podcasts/.*$",
+        "^https?://audioboom\\.com/podcast/.*$",
+        "^https?://audioboom\\.com/posts/.*$",
+        "^https?://audioboom\\.com/episodes/.*$"
+    ],
+    "https://audioclip.naver.com/oembed": [
+        "^https?://audioclip\\.naver\\.com/channels/.*/clips/.*$",
+        "^https?://audioclip\\.naver\\.com/audiobooks/.*$"
+    ],
+    "https://audiomack.com/oembed": [
+        "^https?://audiomack\\.com/.*/song/.*$",
+        "^https?://audiomack\\.com/.*/album/.*$",
+        "^https?://audiomack\\.com/.*/playlist/.*$"
+    ],
+    "https://podcasts.audiomeans.fr/services/oembed": [
+        "^https?://podcasts\\.audiomeans\\.fr/.*$"
+    ],
+    "https://audius.co/oembed": [
+        "^https?://audius\\.co/.*$"
+    ],
+    "https://backtracks.fm/oembed": [
+        "^https?://backtracks\\.fm/.*/.*/e/.*$",
+        "^https?://backtracks\\.fm/.*/s/.*/.*$",
+        "^https?://backtracks\\.fm/.*/.*/.*/.*/e/.*/.*$",
+        "^https?://backtracks\\.fm/.*$"
+    ],
+    "https://balsamiq.cloud/oembed": [
+        "^https?://balsamiq\\.cloud/.*$"
+    ],
+    "https://api.beams.fm/oEmbed": [
+        "^https?://beams\\.fm/.*$"
+    ],
+    "https://www.beautiful.ai/api/oembed": [
+        "^https?://www\\.beautiful\\.ai/.*$"
+    ],
+    "https://www.behance.net/services/oembed": [
+        "^https?://www\\.behance\\.net/gallery/.*/.*$",
+        "^https?://www\\.behance\\.net/.*/services/.*/.*$"
+    ],
+    "http://beta.quellensuche.de/api/oembed": [
+        "^https?://beta\\.quellensuche\\.de/.*$"
+    ],
+    "https://biqapp.net/api/oembed": [
+        "^https?://biqapp\\.net/f/.*$",
+        "^https?://www\\.biqapp\\.net/f/.*$"
+    ],
+    "https://api.bitchute.com/oembed/": [
+        "^https?://bitchute\\.com/.*$"
+    ],
+    "https://blackfire.io/oembed": [
+        "^https?://blackfire\\.io/profiles/.*/graph$",
+        "^https?://blackfire\\.io/profiles/compare/.*/graph$"
+    ],
+    "https://blogcast.host/oembed": [
+        "^https?://blogcast\\.host/embed/.*$",
+        "^https?://blogcast\\.host/embedly/.*$"
+    ],
+    "https://embed.bsky.app/oembed": [
+        "^https?://bsky\\.app/profile/.*/post/.*$"
+    ],
+    "https://bookingmood.com/api/oembed": [
+        "^https?://www\\.bookingmood\\.com/embed/.*/.*$"
+    ],
+    "https://www.bornetube.dk/media/lasync/oembed/": [
+        "^https?://www\\.bornetube\\.dk/media/.*$",
+        "^https?://www\\.bornetube\\.dk/video/.*$"
+    ],
+    "https://api.boxofficebuz.com/v2/oembed": [
+        "^https?://boxofficebuz\\.com/embed/video/.*$"
+    ],
+    "https://oembed.brightcove.com/": [
+        "^https?://players\\.brightcove\\.net/.*/.*/index\\.html\\?videoId\\=.*$",
+        "^https?://players\\.brightcove\\.net/.*/.*/index\\.html\\?playlistId\\=.*$",
+        "^https?://bcove\\.video/.*$"
+    ],
+    "https://view.briovr.com/api/v1/worlds/oembed/": [
+        "^https?://view\\.briovr\\.com/api/v1/worlds/oembed/.*$"
+    ],
+    "https://www.bumper.com/oembed/bumper": [
+        "^https?://www\\.bumper\\.com/oembed/bumper$",
+        "^https?://www\\.bumper\\.com/oembed\\-s/bumper$"
+    ],
+    "https://video.bunnycdn.com/OEmbed": [
+        "^https?://player\\.mediadelivery\\.net/.*$",
+        "^https?://iframe\\.mediadelivery\\.net/.*$",
+        "^https?://video\\.bunnycdn\\.com/.*$"
+    ],
+    "https://buttondown.email/embed": [
+        "^https?://buttondown\\.email/.*$"
+    ],
+    "https://cmc.byzart.eu/oembed/": [
+        "^https?://cmc\\.byzart\\.eu/files/.*$"
+    ],
+    "http://cacoo.com/oembed.json": [
+        "^https?://cacoo\\.com/diagrams/.*$"
+    ],
+    "https://www.canva.com/_oembed": [
+        "^https?://www\\.canva\\.com/design/.*/view$"
+    ],
+    "https://carbon.music/oembed": [
+        "^https?://carbon\\.music/.*$",
+        "^https?://www\\.carbon\\.music/.*$"
+    ],
+    "https://minesweeper.today/api/oembed": [
+        "^https?://minesweeper\\.today/.*$"
+    ],
+    "http://castmake-ai.com/api/embed": [
+        "^https?://www\\.castmake\\-ai\\.com/c/.*/episodes/.*$"
+    ],
+    "http://img.catbo.at/oembed.json": [
+        "^https?://img\\.catbo\\.at/.*$"
+    ],
+    "https://api.celero.io/api/oembed": [
+        "^https?://embeds\\.celero\\.io/.*$"
+    ],
+    "http://view.ceros.com/oembed": [
+        "^https?://view\\.ceros\\.com/.*$"
+    ],
+    "https://www.chainflix.net/video/oembed": [
+        "^https?://chainflix\\.net/video/.*$",
+        "^https?://chainflix\\.net/video/embed/.*$",
+        "^https?://.*\\.chainflix\\.net/video/.*$",
+        "^https?://.*\\.chainflix\\.net/video/embed/.*$"
+    ],
+    "http://embed.chartblocks.com/1.0/oembed": [
+        "^https?://public\\.chartblocks\\.com/c/.*$"
+    ],
+    "https://chroco.ooo/embed": [
+        "^https?://chroco\\.ooo/mypage/.*$",
+        "^https?://chroco\\.ooo/story/.*$"
+    ],
+    "https://www.circlezeroeight.com/api/oembed": [
+        "^https?://www\\.circlezeroeight\\.com/features/.*$",
+        "^https?://www\\.circlezeroeight\\.com/news/.*$",
+        "^https?://www\\.circlezeroeight\\.com/sport/.*$",
+        "^https?://www\\.circlezeroeight\\.com/style/.*$",
+        "^https?://www\\.circlezeroeight\\.com/culture/.*$"
+    ],
+    "https://www.circuitlab.com/circuit/oembed/": [
+        "^https?://www\\.circuitlab\\.com/circuit/.*$"
+    ],
+    "https://www.clipland.com/api/oembed": [
+        "^https?://www\\.clipland\\.com/v/.*$"
+    ],
+    "https://clueso.site/api/oembed": [
+        "^https?://clueso\\.site/.*$"
+    ],
+    "http://api.clyp.it/oembed/": [
+        "^https?://clyp\\.it/.*$",
+        "^https?://clyp\\.it/playlist/.*$"
+    ],
+    "https://app.ilovecoco.video/api/oembed.json": [
+        "^https?://app\\.ilovecoco\\.video/.*/embed$"
+    ],
+    "https://codehs.com/api/sharedprogram/1/oembed/": [
+        "^https?://codehs\\.com/editor/share_abacus/.*$"
+    ],
+    "https://codepen.io/api/oembed": [
+        "^https?://codepen\\.io/.*$"
+    ],
+    "https://codepoints.net/api/v1/oembed": [
+        "^https?://codepoints\\.net/.*$",
+        "^https?://www\\.codepoints\\.net/.*$"
+    ],
+    "https://codesandbox.io/oembed": [
+        "^https?://codesandbox\\.io/s/.*$",
+        "^https?://codesandbox\\.io/embed/.*$"
+    ],
+    "http://www.collegehumor.com/oembed.json": [
+        "^https?://www\\.collegehumor\\.com/video/.*$"
+    ],
+    "https://commaful.com/api/oembed/": [
+        "^https?://commaful\\.com/play/.*$"
+    ],
+    "http://coub.com/api/oembed.json": [
+        "^https?://coub\\.com/view/.*$",
+        "^https?://coub\\.com/embed/.*$"
+    ],
+    "http://crowdranking.com/api/oembed.json": [
+        "^https?://crowdranking\\.com/.*/.*$"
+    ],
+    "https://crumb.sh/oembed/": [
+        "^https?://crumb\\.sh/.*$"
+    ],
+    "https://gql.cueup.io/oembed": [
+        "^https?://cueup\\.io/user/.*/sounds/.*$"
+    ],
+    "https://api.curated.co/oembed": [
+        "^https?://.*\\.curated\\.co/.*$"
+    ],
+    "https://app.customerdb.com/embed": [
+        "^https?://app\\.customerdb\\.com/share/.*$"
+    ],
+    "https://app.dadan.io/api/video/oembed": [
+        "^https?://app\\.dadan\\.io/.*$",
+        "^https?://stage\\.dadan\\.io/.*$"
+    ],
+    "https://www.dailymotion.com/services/oembed": [
+        "^https?://www\\.dailymotion\\.com/video/.*$",
+        "^https?://geo\\.dailymotion\\.com/player\\.html\\?video\\=.*$"
+    ],
+    "https://dalexni.com/oembed/": [
+        "^https?://dalexni\\.com/i/.*$"
+    ],
+    "https://api.datawrapper.de/v3/oembed/": [
+        "^https?://datawrapper\\.dwcdn\\.net/.*$"
+    ],
+    "https://app.demofly.ai/api/oembed": [
+        "^https?://app\\.demofly\\.ai/s/.*$",
+        "^https?://demofly\\.ai/s/.*$"
+    ],
+    "https://embed.deseret.com/": [
+        "^https?://.*\\.deseret\\.com/.*$"
+    ],
+    "http://backend.deviantart.com/oembed": [
+        "^https?://.*\\.deviantart\\.com/art/.*$",
+        "^https?://.*\\.deviantart\\.com/.*\\#/d.*$",
+        "^https?://fav\\.me/.*$",
+        "^https?://sta\\.sh/.*$",
+        "^https?://.*\\.deviantart\\.com/.*/art/.*$"
+    ],
+    "https://www.ultimedia.com/api/search/oembed": [
+        "^https?://www\\.ultimedia\\.com/central/video/edit/id/.*/topic_id/.*/$",
+        "^https?://www\\.ultimedia\\.com/default/index/videogeneric/id/.*/showtitle/1/viewnc/1$",
+        "^https?://www\\.ultimedia\\.com/default/index/videogeneric/id/.*$"
+    ],
+    "https://www.docdroid.net/api/oembed": [
+        "^https?://.*\\.docdroid\\.net/.*$",
+        "^https?://docdro\\.id/.*$",
+        "^https?://.*\\.docdroid\\.com/.*$"
+    ],
+    "https://www.docswell.com/service/oembed": [
+        "^https?://docswell\\.com/s/.*/.*$",
+        "^https?://www\\.docswell\\.com/s/.*/.*$"
+    ],
+    "https://api.www.documentcloud.org/api/oembed": [
+        "^https?://www\\.documentcloud\\.org/documents/.*$"
+    ],
+    "http://dotsub.com/services/oembed": [
+        "^https?://dotsub\\.com/view/.*$"
+    ],
+    "https://dreambroker.com/channel/oembed": [
+        "^https?://www\\.dreambroker\\.com/channel/.*/.*$"
+    ],
+    "https://api.d.tube/oembed": [
+        "^https?://d\\.tube/v/.*$"
+    ],
+    "https://api.echoeshq.com/oembed": [
+        "^https?://app\\.echoeshq\\.com/embed/.*$"
+    ],
+    "https://www.edumedia-sciences.com/oembed.json": [
+        "^https?://www\\.edumedia\\-sciences\\.com/.*$"
+    ],
+    "https://www.edumedia-sciences.com/oembed.xml": [
+        "^https?://www\\.edumedia\\-sciences\\.com/.*$"
+    ],
+    "http://egliseinfo.catholique.fr/api/oembed": [
+        "^https?://egliseinfo\\.catholique\\.fr/.*$"
+    ],
+    "https://elevenlabs.io/next/oembed": [
+        "^https?://elevenlabs\\.io/.*$"
+    ],
+    "https://www.embases.com/api/oembed": [
+        "^https?://www\\.embases\\.com/e/.*$"
+    ],
+    "https://embedery.com/api/oembed": [
+        "^https?://embedery\\.com/widget/.*$"
+    ],
+    "https://ethfiddle.com/services/oembed/": [
+        "^https?://ethfiddle\\.com/.*$"
+    ],
+    "https://evt.live/api/oembed": [
+        "^https?://evt\\.live/.*$",
+        "^https?://evt\\.live/.*/.*$",
+        "^https?://live\\.eventlive\\.pro/.*$",
+        "^https?://live\\.eventlive\\.pro/.*/.*$"
+    ],
+    "https://api.everviz.com/oembed": [
+        "^https?://app\\.everviz\\.com/embed/.*$"
+    ],
+    "https://cdn.everwall.com/hubs/oembed": [
+        "^https?://cdn\\.everwall\\.com/hubs/iframe/.*$"
+    ],
+    "https://oembed.ex.co/item": [
+        "^https?://app\\.ex\\.co/stories/.*$",
+        "^https?://www\\.playbuzz\\.com/.*$"
+    ],
+    "https://eyrie.io/v1/oembed": [
+        "^https?://eyrie\\.io/board/.*$",
+        "^https?://eyrie\\.io/sparkfun/.*$"
+    ],
+    "https://graph.facebook.com/v16.0/oembed_post": [
+        "^https?://www\\.facebook\\.com/.*/posts/.*$",
+        "^https?://www\\.facebook\\.com/.*/activity/.*$",
+        "^https?://www\\.facebook\\.com/.*/photos/.*$",
+        "^https?://www\\.facebook\\.com/photo\\.php\\?fbid\\=.*$",
+        "^https?://www\\.facebook\\.com/photos/.*$",
+        "^https?://www\\.facebook\\.com/permalink\\.php\\?story_fbid\\=.*$",
+        "^https?://www\\.facebook\\.com/media/set\\?set\\=.*$",
+        "^https?://www\\.facebook\\.com/questions/.*$",
+        "^https?://www\\.facebook\\.com/notes/.*/.*/.*$"
+    ],
+    "https://graph.facebook.com/v16.0/oembed_video": [
+        "^https?://www\\.facebook\\.com/.*/videos/.*$",
+        "^https?://www\\.facebook\\.com/video\\.php\\?id\\=.*$",
+        "^https?://www\\.facebook\\.com/video\\.php\\?v\\=.*$"
+    ],
+    "https://graph.facebook.com/v16.0/oembed_page": [
+        "^https?://www\\.facebook\\.com/.*$"
+    ],
+    "https://app.getfader.com/api/oembed": [
+        "^https?://app\\.getfader\\.com/projects/.*/publish$"
+    ],
+    "https://faithlifetv.com/api/oembed": [
+        "^https?://faithlifetv\\.com/items/.*$",
+        "^https?://faithlifetv\\.com/items/resource/.*/.*$",
+        "^https?://faithlifetv\\.com/media/.*$",
+        "^https?://faithlifetv\\.com/media/assets/.*$",
+        "^https?://faithlifetv\\.com/media/resource/.*/.*$"
+    ],
+    "https://haus.fazen.co/api/oembed": [
+        "^https?://haus\\.fazen\\.co/embed/music/.*$"
+    ],
+    "https://www.figma.com/api/oembed": [
+        "^https?://www\\.figma\\.com/file/.*$",
+        "^https?://www\\.figma\\.com/design/.*$",
+        "^https?://www\\.figma\\.com/board/.*$",
+        "^https?://www\\.figma\\.com/slides/.*$",
+        "^https?://www\\.figma\\.com/buzz/.*$",
+        "^https?://www\\.figma\\.com/site/.*$",
+        "^https?://www\\.figma\\.com/make/.*$"
+    ],
+    "https://app.filestage.io/oembed": [
+        "^https?://app\\.filestage\\.io/step/.*.*$"
+    ],
+    "https://www.fireworktv.com/oembed": [
+        "^https?://.*\\.fireworktv\\.com/.*$",
+        "^https?://.*\\.fireworktv\\.com/embed/.*/v/.*$"
+    ],
+    "https://www.fite.tv/oembed": [
+        "^https?://www\\.fite\\.tv/watch/.*$"
+    ],
+    "https://flat.io/services/oembed": [
+        "^https?://flat\\.io/score/.*$",
+        "^https?://.*\\.flat\\.io/score/.*$"
+    ],
+    "https://www.flickr.com/services/oembed/": [
+        "^https?://.*\\.flickr\\.com/photos/.*$",
+        "^https?://flic\\.kr/p/.*$",
+        "^https?://flic\\.kr/s/.*$",
+        "^https?://.*\\..*\\.flickr\\.com/.*/.*$"
+    ],
+    "https://app.flourish.studio/api/v1/oembed": [
+        "^https?://public\\.flourish\\.studio/visualisation/.*$",
+        "^https?://public\\.flourish\\.studio/story/.*$"
+    ],
+    "https://flowhub.org/o/embed": [
+        "^https?://flowhub\\.org/f/.*$",
+        "^https?://flowhub\\.org/s/.*$"
+    ],
+    "https://fooday.app/oembed": [
+        "^https?://fooday\\.app/.*/reviews/.*$",
+        "^https?://fooday\\.app/.*/spots/.*$"
+    ],
+    "https://forms.form-data.com/api/oembed": [
+        "^https?://forms\\.form\\-data\\.com/.*$"
+    ],
+    "https://fiso.foxsports.com.au/oembed": [
+        "^https?://fiso\\.foxsports\\.com\\.au/isomorphic\\-widget/.*$"
+    ],
+    "https://framatube.org/services/oembed": [
+        "^https?://framatube\\.org/w/.*$"
+    ],
+    "https://framebuzz.com/oembed/": [
+        "^https?://framebuzz\\.com/v/.*$"
+    ],
+    "https://api.framer.com/web/oembed": [
+        "^https?://framer\\.com/share/.*$",
+        "^https?://framer\\.com/embed/.*$"
+    ],
+    "http://api.geograph.org.uk/api/oembed": [
+        "^https?://.*\\.geograph\\.org\\.uk/.*$",
+        "^https?://.*\\.geograph\\.co\\.uk/.*$",
+        "^https?://.*\\.geograph\\.ie/.*$",
+        "^https?://.*\\.wikimedia\\.org/.*_geograph\\.org\\.uk_.*$"
+    ],
+    "http://www.geograph.org.gg/api/oembed": [
+        "^https?://.*\\.geograph\\.org\\.gg/.*$",
+        "^https?://.*\\.geograph\\.org\\.je/.*$",
+        "^https?://channel\\-islands\\.geograph\\.org/.*$",
+        "^https?://channel\\-islands\\.geographs\\.org/.*$",
+        "^https?://.*\\.channel\\.geographs\\.org/.*$"
+    ],
+    "http://geo.hlipp.de/restapi.php/api/oembed": [
+        "^https?://geo\\-en\\.hlipp\\.de/.*$",
+        "^https?://geo\\.hlipp\\.de/.*$",
+        "^https?://germany\\.geograph\\.org/.*$"
+    ],
+    "https://geometryviewer.com/oembed": [
+        "^https?://geometryviewer\\.com/v/.*$",
+        "^https?://www\\.geometryviewer\\.com/v/.*$"
+    ],
+    "http://embed.gettyimages.com/oembed": [
+        "^https?://gty\\.im/.*$"
+    ],
+    "https://www.gifnote.com/services/oembed": [
+        "^https?://www\\.gifnote\\.com/play/.*$"
+    ],
+    "https://giphy.com/services/oembed": [
+        "^https?://giphy\\.com/gifs/.*$",
+        "^https?://giphy\\.com/clips/.*$",
+        "^https?://gph\\.is/.*$",
+        "^https?://media\\.giphy\\.com/media/.*/giphy\\.gif$"
+    ],
+    "https://gloria.tv/oembed/": [
+        "^https?://gloria\\.tv/.*$"
+    ],
+    "https://embed.gmetri.com/oembed/": [
+        "^https?://view\\.gmetri\\.com/.*$",
+        "^https?://.*\\.gmetri\\.com/.*$"
+    ],
+    "https://app.gong.io/oembed": [
+        "^https?://app\\.gong\\.io/call\\?id\\=.*$"
+    ],
+    "https://www.good-for-job.jp/api/oembed": [
+        "^https?://www\\.good\\-for\\-job\\.jp/slides/.*$"
+    ],
+    "https://api.grain.com/_/api/oembed": [
+        "^https?://grain\\.co/highlight/.*$",
+        "^https?://grain\\.co/share/.*$",
+        "^https?://grain\\.com/share/.*$"
+    ],
+    "https://api.luminery.com/oembed": [
+        "^https?://gtchannel\\.com/watch/.*$"
+    ],
+    "https://api.gumlet.com/v1/oembed": [
+        "^https?://gumlet\\.tv/watch/.*$",
+        "^https?://play\\.gumlet\\.io/embed/.*$"
+    ],
+    "https://gw2fashions.com/fashion/oembed": [
+        "^https?://gw2fashions\\.com/fashion/.*$"
+    ],
+    "https://api.gyazo.com/api/oembed": [
+        "^https?://gyazo\\.com/.*$"
+    ],
+    "https://api.hash.ai/oembed": [
+        "^https?://core\\.hash\\.ai/@.*$"
+    ],
+    "https://hearthis.at/oembed/?format=json": [
+        "^https?://hearthis\\.at/.*/.*/$",
+        "^https?://hearthis\\.at/.*/set/.*/$"
+    ],
+    "https://helenenglish.education/embed": [
+        "^https?://helenenglish\\.education/widget.*$"
+    ],
+    "https://heyzine.com/api1/oembed": [
+        "^https?://heyzine\\.com/flip\\-book/.*$",
+        "^https?://.*\\.hflip\\.co/.*$",
+        "^https?://.*\\.aflip\\.in/.*$"
+    ],
+    "https://player.hihaho.com/services/oembed": [
+        "^https?://player\\.hihaho\\.com/.*$"
+    ],
+    "https://www.hippovideo.io/services/oembed": [
+        "^https?://.*\\.hippovideo\\.io/.*$"
+    ],
+    "https://app.hivo.com.au/api/drupal/oembed": [
+        "^https?://cdn\\.hivo\\.com\\.au/.*$",
+        "^https?://cdn\\.digital\\-assets\\.uq\\.edu\\.au/.*$",
+        "^https?://cdn\\.southerndesigngroup\\.com/.*$",
+        "^https?://freedom\\.hivocdn\\.com/.*$",
+        "^https?://cdn\\.cockburn\\.wa\\.gov\\.au/.*$",
+        "^https?://cdn\\.somnomed\\.com/.*$",
+        "^https?://cdn\\.snowtunnel\\.com/.*$",
+        "^https?://cdn\\.brenclosures\\.com\\.au/.*$"
+    ],
+    "https://homey.app/api/oembed/flow": [
+        "^https?://homey\\.app/f/.*$",
+        "^https?://homey\\.app/.*/flow/.*$"
+    ],
+    "https://portal.hopvue.com/api/oembed/": [
+        "^https?://.*\\.hopvue\\.com/.*$"
+    ],
+    "http://huffduffer.com/oembed": [
+        "^https?://huffduffer\\.com/.*/.*$"
+    ],
+    "http://www.hulu.com/api/oembed.json": [
+        "^https?://www\\.hulu\\.com/watch/.*$"
+    ],
+    "https://api.icosa.gallery/v1/oembed": [
+        "^https?://icosa\\.gallery/view/.*$"
+    ],
+    "https://oembed.ideamapper.com/oembed": [
+        "^https?://oembed\\.ideamapper\\.com/.*$"
+    ],
+    "https://oembed.idomoo.com/oembed": [
+        "^https?://.*\\.idomoo\\.com/.*$"
+    ],
+    "http://www.ifixit.com/Embed": [
+        "^https?://www\\.ifixit\\.com/Guide/View/.*$"
+    ],
+    "http://www.ifttt.com/oembed/": [
+        "^https?://ifttt\\.com/recipes/.*$"
+    ],
+    "https://app.ignitevideo.cloud/api/oembed": [
+        "^https?://.*\\.videocdn\\.net/player/.*$",
+        "^https?://.*\\.euvideocdn\\.com/player/.*$"
+    ],
+    "https://www.iheart.com/oembed": [
+        "^https?://www\\.iheart\\.com/podcast/.*/.*$"
+    ],
+    "https://qr.imenupro.com/api/oembed": [
+        "^https?://qr\\.imenupro\\.com/.*$"
+    ],
+    "https://oembed.incredible.dev/oembed": [
+        "^https?://incredible\\.dev/watch/.*$"
+    ],
+    "https://player.indacolive.com/services/oembed": [
+        "^https?://player\\.indacolive\\.com/player/jwp/clients/.*$"
+    ],
+    "https://infogram.com/oembed": [
+        "^https?://infogram\\.com/.*$"
+    ],
+    "https://infoveave.net/services/oembed/": [
+        "^https?://.*\\.infoveave\\.net/E/.*$",
+        "^https?://.*\\.infoveave\\.net/P/.*$"
+    ],
+    "https://www.injurymap.com/services/oembed": [
+        "^https?://www\\.injurymap\\.com/exercises/.*$"
+    ],
+    "https://www.inoreader.com/oembed/api/": [
+        "^https?://www\\.inoreader\\.com/oembed/$"
+    ],
+    "http://api.inphood.com/oembed": [
+        "^https?://.*\\.inphood\\.com/.*$"
+    ],
+    "https://widgets.insighttimer.com/services/oembed": [
+        "^https?://insighttimer\\.com/.*$"
+    ],
+    "https://graph.facebook.com/v16.0/instagram_oembed": [
+        "^https?://instagram\\.com/.*/p/.*$",
+        "^https?://www\\.instagram\\.com/.*/p/.*$",
+        "^https?://instagram\\.com/p/.*$",
+        "^https?://instagr\\.am/p/.*$",
+        "^https?://www\\.instagram\\.com/p/.*$",
+        "^https?://www\\.instagr\\.am/p/.*$",
+        "^https?://instagram\\.com/tv/.*$",
+        "^https?://instagr\\.am/tv/.*$",
+        "^https?://www\\.instagram\\.com/tv/.*$",
+        "^https?://www\\.instagr\\.am/tv/.*$",
+        "^https?://www\\.instagram\\.com/reel/.*$",
+        "^https?://instagram\\.com/reel/.*$",
+        "^https?://instagr\\.am/reel/.*$"
+    ],
+    "https://www.insticator.com/oembed": [
+        "^https?://ppa\\.insticator\\.com/embed\\-unit/.*$"
+    ],
+    "https://issuu.com/oembed": [
+        "^https?://issuu\\.com/.*/docs/.*$"
+    ],
+    "https://samay.itabtechinfosys.com/oembed/": [
+        "^https?://samay\\.itabtechinfosys\\.com/.*$"
+    ],
+    "https://create.storage.api.itemis.io/api/embed": [
+        "^https?://play\\.itemis\\.io/.*$"
+    ],
+    "https://api.jawafdehi.org/oembed/": [
+        "^https?://jawafdehi\\.org/case/.*$"
+    ],
+    "https://api.jovian.com/oembed.json": [
+        "^https?://jovian\\.ml/.*$",
+        "^https?://jovian\\.ml/viewer.*$",
+        "^https?://.*\\.jovian\\.ml/.*$",
+        "^https?://jovian\\.ai/.*$",
+        "^https?://jovian\\.ai/viewer.*$",
+        "^https?://.*\\.jovian\\.ai/.*$",
+        "^https?://jovian\\.com/.*$",
+        "^https?://jovian\\.com/viewer.*$",
+        "^https?://.*\\.jovian\\.com/.*$"
+    ],
+    "https://play.juntos.live/api/oembed": [
+        "^https?://play\\.juntos\\.live/solo/.*$",
+        "^https?://play\\.juntos\\.live/host/quiz/.*$"
+    ],
+    "https://www.justspin.cc/api/oembed": [
+        "^https?://www\\.justspin\\.cc/workouts/.*$"
+    ],
+    "https://tv.kakao.com/oembed": [
+        "^https?://tv\\.kakao\\.com/channel/.*/cliplink/.*$",
+        "^https?://tv\\.kakao\\.com/m/channel/.*/cliplink/.*$",
+        "^https?://tv\\.kakao\\.com/channel/v/.*$",
+        "^https?://tv\\.kakao\\.com/channel/.*/livelink/.*$",
+        "^https?://tv\\.kakao\\.com/m/channel/.*/livelink/.*$",
+        "^https?://tv\\.kakao\\.com/channel/l/.*$"
+    ],
+    "http://www.kickstarter.com/services/oembed": [
+        "^https?://www\\.kickstarter\\.com/projects/.*$"
+    ],
+    "https://www.kidoju.com/api/oembed": [
+        "^https?://www\\.kidoju\\.com/en/x/.*/.*$",
+        "^https?://www\\.kidoju\\.com/fr/x/.*/.*$"
+    ],
+    "https://halaman.email/service/oembed": [
+        "^https?://halaman\\.email/form/.*$",
+        "^https?://aplikasi\\.kirim\\.email/form/.*$"
+    ],
+    "https://embed.kit.co/oembed": [
+        "^https?://kit\\.co/.*/.*$"
+    ],
+    "http://www.kitchenbowl.com/oembed": [
+        "^https?://www\\.kitchenbowl\\.com/recipe/.*$"
+    ],
+    "https://api.kmdr.sh/services/oembed": [
+        "^https?://app\\.kmdr\\.sh/h/.*$",
+        "^https?://app\\.kmdr\\.sh/history/.*$"
+    ],
+    "https://jdr.knacki.info/oembed": [
+        "^https?://jdr\\.knacki\\.info/meuh/.*$"
+    ],
+    "https://api.spoonacular.com/knowledge/oembed": [
+        "^https?://knowledgepad\\.co/\\#/knowledge/.*$"
+    ],
+    "https://kommodo.ai/api/oembed": [
+        "^https?://kommodo\\.ai/recordings/.*$",
+        "^https?://kommodo\\.ai/guides/.*$"
+    ],
+    "https://embed.kooapp.com/services/oembed": [
+        "^https?://.*\\.kooapp\\.com/koo/.*$"
+    ],
+    "https://kubit.ai/services/oembed": [
+        "^https?://kubit\\.ai/.*$",
+        "^https?://.*\\.kubit\\.ai/.*$"
+    ],
+    "https://kurozora.app/oembed": [
+        "^https?://kurozora\\.app/episodes/.*$",
+        "^https?://kurozora\\.app/songs/.*$"
+    ],
+    "https://api.landofassets.com/oembed": [
+        "^https?://landofassets\\.com/.*$",
+        "^https?://landofassets\\.com/.*/assets$",
+        "^https?://landofassets\\.com/.*/assets/.*$",
+        "^https?://landofassets\\.com/.*/assets/.*/embed$"
+    ],
+    "http://laude.org/api/oembed": [
+        "^https?://laude\\.org/impact/.*$",
+        "^https?://laude\\.org/im/.*$"
+    ],
+    "http://learningapps.org/oembed.php": [
+        "^https?://learningapps\\.org/.*$"
+    ],
+    "https://umotion-test.univ-lemans.fr/oembed": [
+        "^https?://umotion\\-test\\.univ\\-lemans\\.fr/video/.*$"
+    ],
+    "https://pod.univ-lille.fr/video/oembed": [
+        "^https?://pod\\.univ\\-lille\\.fr/video/.*$"
+    ],
+    "https://place.line.me/oembed": [
+        "^https?://place\\.line\\.me/businesses/.*$"
+    ],
+    "https://api.linkstackz.com/oembed": [
+        "^https?://linkstackz\\.com/irf/.*$",
+        "^https?://linkstackz\\.com/post/.*$"
+    ],
+    "https://livid.com/oembed": [
+        "^https?://livid\\.com/watch/.*$"
+    ],
+    "https://www.loom.com/v1/oembed": [
+        "^https?://loom\\.com/i/.*$",
+        "^https?://loom\\.com/share/.*$"
+    ],
+    "https://embed.lottiefiles.com/oembed": [
+        "^https?://lottiefiles\\.com/.*$",
+        "^https?://.*\\.lottiefiles\\.com/.*$",
+        "^https?://.*\\.lottie\\.host/.*$",
+        "^https?://lottie\\.host/.*$"
+    ],
+    "https://app.ludus.one/oembed": [
+        "^https?://app\\.ludus\\.one/.*$"
+    ],
+    "https://admin.lumiere.is/api/services/oembed": [
+        "^https?://.*\\.lumiere\\.is/v/.*$"
+    ],
+    "https://marimo.app/oembed": [
+        "^https?://marimo\\.app/.*$"
+    ],
+    "http://mathembed.com/oembed": [
+        "^https?://mathembed\\.com/latex\\?inputText\\=.*$"
+    ],
+    "https://my.matterport.com/api/v1/models/oembed/": [
+        "^https?://matterport\\.com/.*$"
+    ],
+    "https://me.me/oembed": [
+        "^https?://me\\.me/i/.*$"
+    ],
+    "https://mdstrm.com/oembed": [
+        "^https?://mdstrm\\.com/embed/.*$",
+        "^https?://mdstrm\\.com/live\\-stream/.*$",
+        "^https?://mdstrm\\.com/image/.*$"
+    ],
+    "https://medienarchiv.zhdk.ch/oembed.json": [
+        "^https?://medienarchiv\\.zhdk\\.ch/entries/.*$",
+        "^https?://zhdk\\.medienarchiv\\.ch/entries/.*$"
+    ],
+    "https://mermaid.ink/services/oembed": [
+        "^https?://mermaid\\.ink/img/.*$",
+        "^https?://mermaid\\.ink/svg/.*$"
+    ],
+    "https://web.microsoftstream.com/oembed": [
+        "^https?://.*\\.microsoftstream\\.com/video/.*$",
+        "^https?://.*\\.microsoftstream\\.com/channel/.*$"
+    ],
+    "https://oembed.minervaknows.com": [
+        "^https?://www\\.minervaknows\\.com/featured\\-recipes/.*$",
+        "^https?://www\\.minervaknows\\.com/themes/.*$",
+        "^https?://www\\.minervaknows\\.com/themes/.*/recipes/.*$",
+        "^https?://app\\.minervaknows\\.com/recipes/.*$",
+        "^https?://app\\.minervaknows\\.com/recipes/.*/follow$"
+    ],
+    "https://miro.com/api/v1/oembed": [
+        "^https?://miro\\.com/app/board/.*$"
+    ],
+    "https://miro.com/video-player/oembed": [
+        "^https?://miro\\.com/video\\-player/.*$"
+    ],
+    "https://www.mixcloud.com/oembed/": [
+        "^https?://www\\.mixcloud\\.com/.*/.*/$"
+    ],
+    "https://mixpanel.com/api/app/embed/oembed/": [
+        "^https?://mixpanel\\.com/.*$",
+        "^https?://.*\\.mixpanel\\.com/.*$"
+    ],
+    "http://api.mobypicture.com/oEmbed": [
+        "^https?://www\\.mobypicture\\.com/user/.*/view/.*$",
+        "^https?://moby\\.to/.*$"
+    ],
+    "https://musicboxmaniacs.com/embed/": [
+        "^https?://musicboxmaniacs\\.com/explore/melody/.*$"
+    ],
+    "https://mybeweeg.com/services/oembed": [
+        "^https?://mybeweeg\\.com/w/.*$"
+    ],
+    "https://api.mysqlexplain.com/v2/oembed.json": [
+        "^https?://mysqlexplain\\.com/explain/.*$",
+        "^https?://embed\\.mysqlexplain\\.com/explain/.*$"
+    ],
+    "https://namchey.com/api/oembed": [
+        "^https?://namchey\\.com/embeds/.*$"
+    ],
+    "https://www.nanoo.tv/services/oembed": [
+        "^https?://.*\\.nanoo\\.tv/link/.*$",
+        "^https?://nanoo\\.tv/link/.*$",
+        "^https?://.*\\.nanoo\\.pro/link/.*$",
+        "^https?://nanoo\\.pro/link/.*$",
+        "^https?://media\\.zhdk\\.ch/signatur/.*$",
+        "^https?://new\\.media\\.zhdk\\.ch/signatur/.*$"
+    ],
+    "https://api.nb.no/catalog/v1/oembed": [
+        "^https?://www\\.nb\\.no/items/.*$"
+    ],
+    "https://naturalatlas.com/oembed.json": [
+        "^https?://naturalatlas\\.com/.*$",
+        "^https?://naturalatlas\\.com/.*/.*$",
+        "^https?://naturalatlas\\.com/.*/.*/.*$",
+        "^https?://naturalatlas\\.com/.*/.*/.*/.*$"
+    ],
+    "https://m.naver.com/shorts/oEmbed": [
+        "^https?://naver\\.me/.*$",
+        "^https?://m\\.naver\\.com/shorts/.*$"
+    ],
+    "https://ndla.no/oembed": [
+        "^https?://ndla\\.no/.*$",
+        "^https?://ndla\\.no/article/.*$",
+        "^https?://ndla\\.no/audio/.*$",
+        "^https?://ndla\\.no/concept/.*$",
+        "^https?://ndla\\.no/image/.*$",
+        "^https?://ndla\\.no/video/.*$"
+    ],
+    "https://nebula.tv/api/oembed": [
+        "^https?://nebula\\.tv/videos/.*$"
+    ],
+    "https://beta.nebula.tv/api/oembed": [
+        "^https?://beta\\.nebula\\.tv/videos/.*$"
+    ],
+    "https://cloud.needle.tools/oembed": [
+        "^https?://cloud\\.needle\\.tools/\\-/assets/.*/file$",
+        "^https?://cloud\\.needle\\.tools/view\\?file\\=.*$",
+        "^https?://.*\\.needle\\.run/.*$"
+    ],
+    "https://api.neetorecord.com/api/v1/oembed": [
+        "^https?://.*\\.neetorecord\\.com/watch/.*$"
+    ],
+    "http://www.nfb.ca/remote/services/oembed/": [
+        "^https?://.*\\.nfb\\.ca/film/.*$"
+    ],
+    "https://oembed.nopaste.ml": [
+        "^https?://nopaste\\.ml/.*$"
+    ],
+    "https://api.observablehq.com/oembed": [
+        "^https?://observablehq\\.com/@.*/.*$",
+        "^https?://observablehq\\.com/d/.*$",
+        "^https?://observablehq\\.com/embed/.*$"
+    ],
+    "https://www.odds.com.au/api/oembed/": [
+        "^https?://www\\.odds\\.com\\.au/.*$",
+        "^https?://odds\\.com\\.au/.*$"
+    ],
+    "https://song.link/oembed": [
+        "^https?://song\\.link/.*$",
+        "^https?://album\\.link/.*$",
+        "^https?://artist\\.link/.*$",
+        "^https?://playlist\\.link/.*$",
+        "^https?://pods\\.link/.*$",
+        "^https?://mylink\\.page/.*$",
+        "^https?://odesli\\.co/.*$"
+    ],
+    "https://odysee.com/$/oembed": [
+        "^https?://odysee\\.com/.*/.*$",
+        "^https?://odysee\\.com/.*$"
+    ],
+    "http://official.fm/services/oembed.json": [
+        "^https?://official\\.fm/tracks/.*$",
+        "^https?://official\\.fm/playlists/.*$"
+    ],
+    "https://omniscope.me/_global_/oembed/json": [
+        "^https?://omniscope\\.me/.*$"
+    ],
+    "https://omny.fm/oembed": [
+        "^https?://omny\\.fm/shows/.*$"
+    ],
+    "http://orbitvu.co/service/oembed": [
+        "^https?://orbitvu\\.co/001/.*/ov3601/view$",
+        "^https?://orbitvu\\.co/001/.*/ov3601/.*/view$",
+        "^https?://orbitvu\\.co/001/.*/ov3602/.*/view$",
+        "^https?://orbitvu\\.co/001/.*/2/orbittour/.*/view$",
+        "^https?://orbitvu\\.co/001/.*/1/2/orbittour/.*/view$"
+    ],
+    "https://origits.net/oembed": [
+        "^https?://origits\\.com/v/.*$"
+    ],
+    "https://origits.com/oembed": [
+        "^https?://origits\\.com/v/.*$"
+    ],
+    "https://outplayed.tv/oembed": [
+        "^https?://outplayed\\.tv/media/.*$"
+    ],
+    "https://overflow.io/services/oembed": [
+        "^https?://overflow\\.io/s/.*$",
+        "^https?://overflow\\.io/embed/.*$"
+    ],
+    "https://core.oz.com/oembed": [
+        "^https?://www\\.oz\\.com/.*/video/.*$"
+    ],
+    "https://padlet.com/oembed/": [
+        "^https?://padlet\\.com/.*$"
+    ],
+    "https://api-v2.pandavideo.com.br/oembed": [
+        "^https?://.*\\.tv\\.pandavideo\\.com\\.br/embed/\\?v\\=.*$",
+        "^https?://.*\\.tv\\.pandavideo\\.com\\.br/.*/playlist\\.m3u8$",
+        "^https?://dashboard\\.pandavideo\\.com\\.br/\\#/videos/.*$"
+    ],
+    "https://app.parta.io/core/oembed": [
+        "^https?://app\\.parta\\.io/core/embed/.*$",
+        "^https?://.*\\.parta\\.io/core/embed/.*$"
+    ],
+    "https://www.pastery.net/oembed": [
+        "^https?://pastery\\.net/.*$",
+        "^https?://www\\.pastery\\.net/.*$"
+    ],
+    "https://peertube.tv/services/oembed": [
+        "^https?://peertube\\.tv/w/.*$"
+    ],
+    "https://api.picturelfy.com/service/oembed/": [
+        "^https?://www\\.picturelfy\\.com/p/.*$"
+    ],
+    "https://piggy.to/oembed": [
+        "^https?://piggy\\.to/@.*/.*$",
+        "^https?://piggy\\.to/view/.*$"
+    ],
+    "https://builder.pikasso.xyz/api/oembed": [
+        "^https?://.*\\.builder\\.pikasso\\.xyz/embed/.*$"
+    ],
+    "https://beta.pingvp.com.kpnis.nl/p/oembed.php": [
+        "^https?://www\\.pingvp\\.com/.*$"
+    ],
+    "https://tools.pinpoll.com/oembed": [
+        "^https?://tools\\.pinpoll\\.com/embed/.*$"
+    ],
+    "https://www.pinterest.com/oembed.json": [
+        "^https?://www\\.pinterest\\.com/.*$"
+    ],
+    "https://player.pitchhub.com/en/public/oembed": [
+        "^https?://player\\.pitchhub\\.com/en/public/player/.*$"
+    ],
+    "https://store.pixdor.com/oembed": [
+        "^https?://store\\.pixdor\\.com/place\\-marker\\-widget/.*/show$",
+        "^https?://store\\.pixdor\\.com/map/.*/show$"
+    ],
+    "https://plinth.it/model-viewer/oembed": [
+        "^https?://plinth\\.it/model\\-viewer/.*/.*$"
+    ],
+    "https://app.plusdocs.com/oembed": [
+        "^https?://app\\.plusdocs\\.com/.*/snapshots/.*$",
+        "^https?://app\\.plusdocs\\.com/.*/pages/edit/.*$",
+        "^https?://app\\.plusdocs\\.com/.*/pages/share/.*$"
+    ],
+    "https://api.podbean.com/v1/oembed": [
+        "^https?://.*\\.podbean\\.com/e/.*$"
+    ],
+    "http://polldaddy.com/oembed/": [
+        "^https?://.*\\.polldaddy\\.com/s/.*$",
+        "^https?://.*\\.polldaddy\\.com/poll/.*$",
+        "^https?://.*\\.polldaddy\\.com/ratings/.*$"
+    ],
+    "https://api.portfolium.com/oembed": [
+        "^https?://portfolium\\.com/entry/.*$"
+    ],
+    "https://gateway.cobalt.run/present/decks/oembed": [
+        "^https?://present\\.do/decks/.*$"
+    ],
+    "https://prezi.com/v/oembed": [
+        "^https?://prezi\\.com/v/.*$",
+        "^https?://.*\\.prezi\\.com/v/.*$"
+    ],
+    "https://programmingly.dev/api/oembed": [
+        "^https?://programmingly\\.dev/snippets/.*$"
+    ],
+    "https://qtpi.gg/fashion/oembed": [
+        "^https?://qtpi\\.gg/fashion/.*$"
+    ],
+    "https://web.quartr.com/api/oembed": [
+        "^https?://quartr\\.com/.*$",
+        "^https?://web\\.quartr\\.com/.*$"
+    ],
+    "http://quellensuche.de/api/oembed": [
+        "^https?://quellensuche\\.de/.*$"
+    ],
+    "http://www.quiz.biz/api/oembed": [
+        "^https?://www\\.quiz\\.biz/quizz\\-.*\\.html$"
+    ],
+    "http://www.quizz.biz/api/oembed": [
+        "^https?://www\\.quizz\\.biz/quizz\\-.*\\.html$"
+    ],
+    "https://oembed.radiopublic.com/oembed": [
+        "^https?://play\\.radiopublic\\.com/.*$",
+        "^https?://radiopublic\\.com/.*$",
+        "^https?://www\\.radiopublic\\.com/.*$",
+        "^https?://.*\\.radiopublic\\.com/.*$"
+    ],
+    "https://pub.raindrop.io/api/oembed": [
+        "^https?://raindrop\\.io/.*$",
+        "^https?://raindrop\\.io/.*/.*$",
+        "^https?://raindrop\\.io/.*/.*/.*$",
+        "^https?://raindrop\\.io/.*/.*/.*/.*$"
+    ],
+    "https://animatron.com/oembed": [
+        "^https?://www\\.rcvis\\.com/v/.*$",
+        "^https?://www\\.rcvis\\.com/visualize\\=.*$",
+        "^https?://www\\.rcvis\\.com/ve/.*$",
+        "^https?://www\\.rcvis\\.com/visualizeEmbedded\\=.*$"
+    ],
+    "https://www.reddit.com/oembed": [
+        "^https?://reddit\\.com/r/.*/comments/.*/.*$",
+        "^https?://www\\.reddit\\.com/r/.*/comments/.*/.*$"
+    ],
+    "https://redlof-medien.de/wp-json/oembed/1.0/embed": [
+        "^https?://redlof\\-medien\\.de/.*$",
+        "^https?://www\\.redlof\\-medien\\.de/.*$"
+    ],
+    "https://api.wexcreator.com/oembed/": [
+        "^https?://show\\.wexcreator\\.com/.*$",
+        "^https?://showroom\\.redlof\\-medien\\.de/.*$"
+    ],
+    "http://publisher.releasewire.com/oembed/": [
+        "^https?://rwire\\.com/.*$"
+    ],
+    "https://replit.com/data/oembed": [
+        "^https?://repl\\.it/@.*/.*$",
+        "^https?://replit\\.com/@.*/.*$"
+    ],
+    "https://www.reverbnation.com/oembed": [
+        "^https?://www\\.reverbnation\\.com/.*$",
+        "^https?://www\\.reverbnation\\.com/.*/songs/.*$"
+    ],
+    "https://risky.biz/oembed": [
+        "^https?://risky\\.biz/.*$"
+    ],
+    "http://roomshare.jp/en/oembed.json": [
+        "^https?://roomshare\\.jp/post/.*$",
+        "^https?://roomshare\\.jp/en/post/.*$"
+    ],
+    "https://roosterteeth.com/oembed": [
+        "^https?://roosterteeth\\.com/.*$"
+    ],
+    "https://rumble.com/api/Media/oembed.json": [
+        "^https?://rumble\\.com/.*$",
+        "^https?://rumble\\.com/shorts/.*$"
+    ],
+    "https://embed.runkit.com/oembed": [
+        "^https?://embed\\.runkit\\.com/.*,$"
+    ],
+    "https://api.rushes.cc/oembed": [
+        "^https?://www\\.rushes\\.cc/video/.*$",
+        "^https?://www\\.rushes\\.cc/embed/.*$",
+        "^https?://rushes\\.cc/video/.*$",
+        "^https?://rushes\\.cc/embed/.*$"
+    ],
+    "https://app2.sagenverse.com/oembed": [
+        "^https?://app2\\.sagenverse\\.com/embed/.*$"
+    ],
+    "https://octopus.saooti.com/oembed": [
+        "^https?://octopus\\.saooti\\.com/main/pub/podcast/.*$"
+    ],
+    "http://videos.sapo.pt/oembed": [
+        "^https?://videos\\.sapo\\.pt/.*$"
+    ],
+    "https://www.satcat.com/api/sats/oembed": [
+        "^https?://www\\.satcat\\.com/sats/.*$"
+    ],
+    "https://api.satoplayer.com/players/oembed": [
+        "^https?://api\\.satoplayer\\.com/players/embed/.*$"
+    ],
+    "https://sbedit.net/oembed/": [
+        "^https?://sbedit\\.net/.*$"
+    ],
+    "https://getscenes.com/oembed": [
+        "^https?://getscenes\\.com/e/.*$",
+        "^https?://getscenes\\.com/event/.*$"
+    ],
+    "https://api.screen9.com/oembed": [
+        "^https?://console\\.screen9\\.com/.*$",
+        "^https?://.*\\.screen9\\.tv/.*$"
+    ],
+    "https://api.screencast.com/external/oembed": [
+        "^https?://www\\.screencast\\.com/.*$"
+    ],
+    "http://www.screenr.com/api/oembed.json": [
+        "^https?://www\\.screenr\\.com/.*/$"
+    ],
+    "https://scribblemaps.com/api/services/oembed.json": [
+        "^https?://www\\.scribblemaps\\.com/maps/view/.*$",
+        "^https?://scribblemaps\\.com/maps/view/.*$"
+    ],
+    "http://www.scribd.com/services/oembed/": [
+        "^https?://www\\.scribd\\.com/doc/.*$"
+    ],
+    "https://embed.sendtonews.com/services/oembed": [
+        "^https?://embed\\.sendtonews\\.com/oembed/.*$"
+    ],
+    "https://shared-file-kappa.vercel.app/file/api/oembed": [
+        "^https?://shared\\-file\\-kappa\\.vercel\\.app/file/.*$"
+    ],
+    "https://shopshare.tv/api/shopcast/oembed": [
+        "^https?://shopshare\\.tv/shopboard/.*$",
+        "^https?://shopshare\\.tv/shopcast/.*$"
+    ],
+    "https://www.shortnote.jp/oembed/": [
+        "^https?://www\\.shortnote\\.jp/view/notes/.*$"
+    ],
+    "http://shoudio.com/api/oembed": [
+        "^https?://shoudio\\.com/.*$",
+        "^https?://shoud\\.io/.*$"
+    ],
+    "https://api.getshow.io/oembed.json": [
+        "^https?://app\\.getshow\\.io/iframe/.*$",
+        "^https?://.*\\.getshow\\.io/share/.*$"
+    ],
+    "https://showtheway.io/oembed": [
+        "^https?://showtheway\\.io/to/.*$"
+    ],
+    "https://simplecast.com/oembed": [
+        "^https?://simplecast\\.com/s/.*$"
+    ],
+    "https://onsizzle.com/oembed": [
+        "^https?://onsizzle\\.com/i/.*$"
+    ],
+    "https://graphql.sketch.cloud/embed/oembed": [
+        "^https?://www\\.sketch\\.com/s/.*$",
+        "^https?://www\\.sketch\\.com/preview/.*$"
+    ],
+    "http://sketchfab.com/oembed": [
+        "^https?://sketchfab\\.com/.*models/.*$",
+        "^https?://sketchfab\\.com/.*/folders/.*$"
+    ],
+    "https://www.skoletube.dk/media/lasync/oembed/": [
+        "^https?://www\\.skoletube\\.dk/media/.*$",
+        "^https?://www\\.skoletube\\.dk/video/.*$",
+        "^https?://www\\.studietube\\.dk/media/.*$",
+        "^https?://www\\.studietube\\.dk/video/.*$"
+    ],
+    "https://www.slideshare.net/api/oembed/2": [
+        "^https?://www\\.slideshare\\.net/.*/.*$",
+        "^https?://fr\\.slideshare\\.net/.*/.*$",
+        "^https?://de\\.slideshare\\.net/.*/.*$",
+        "^https?://es\\.slideshare\\.net/.*/.*$",
+        "^https?://pt\\.slideshare\\.net/.*/.*$"
+    ],
+    "https://smashnotes.com/services/oembed": [
+        "^https?://smashnotes\\.com/p/.*$",
+        "^https?://smashnotes\\.com/p/.*/e/.* \\- smashnotes\\.com/p/.*/e/.*/s/.*$"
+    ],
+    "https://open.smeme.com/api/oembed": [
+        "^https?://open\\.smeme\\.com/.*$"
+    ],
+    "https://www.smrthi.com/api/oembed": [
+        "^https?://www\\.smrthi\\.com/book/.*$"
+    ],
+    "https://api.smugmug.com/services/oembed/": [
+        "^https?://.*\\.smugmug\\.com/.*$"
+    ],
+    "https://www.socialexplorer.com/services/oembed/": [
+        "^https?://www\\.socialexplorer\\.com/.*/explore$",
+        "^https?://www\\.socialexplorer\\.com/.*/view$",
+        "^https?://www\\.socialexplorer\\.com/.*/edit$",
+        "^https?://www\\.socialexplorer\\.com/.*/embed$"
+    ],
+    "https://openapi.sooplive.com/oembed/embedinfo": [
+        "^https?://vod\\.sooplive\\.com/player/$",
+        "^https?://v\\.afree\\.ca/ST/$",
+        "^https?://vod\\.sooplive\\.com/ST/$",
+        "^https?://vod\\.sooplive\\.com/PLAYER/STATION/$",
+        "^https?://play\\.sooplive\\.com/$"
+    ],
+    "https://soundcloud.com/oembed": [
+        "^https?://soundcloud\\.com/.*$",
+        "^https?://on\\.soundcloud\\.com/.*$",
+        "^https?://soundcloud\\.app\\.goog\\.gl/.*$"
+    ],
+    "https://speakerdeck.com/oembed.json": [
+        "^https?://speakerdeck\\.com/.*/.*$"
+    ],
+    "https://open.spotify.com/oembed": [
+        "^https?://open\\.spotify\\.com/.*$",
+        "^https?://spotify\\:.*$",
+        "^https?://spotify\\.link/.*$"
+    ],
+    "https://api.spotlightr.com/getOEmbed": [
+        "^https?://.*\\.spotlightr\\.com/watch/.*$",
+        "^https?://.*\\.spotlightr\\.com/publish/.*$",
+        "^https?://.*\\.cdn\\.spotlightr\\.com/watch/.*$",
+        "^https?://.*\\.cdn\\.spotlightr\\.com/publish/.*$"
+    ],
+    "https://api.spreaker.com/oembed": [
+        "^https?://.*\\.spreaker\\.com/.*$"
+    ],
+    "http://sproutvideo.com/oembed.json": [
+        "^https?://sproutvideo\\.com/videos/.*$",
+        "^https?://.*\\.vids\\.io/videos/.*$"
+    ],
+    "https://api.spyke.social/embed/oembed": [
+        "^https?://spyke\\.social/p/.*$",
+        "^https?://spyke\\.social/u/.*$",
+        "^https?://spyke\\.social/g/.*$",
+        "^https?://spyke\\.social/c/.*$",
+        "^https?://www\\.spyke\\.social/p/.*$",
+        "^https?://www\\.spyke\\.social/u/.*$",
+        "^https?://www\\.spyke\\.social/g/.*$",
+        "^https?://www\\.spyke\\.social/c/.*$"
+    ],
+    "https://purl.stanford.edu/embed.json": [
+        "^https?://purl\\.stanford\\.edu/.*$"
+    ],
+    "https://api.streamable.com/oembed.json": [
+        "^https?://streamable\\.com/.*$"
+    ],
+    "https://streamio.com/api/v1/oembed": [
+        "^https?://s3m\\.io/.*$",
+        "^https?://23m\\.io/.*$"
+    ],
+    "https://subscribi.io/api/oembed": [
+        "^https?://subscribi\\.io/api/oembed.*$"
+    ],
+    "https://www.sudomemo.net/oembed": [
+        "^https?://www\\.sudomemo\\.net/watch/.*$",
+        "^https?://archive\\.sudomemo\\.net/watch/.*$",
+        "^https?://flipnot\\.es/.*$"
+    ],
+    "https://supercut.ai/oembed": [
+        "^https?://supercut\\.ai/share/.*$"
+    ],
+    "https://www.sutori.com/api/oembed": [
+        "^https?://www\\.sutori\\.com/story/.*$"
+    ],
+    "https://sway.com/api/v1.0/oembed": [
+        "^https?://sway\\.com/.*$",
+        "^https?://www\\.sway\\.com/.*$"
+    ],
+    "https://sway.office.com/api/v1.0/oembed": [
+        "^https?://sway\\.office\\.com/.*$"
+    ],
+    "https://69jr5v75rc.execute-api.eu-west-1.amazonaws.com/prod/v2/oembed": [
+        "^https?://share\\.synthesia\\.io/.*$"
+    ],
+    "https://techpostcast.com/oembed/": [
+        "^https?://techpostcast\\.com/headline\\-topic\\-programs/.*$"
+    ],
+    "https://www.ted.com/services/v1/oembed.json": [
+        "^https?://ted\\.com/talks/.*$",
+        "^https?://www\\.ted\\.com/talks/.*$"
+    ],
+    "https://www.tella.tv/api/oembed": [
+        "^https?://www\\.tella\\.tv/video/.*$",
+        "^https?://tella\\.video/.*$"
+    ],
+    "https://hubspot-media-bridge.thedamconsultants.com/oembed/": [
+        "^https?://hubspot\\-media\\-bridge\\.thedamconsultants\\.com/.*$"
+    ],
+    "https://www.nytimes.com/svc/oembed/json/": [
+        "^https?://www\\.nytimes\\.com/svc/oembed$",
+        "^https?://nytimes\\.com/.*$",
+        "^https?://.*\\.nytimes\\.com/.*$"
+    ],
+    "https://theysaidso.com/extensions/oembed/": [
+        "^https?://theysaidso\\.com/image/.*$"
+    ],
+    "https://www.tickcounter.com/oembed": [
+        "^https?://www\\.tickcounter\\.com/widget/.*$",
+        "^https?://www\\.tickcounter\\.com/countdown/.*$",
+        "^https?://www\\.tickcounter\\.com/countup/.*$",
+        "^https?://www\\.tickcounter\\.com/ticker/.*$",
+        "^https?://www\\.tickcounter\\.com/clock/.*$",
+        "^https?://www\\.tickcounter\\.com/worldclock/.*$",
+        "^https?://www\\.tickcounter\\.com/embed/.*$",
+        "^https?://www\\.tickcounter\\.com/full/.*$"
+    ],
+    "https://www.tiktok.com/oembed": [
+        "^https?://www\\.tiktok\\.com/.*$",
+        "^https?://www\\.tiktok\\.com/.*/video/.*$"
+    ],
+    "https://tksn.me/api/oembed/": [
+        "^https?://tksn\\.me/.*$",
+        "^https?://.*\\.tksn\\.me/.*$"
+    ],
+    "https://tonicaudio.com/oembed": [
+        "^https?://tonicaudio\\.com/take/.*$",
+        "^https?://tonicaudio\\.com/song/.*$",
+        "^https?://tnic\\.io/song/.*$",
+        "^https?://tnic\\.io/take/.*$"
+    ],
+    "https://widget.toornament.com/oembed": [
+        "^https?://www\\.toornament\\.com/tournaments/.*/information$",
+        "^https?://www\\.toornament\\.com/tournaments/.*/registration/$",
+        "^https?://www\\.toornament\\.com/tournaments/.*/matches/schedule$",
+        "^https?://www\\.toornament\\.com/tournaments/.*/stages/.*/$"
+    ],
+    "http://www.topy.se/oembed/": [
+        "^https?://www\\.topy\\.se/image/.*$"
+    ],
+    "https://app-test.totango.com/oembed": [
+        "^https?://app\\-test\\.totango\\.com/.*$"
+    ],
+    "https://trackspace.upitup.com/oembed": [
+        "^https?://trackspace\\.upitup\\.com/.*$"
+    ],
+    "https://trinitymedia.ai/services/oembed": [
+        "^https?://trinitymedia\\.ai/player/.*$",
+        "^https?://trinitymedia\\.ai/player/.*/.*$",
+        "^https?://trinitymedia\\.ai/player/.*/.*/.*$"
+    ],
+    "https://trycli.com/api/oembed": [
+        "^https?://trycli\\.com/e/.*$",
+        "^https?://trycli\\.com/.*/.*$"
+    ],
+    "https://www.tumblr.com/oembed/1.0": [
+        "^https?://.*\\.tumblr\\.com/post/.*$"
+    ],
+    "https://www.tuxx.be/services/oembed": [
+        "^https?://www\\.tuxx\\.be/.*$"
+    ],
+    "https://play.tvcf.co.kr/rest/oembed": [
+        "^https?://play\\.tvcf\\.co\\.kr/.*$",
+        "^https?://.*\\.tvcf\\.co\\.kr/.*$"
+    ],
+    "https://twinmotion.unrealengine.com/oembed": [
+        "^https?://twinmotion\\.unrealengine\\.com/presentation/.*$",
+        "^https?://twinmotion\\.unrealengine\\.com/panorama/.*$"
+    ],
+    "https://publish.twitter.com/oembed": [
+        "^https?://twitter\\.com/.*$",
+        "^https?://twitter\\.com/.*/status/.*$",
+        "^https?://.*\\.twitter\\.com/.*/status/.*$"
+    ],
+    "https://play.typecast.ai/oembed": [
+        "^https?://play\\.typecast\\.ai/s/.*$",
+        "^https?://play\\.typecast\\.ai/e/.*$",
+        "^https?://play\\.typecast\\.ai/.*$"
+    ],
+    "https://typlog.com/oembed": [
+        "^https?://typlog\\.com.*$"
+    ],
+    "https://uapod.univ-antilles.fr/oembed": [
+        "^https?://uapod\\.univ\\-antilles\\.fr/video/.*$"
+    ],
+    "https://map.cam.ac.uk/oembed/": [
+        "^https?://map\\.cam\\.ac\\.uk/.*$"
+    ],
+    "https://mediatheque.univ-paris1.fr/oembed": [
+        "^https?://mediatheque\\.univ\\-paris1\\.fr/video/.*$"
+    ],
+    "https://pod.u-pec.fr/oembed": [
+        "^https?://pod\\.u\\-pec\\.fr/video/.*$"
+    ],
+    "http://www.ustream.tv/oembed": [
+        "^https?://.*\\.ustream\\.tv/.*$",
+        "^https?://.*\\.ustream\\.com/.*$"
+    ],
+    "https://app.ustudio.com/api/v2/oembed": [
+        "^https?://.*\\.ustudio\\.com/embed/.*$",
+        "^https?://.*\\.ustudio\\.com/embed/.*/.*$"
+    ],
+    "https://api.veer.tv/oembed": [
+        "^https?://veer\\.tv/videos/.*$"
+    ],
+    "https://api.veervr.tv/oembed": [
+        "^https?://veervr\\.tv/videos/.*$"
+    ],
+    "https://www.vevo.com/oembed": [
+        "^https?://www\\.vevo\\.com/.*$"
+    ],
+    "https://videfit.com/oembed": [
+        "^https?://videfit\\.com/videos/.*$"
+    ],
+    "https://vidmount.com/oembed": [
+        "^https?://vidmount\\.com/.*$"
+    ],
+    "https://api.vidyard.com/dashboard/v1.1/oembed": [
+        "^https?://.*\\.vidyard\\.com/.*$",
+        "^https?://.*\\.hubs\\.vidyard\\.com/.*$"
+    ],
+    "https://vimeo.com/api/oembed.json": [
+        "^https?://vimeo\\.com/.*$",
+        "^https?://vimeo\\.com/album/.*/video/.*$",
+        "^https?://vimeo\\.com/channels/.*/.*$",
+        "^https?://vimeo\\.com/groups/.*/videos/.*$",
+        "^https?://vimeo\\.com/ondemand/.*/.*$",
+        "^https?://player\\.vimeo\\.com/video/.*$",
+        "^https?://vimeo\\.com/event/.*/.*$"
+    ],
+    "https://play.viostream.com/oembed": [
+        "^https?://share\\.viostream\\.com/.*$"
+    ],
+    "https://www.viously.com/oembed": [
+        "^https?://www\\.viously\\.com/.*/.*$"
+    ],
+    "https://vizdom.dev/api/v1/oembed": [
+        "^https?://vizdom\\.dev/link/.*$"
+    ],
+    "https://vizydrop.com/oembed": [
+        "^https?://vizydrop\\.com/shared/.*$"
+    ],
+    "https://vlipsy.com/oembed": [
+        "^https?://vlipsy\\.com/.*$"
+    ],
+    "https://www.vlive.tv/oembed": [
+        "^https?://www\\.vlive\\.tv/video/.*$"
+    ],
+    "https://embed.vouchfor.com/v1/oembed": [
+        "^https?://.*\\.vouchfor\\.com/.*$"
+    ],
+    "https://data.voxsnap.com/oembed": [
+        "^https?://article\\.voxsnap\\.com/.*/.*$"
+    ],
+    "https://waltrack.net/oembed": [
+        "^https?://waltrack\\.net/product/.*$"
+    ],
+    "https://embed.wave.video/oembed": [
+        "^https?://watch\\.wave\\.video/.*$",
+        "^https?://embed\\.wave\\.video/.*$"
+    ],
+    "https://www.web3isgoinggreat.com/api/oembed": [
+        "^https?://www\\.web3isgoinggreat\\.com/\\?id\\=.*$",
+        "^https?://www\\.web3isgoinggreat\\.com/single/.*$",
+        "^https?://www\\.web3isgoinggreat\\.com/embed/.*$"
+    ],
+    "https://webcrumbs.dev/oembed": [
+        "^https?://plugins\\.webcrumbs\\.dev/.*$"
+    ],
+    "https://play.wecandeo.com/oembed/": [
+        "^https?://play\\.wecandeo\\.com/video/v/.*$"
+    ],
+    "https://www.wewtalk.com/api/oembed": [
+        "^https?://www\\.wewtalk\\.com/voice/.*$",
+        "^https?://wewtalk\\.com/voice/.*$"
+    ],
+    "https://whimsical.com/api/oembed": [
+        "^https?://whimsical\\.com/.*$",
+        "^https?://whimsical\\.com/.*/.*$"
+    ],
+    "https://fast.wistia.com/oembed.json": [
+        "^https?://fast\\.wistia\\.com/embed/iframe/.*$",
+        "^https?://fast\\.wistia\\.com/embed/playlists/.*$",
+        "^https?://.*\\.wistia\\.com/medias/.*$"
+    ],
+    "https://app.wizer.me/api/oembed.json": [
+        "^https?://.*\\.wizer\\.me/learn/.*$",
+        "^https?://.*\\.wizer\\.me/preview/.*$"
+    ],
+    "https://wokwi.com/api/oembed": [
+        "^https?://wokwi\\.com/share/.*$"
+    ],
+    "https://www.wolframcloud.com/oembed": [
+        "^https?://.*\\.wolframcloud\\.com/.*$"
+    ],
+    "http://public-api.wordpress.com/oembed/": [
+        "^https?://wordpress\\.com/.*$",
+        "^https?://.*\\.wordpress\\.com/.*$",
+        "^https?://.*\\..*\\.wordpress\\.com/.*$",
+        "^https?://wp\\.me/.*$"
+    ],
+    "https://publish.x.com/oembed": [
+        "^https?://x\\.com/.*$",
+        "^https?://x\\.com/.*/status/.*$",
+        "^https?://.*\\.x\\.com/.*/status/.*$"
+    ],
+    "https://www.youtube.com/oembed": [
+        "^https?://.*\\.youtube\\.com/watch.*$",
+        "^https?://.*\\.youtube\\.com/v/.*$",
+        "^https?://youtu\\.be/.*$",
+        "^https?://.*\\.youtube\\.com/playlist\\?list\\=.*$",
+        "^https?://youtube\\.com/playlist\\?list\\=.*$",
+        "^https?://.*\\.youtube\\.com/shorts.*$",
+        "^https?://youtube\\.com/shorts.*$",
+        "^https?://.*\\.youtube\\.com/embed/.*$",
+        "^https?://.*\\.youtube\\.com/live.*$",
+        "^https?://youtube\\.com/live.*$"
+    ],
+    "https://www.yumpu.com/services/oembed": [
+        "^https?://www\\.yumpu\\.com/.*/document/view/.*/.*$"
+    ],
+    "https://app.zeplin.io/embed": [
+        "^https?://app\\.zeplin\\.io/project/.*/screen/.*$",
+        "^https?://app\\.zeplin\\.io/project/.*/screen/.*/version/.*$",
+        "^https?://app\\.zeplin\\.io/project/.*/styleguide/components\\?coid\\=.*$",
+        "^https?://app\\.zeplin\\.io/styleguide/.*/components\\?coid\\=.*$"
+    ],
+    "https://app.zingsoft.com/oembed": [
+        "^https?://app\\.zingsoft\\.com/embed/.*$",
+        "^https?://app\\.zingsoft\\.com/view/.*$"
+    ],
+    "https://api.znipe.tv/v3/oembed/": [
+        "^https?://.*\\.znipe\\.tv/.*$"
+    ],
+    "https://srv2.zoomable.ca/oembed": [
+        "^https?://srv2\\.zoomable\\.ca/viewer\\.php.*$"
+    ]
+}

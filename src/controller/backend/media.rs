@@ -83,7 +83,7 @@ fn change(media: &Media, form: &PhpArray) -> Outcome<()> {
     media.write("cropZoom", ops::to_float(&value("cropZoom")))
 }
 
-fn store(services: &Services, media: &Media) -> Outcome<()> {
+pub(super) fn store(services: &Services, media: &Media) -> Outcome<()> {
     services.manager().persist(media.object())?;
     run_now(services.manager().flush())
 }

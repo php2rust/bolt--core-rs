@@ -3,8 +3,12 @@ members = ["crates/build", "site"]
 
 [workspace.dependencies]
 bolt_build = { package = "php2rs-bolt-build", path = "crates/build" }
-php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "regex", "value"] }
+php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "dom-html", "regex", "value"] }
+nyholm-psr7 = { package = "php2rs-nyholm-psr7", git = "https://github.com/php2rust/nyholm--psr7-rs", branch = "main" }
 psr-container = { package = "php2rs-php-fig-container", git = "https://github.com/php2rust/php-fig--container-rs", branch = "main" }
+psr-http-client = { package = "php2rs-php-fig-http-client", git = "https://github.com/php2rust/php-fig--http-client-rs", branch = "main" }
+psr-http-factory = { package = "php2rs-php-fig-http-factory", git = "https://github.com/php2rust/php-fig--http-factory-rs", branch = "main" }
+psr-http-message = { package = "php2rs-php-fig-http-message", git = "https://github.com/php2rust/php-fig--http-message-rs", branch = "main" }
 symfony-asset = { package = "php2rs-rustfony-asset", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-cache = { package = "php2rs-rustfony-cache", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-doctrine-bridge = { package = "php2rs-rustfony-doctrine-bridge", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["security"] }
@@ -79,7 +83,11 @@ php2rs-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", 
 php2rs-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
 php2rs-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main" }
 php2rs-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
+nyholm-psr7.workspace = true
 psr-container.workspace = true
+psr-http-client.workspace = true
+psr-http-factory.workspace = true
+psr-http-message.workspace = true
 symfony-asset.workspace = true
 symfony-cache.workspace = true
 symfony-doctrine-bridge.workspace = true
@@ -123,6 +131,7 @@ ammonia = "4.2.8"
 axum = "0.8.9"
 base64 = "0.23.1"
 csscolorparser = "0.9.2"
+encoding_rs = "0.8.35"
 heifer = { version = "1.12.1", default-features = false, features = ["avif"] }
 image = { version = "0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
 image-webp = "0.2.5"
@@ -136,10 +145,12 @@ regex = "1.12.2"
 serde = { version = "1.0.228", features = ["derive"] }
 serde-saphyr = "3.2.0"
 serde_json = "1.0.154"
+svg-hush = "0.9.7"
 thiserror = "2.0.17"
 tokio.workspace = true
 tower-http = { version = "0.7.1", features = ["fs"] }
 ua-parser = "0.2.3"
+xml = "1.4.0"
 
 [build-dependencies]
 bolt_build.workspace = true

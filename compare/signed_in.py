@@ -118,7 +118,10 @@ class Browser:
         if self.cookies:
             sent["Cookie"] = "; ".join(f"{n}={v}" for n, v in self.cookies.items())
         body = None
-        if fields is not None:
+        if isinstance(fields, bytes):
+            # The caller gives the type of these.
+            body = fields
+        elif fields is not None:
             body = urllib.parse.urlencode(fields)
             sent["Content-Type"] = "application/x-www-form-urlencoded"
         connection.request(method, path, body, sent)

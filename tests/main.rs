@@ -2,6 +2,7 @@
 
 mod configuration;
 mod editing;
+mod embeds;
 mod permissions;
 mod queries;
 mod records;

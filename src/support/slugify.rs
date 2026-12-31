@@ -54,6 +54,8 @@ impl Rules {
 pub enum Characters<'a> {
     /// The pattern `[^A-Za-z0-9]+` finds the others.
     LettersAndDigits,
+    /// The same, but upper case letters stay as they are.
+    AnyCase,
     /// The pattern `[^a-z0-9_ -]+` finds the others, with more characters
     /// that stay.
     Name(&'a str),
@@ -65,7 +67,7 @@ pub enum Characters<'a> {
 impl Characters<'_> {
     fn keep(self, c: char) -> bool {
         match self {
-            Self::LettersAndDigits => c.is_ascii_alphanumeric(),
+            Self::LettersAndDigits | Self::AnyCase => c.is_ascii_alphanumeric(),
             Self::Name(more) => {
                 c.is_ascii_lowercase()
                     || c.is_ascii_digit()
@@ -87,7 +89,7 @@ pub fn slugify(text: &str, characters: Characters<'_>, separator: &str) -> Strin
     let mut result = String::with_capacity(text.len());
     let mut in_gap = false;
     let mut text = RULES.apply(text);
-    if !matches!(characters, Characters::Text(_)) {
+    if !matches!(characters, Characters::AnyCase | Characters::Text(_)) {
         text = text.to_lowercase();
     }
     for c in text.chars() {

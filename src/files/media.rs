@@ -1,8 +1,14 @@
 //! Port of `src/Factory/MediaFactory.php`: the entries of the media library
 //! for files.
 
+use std::fs::File;
+use std::io::{BufReader, Read};
+use std::path::Path;
+
 use symfony_finder::SplFileInfo;
 use symfony_http_kernel::exception::{HttpArgs, HttpException, Throwable};
+use xml::attribute::OwnedAttribute;
+use xml::reader::{EventReader, XmlEvent};
 
 use crate::configuration::Config;
 use crate::controller::throwable;
@@ -13,18 +19,19 @@ use crate::services::Services;
 use crate::support::arr;
 
 /// The types of files that are images.
-const IMAGES: [&str; 7] = ["gif", "png", "jpg", "jpeg", "svg", "webp", "avif"];
+pub const IMAGES: [&str; 7] = ["gif", "png", "jpg", "jpeg", "svg", "webp", "avif"];
 
-/// Whether a user can add files with this extension.
+/// The extensions in a setting.
+pub fn types(config: &Config, path: &str) -> Vec<String> {
+    let types = arr::cast(&config.get(path).unwrap_or_default());
+    types.values().map(arr::text).collect()
+}
+
+/// The extensions of the files that a user can add.
 pub fn accepted_types(config: &Config) -> Vec<String> {
-    let types = |path| arr::cast(&config.get(path).unwrap_or_default());
-    [
-        types("general/accept_media_types"),
-        types("general/accept_file_types"),
-    ]
-    .iter()
-    .flat_map(|types| types.values().map(arr::text).collect::<Vec<_>>())
-    .collect()
+    let mut accepted = types(config, "general/accept_media_types");
+    accepted.extend(types(config, "general/accept_file_types"));
+    accepted
 }
 
 /// `isImage()`.
@@ -83,10 +90,48 @@ fn describe(
     let author = services.user().map(|user| user.value());
     media.write("author", author.unwrap_or_default())?;
     if is_image(media)?
-        && let Ok(size) = imagesize::size(String::from_utf8_lossy(file.get_pathname()).as_ref())
+        && let Some((width, height)) = size(Path::new(
+            String::from_utf8_lossy(file.get_pathname()).as_ref(),
+        ))
     {
-        media.write("width", i64::try_from(size.width).unwrap_or(i64::MAX))?;
-        media.write("height", i64::try_from(size.height).unwrap_or(i64::MAX))?;
+        media.write("width", i64::try_from(width).unwrap_or(i64::MAX))?;
+        media.write("height", i64::try_from(height).unwrap_or(i64::MAX))?;
     }
     Ok(())
+}
+
+/// `getimagesize()`: the width and the height of an image.
+fn size(path: &Path) -> Option<(usize, usize)> {
+    if let Ok(size) = imagesize::size(path) {
+        return Some((size.width, size.height));
+    }
+    drawing_size(BufReader::new(File::open(path).ok()?))
+}
+
+/// The size of an SVG file. As PHP does, it reads only whole numbers with or
+/// without a unit, and does not look at `viewBox`.
+fn drawing_size(contents: impl Read) -> Option<(usize, usize)> {
+    let side = |attributes: &[OwnedAttribute], name: &str| {
+        let attribute = attributes
+            .iter()
+            .find(|attribute| attribute.name.local_name == name)?;
+        let value = attribute
+            .value
+            .trim_end_matches(|c: char| c.is_ascii_alphabetic());
+        value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit())
+            .then(|| value.parse().ok())?
+    };
+    for event in EventReader::new(contents) {
+        if let XmlEvent::StartElement {
+            name, attributes, ..
+        } = event.ok()?
+        {
+            let is_drawing = name.local_name.eq_ignore_ascii_case("svg");
+            let size = (side(&attributes, "width")?, side(&attributes, "height")?);
+            return is_drawing.then_some(size);
+        }
+    }
+    None
 }

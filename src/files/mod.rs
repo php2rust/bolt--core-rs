@@ -11,6 +11,7 @@ use crate::excerpt::excerpt;
 
 pub mod index;
 pub mod media;
+pub mod upload;
 
 /// The length of the text that says what is in a file.
 const SUMMARY_LENGTH: i64 = 300;

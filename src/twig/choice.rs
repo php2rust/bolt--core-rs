@@ -22,7 +22,7 @@ use crate::twig::{Arguments, or_null};
 /// The templates that a field offers without a setting `filter`.
 const TEMPLATES: &str = r"/^[^_]*\.twig$/";
 /// The number of records in a list without a setting `limit`.
-const MOST_CHOICES: i64 = 200;
+pub const MOST_CHOICES: i64 = 200;
 /// The number of records in a list for a relation.
 const MOST_RELATED: i64 = 1000;
 
@@ -31,7 +31,7 @@ fn collection(options: PhpArray) -> Value {
 }
 
 /// The setting `general/maximum_listing_select`.
-fn most_records(default: i64) -> Outcome<i64> {
+pub fn most_records(default: i64) -> Outcome<i64> {
     let setting = site::current()?
         .config()
         .get("general/maximum_listing_select");

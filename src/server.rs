@@ -61,10 +61,19 @@ async fn guard(
 /// The program of the server.
 pub fn router(application: Application, address: SocketAddr) -> Router {
     let public_folder = application.public_folder();
+    // Without settings each page is an error, so the size does not matter.
+    let largest_file = application.max_upload().unwrap_or_default();
+    let largest_form = largest_file.saturating_mul(2);
+    let ini = Ini {
+        upload_max_filesize: largest_file,
+        post_max_size: largest_form,
+        ..Ini::default()
+    };
     let config = ServerConfig {
         server_addr: address,
         document_root: public_folder.to_string_lossy().into_owned().into(),
         server_software: "bolt".into(),
+        client_max_body_size: usize::try_from(largest_form).unwrap_or(usize::MAX),
         ..ServerConfig::default()
     };
     let make_kernel = move || -> Result<Arc<dyn RunnableKernel>, Throwable> {
@@ -73,7 +82,7 @@ pub fn router(application: Application, address: SocketAddr) -> Router {
             .map(|kernel| kernel as Arc<dyn RunnableKernel>)
             .map_err(|error| Arc::new(error) as Throwable)
     };
-    let front = FrontController::new(config, Ini::default(), Arc::new(make_kernel))
+    let front = FrontController::new(config, ini, Arc::new(make_kernel))
         .with_bootstrap(Arc::new(|| {
             SymfonyErrorHandler::register(false);
             // `framework.http_method_override`.

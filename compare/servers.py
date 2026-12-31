@@ -34,7 +34,10 @@ TABLES = {
 }
 TOKEN = re.compile(r"(?<=token=)[\w.-]+")
 HASH = re.compile(r"\$2y\$\d\d\$[\w./]{53}")
+# The name of a second file with the same name.
+TIMED = re.compile(r"\b\d{10}_")
 CHANGING = [
+    (TIMED, "TIME_"),
     # Bolt keeps the links that the rich text editors offer in its cache.
     (re.compile(r'\{\s*"name": ?"[^"]*",\s*"url": ?"[^"]*"\s*\},?\s*'), ""),
     (TOKEN, "TOKEN"),
@@ -92,7 +95,7 @@ def readable(row):
     today = sqlite3.connect(":memory:").execute("SELECT date('now')").fetchone()[0]
     cells = ["NOW" if isinstance(v, str) and now.match(v) and v.startswith(today) else v for v in row]
     line = json.dumps(cells, ensure_ascii=False, sort_keys=True)
-    line = HASH.sub("HASH", TOKEN.sub("TOKEN", line))
+    line = HASH.sub("HASH", TOKEN.sub("TOKEN", TIMED.sub("TIME_", line)))
     return re.sub(r'client_ip\\":\\"[\d.]+', "client_ip", line)
 
 

@@ -936,6 +936,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "759826d540d3707afbe81a6bf65c19d99a57c83859d0b79679db04f0513c2a92"
 
 [[package]]
+name = "data-url"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
+
+[[package]]
 name = "der"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3310,6 +3316,7 @@ dependencies = [
  "axum",
  "base64 0.23.1",
  "csscolorparser",
+ "encoding_rs",
  "heifer",
  "image",
  "image-webp",
@@ -3323,7 +3330,11 @@ dependencies = [
  "php2rs-doctrine-event-manager",
  "php2rs-doctrine-orm",
  "php2rs-doctrine-persistence",
+ "php2rs-nyholm-psr7",
  "php2rs-php-fig-container",
+ "php2rs-php-fig-http-client",
+ "php2rs-php-fig-http-factory",
+ "php2rs-php-fig-http-message",
  "php2rs-rustfony-asset",
  "php2rs-rustfony-cache",
  "php2rs-rustfony-cache-contracts",
@@ -3369,10 +3380,12 @@ dependencies = [
  "serde",
  "serde-saphyr",
  "serde_json",
+ "svg-hush",
  "thiserror",
  "tokio",
  "tower-http",
  "ua-parser",
+ "xml",
 ]
 
 [[package]]
@@ -5828,6 +5841,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
+name = "svg-hush"
+version = "0.9.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e690409a034dc81758d2986dcc0e01ffe4a77c65902a120777f5182dd40b1f7f"
+dependencies = [
+ "base64 0.23.1",
+ "data-url",
+ "quick-error",
+ "url",
+ "xml",
+]
+
+[[package]]
 name = "symfony-intl"
 version = "0.1.0"
 source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#1d0576478a9df773b59ebb8e5f9721b6209e0939"
@@ -6624,6 +6650,12 @@ dependencies = [
  "libc",
  "rustix",
 ]
+
+[[package]]
+name = "xml"
+version = "1.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f45bb2c13fec6a6cb4c0f76a7e94839e110a14ec803ec2940777a94c347bc52"
 
 [[package]]
 name = "y4m"

@@ -19,7 +19,7 @@ import shutil
 import sys
 import tempfile
 
-from servers import CHANGING, Servers, difference, get, run
+from servers import CHANGING, TIMED, Servers, difference, get, run
 from signed_in import USERS
 
 FOLDERS = [pathlib.Path(os.environ[f"BOLT_{name}_FOLDER"]) for name in ("PHP", "RUST")]
@@ -68,7 +68,7 @@ class Sites(Servers):
     def compare(self, user, steps):
         found, changed = super().compare(user, steps)
         after = [
-            sorted(str(change) for change in self.before.items() ^ files(folder).items())
+            sorted(TIMED.sub("TIME_", str(change)) for change in self.before.items() ^ files(folder).items())
             for folder in FOLDERS
         ]
         return found + difference("files", *after), changed + len(after[0])

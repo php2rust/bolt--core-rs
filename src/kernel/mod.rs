@@ -136,6 +136,13 @@ impl Application {
         options.project.join(&options.public_folder)
     }
 
+    /// `general/accept_upload_size`: the largest file that a user can send, in
+    /// bytes.
+    pub fn max_upload(&self) -> Outcome<u64> {
+        let size = self.loaded()?.config.max_upload();
+        Ok(u64::try_from(size).unwrap_or_default())
+    }
+
     fn variable(&self, name: &str) -> String {
         let environment = &self.settings.options.environment;
         environment.get(name).cloned().unwrap_or_default()

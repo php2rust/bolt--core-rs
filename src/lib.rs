@@ -4,12 +4,14 @@
 // The compiled templates name the functions of `twig` as `::bolt::twig`.
 extern crate self as bolt;
 
+pub mod address;
 pub mod backend_menu;
 pub mod canonical;
 pub mod configuration;
 pub mod controller;
 pub mod doctrine;
 pub mod editing;
+pub mod embed;
 pub mod encore;
 pub mod entity;
 pub mod error;
