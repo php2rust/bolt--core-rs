@@ -36,7 +36,9 @@ pub(super) fn classes() -> [Class; 2] {
         class_of(&name, Some(BACKEND_ZONE), methods)
     };
     let id = || vec![Parameter::new("id")];
-    let users = action("users", Vec::new(), |arguments| users(&arguments.request()?));
+    let users = action("users", Vec::new(), |arguments| {
+        users(&arguments.request()?)
+    });
     let edit = [
         action("add", Vec::new(), |arguments| add(&arguments.request()?)),
         action("editProfile", Vec::new(), |arguments| {
@@ -145,7 +147,9 @@ fn avatar(form: &PhpArray) -> Value {
 
 /// The roles in `permissions.yaml` that a user can get.
 fn assignable_roles() -> Outcome<PhpArray> {
-    let roles = site::current()?.config().get("permissions/assignable_roles");
+    let roles = site::current()?
+        .config()
+        .get("permissions/assignable_roles");
     let roles = arr::cast(&roles.unwrap_or_default());
     let mut choices = PhpArray::new();
     for role in roles.values().map(arr::text) {

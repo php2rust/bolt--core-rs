@@ -64,7 +64,8 @@ impl User {
     /// `setStatus()`: only takes a text.
     pub fn set_status(&self, status: &Value) -> Outcome<()> {
         if !matches!(status, Value::String(_)) {
-            let message = "Bolt\\Entity\\User::setStatus(): Argument #1 ($status) must be of type string";
+            let message =
+                "Bolt\\Entity\\User::setStatus(): Argument #1 ($status) must be of type string";
             return Err(Thrown::new("TypeError", message, 0));
         }
         self.write("status", status.clone())

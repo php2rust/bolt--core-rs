@@ -175,14 +175,14 @@ def difference(title, php, rust):
     return [title, *(line[:400] for line in lines[2:])]
 
 
-def run(cases, known, names=(), servers=None):
+def run(cases, known, names=(), servers=Servers):
     """Runs the cases. `known` has the reason of each case that is different,
-    and `names` the tokens that a case can need."""
+    `names` the tokens that a case can need, and `servers` a class like `Servers`."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--show", type=int, default=12, help="lines for each case")
     parser.add_argument("--only", default="", help="a part of the names of the cases")
     options = parser.parse_args()
-    servers = servers or Servers(names)
+    servers = servers(names)
     count = different = accepted = stored = 0
     try:
         for name, user, steps in cases:

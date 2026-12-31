@@ -243,4 +243,4 @@ def cases():
 
 if __name__ == "__main__":
     servers = Visitors()
-    sys.exit(run(cases(), KNOWN, servers=servers))
+    sys.exit(run(cases(), KNOWN, servers=lambda _: servers))

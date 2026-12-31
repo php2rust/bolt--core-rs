@@ -56,7 +56,9 @@ pub fn factory(services: &Services) -> Result<FormFactoryRef, Error> {
         Arc::new(login::LoginType::new(services)),
         Arc::new(login::PasswordWithPreviewType),
         Arc::new(reset_password::RequestType::new(Arc::clone(&translator))),
-        Arc::new(reset_password::ChangePasswordType::new(Arc::clone(&translator))),
+        Arc::new(reset_password::ChangePasswordType::new(Arc::clone(
+            &translator,
+        ))),
         Arc::new(user::UserType),
     ];
     let csrf = token_manager_value(Arc::clone(services.csrf()));

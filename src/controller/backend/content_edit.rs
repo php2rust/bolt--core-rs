@@ -6,10 +6,9 @@ use std::sync::Arc;
 use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 use php2rs_doctrine_orm::run_now::run_now;
-use symfony_http_foundation::json_response::JsonResponse;
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
-use symfony_http_kernel::controller::{Parameter, ResponseHandle};
+use symfony_http_kernel::controller::Parameter;
 use symfony_http_kernel::controller_resolver::Class;
 use symfony_http_kernel::exception::Throwable;
 use symfony_validator::constraint_violation_list::{ConstraintViolationList, ListObject};
@@ -17,7 +16,7 @@ use symfony_validator::constraint_violation_list::{ConstraintViolationList, List
 use crate::controller::backend::{deny_access_unless_granted, page, services};
 use crate::controller::{
     Arguments, BACKEND_ZONE, Page, action, add_flash, class as class_of, clean_parameter,
-    foundation, not_found, redirect_to_route, throwable, validate_csrf,
+    foundation, json, not_found, redirect_to_route, throwable, validate_csrf,
 };
 use crate::doctrine::listeners::fill_content;
 use crate::editing::Editor;
@@ -376,13 +375,6 @@ fn saved_answer(services: &Services, record: &Content, author: Option<&User>) ->
         "title" => extras.get_bytes(b"title").cloned().unwrap_or_default(),
         "modified" => format!("({label}: {modified})"),
     ])
-}
-
-/// `new JsonResponse()`.
-fn json(data: PhpArray, status: i64) -> Page {
-    let response = JsonResponse::new(data.into(), status, [("", ""); 0], false);
-    let response = response.map_err(|error| Arc::new(error) as Throwable)?;
-    Ok(ResponseHandle::new(response.into()))
 }
 
 /// The list of the content type of a record.

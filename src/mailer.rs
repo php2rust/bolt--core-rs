@@ -24,7 +24,10 @@ use crate::templating;
 struct CurrentTemplates;
 
 impl TwigEnvironment for CurrentTemplates {
-    #[expect(clippy::disallowed_types, reason = "Twig shares its environment in an Rc")]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "Twig shares its environment in an Rc"
+    )]
     fn environment(&self) -> Result<Rc<Environment>, Error> {
         templating::get().ok_or_else(|| {
             let message = "There are no templates outside a request";

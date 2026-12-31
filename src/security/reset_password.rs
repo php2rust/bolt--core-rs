@@ -116,7 +116,12 @@ fn hashed(secret: &str, verifier: &str, user: &User, expires: i64) -> Outcome<St
     // `getUserIdentifier()` gives the id as a text.
     let id = arr::text(&user.id()?);
     let data = serde_json::json!([verifier, id, expires]).to_string();
-    let hash = hash_hmac(b"sha256", data.as_bytes(), secret.as_bytes(), Output::Binary)?;
+    let hash = hash_hmac(
+        b"sha256",
+        data.as_bytes(),
+        secret.as_bytes(),
+        Output::Binary,
+    )?;
     Ok(STANDARD.encode(&*hash))
 }
 
@@ -145,12 +150,7 @@ pub fn generate_token(services: &Services, user: &User) -> Outcome<Result<ResetT
     }
     let expires = now.set_timestamp(now.get_timestamp() + LIFETIME);
     let (verifier, selector) = (random_text()?, random_text()?);
-    let hash = hashed(
-        services.secret(),
-        &verifier,
-        user,
-        expires.get_timestamp(),
-    )?;
+    let hash = hashed(services.secret(), &verifier, user, expires.get_timestamp())?;
     let expires = Value::new_object(expires);
     let request = ResetPasswordRequest::make(&[
         user.value(),

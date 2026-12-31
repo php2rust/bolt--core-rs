@@ -50,7 +50,11 @@ pub fn search(manager: &Manager, like: &str, order: &str) -> Outcome<Vec<User>> 
         .map_or((order, "ASC"), |order| (order, "DESC"));
     if !order.chars().all(|c| c.is_ascii_alphanumeric()) {
         let message = format!("There is no column \"{order}\"");
-        return Err(Thrown::new("Doctrine\\ORM\\Query\\QueryException", message, 0));
+        return Err(Thrown::new(
+            "Doctrine\\ORM\\Query\\QueryException",
+            message,
+            0,
+        ));
     }
     dql = format!("{dql} ORDER BY user.{order} {direction}");
     all(&query(manager, &dql, parameters))

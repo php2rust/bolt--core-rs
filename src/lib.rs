@@ -16,6 +16,7 @@ pub mod error;
 pub mod events;
 pub mod excerpt;
 pub mod extension;
+pub mod files;
 pub mod form;
 pub mod journal;
 pub mod kernel;

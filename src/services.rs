@@ -14,15 +14,15 @@ use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::{RequestHandle, RequestStack};
 use symfony_http_kernel::exception::Throwable;
 use symfony_http_kernel::http_kernel::{HttpKernelInterface, KernelRef};
+use symfony_mime::Email;
+use symfony_password_hasher::{
+    HasherConfig, HasherSubject, PasswordHasherFactory, PasswordHasherFactoryInterface,
+};
 use symfony_security_core::authentication::token::storage::token_storage::TokenStorageInterface;
 use symfony_security_core::authentication::token::storage::{
     TokenStorage, UsageTrackingTokenStorage,
 };
 use symfony_security_core::authorization::AuthorizationCheckerInterface;
-use symfony_mime::Email;
-use symfony_password_hasher::{
-    HasherConfig, HasherSubject, PasswordHasherFactory, PasswordHasherFactoryInterface,
-};
 use symfony_security_csrf::CsrfTokenManagerRef;
 use symfony_security_csrf::csrf_token_manager::{CsrfTokenManager, Namespace};
 use symfony_security_csrf::token_storage::SessionTokenStorage;
@@ -35,11 +35,10 @@ use crate::doctrine::Manager;
 use crate::encore::Encore;
 use crate::entity::{Entity, Outcome, User};
 use crate::extension::Extension;
-use crate::form;
-use crate::mailer;
 use crate::routing::Urls;
 use crate::security::{Access, user_entity};
 use crate::widget::Widgets;
+use crate::{form, mailer};
 
 /// What a site gives to all its requests.
 #[derive(Clone)]

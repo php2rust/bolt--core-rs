@@ -31,10 +31,7 @@ fn user_of(token: &TokenRef) -> Option<User> {
 }
 
 /// Registers the subscriber for the events of the whole site.
-pub fn register_for_site(
-    dispatcher: &EventDispatcher,
-    services: &Arc<Services>,
-) -> Outcome<()> {
+pub fn register_for_site(dispatcher: &EventDispatcher, services: &Arc<Services>) -> Outcome<()> {
     let own = Arc::clone(services);
     listen(
         dispatcher,
@@ -42,9 +39,7 @@ pub fn register_for_site(
         0,
         move |event: &mut UserEvent| {
             let user = event.user();
-            let is_own = own
-                .user()
-                .is_some_and(|current| current.is_same(user));
+            let is_own = own.user().is_some_and(|current| current.is_same(user));
             if is_own {
                 set_backend_locale(&own, user).map_err(throwable)?;
             }
