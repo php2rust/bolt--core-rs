@@ -85,7 +85,14 @@ fn configure_migrate(command: &mut Command) -> Result<()> {
     let description = "Wrap the entire migration in a transaction.";
     let (shortcut, suggested) = (Shortcut::None, SuggestedValues::None);
     let (mode, default) = (Some(VALUE_OPTIONAL), ABSENT.into());
-    command.add_option("all-or-nothing", shortcut, mode, description, default, suggested)?;
+    command.add_option(
+        "all-or-nothing",
+        shortcut,
+        mode,
+        description,
+        default,
+        suggested,
+    )?;
     let description = "Disable wrapping the entire migration in a transaction.";
     flag(command, "no-all-or-nothing", description)
 }

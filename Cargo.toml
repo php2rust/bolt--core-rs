@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/build", "crates/doctrine-migrations", "site"]
+members = ["crates/build", "crates/doctrine-migrations", "crates/faker", "site"]
 
 [workspace.dependencies]
 bolt_build = { package = "php2rs-bolt-build", path = "crates/build" }
@@ -11,6 +11,8 @@ psr-http-client = { package = "php2rs-php-fig-http-client", git = "https://githu
 psr-http-factory = { package = "php2rs-php-fig-http-factory", git = "https://github.com/php2rust/php-fig--http-factory-rs", branch = "main" }
 psr-http-message = { package = "php2rs-php-fig-http-message", git = "https://github.com/php2rust/php-fig--http-message-rs", branch = "main" }
 rstest = { version = "0.29.1", default-features = false }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.154"
 symfony-asset = { package = "php2rs-rustfony-asset", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-cache = { package = "php2rs-rustfony-cache", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-doctrine-bridge = { package = "php2rs-rustfony-doctrine-bridge", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["security"] }
@@ -79,6 +81,7 @@ path = "tests/main.rs"
 workspace = true
 
 [dependencies]
+faker = { package = "php2rs-faker", path = "crates/faker" }
 doctrine_migrations = { package = "php2rs-doctrine-migrations", path = "crates/doctrine-migrations" }
 # The ported packages, by branch "main"; Cargo.lock records the commits.
 php2rs-compatibility-tools.workspace = true
@@ -147,9 +150,9 @@ pulldown-cmark = { version = "0.13.6", default-features = false, features = ["ht
 pulldown-cmark-escape = "0.11.0"
 ravif = { version = "0.13.0", default-features = false, features = ["threading"] }
 regex = "1.12.2"
-serde = { version = "1.0.228", features = ["derive"] }
+serde.workspace = true
 serde-saphyr = "3.2.0"
-serde_json = "1.0.154"
+serde_json.workspace = true
 svg-hush = "0.9.7"
 thiserror = "2.0.17"
 tokio.workspace = true

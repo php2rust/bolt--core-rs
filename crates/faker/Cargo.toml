@@ -1,0 +1,29 @@
+[package]
+name = "php2rs-faker"
+# This crate's own version, then the version of fakerphp/faker it ports.
+version = "0.1.0+1.24.1"
+edition = "2024"
+license = "MIT"
+# Not published before the owner's decision.
+publish = false
+description = "Unofficial Rust port of a part of fakerphp/faker: the same test data as PHP for the same seed. Not affiliated with or endorsed by the Faker project"
+repository = "https://github.com/php2rust/bolt--core-rs"
+homepage = "https://www.php2rust.io/"
+autotests = false
+
+[lib]
+name = "faker"
+
+[lints]
+workspace = true
+
+[dependencies]
+php2rs-compatibility-tools.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+rstest.workspace = true
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"

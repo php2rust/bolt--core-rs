@@ -3485,6 +3485,7 @@ dependencies = [
  "php2rs-doctrine-migrations",
  "php2rs-doctrine-orm",
  "php2rs-doctrine-persistence",
+ "php2rs-faker",
  "php2rs-nyholm-psr7",
  "php2rs-php-fig-container",
  "php2rs-php-fig-http-client",
@@ -3786,6 +3787,15 @@ dependencies = [
  "jiff 1.1.1",
  "php2rs-compatibility-tools",
  "writeable",
+]
+
+[[package]]
+name = "php2rs-faker"
+version = "0.1.0+1.24.1"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "rstest",
+ "serde_json",
 ]
 
 [[package]]

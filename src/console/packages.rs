@@ -3,9 +3,7 @@
 
 use std::sync::Arc;
 
-use doctrine_migrations::{
-    Configuration, Migrations, SchemaFuture, SchemaProvider, command,
-};
+use doctrine_migrations::{Configuration, Migrations, SchemaFuture, SchemaProvider, command};
 use php2rs_doctrine_dbal::tools::console::command::run_sql_command::RunSqlCommand;
 use php2rs_doctrine_orm::entity_manager_interface::EntityManagerInterface;
 use php2rs_doctrine_orm::tools::console::command::info_command::InfoCommand;
@@ -53,7 +51,10 @@ fn entity_schema(manager: Arc<dyn EntityManagerInterface>) -> SchemaFuture {
 }
 
 /// The commands `doctrine:migrations:*`.
-fn migrations(site: &Application, manager: &Arc<dyn EntityManagerInterface>) -> Result<Vec<Command>> {
+fn migrations(
+    site: &Application,
+    manager: &Arc<dyn EntityManagerInterface>,
+) -> Result<Vec<Command>> {
     let folder = site.project_folder().join(FOLDER);
     let configuration = Configuration::new(NAMESPACE, folder);
     let connection = Arc::clone(manager.get_connection());
