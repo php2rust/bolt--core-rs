@@ -2,5 +2,12 @@
 //! the ported Symfony, Doctrine and Twig packages.
 
 pub mod configuration;
+pub mod doctrine;
+pub mod entity;
 pub mod error;
+mod markdown;
+pub mod repository;
+mod sanitiser;
+pub mod site;
 pub mod support;
+mod thumbnail;

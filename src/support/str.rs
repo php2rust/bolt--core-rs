@@ -54,3 +54,8 @@ pub fn slug(text: &str) -> String {
 pub fn make_safe_strict(text: &str) -> String {
     slugify::slugify(&text.replace("&amp;", "&"), Characters::Name, "").replace(' ', "-")
 }
+
+/// `Str::cleanWhitespace()`: one space for each group of white space.
+pub fn clean_whitespace(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}

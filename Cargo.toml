@@ -25,9 +25,18 @@ path = "tests/main.rs"
 [dependencies]
 # The ported packages, by branch "main"; Cargo.lock records the commits.
 php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "regex", "value"] }
+php2rs-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", branch = "main" }
+php2rs-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", features = ["pdo_mysql", "pdo_pgsql"] }
+php2rs-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
+php2rs-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main" }
+php2rs-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
 symfony-filesystem = { package = "php2rs-rustfony-filesystem", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-yaml = { package = "php2rs-rustfony-yaml", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+php2rs-twigphp-twig = { git = "https://github.com/php2rust/twigphp--Twig-rs", branch = "main" }
 
+ammonia = "4.2.8"
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
+regex = "1.12.2"
 serde_json = "1.0.154"
 thiserror = "2.0.17"
 

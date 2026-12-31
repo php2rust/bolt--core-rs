@@ -9,7 +9,7 @@ use symfony_yaml::Flags;
 use crate::error::ConfigurationError;
 
 pub mod content_types;
-mod field;
+pub mod field;
 pub mod general;
 pub mod menu;
 pub mod permissions;

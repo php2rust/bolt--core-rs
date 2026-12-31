@@ -1,0 +1,809 @@
+{
+    "1": {
+        "text": "Homepage #1",
+        "type": "homepage",
+        "singular": "Homepage",
+        "status": "published",
+        "slug": "cupiditate-molestiae-ut",
+        "author": "Admin",
+        "published": "2026-12-08T01:24:10+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Title",
+                "text": "Exercitationem consequuntur cumque mollitia aliquam.",
+                "value": {
+                    "en": "Cupiditate molestiae ut.",
+                    "nl": "Exercitationem consequuntur cumque mollitia aliquam.",
+                    "pt_BR": "Rerum quis voluptatibus."
+                }
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/stock/photo-4.jpg",
+                "value": {
+                    "filename": "stock/photo-4.jpg",
+                    "path": "/files/stock/photo-4.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-4.jpg",
+                    "fieldname": "image",
+                    "alt": "Sint harum sit illum minima.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-4.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "introduction": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Introduction",
+                "text": "<blockquote>\n<p>Tempora est in necessitatibus eveniet et et nihil.\nEt est et sit aliquid error est.\nSaepe ipsum enim dolorem et.</p>\n</blockquote>\n<ul>\n<li>Rerum nihil molestiae consequuntur.</li>\n<li>Sit omnis atque cumque cum.</li>\n<li>Rerum accusantium molestias architecto sit voluptates placeat.</li>\n</ul>\n<p>Suscipit vel laudantium enim vitae quidem. Voluptatibus temporibus repudiandae sit non ipsa quisquam sint. Aliquam et occaecati facere officia quidem.</p>\n<ul>\n<li>Nobis reiciendis corrupti quis ullam doloremque dignissimos dicta.</li>\n<li>Quisquam et minima sunt temporibus illo.</li>\n<li>Non nemo quia eaque cumque.</li>\n</ul>",
+                "value": {
+                    "en": "<ol>\n<li>Modi qui nihil quibusdam voluptatibus.</li>\n<li>Sint fugit praesentium voluptatum tenetur.</li>\n<li>Provident eius et consequatur quia ut.</li>\n</ol>",
+                    "nl": "<blockquote>\n<p>Tempora est in necessitatibus eveniet et et nihil.\nEt est et sit aliquid error est.\nSaepe ipsum enim dolorem et.</p>\n</blockquote>\n<ul>\n<li>Rerum nihil molestiae consequuntur.</li>\n<li>Sit omnis atque cumque cum.</li>\n<li>Rerum accusantium molestias architecto sit voluptates placeat.</li>\n</ul>\n<p>Suscipit vel laudantium enim vitae quidem. Voluptatibus temporibus repudiandae sit non ipsa quisquam sint. Aliquam et occaecati facere officia quidem.</p>\n<ul>\n<li>Nobis reiciendis corrupti quis ullam doloremque dignissimos dicta.</li>\n<li>Quisquam et minima sunt temporibus illo.</li>\n<li>Non nemo quia eaque cumque.</li>\n</ul>",
+                    "pt_BR": "<p>Id illum consequatur excepturi laborum. Quis illo est ut velit. Aut autem labore unde sit aut nulla odit. Deserunt assumenda laboriosam voluptatem cumque qui veritatis. Impedit omnis magni non in consequatur magni. Hic dolorem sed voluptas quia ut ducimus et. Est similique nostrum tenetur nostrum facere. Qui animi sapiente consequatur labore natus molestiae.</p>\n<blockquote>\n<p>Velit corporis qui quae voluptatum sunt.\nIste adipisci deleniti perferendis corporis.\nQuia non velit non.</p>\n</blockquote>\n<ul>\n<li>Dolores veritatis vero magnam inventore commodi hic.</li>\n<li>Quo veniam perspiciatis unde est consequatur et neque.</li>\n<li>Praesentium porro dignissimos qui eius.</li>\n</ul>"
+                }
+            },
+            "content": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Content",
+                "text": "<p>Facere voluptatibus accusamus dolorum distinctio. Quod temporibus dolores quasi et. Reiciendis non voluptas alias reprehenderit excepturi fugit accusantium perspiciatis. Fugiat ratione voluptatem minus labore. Omnis libero asperiores occaecati a fugit. Sint non impedit exercitationem. Corrupti ipsam consequatur voluptatem.</p>\n<p>Voluptates expedita sed reprehenderit illum. Numquam cumque quas qui et nam. Ratione autem repellat omnis asperiores. Fuga voluptatum facilis est.</p>\n<ul>\n<li>Suscipit cum dolorem aut id velit consequatur.</li>\n<li>Suscipit et doloribus quisquam quia debitis voluptatem enim.</li>\n<li>Iusto deleniti nesciunt asperiores qui rerum.</li>\n</ul>\n<p>Excepturi amet non tempora et alias sit non. Velit nisi enim libero quasi ea minus non. Necessitatibus dolorem esse nisi ipsa ducimus quia.</p>",
+                "value": {
+                    "en": "<p>Excepturi quod quis nemo impedit. Non ducimus exercitationem possimus vitae consequuntur. Rem et distinctio quia. Similique consequatur odio qui iusto in consequatur. Ut aut officia aperiam id labore eum. Blanditiis expedita architecto omnis omnis unde et alias.</p>\n<ul>\n<li>Ut voluptatem ducimus eaque assumenda illo laboriosam et.</li>\n<li>Ipsum magni aut sit vero labore.</li>\n<li>Qui porro magnam rerum est et.</li>\n</ul>\n<p>Et est ipsam accusantium ad ut. Deserunt sunt voluptatem dicta enim. Voluptates nulla quis et repellendus.</p>",
+                    "nl": "<p>Facere voluptatibus accusamus dolorum distinctio. Quod temporibus dolores quasi et. Reiciendis non voluptas alias reprehenderit excepturi fugit accusantium perspiciatis. Fugiat ratione voluptatem minus labore. Omnis libero asperiores occaecati a fugit. Sint non impedit exercitationem. Corrupti ipsam consequatur voluptatem.</p>\n<p>Voluptates expedita sed reprehenderit illum. Numquam cumque quas qui et nam. Ratione autem repellat omnis asperiores. Fuga voluptatum facilis est.</p>\n<ul>\n<li>Suscipit cum dolorem aut id velit consequatur.</li>\n<li>Suscipit et doloribus quisquam quia debitis voluptatem enim.</li>\n<li>Iusto deleniti nesciunt asperiores qui rerum.</li>\n</ul>\n<p>Excepturi amet non tempora et alias sit non. Velit nisi enim libero quasi ea minus non. Necessitatibus dolorem esse nisi ipsa ducimus quia.</p>",
+                    "pt_BR": "<blockquote>\n<p>Laboriosam maxime ipsum quas perferendis dolorem dolores voluptas ipsam.\nAut aliquam eos est debitis.\nDolor error amet officia sit sit sapiente.</p>\n</blockquote>\n<blockquote>\n<p>Quibusdam illo necessitatibus ipsam maxime laudantium qui corporis.\nRerum dolore voluptatum et ut id quidem.\nSint fugit inventore qui.</p>\n</blockquote>"
+                }
+            },
+            "contentlink": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Link",
+                "text": "http://www.nitzsche.com/amet-tempore-velit-illum-id-ab.html",
+                "value": "http://www.nitzsche.com/amet-tempore-velit-illum-id-ab.html"
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "cupiditate-molestiae-ut",
+                "value": "cupiditate-molestiae-ut"
+            }
+        },
+        "taxonomies": [
+            "categories/events",
+            "categories/books",
+            "tags/biology",
+            "tags/poetry",
+            "tags/series",
+            "tags/suspense"
+        ]
+    },
+    "2": {
+        "text": "Page #2",
+        "type": "pages",
+        "singular": "Page",
+        "status": "published",
+        "slug": "this-is-a-page",
+        "author": "Admin",
+        "published": "2026-02-05T09:17:25+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Title",
+                "text": "Aliquid a minus.",
+                "value": "Aliquid a minus."
+            },
+            "teaser": {
+                "type": "textarea",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Quia nulla nihil qui vel neque illo. Nobis sed veritatis accusantium natus velit. Eligendi maiores similique sit et eaque qui hic ex.\n\nPerspiciatis vel et beatae cupiditate ducimus ut incidunt. Perferendis aut et ut eligendi eveniet voluptatem ut. Itaque magni impedit quia minus.\n\nLaudantium labore sit et est aut expedita magnam. Aut quae non repellendus ut corporis quam. Velit iste quidem quia dolorum. Adipisci ut ullam amet fugit.",
+                "value": "Quia nulla nihil qui vel neque illo. Nobis sed veritatis accusantium natus velit. Eligendi maiores similique sit et eaque qui hic ex.\n\nPerspiciatis vel et beatae cupiditate ducimus ut incidunt. Perferendis aut et ut eligendi eveniet voluptatem ut. Itaque magni impedit quia minus.\n\nLaudantium labore sit et est aut expedita magnam. Aut quae non repellendus ut corporis quam. Velit iste quidem quia dolorum. Adipisci ut ullam amet fugit."
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Highlighted image",
+                "text": "/files/stock/photo-2.jpg",
+                "value": {
+                    "filename": "stock/photo-2.jpg",
+                    "path": "/files/stock/photo-2.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-2.jpg",
+                    "fieldname": "image",
+                    "alt": "Blanditiis error est et.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-2.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "body": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Body",
+                "text": "<p>Velit facere aut repellendus sed vel ut. Molestiae dolorem ex fugiat quos libero. Velit tempore ex expedita occaecati reprehenderit cum. Consequatur quia ad inventore aperiam rerum. Omnis suscipit placeat provident aut. Et perspiciatis est ducimus ut. Aut omnis molestiae ut voluptatem quisquam dolor et enim. Error non voluptas et quis enim mollitia. Laudantium quibusdam et expedita illo porro.</p>\n<ul>\n<li>Iure ipsam consequatur sint libero porro quidem voluptatem.</li>\n<li>Velit et quo pariatur dolores quia.</li>\n<li>Mollitia dolores cum quod voluptatem quasi.</li>\n</ul>\n<p>Voluptatem exercitationem adipisci velit quasi consequuntur. Vitae labore vero hic quis sed.</p>\n<blockquote>\n<p>Iste earum et qui.\nDolorum rerum aliquam unde ut aut.\nOfficiis rerum deserunt reiciendis accusantium vel explicabo libero.</p>\n</blockquote>\n<blockquote>\n<p>Nihil molestiae eligendi nobis aut aut aliquam vel.\nQuia a eum eligendi quisquam.\nNesciunt eos corporis dolores dolorum accusantium delectus.</p>\n</blockquote>",
+                "value": "<p>Velit facere aut repellendus sed vel ut. Molestiae dolorem ex fugiat quos libero. Velit tempore ex expedita occaecati reprehenderit cum. Consequatur quia ad inventore aperiam rerum. Omnis suscipit placeat provident aut. Et perspiciatis est ducimus ut. Aut omnis molestiae ut voluptatem quisquam dolor et enim. Error non voluptas et quis enim mollitia. Laudantium quibusdam et expedita illo porro.</p>\n<ul>\n<li>Iure ipsam consequatur sint libero porro quidem voluptatem.</li>\n<li>Velit et quo pariatur dolores quia.</li>\n<li>Mollitia dolores cum quod voluptatem quasi.</li>\n</ul>\n<p>Voluptatem exercitationem adipisci velit quasi consequuntur. Vitae labore vero hic quis sed.</p>\n<blockquote>\n<p>Iste earum et qui.\nDolorum rerum aliquam unde ut aut.\nOfficiis rerum deserunt reiciendis accusantium vel explicabo libero.</p>\n</blockquote>\n<blockquote>\n<p>Nihil molestiae eligendi nobis aut aut aliquam vel.\nQuia a eum eligendi quisquam.\nNesciunt eos corporis dolores dolorum accusantium delectus.</p>\n</blockquote>"
+            },
+            "template": {
+                "type": "templateselect",
+                "locale": "nl",
+                "label": "Template",
+                "text": "",
+                "value": null
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "this-is-a-page",
+                "value": "this-is-a-page"
+            }
+        },
+        "taxonomies": [
+            "groups/other"
+        ]
+    },
+    "3": {
+        "text": "Page #3",
+        "type": "pages",
+        "singular": "Page",
+        "status": "held",
+        "slug": "quis-dolor-quos-provident-et",
+        "author": "Eddie Enduser",
+        "published": "2026-06-03T11:23:58+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Title",
+                "text": "Quis dolor quos provident et.",
+                "value": "Quis dolor quos provident et."
+            },
+            "teaser": {
+                "type": "textarea",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Laudantium eius rerum perferendis laborum. Sed in nobis minus sint rem praesentium ut vero. Sit laboriosam exercitationem quo. Voluptate nesciunt nihil dolores doloribus sint id omnis.\n\nDeleniti qui aspernatur maiores iusto error molestias recusandae. Aut ipsa et aspernatur. Deserunt consequatur molestiae consectetur voluptatem aut beatae animi.\n\nVoluptatibus omnis rerum amet laudantium id odit doloremque. Earum voluptas non dolorum iste. Eos quaerat vel sed et. Magni sed voluptatum adipisci aliquid in.",
+                "value": "Laudantium eius rerum perferendis laborum. Sed in nobis minus sint rem praesentium ut vero. Sit laboriosam exercitationem quo. Voluptate nesciunt nihil dolores doloribus sint id omnis.\n\nDeleniti qui aspernatur maiores iusto error molestias recusandae. Aut ipsa et aspernatur. Deserunt consequatur molestiae consectetur voluptatem aut beatae animi.\n\nVoluptatibus omnis rerum amet laudantium id odit doloremque. Earum voluptas non dolorum iste. Eos quaerat vel sed et. Magni sed voluptatum adipisci aliquid in."
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Highlighted image",
+                "text": "/files/stock/photo-4.jpg",
+                "value": {
+                    "filename": "stock/photo-4.jpg",
+                    "path": "/files/stock/photo-4.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-4.jpg",
+                    "fieldname": "image",
+                    "alt": "Ut et et ipsum in dolores.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-4.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "body": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Body",
+                "text": "<p>Sint placeat commodi asperiores qui vel debitis sit. Velit iste quam provident et tempora minus. Facilis dolores qui et sed et. Quo quam recusandae officia quia esse facilis sed ut. Officiis repudiandae voluptatem ipsam atque assumenda. Qui magni iste eaque error. Est est tempore repellendus officia molestias.</p>\n<ol>\n<li>Fuga rerum nihil quisquam ea excepturi.</li>\n<li>Esse eum explicabo et.</li>\n<li>Nesciunt deserunt accusamus odio nam autem.</li>\n</ol>",
+                "value": "<p>Sint placeat commodi asperiores qui vel debitis sit. Velit iste quam provident et tempora minus. Facilis dolores qui et sed et. Quo quam recusandae officia quia esse facilis sed ut. Officiis repudiandae voluptatem ipsam atque assumenda. Qui magni iste eaque error. Est est tempore repellendus officia molestias.</p>\n<ol>\n<li>Fuga rerum nihil quisquam ea excepturi.</li>\n<li>Esse eum explicabo et.</li>\n<li>Nesciunt deserunt accusamus odio nam autem.</li>\n</ol>"
+            },
+            "template": {
+                "type": "templateselect",
+                "locale": "nl",
+                "label": "Template",
+                "text": "",
+                "value": null
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "quis-dolor-quos-provident-et",
+                "value": "quis-dolor-quos-provident-et"
+            }
+        },
+        "taxonomies": [
+            "groups/main"
+        ]
+    },
+    "20": {
+        "text": "Entry #20",
+        "type": "entries",
+        "singular": "Entry",
+        "status": "published",
+        "slug": "this-is-a-record-in-the-entries-contenttype",
+        "author": "Admin",
+        "published": "2026-12-23T15:05:00+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Title",
+                "text": "This is a record in the \"Entries\" ContentType",
+                "value": "This is a record in the \"Entries\" ContentType"
+            },
+            "teaser": {
+                "type": "textarea",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Odit officiis molestias dolorem quam. Qui odit maiores et. Magni alias culpa qui et eligendi quod dolorem. Consequatur corrupti optio nostrum quo.\n\nDoloribus earum enim ut quasi fugiat beatae. Commodi possimus repellat placeat accusamus. Ut quibusdam tenetur praesentium pariatur delectus sunt voluptatibus. Dolore et qui voluptatem ipsa.\n\nVoluptas omnis ut aut ullam minima. Pariatur ut quia possimus. Maiores sint voluptatem deleniti id. A assumenda minima id quam harum laborum mollitia.",
+                "value": "Odit officiis molestias dolorem quam. Qui odit maiores et. Magni alias culpa qui et eligendi quod dolorem. Consequatur corrupti optio nostrum quo.\n\nDoloribus earum enim ut quasi fugiat beatae. Commodi possimus repellat placeat accusamus. Ut quibusdam tenetur praesentium pariatur delectus sunt voluptatibus. Dolore et qui voluptatem ipsa.\n\nVoluptas omnis ut aut ullam minima. Pariatur ut quia possimus. Maiores sint voluptatem deleniti id. A assumenda minima id quam harum laborum mollitia."
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/stock/photo-4.jpg",
+                "value": {
+                    "filename": "stock/photo-4.jpg",
+                    "path": "/files/stock/photo-4.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-4.jpg",
+                    "fieldname": "image",
+                    "alt": "Nihil qui voluptas eum.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-4.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "body": {
+                "type": "article",
+                "locale": "nl",
+                "label": "Body",
+                "text": "<p>Mollitia omnis quaerat dolore perferendis qui. Ut perferendis labore commodi asperiores voluptas omnis. Et eius sit voluptatum iusto et quasi atque. Voluptas et voluptatum neque odio maxime. Nesciunt voluptatem modi incidunt impedit hic est. A ducimus eum recusandae nostrum. Sit aliquam maiores id dolores. Suscipit quos consequatur nihil reprehenderit modi. Eaque ut maiores et qui omnis non sunt nemo. Non expedita itaque a impedit voluptates. Quia molestiae et sunt aut ratione. Culpa accusantium temporibus voluptatem officia ratione ipsa. Vero qui suscipit vel nostrum repellendus consequatur. Qui maxime quia cupiditate et hic facere officia ducimus. Aut pariatur exercitationem voluptates. Alias minima ipsam eos optio voluptatem est est. Corporis nulla sunt temporibus earum recusandae. Quis ab temporibus quasi atque explicabo. Et perferendis porro omnis mollitia dolorem facere voluptatem. Harum voluptatem nesciunt autem aut ut. Autem excepturi ut nobis ad facilis aliquam at voluptas. Enim at pariatur aperiam soluta debitis. Excepturi voluptas voluptatibus repudiandae pariatur a sit rerum. Aut debitis a corporis minus repellat. Recusandae qui repudiandae minus perferendis consequatur minima doloremque rem. Architecto et quasi error expedita.</p>\n<ul>\n<li>Maxime voluptatem et voluptatem libero molestiae cumque.</li>\n<li>Illum aut amet pariatur sint.</li>\n<li>Voluptas quis nobis sint earum repellendus voluptatem.</li>\n</ul>\n<p>Ea ut culpa suscipit rerum. Ea animi quasi aliquam quae eos labore impedit. Nisi dicta atque et ut ducimus. Eligendi dolore voluptas ut doloribus omnis. Et accusantium est quo dolorem ut temporibus. Occaecati consectetur sit quis quia. Delectus eos et iste blanditiis. Saepe qui aliquam dolores qui et est expedita. Amet et aut eos totam ut quia aut. Rerum aut corporis deleniti nam. Praesentium tempore dignissimos et rerum. Ipsa incidunt debitis et labore. Similique illum quasi repudiandae. Tempore laudantium nihil ut assumenda. Totam et quia placeat ab dolores quisquam recusandae aut. Perferendis esse saepe quia sit. Aut doloribus aperiam magnam repellat eligendi aspernatur natus molestias. Libero sint omnis omnis laudantium voluptatibus rerum ut. Enim sit quod nihil ipsum saepe laudantium similique nam. Ullam cupiditate magni provident. Est sunt ut incidunt eum eos qui occaecati. Ratione quos eligendi sint autem.</p>\n<p>Incidunt ducimus molestias odit illum mollitia iste. Impedit sed quae et ad voluptatem. Ea ipsum eaque facilis voluptas odio modi alias. Non libero magni similique similique qui temporibus ad. Facere earum voluptas occaecati perspiciatis voluptatem quisquam et. Sapiente magnam praesentium voluptatum. Aut dicta ratione ipsum qui ipsam. Praesentium necessitatibus id minus illum tempore itaque natus. Molestias delectus aspernatur vel ipsa. Eos sunt magni similique hic vel ad maxime. Quod ipsum reiciendis molestiae suscipit repellat libero. Consequatur quod atque fugit fugiat. Similique sapiente nihil minus aut quos magni est. Temporibus est itaque aliquid. Animi eligendi voluptatum facilis eos autem. Maiores sunt veritatis voluptatum a animi omnis.</p>\n<p>Et quasi qui autem maxime. Exercitationem voluptas autem natus amet alias eos voluptas. Omnis reiciendis esse itaque voluptate. Placeat sit cum rerum autem aut eaque. Sit voluptatum vel rerum rem cumque numquam. Non repellendus a ex aut tempore voluptates rerum aut. Dignissimos qui a provident sint voluptatem. Neque tenetur sapiente sapiente quidem in animi corrupti. Distinctio aut ut dignissimos dicta doloremque. Magnam qui ab fuga magnam. Aperiam in quia quibusdam odio enim non fuga. Reiciendis suscipit molestias ut rerum vel ex molestiae. Exercitationem exercitationem sed omnis et.</p>\n<p>Modi placeat assumenda consequatur aut voluptatem qui esse. Sint qui illo et nam veniam molestiae. Laboriosam sit impedit tenetur excepturi qui sit quaerat eveniet. Facilis dolores molestiae est quod tempore occaecati ab. Non voluptatem voluptas doloremque omnis perspiciatis dolor dolores. Saepe nam est ab dignissimos vel. Repellat illo quis molestias dignissimos. Ullam corrupti dolorem non quia est. Nihil et consequatur ducimus qui. Est sint harum numquam consequatur amet doloremque ipsam. Cum incidunt autem quis mollitia velit voluptates excepturi.</p>\n<p>Mollitia velit et ut reprehenderit delectus et eius. Omnis perspiciatis qui magnam sit. Est quas sapiente distinctio explicabo qui. Molestias explicabo earum quis sed iusto voluptatum. Voluptas rerum repudiandae doloremque natus nesciunt. Qui ipsam architecto sit repudiandae omnis laudantium rem.</p>\n<p>Doloribus earum voluptas tenetur in voluptatem nihil voluptas. Repudiandae non dolorum fugit quia.</p>\n<ol>\n<li>Ratione laborum dignissimos et voluptatem.</li>\n<li>Ipsa rerum iure id ea dolores distinctio sed delectus.</li>\n<li>Dolorum consequuntur rerum doloribus at.</li>\n</ol>",
+                "value": "<p>Mollitia omnis quaerat dolore perferendis qui. Ut perferendis labore commodi asperiores voluptas omnis. Et eius sit voluptatum iusto et quasi atque. Voluptas et voluptatum neque odio maxime. Nesciunt voluptatem modi incidunt impedit hic est. A ducimus eum recusandae nostrum. Sit aliquam maiores id dolores. Suscipit quos consequatur nihil reprehenderit modi. Eaque ut maiores et qui omnis non sunt nemo. Non expedita itaque a impedit voluptates. Quia molestiae et sunt aut ratione. Culpa accusantium temporibus voluptatem officia ratione ipsa. Vero qui suscipit vel nostrum repellendus consequatur. Qui maxime quia cupiditate et hic facere officia ducimus. Aut pariatur exercitationem voluptates. Alias minima ipsam eos optio voluptatem est est. Corporis nulla sunt temporibus earum recusandae. Quis ab temporibus quasi atque explicabo. Et perferendis porro omnis mollitia dolorem facere voluptatem. Harum voluptatem nesciunt autem aut ut. Autem excepturi ut nobis ad facilis aliquam at voluptas. Enim at pariatur aperiam soluta debitis. Excepturi voluptas voluptatibus repudiandae pariatur a sit rerum. Aut debitis a corporis minus repellat. Recusandae qui repudiandae minus perferendis consequatur minima doloremque rem. Architecto et quasi error expedita.</p>\n<ul>\n<li>Maxime voluptatem et voluptatem libero molestiae cumque.</li>\n<li>Illum aut amet pariatur sint.</li>\n<li>Voluptas quis nobis sint earum repellendus voluptatem.</li>\n</ul>\n<p>Ea ut culpa suscipit rerum. Ea animi quasi aliquam quae eos labore impedit. Nisi dicta atque et ut ducimus. Eligendi dolore voluptas ut doloribus omnis. Et accusantium est quo dolorem ut temporibus. Occaecati consectetur sit quis quia. Delectus eos et iste blanditiis. Saepe qui aliquam dolores qui et est expedita. Amet et aut eos totam ut quia aut. Rerum aut corporis deleniti nam. Praesentium tempore dignissimos et rerum. Ipsa incidunt debitis et labore. Similique illum quasi repudiandae. Tempore laudantium nihil ut assumenda. Totam et quia placeat ab dolores quisquam recusandae aut. Perferendis esse saepe quia sit. Aut doloribus aperiam magnam repellat eligendi aspernatur natus molestias. Libero sint omnis omnis laudantium voluptatibus rerum ut. Enim sit quod nihil ipsum saepe laudantium similique nam. Ullam cupiditate magni provident. Est sunt ut incidunt eum eos qui occaecati. Ratione quos eligendi sint autem.</p>\n<p>Incidunt ducimus molestias odit illum mollitia iste. Impedit sed quae et ad voluptatem. Ea ipsum eaque facilis voluptas odio modi alias. Non libero magni similique similique qui temporibus ad. Facere earum voluptas occaecati perspiciatis voluptatem quisquam et. Sapiente magnam praesentium voluptatum. Aut dicta ratione ipsum qui ipsam. Praesentium necessitatibus id minus illum tempore itaque natus. Molestias delectus aspernatur vel ipsa. Eos sunt magni similique hic vel ad maxime. Quod ipsum reiciendis molestiae suscipit repellat libero. Consequatur quod atque fugit fugiat. Similique sapiente nihil minus aut quos magni est. Temporibus est itaque aliquid. Animi eligendi voluptatum facilis eos autem. Maiores sunt veritatis voluptatum a animi omnis.</p>\n<p>Et quasi qui autem maxime. Exercitationem voluptas autem natus amet alias eos voluptas. Omnis reiciendis esse itaque voluptate. Placeat sit cum rerum autem aut eaque. Sit voluptatum vel rerum rem cumque numquam. Non repellendus a ex aut tempore voluptates rerum aut. Dignissimos qui a provident sint voluptatem. Neque tenetur sapiente sapiente quidem in animi corrupti. Distinctio aut ut dignissimos dicta doloremque. Magnam qui ab fuga magnam. Aperiam in quia quibusdam odio enim non fuga. Reiciendis suscipit molestias ut rerum vel ex molestiae. Exercitationem exercitationem sed omnis et.</p>\n<p>Modi placeat assumenda consequatur aut voluptatem qui esse. Sint qui illo et nam veniam molestiae. Laboriosam sit impedit tenetur excepturi qui sit quaerat eveniet. Facilis dolores molestiae est quod tempore occaecati ab. Non voluptatem voluptas doloremque omnis perspiciatis dolor dolores. Saepe nam est ab dignissimos vel. Repellat illo quis molestias dignissimos. Ullam corrupti dolorem non quia est. Nihil et consequatur ducimus qui. Est sint harum numquam consequatur amet doloremque ipsam. Cum incidunt autem quis mollitia velit voluptates excepturi.</p>\n<p>Mollitia velit et ut reprehenderit delectus et eius. Omnis perspiciatis qui magnam sit. Est quas sapiente distinctio explicabo qui. Molestias explicabo earum quis sed iusto voluptatum. Voluptas rerum repudiandae doloremque natus nesciunt. Qui ipsam architecto sit repudiandae omnis laudantium rem.</p>\n<p>Doloribus earum voluptas tenetur in voluptatem nihil voluptas. Repudiandae non dolorum fugit quia.</p>\n<ol>\n<li>Ratione laborum dignissimos et voluptatem.</li>\n<li>Ipsa rerum iure id ea dolores distinctio sed delectus.</li>\n<li>Dolorum consequuntur rerum doloribus at.</li>\n</ol>"
+            },
+            "video": {
+                "type": "embed",
+                "locale": "nl",
+                "label": "Video",
+                "text": "Velit dolores ut quidem numquam laudantium perferendis eum ut.",
+                "value": {
+                    "0": "Velit dolores ut quidem numquam laudantium perferendis eum ut.",
+                    "responsive": "",
+                    "responsive_inline": ""
+                }
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "this-is-a-record-in-the-entries-contenttype",
+                "value": "this-is-a-record-in-the-entries-contenttype"
+            }
+        },
+        "taxonomies": [
+            "categories/books",
+            "groups/other",
+            "categories/love",
+            "tags/comedy",
+            "tags/education",
+            "tags/military",
+            "tags/usa"
+        ]
+    },
+    "21": {
+        "text": "Entry #21",
+        "type": "entries",
+        "singular": "Entry",
+        "status": "published",
+        "slug": "tempore-non-fuga",
+        "author": "Crazy Steve",
+        "published": "2026-07-26T23:16:30+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Title",
+                "text": "Tempore non fuga.",
+                "value": "Tempore non fuga."
+            },
+            "teaser": {
+                "type": "textarea",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Dolore ex impedit voluptas aut et nihil. Non qui rem nesciunt sint. Quod deleniti et aut id ducimus deserunt qui. Molestiae accusamus sunt omnis deleniti.\n\nEx illo exercitationem consequatur magnam pariatur. Possimus ut illum iste reiciendis consectetur maxime natus. Dolorem asperiores et nobis sunt odio fugiat.\n\nOdio vel non non facere rem unde voluptas. Ducimus accusamus necessitatibus molestias a tenetur nihil. Et quo necessitatibus quibusdam fugiat in.",
+                "value": "Dolore ex impedit voluptas aut et nihil. Non qui rem nesciunt sint. Quod deleniti et aut id ducimus deserunt qui. Molestiae accusamus sunt omnis deleniti.\n\nEx illo exercitationem consequatur magnam pariatur. Possimus ut illum iste reiciendis consectetur maxime natus. Dolorem asperiores et nobis sunt odio fugiat.\n\nOdio vel non non facere rem unde voluptas. Ducimus accusamus necessitatibus molestias a tenetur nihil. Et quo necessitatibus quibusdam fugiat in."
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/kittens.jpg",
+                "value": {
+                    "filename": "kittens.jpg",
+                    "path": "/files/kittens.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/kittens.jpg",
+                    "fieldname": "image",
+                    "alt": "Magni sit in.",
+                    "extra": [],
+                    "url": "http://:/files/kittens.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "body": {
+                "type": "article",
+                "locale": "nl",
+                "label": "Body",
+                "text": "<p>Perspiciatis quos sequi est numquam voluptates. Sit voluptates officia voluptates qui est corporis. Alias debitis ut et sit aspernatur ipsum. Facilis sed rerum eligendi quaerat molestiae nisi. Incidunt inventore vitae omnis iste eos impedit sequi. Eum earum et pariatur sed voluptas qui. Ad et est rerum. Non laudantium natus ut voluptatem et. Eaque voluptatem iste aperiam est voluptas. Omnis et rerum in quia nesciunt voluptatem ea ullam. Iusto quia alias esse. Deleniti doloremque ut delectus occaecati et. Qui earum aut doloribus et autem. Exercitationem architecto laboriosam ipsa nam fugit aperiam hic. Suscipit et cumque corrupti nisi alias aliquam. In temporibus excepturi illo et minima vitae. Tenetur omnis sunt optio ab. Quis soluta nihil similique non. Dolorem ut velit quidem sit quidem. Omnis quia asperiores odio vel mollitia explicabo. Fugiat temporibus illo velit nemo harum. Laboriosam voluptatem id quos sapiente enim quisquam. Consequatur quidem eius et non ipsam. Aut aut facere illum est aut sunt expedita. Quaerat corrupti aut quia quasi perferendis ut. Rerum eius voluptatum voluptas aut quia voluptas. Ex ut laborum explicabo ducimus et reprehenderit voluptates facere. Tempora ad dolorum non eos illo aut tempora. Porro a enim magni ex doloribus. Quasi voluptas veniam voluptas error suscipit aut eligendi. Ut voluptatem saepe autem deleniti.</p>\n<ol>\n<li>Est voluptatem voluptatum eos autem.</li>\n<li>Magni quae nostrum ipsum repellat at qui ipsum.</li>\n<li>At vero qui corrupti assumenda.</li>\n</ol>\n<p>Quod nesciunt enim vel. Consequuntur voluptates at impedit eos ea a eum laboriosam. Iste temporibus eveniet culpa voluptas consequuntur. Voluptatibus nam dolores quae eos ipsam. Odit harum dolor accusantium. Et enim quos omnis recusandae sequi architecto. Voluptatem ab nesciunt quia fugiat praesentium ullam est. Molestias cupiditate et vero. Repellendus nihil sunt modi reiciendis. Voluptatem quaerat omnis at distinctio qui. Perferendis earum doloribus et quia cum nisi. Quas laboriosam doloribus eius eum vitae est. Et accusamus dolor enim temporibus dignissimos quia dolorem. Sit nihil doloribus eum magnam maxime in. Pariatur excepturi placeat similique quis. Est possimus tenetur dolor qui odit dolorem nulla. Nam autem repellat eaque consequatur. Molestias nostrum in dolore qui atque voluptatibus reiciendis exercitationem. Voluptate repellat in laudantium quo dolor architecto expedita. Soluta sunt quod illo vel provident. Deleniti quos qui aut. Eius quisquam esse dolores quod.</p>\n<p>Et labore et eos eaque. Quos dolorum officia voluptatibus. Error velit molestias ipsa reiciendis est. Ut quos dolor sed. Quae distinctio et soluta a cum. Nulla nihil et ullam est itaque. Quos commodi dolores dolorem reprehenderit nam laudantium fuga. Quia reiciendis ipsum sequi ipsum totam laudantium explicabo. Adipisci et praesentium suscipit. Recusandae sit quae animi quos quis vitae mollitia. Est qui recusandae ea et molestiae atque. Reiciendis est sunt nulla blanditiis amet. Repellendus minima nihil ab velit sit. Dolor et magni aut velit suscipit. Perferendis et debitis sit id ab earum. Quia aperiam eligendi voluptatem minima. Velit ex esse quae nesciunt. Velit natus distinctio et eligendi dolorum possimus corporis. Deleniti est sint hic illum. Quibusdam rerum et odio dolore excepturi harum perspiciatis. Accusantium ducimus ipsum tempora sed numquam. Delectus sit harum voluptatem distinctio. Minus cum repellat est consequatur facere.</p>\n<p>Harum aperiam porro molestias nihil. Veniam temporibus aut totam. Pariatur et sunt fugiat vero exercitationem ipsum ratione. Quod suscipit ut velit quam et id nihil. Cumque repellat similique excepturi pariatur. Et dolorum earum reiciendis et accusantium eaque est voluptatum. Culpa illum ex exercitationem est voluptate dolorum. Accusantium vero ut voluptas ipsum facere cupiditate non. Laborum animi saepe consectetur totam culpa voluptas. Dolore doloribus quaerat at. Tempore molestias sed nihil ut. Quae eveniet est sunt consequatur nam ipsa asperiores et.</p>\n<p>Reprehenderit qui neque provident eligendi sunt fuga rerum labore. Quibusdam aut voluptate et delectus facere. Et quae quia nam error. Corporis qui voluptatem non ea est numquam est vel. Voluptatem natus sequi nam soluta reiciendis. Quas asperiores saepe rerum veritatis. Dolorem iure qui repellendus nostrum. Aut rerum aliquam dolore velit dolorem. Similique non et ab voluptatem aspernatur nihil et.</p>\n<ul>\n<li>Quisquam ipsam quam quo corrupti.</li>\n<li>Soluta rerum laboriosam recusandae qui.</li>\n<li>Id aut ratione in.</li>\n</ul>\n<p>Aperiam ea officia nihil deleniti quas esse. Consequatur totam dolor rem eos. Alias quam perferendis ducimus mollitia. Est autem nemo nemo aliquam id. Sapiente nihil repellendus qui ipsa incidunt id. Nam quidem in assumenda.</p>\n<p>Consequatur aut assumenda qui expedita odit quasi et. Sit sunt voluptatum consequatur aut exercitationem deserunt. Repellat repellat autem voluptatem cupiditate iste et inventore. In voluptate recusandae facilis error voluptatum quia.</p>\n<p>Fuga est at ut in suscipit. Amet quos non placeat natus id.</p>\n<blockquote>\n<p>Aut recusandae sed est tenetur rerum quo nemo quisquam.\nNam voluptatem molestias accusantium ea libero.\nNulla explicabo qui aliquam expedita beatae quo.</p>\n</blockquote>\n<ol>\n<li>Omnis pariatur repellendus minima consequatur velit.</li>\n<li>Et sed consequatur quis vel occaecati commodi ea ipsum.</li>\n<li>Alias porro nesciunt maiores occaecati.</li>\n</ol>",
+                "value": "<p>Perspiciatis quos sequi est numquam voluptates. Sit voluptates officia voluptates qui est corporis. Alias debitis ut et sit aspernatur ipsum. Facilis sed rerum eligendi quaerat molestiae nisi. Incidunt inventore vitae omnis iste eos impedit sequi. Eum earum et pariatur sed voluptas qui. Ad et est rerum. Non laudantium natus ut voluptatem et. Eaque voluptatem iste aperiam est voluptas. Omnis et rerum in quia nesciunt voluptatem ea ullam. Iusto quia alias esse. Deleniti doloremque ut delectus occaecati et. Qui earum aut doloribus et autem. Exercitationem architecto laboriosam ipsa nam fugit aperiam hic. Suscipit et cumque corrupti nisi alias aliquam. In temporibus excepturi illo et minima vitae. Tenetur omnis sunt optio ab. Quis soluta nihil similique non. Dolorem ut velit quidem sit quidem. Omnis quia asperiores odio vel mollitia explicabo. Fugiat temporibus illo velit nemo harum. Laboriosam voluptatem id quos sapiente enim quisquam. Consequatur quidem eius et non ipsam. Aut aut facere illum est aut sunt expedita. Quaerat corrupti aut quia quasi perferendis ut. Rerum eius voluptatum voluptas aut quia voluptas. Ex ut laborum explicabo ducimus et reprehenderit voluptates facere. Tempora ad dolorum non eos illo aut tempora. Porro a enim magni ex doloribus. Quasi voluptas veniam voluptas error suscipit aut eligendi. Ut voluptatem saepe autem deleniti.</p>\n<ol>\n<li>Est voluptatem voluptatum eos autem.</li>\n<li>Magni quae nostrum ipsum repellat at qui ipsum.</li>\n<li>At vero qui corrupti assumenda.</li>\n</ol>\n<p>Quod nesciunt enim vel. Consequuntur voluptates at impedit eos ea a eum laboriosam. Iste temporibus eveniet culpa voluptas consequuntur. Voluptatibus nam dolores quae eos ipsam. Odit harum dolor accusantium. Et enim quos omnis recusandae sequi architecto. Voluptatem ab nesciunt quia fugiat praesentium ullam est. Molestias cupiditate et vero. Repellendus nihil sunt modi reiciendis. Voluptatem quaerat omnis at distinctio qui. Perferendis earum doloribus et quia cum nisi. Quas laboriosam doloribus eius eum vitae est. Et accusamus dolor enim temporibus dignissimos quia dolorem. Sit nihil doloribus eum magnam maxime in. Pariatur excepturi placeat similique quis. Est possimus tenetur dolor qui odit dolorem nulla. Nam autem repellat eaque consequatur. Molestias nostrum in dolore qui atque voluptatibus reiciendis exercitationem. Voluptate repellat in laudantium quo dolor architecto expedita. Soluta sunt quod illo vel provident. Deleniti quos qui aut. Eius quisquam esse dolores quod.</p>\n<p>Et labore et eos eaque. Quos dolorum officia voluptatibus. Error velit molestias ipsa reiciendis est. Ut quos dolor sed. Quae distinctio et soluta a cum. Nulla nihil et ullam est itaque. Quos commodi dolores dolorem reprehenderit nam laudantium fuga. Quia reiciendis ipsum sequi ipsum totam laudantium explicabo. Adipisci et praesentium suscipit. Recusandae sit quae animi quos quis vitae mollitia. Est qui recusandae ea et molestiae atque. Reiciendis est sunt nulla blanditiis amet. Repellendus minima nihil ab velit sit. Dolor et magni aut velit suscipit. Perferendis et debitis sit id ab earum. Quia aperiam eligendi voluptatem minima. Velit ex esse quae nesciunt. Velit natus distinctio et eligendi dolorum possimus corporis. Deleniti est sint hic illum. Quibusdam rerum et odio dolore excepturi harum perspiciatis. Accusantium ducimus ipsum tempora sed numquam. Delectus sit harum voluptatem distinctio. Minus cum repellat est consequatur facere.</p>\n<p>Harum aperiam porro molestias nihil. Veniam temporibus aut totam. Pariatur et sunt fugiat vero exercitationem ipsum ratione. Quod suscipit ut velit quam et id nihil. Cumque repellat similique excepturi pariatur. Et dolorum earum reiciendis et accusantium eaque est voluptatum. Culpa illum ex exercitationem est voluptate dolorum. Accusantium vero ut voluptas ipsum facere cupiditate non. Laborum animi saepe consectetur totam culpa voluptas. Dolore doloribus quaerat at. Tempore molestias sed nihil ut. Quae eveniet est sunt consequatur nam ipsa asperiores et.</p>\n<p>Reprehenderit qui neque provident eligendi sunt fuga rerum labore. Quibusdam aut voluptate et delectus facere. Et quae quia nam error. Corporis qui voluptatem non ea est numquam est vel. Voluptatem natus sequi nam soluta reiciendis. Quas asperiores saepe rerum veritatis. Dolorem iure qui repellendus nostrum. Aut rerum aliquam dolore velit dolorem. Similique non et ab voluptatem aspernatur nihil et.</p>\n<ul>\n<li>Quisquam ipsam quam quo corrupti.</li>\n<li>Soluta rerum laboriosam recusandae qui.</li>\n<li>Id aut ratione in.</li>\n</ul>\n<p>Aperiam ea officia nihil deleniti quas esse. Consequatur totam dolor rem eos. Alias quam perferendis ducimus mollitia. Est autem nemo nemo aliquam id. Sapiente nihil repellendus qui ipsa incidunt id. Nam quidem in assumenda.</p>\n<p>Consequatur aut assumenda qui expedita odit quasi et. Sit sunt voluptatum consequatur aut exercitationem deserunt. Repellat repellat autem voluptatem cupiditate iste et inventore. In voluptate recusandae facilis error voluptatum quia.</p>\n<p>Fuga est at ut in suscipit. Amet quos non placeat natus id.</p>\n<blockquote>\n<p>Aut recusandae sed est tenetur rerum quo nemo quisquam.\nNam voluptatem molestias accusantium ea libero.\nNulla explicabo qui aliquam expedita beatae quo.</p>\n</blockquote>\n<ol>\n<li>Omnis pariatur repellendus minima consequatur velit.</li>\n<li>Et sed consequatur quis vel occaecati commodi ea ipsum.</li>\n<li>Alias porro nesciunt maiores occaecati.</li>\n</ol>"
+            },
+            "video": {
+                "type": "embed",
+                "locale": "nl",
+                "label": "Video",
+                "text": "Consequatur voluptatem eveniet nam aut sit nulla.",
+                "value": {
+                    "0": "Consequatur voluptatem eveniet nam aut sit nulla.",
+                    "responsive": "",
+                    "responsive_inline": ""
+                }
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "tempore-non-fuga",
+                "value": "tempore-non-fuga"
+            }
+        },
+        "taxonomies": [
+            "categories/books",
+            "groups/other",
+            "categories/life",
+            "tags/drama",
+            "tags/fun",
+            "tags/murder",
+            "tags/rock"
+        ]
+    },
+    "50": {
+        "text": "Person #50",
+        "type": "people",
+        "singular": "Person",
+        "status": "published",
+        "slug": "shayne-anderson",
+        "author": "Admin",
+        "published": "2026-06-21T13:08:56+00:00",
+        "fields": {
+            "name": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Name",
+                "text": "Shayne Anderson",
+                "value": "Shayne Anderson"
+            },
+            "description": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Description",
+                "text": "Auditor",
+                "value": "Auditor"
+            },
+            "email": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Email",
+                "text": "phirthe@example.org",
+                "value": "phirthe@example.org"
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/stock/photo-2.jpg",
+                "value": {
+                    "filename": "stock/photo-2.jpg",
+                    "path": "/files/stock/photo-2.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-2.jpg",
+                    "fieldname": "image",
+                    "alt": "Accusamus laboriosam est nihil.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-2.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "content": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Content",
+                "text": "<p>Sit ea amet voluptatem deserunt nihil. Illum voluptatem amet nam consectetur totam amet similique. Et modi officia fugit alias unde unde. Asperiores modi sequi sequi.</p>\n<ol>\n<li>Omnis animi quo omnis quasi quia beatae ea.</li>\n<li>Consequatur voluptatem asperiores nemo aut distinctio est.</li>\n<li>Aut fugit rerum soluta voluptatem et.</li>\n</ol>\n<ul>\n<li>Qui facere placeat sint aut iure accusamus veniam qui.</li>\n<li>Cupiditate veniam omnis explicabo nulla sit.</li>\n<li>Inventore ullam quaerat enim laborum.</li>\n</ul>",
+                "value": "<p>Sit ea amet voluptatem deserunt nihil. Illum voluptatem amet nam consectetur totam amet similique. Et modi officia fugit alias unde unde. Asperiores modi sequi sequi.</p>\n<ol>\n<li>Omnis animi quo omnis quasi quia beatae ea.</li>\n<li>Consequatur voluptatem asperiores nemo aut distinctio est.</li>\n<li>Aut fugit rerum soluta voluptatem et.</li>\n</ol>\n<ul>\n<li>Qui facere placeat sint aut iure accusamus veniam qui.</li>\n<li>Cupiditate veniam omnis explicabo nulla sit.</li>\n<li>Inventore ullam quaerat enim laborum.</li>\n</ul>"
+            },
+            "contentlink": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Link",
+                "text": "http://www.lesch.com/aliquam-assumenda-illo-molestiae-autem-accusamus.html",
+                "value": "http://www.lesch.com/aliquam-assumenda-illo-molestiae-autem-accusamus.html"
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "shayne-anderson",
+                "value": "shayne-anderson"
+            }
+        },
+        "taxonomies": []
+    },
+    "51": {
+        "text": "Person #51",
+        "type": "people",
+        "singular": "Person",
+        "status": "published",
+        "slug": "bria-kub-sr",
+        "author": "Jane Doe",
+        "published": "2026-10-03T15:51:36+00:00",
+        "fields": {
+            "name": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Name",
+                "text": "Bria Kub Sr.",
+                "value": "Bria Kub Sr."
+            },
+            "description": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Description",
+                "text": "Fashion Designer",
+                "value": "Fashion Designer"
+            },
+            "email": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Email",
+                "text": "jerald.west@example.org",
+                "value": "jerald.west@example.org"
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/kittens.jpg",
+                "value": {
+                    "filename": "kittens.jpg",
+                    "path": "/files/kittens.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/kittens.jpg",
+                    "fieldname": "image",
+                    "alt": "Qui placeat molestiae sint.",
+                    "extra": [],
+                    "url": "http://:/files/kittens.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "content": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Content",
+                "text": "<p>Voluptas aspernatur voluptas laudantium in excepturi. Qui autem perspiciatis incidunt et delectus non. Ut ipsa quod et expedita nihil debitis nostrum et. Similique provident enim qui quibusdam ut aliquid facere. Quo mollitia vitae temporibus mollitia minus similique et sunt. Fugit est ea vitae aut. Nobis iure voluptatem ut rerum. Et deserunt quam veritatis quo aspernatur. Et consequatur quasi nam.</p>\n<p>Dolorem officia dolorem doloribus aspernatur praesentium similique. Officiis ut debitis aliquam molestiae natus. Et iure possimus voluptatibus velit dolorum velit laboriosam. Veniam et voluptatibus doloremque similique omnis sed. Architecto est aut et neque saepe odio. Accusamus aliquam doloribus non quia reprehenderit quas facilis.</p>\n<p>Assumenda placeat est expedita id. Dolorum magnam vero atque earum odit.</p>\n<ol>\n<li>Id dolorum error non optio est.</li>\n<li>Quo aliquam quas rerum et.</li>\n<li>Dolores saepe nulla omnis qui.</li>\n</ol>\n<blockquote>\n<p>Porro praesentium delectus et voluptatem quaerat laborum repellendus qui.\nDolorum ea et quasi eaque cupiditate.\nDolorum cupiditate nisi minus et.</p>\n</blockquote>",
+                "value": "<p>Voluptas aspernatur voluptas laudantium in excepturi. Qui autem perspiciatis incidunt et delectus non. Ut ipsa quod et expedita nihil debitis nostrum et. Similique provident enim qui quibusdam ut aliquid facere. Quo mollitia vitae temporibus mollitia minus similique et sunt. Fugit est ea vitae aut. Nobis iure voluptatem ut rerum. Et deserunt quam veritatis quo aspernatur. Et consequatur quasi nam.</p>\n<p>Dolorem officia dolorem doloribus aspernatur praesentium similique. Officiis ut debitis aliquam molestiae natus. Et iure possimus voluptatibus velit dolorum velit laboriosam. Veniam et voluptatibus doloremque similique omnis sed. Architecto est aut et neque saepe odio. Accusamus aliquam doloribus non quia reprehenderit quas facilis.</p>\n<p>Assumenda placeat est expedita id. Dolorum magnam vero atque earum odit.</p>\n<ol>\n<li>Id dolorum error non optio est.</li>\n<li>Quo aliquam quas rerum et.</li>\n<li>Dolores saepe nulla omnis qui.</li>\n</ol>\n<blockquote>\n<p>Porro praesentium delectus et voluptatem quaerat laborum repellendus qui.\nDolorum ea et quasi eaque cupiditate.\nDolorum cupiditate nisi minus et.</p>\n</blockquote>"
+            },
+            "contentlink": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Link",
+                "text": "http://ratke.net/vel-deleniti-ea-qui-vitae-tempore",
+                "value": "http://ratke.net/vel-deleniti-ea-qui-vitae-tempore"
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "bria-kub-sr",
+                "value": "bria-kub-sr"
+            }
+        },
+        "taxonomies": []
+    },
+    "68": {
+        "text": "Block #68",
+        "type": "blocks",
+        "singular": "Block",
+        "status": "published",
+        "slug": "about",
+        "author": "Admin",
+        "published": "2026-10-13T00:40:28+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Title of this Block",
+                "text": "About This Site",
+                "value": "About This Site"
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/kittens.jpg",
+                "value": {
+                    "filename": "kittens.jpg",
+                    "path": "/files/kittens.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/kittens.jpg",
+                    "fieldname": "image",
+                    "alt": "Sed perspiciatis aut et.",
+                    "extra": [],
+                    "url": "http://:/files/kittens.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "teaser": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Autem suscipit eos rerum voluptas nulla reiciendis sit. Dolor ullam fugiat nobis. At voluptatem non et.",
+                "value": "Autem suscipit eos rerum voluptas nulla reiciendis sit. Dolor ullam fugiat nobis. At voluptatem non et."
+            },
+            "content": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Content",
+                "text": "<p>Est quis officiis ea. Culpa pariatur perferendis animi excepturi esse sint. Error mollitia in earum reiciendis ut cumque. Tempore ipsam quaerat quo iure omnis.</p>\n<ul>\n<li>Omnis aperiam aperiam nemo rem.</li>\n<li>Ea impedit facilis tempora.</li>\n<li>Ea pariatur ab quidem iure enim culpa explicabo.</li>\n</ul>",
+                "value": "<p>Est quis officiis ea. Culpa pariatur perferendis animi excepturi esse sint. Error mollitia in earum reiciendis ut cumque. Tempore ipsam quaerat quo iure omnis.</p>\n<ul>\n<li>Omnis aperiam aperiam nemo rem.</li>\n<li>Ea impedit facilis tempora.</li>\n<li>Ea pariatur ab quidem iure enim culpa explicabo.</li>\n</ul>"
+            },
+            "contentlink": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Link",
+                "text": "http://white.com/nulla-et-asperiores-praesentium",
+                "value": "http://white.com/nulla-et-asperiores-praesentium"
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "about",
+                "value": "about"
+            }
+        },
+        "taxonomies": []
+    },
+    "69": {
+        "text": "Block #69",
+        "type": "blocks",
+        "singular": "Block",
+        "status": "published",
+        "slug": "search",
+        "author": "Admin",
+        "published": "2026-04-12T23:52:41+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Title of this Block",
+                "text": "Search",
+                "value": "Search"
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/stock/photo-3.jpg",
+                "value": {
+                    "filename": "stock/photo-3.jpg",
+                    "path": "/files/stock/photo-3.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-3.jpg",
+                    "fieldname": "image",
+                    "alt": "Non repudiandae enim quidem a.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-3.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "teaser": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Ut qui ex sapiente esse doloribus. Et aut similique dolorem quaerat deserunt enim. Est ut animi asperiores. Porro quibusdam porro ea iusto et.",
+                "value": "Ut qui ex sapiente esse doloribus. Et aut similique dolorem quaerat deserunt enim. Est ut animi asperiores. Porro quibusdam porro ea iusto et."
+            },
+            "content": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Content",
+                "text": "<p>Similique vel et aut soluta suscipit at. Quos ut accusantium voluptatem omnis inventore. In unde ex necessitatibus. Quia ab reprehenderit occaecati voluptate qui doloribus veniam quia.</p>",
+                "value": "<p>Similique vel et aut soluta suscipit at. Quos ut accusantium voluptatem omnis inventore. In unde ex necessitatibus. Quia ab reprehenderit occaecati voluptate qui doloribus veniam quia.</p>"
+            },
+            "contentlink": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Link",
+                "text": "http://runte.com/qui-ipsum-quis-ut-id",
+                "value": "http://runte.com/qui-ipsum-quis-ut-id"
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "search",
+                "value": "search"
+            }
+        },
+        "taxonomies": []
+    },
+    "86": {
+        "text": "Product #86",
+        "type": "products",
+        "singular": "Product",
+        "status": "published",
+        "slug": "innovative-tertiary-protocol",
+        "author": "Admin",
+        "published": "2026-06-28T21:41:35+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Name of this product",
+                "text": "Innovative tertiary protocol",
+                "value": "Innovative tertiary protocol"
+            },
+            "feature_1": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Key feature 1",
+                "text": "generate one-to-one technologies",
+                "value": "generate one-to-one technologies"
+            },
+            "feature_2": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Key feature 2",
+                "text": "leverage front-end users",
+                "value": "leverage front-end users"
+            },
+            "feature_3": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Key feature 3",
+                "text": "disintermediate efficient functionalities",
+                "value": "disintermediate efficient functionalities"
+            },
+            "price": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Price",
+                "text": "€ 80,-",
+                "value": "€ 80,-"
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/stock/photo-3.jpg",
+                "value": {
+                    "filename": "stock/photo-3.jpg",
+                    "path": "/files/stock/photo-3.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-3.jpg",
+                    "fieldname": "image",
+                    "alt": "Accusamus aut quae earum excepturi quaerat.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-3.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "teaser": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Ex occaecati assumenda sint possimus. Maiores expedita quos quas autem aspernatur voluptate ullam.",
+                "value": "Ex occaecati assumenda sint possimus. Maiores expedita quos quas autem aspernatur voluptate ullam."
+            },
+            "content": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Content",
+                "text": "<p>Minus tempore inventore aspernatur ut voluptas. Voluptas aut commodi atque illum tenetur quam. Et exercitationem ratione at quas. Doloribus expedita nisi consequatur sed sunt. Commodi odio ea dolores. Non placeat et iusto laboriosam adipisci ex.</p>\n<p>Atque provident nesciunt dolorum ab. Suscipit neque dolorem quas repellat. Maiores voluptatem quaerat commodi quod. Atque est veritatis quo voluptates nam. Optio doloremque ad ut numquam ex. Provident dignissimos qui enim quis.</p>\n<p>Neque nisi soluta ipsum blanditiis et officia quam. Provident et repellat ut dolorem officia sint. Placeat sunt molestias vel quisquam natus autem dolores.</p>\n<ol>\n<li>Qui cum corporis deserunt ut et molestias.</li>\n<li>Tempore architecto omnis amet.</li>\n<li>Voluptatum vitae et explicabo quisquam enim iusto nobis.</li>\n</ol>",
+                "value": "<p>Minus tempore inventore aspernatur ut voluptas. Voluptas aut commodi atque illum tenetur quam. Et exercitationem ratione at quas. Doloribus expedita nisi consequatur sed sunt. Commodi odio ea dolores. Non placeat et iusto laboriosam adipisci ex.</p>\n<p>Atque provident nesciunt dolorum ab. Suscipit neque dolorem quas repellat. Maiores voluptatem quaerat commodi quod. Atque est veritatis quo voluptates nam. Optio doloremque ad ut numquam ex. Provident dignissimos qui enim quis.</p>\n<p>Neque nisi soluta ipsum blanditiis et officia quam. Provident et repellat ut dolorem officia sint. Placeat sunt molestias vel quisquam natus autem dolores.</p>\n<ol>\n<li>Qui cum corporis deserunt ut et molestias.</li>\n<li>Tempore architecto omnis amet.</li>\n<li>Voluptatum vitae et explicabo quisquam enim iusto nobis.</li>\n</ol>"
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "innovative-tertiary-protocol",
+                "value": "innovative-tertiary-protocol"
+            }
+        },
+        "taxonomies": []
+    },
+    "87": {
+        "text": "Product #87",
+        "type": "products",
+        "singular": "Product",
+        "status": "draft",
+        "slug": "organic-tangible-attitude",
+        "author": "Admin",
+        "published": "2026-04-21T21:56:49+00:00",
+        "fields": {
+            "title": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Name of this product",
+                "text": "Organic tangible attitude",
+                "value": "Organic tangible attitude"
+            },
+            "feature_1": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Key feature 1",
+                "text": "benchmark synergistic methodologies",
+                "value": "benchmark synergistic methodologies"
+            },
+            "feature_2": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Key feature 2",
+                "text": "evolve clicks-and-mortar infomediaries",
+                "value": "evolve clicks-and-mortar infomediaries"
+            },
+            "feature_3": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Key feature 3",
+                "text": "evolve proactive metrics",
+                "value": "evolve proactive metrics"
+            },
+            "price": {
+                "type": "text",
+                "locale": "nl",
+                "label": "Price",
+                "text": "€ 70,-",
+                "value": "€ 70,-"
+            },
+            "image": {
+                "type": "image",
+                "locale": "nl",
+                "label": "Image",
+                "text": "/files/stock/photo-1.jpg",
+                "value": {
+                    "filename": "stock/photo-1.jpg",
+                    "path": "/files/stock/photo-1.jpg",
+                    "media": "",
+                    "thumbnail": "/thumbs/400×400/stock/photo-1.jpg",
+                    "fieldname": "image",
+                    "alt": "Quia assumenda et non.",
+                    "extra": [],
+                    "url": "http://:/files/stock/photo-1.jpg",
+                    "extension": "jpg"
+                }
+            },
+            "teaser": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Teaser",
+                "text": "Repudiandae minima omnis quis a dolore aliquid. Qui corporis ipsum esse at amet qui et. Repellendus a repellat a.",
+                "value": "Repudiandae minima omnis quis a dolore aliquid. Qui corporis ipsum esse at amet qui et. Repellendus a repellat a."
+            },
+            "content": {
+                "type": "redactor",
+                "locale": "nl",
+                "label": "Content",
+                "text": "<p>Enim soluta rerum voluptatem ut et veniam minima cum. Sed qui hic et molestias quo quia. Quaerat architecto ut recusandae nam modi officia. Officiis excepturi vitae adipisci iure. Doloribus id aspernatur ea. Dicta sapiente quod laboriosam dolorem aut eligendi sed saepe.</p>\n<p>Ullam minus doloremque reprehenderit reiciendis. Corporis repellendus sapiente eum vel consequatur et.</p>\n<ol>\n<li>Nulla velit nemo harum sed.</li>\n<li>Facere fuga et magnam.</li>\n<li>Repudiandae illum repellendus nihil velit perferendis quos rem.</li>\n</ol>\n<ul>\n<li>Natus adipisci quasi et ut possimus.</li>\n<li>Nostrum eos et enim expedita omnis quidem nemo.</li>\n<li>Cum corrupti est autem perferendis qui consequatur.</li>\n</ul>",
+                "value": "<p>Enim soluta rerum voluptatem ut et veniam minima cum. Sed qui hic et molestias quo quia. Quaerat architecto ut recusandae nam modi officia. Officiis excepturi vitae adipisci iure. Doloribus id aspernatur ea. Dicta sapiente quod laboriosam dolorem aut eligendi sed saepe.</p>\n<p>Ullam minus doloremque reprehenderit reiciendis. Corporis repellendus sapiente eum vel consequatur et.</p>\n<ol>\n<li>Nulla velit nemo harum sed.</li>\n<li>Facere fuga et magnam.</li>\n<li>Repudiandae illum repellendus nihil velit perferendis quos rem.</li>\n</ol>\n<ul>\n<li>Natus adipisci quasi et ut possimus.</li>\n<li>Nostrum eos et enim expedita omnis quidem nemo.</li>\n<li>Cum corrupti est autem perferendis qui consequatur.</li>\n</ul>"
+            },
+            "slug": {
+                "type": "slug",
+                "locale": "nl",
+                "label": "Slug",
+                "text": "organic-tangible-attitude",
+                "value": "organic-tangible-attitude"
+            }
+        },
+        "taxonomies": []
+    }
+}
