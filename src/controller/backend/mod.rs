@@ -34,7 +34,10 @@ pub(super) fn services() -> Result<Arc<Services>, Throwable> {
 }
 
 /// `denyAccessUnlessGranted()`.
-pub(super) fn deny_access_unless_granted(attribute: &str, subject: &Value) -> Result<(), Throwable> {
+pub(super) fn deny_access_unless_granted(
+    attribute: &str,
+    subject: &Value,
+) -> Result<(), Throwable> {
     if services()?
         .is_granted(attribute, subject)
         .map_err(throwable)?

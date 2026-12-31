@@ -21,7 +21,12 @@ use crate::support::arr;
 use crate::support::collection::{COLLECTION, CONTENT_TYPE, Collection};
 
 /// The length of the column with the text for lists.
-const LIST_FORMAT_LENGTH: i64 = 191;
+const TEXT_LENGTH: i64 = 191;
+
+/// A text of `getExtras()`, as long as its column.
+fn short_text(text: &str) -> String {
+    excerpt(text, TEXT_LENGTH, None)
+}
 
 entity! {
     /// A record of a content type.
@@ -215,11 +220,17 @@ impl Content {
         Ok(Collection::value(COLLECTION, PhpArray::list(locales)))
     }
 
+    /// `setTitle()`: the column with the title.
+    pub fn set_title(&self) -> Outcome<()> {
+        self.write("title", short_text(&presentation::extra_title(self)?))
+    }
+
     /// `setListFormat()`: the text of the record in lists.
     pub fn set_list_format(&self) -> Outcome<()> {
-        let extras = presentation::extras(self)?;
-        let text = excerpt(&arr::text_of(&extras, "listFormat"), LIST_FORMAT_LENGTH, None);
-        self.write("listFormat", text)
+        self.write(
+            "listFormat",
+            short_text(&presentation::extra_list_format(self)?),
+        )
     }
 
     /// `getDefaultLocale()`: the first locale of the content type.
@@ -369,16 +380,23 @@ impl Content {
     }
 
     /// `getSlug()`: the id for a content type without a slug.
-    pub fn slug(&self, locale: Option<&str>) -> Outcome<String> {
+    ///
+    /// `None` when the record has no slug in the locale.
+    pub fn slug(&self, locale: Option<&str>) -> Outcome<Option<String>> {
         let Some(field) = self.find_field("slug")? else {
-            return Ok(self.id()?.map_or_else(String::new, |id| id.to_string()));
+            return Ok(Some(
+                self.id()?.map_or_else(String::new, |id| id.to_string()),
+            ));
         };
-        let read = || field.parsed_value().map(|slug| arr::text(&slug));
+        let read = || {
+            let slug = field.parsed_value()?;
+            Ok((!slug.is_null()).then(|| arr::text(&slug)))
+        };
         let slug = match locale {
             Some(locale) => field.in_locale(locale, read)?,
             None => read()?,
         };
-        if slug.is_empty() {
+        if slug.as_deref() == Some("") {
             return field.in_locale(&field.default_locale()?, read);
         }
         Ok(slug)
@@ -420,7 +438,7 @@ impl Content {
             }
         }
         if values.get_bytes(b"slug").is_none() {
-            values.insert("slug", self.slug(None)?.into());
+            values.insert("slug", self.slug(None)?.map_or(Value::Null, Value::from));
         }
         Ok(values)
     }
@@ -475,6 +493,11 @@ impl Content {
             taxonomy.remove_content(self)?;
         }
         Ok(())
+    }
+
+    /// `getRelationsFromThisContent()`.
+    pub fn relations_from(&self) -> Outcome<Vec<Relation>> {
+        list::elements(&self.read("relationsFromThisContent")?)
     }
 
     /// `addRelationsFromThisContent()`.

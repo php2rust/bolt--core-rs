@@ -35,6 +35,14 @@ fn date(form: &PhpArray, name: &str) -> Outcome<Value> {
 }
 
 impl Editor<'_> {
+    /// A new record of a content type, without values.
+    pub fn new_record(&self, content_type: &str) -> Outcome<Content> {
+        let content = Content::new()?;
+        content.write("contentType", content_type)?;
+        fill_content(&content, self.site)?;
+        Ok(content)
+    }
+
     /// `contentFromPost()`.
     pub fn apply(&self, content: &Content, form: &PhpArray) -> Outcome<()> {
         let locale = if arr::is_empty(form, "_edit_locale") {
@@ -42,7 +50,7 @@ impl Editor<'_> {
         } else {
             arr::text_of(form, "_edit_locale")
         };
-        fill_content(content, self.manager, self.site)?;
+        fill_content(content, self.site)?;
         content.set_date("publishedAt", &date(form, "publishedAt")?)?;
         content.set_date("depublishedAt", &date(form, "depublishedAt")?)?;
         let new_status = json::find_scalar(arr::isset(form, "status").unwrap_or(&Value::Null));
@@ -158,8 +166,7 @@ impl Editor<'_> {
         if !filename.is_truthy() {
             return Ok(());
         }
-        let media =
-            repository::media::by_filename(self.manager, &arr::text(&filename), "files")?;
+        let media = repository::media::by_filename(self.manager, &arr::text(&filename), "files")?;
         match media {
             Some(media) => field.set("media", media.read("id")?),
             None => Ok(()),

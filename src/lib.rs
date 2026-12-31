@@ -41,5 +41,6 @@ pub mod templating;
 mod thumbnail;
 pub mod translations;
 pub mod twig;
+pub mod validation;
 pub mod version;
 pub mod widget;

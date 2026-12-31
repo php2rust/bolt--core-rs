@@ -54,7 +54,7 @@ fn record(content: &Content) -> Outcome<PhpArray> {
         ("type", content.content_type_slug()?.into()),
         ("singular", content.content_type_singular_name()?.into()),
         ("status", content.status()?.into()),
-        ("slug", content.slug(None)?.into()),
+        ("slug", content.slug(None)?.map_or(Value::Null, Value::from)),
         (
             "author",
             author.transpose()?.map_or(Value::Null, Value::from),

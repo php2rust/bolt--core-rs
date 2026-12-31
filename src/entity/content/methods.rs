@@ -63,13 +63,18 @@ fn register_record() {
         Ok(Value::Null)
     });
     on::<Content>("getListFormat", |this, _| this.read("listFormat"));
+    on::<Content>("setTitle", |this, _| {
+        this.set_title()?;
+        Ok(this.value())
+    });
     on::<Content>("setListFormat", |this, _| {
         this.set_list_format()?;
         Ok(this.value())
     });
     on::<Content>("getSlug", |this, call| {
         let locale = optional(&call.argument(0));
-        this.slug(locale.as_deref()).map(Value::from)
+        this.slug(locale.as_deref())
+            .map(|slug| slug.map_or(Value::Null, Value::from))
     });
 }
 

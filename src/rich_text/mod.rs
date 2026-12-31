@@ -127,9 +127,7 @@ impl RichText {
             .map_err(|error| Thrown::new("RuntimeException", error.to_string(), 0))?;
         let token = token.get_value().to_owned();
         let address = |name: &str, parameters| {
-            let url = services
-                .urls()
-                .generate(name, parameters, AddressOf::Path);
+            let url = services.urls().generate(name, parameters, AddressOf::Path);
             url.map(Value::from)
                 .map_err(|error| crate::routing::thrown(&error))
         };
@@ -195,9 +193,8 @@ impl RichText {
         let settings = self.settings()?.into();
         let text = json::encode(&settings, flags, DEPTH).ok();
         let text = text.and_then(|encoded| encoded.json);
-        let text = text.ok_or_else(|| {
-            Thrown::new("InvalidArgumentException", "json_encode error", 0)
-        })?;
+        let text =
+            text.ok_or_else(|| Thrown::new("InvalidArgumentException", "json_encode error", 0))?;
         Ok(text)
     }
 
@@ -247,14 +244,17 @@ fn include(path: &str) -> String {
 /// `makePath()`: the address of a file with a path from the configuration.
 fn public_path(file: &str) -> Outcome<String> {
     let site = site::current()?;
-    let failed = |error: &dyn std::error::Error| {
-        Thrown::new("RuntimeException", error.to_string(), 0)
-    };
-    let path = site.config().paths().resolve_relative(file).map_err(|error| failed(&error))?;
+    let failed =
+        |error: &dyn std::error::Error| Thrown::new("RuntimeException", error.to_string(), 0);
+    let path = site
+        .config()
+        .paths()
+        .resolve_relative(file)
+        .map_err(|error| failed(&error))?;
     let services = site.services()?;
     let public = services.public_folder().to_string_lossy();
-    let relative = Path::make_relative(path.as_bytes(), public.as_bytes())
-        .map_err(|error| failed(&error))?;
+    let relative =
+        Path::make_relative(path.as_bytes(), public.as_bytes()).map_err(|error| failed(&error))?;
     Ok(format!("/{}", String::from_utf8_lossy(&relative)))
 }
 

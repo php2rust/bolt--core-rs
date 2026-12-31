@@ -7,9 +7,7 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
 use php2rs_compatibility_tools::hash::{Output, hash};
 use php2rs_compatibility_tools::value::{Thrown, Value};
-use symfony_event_dispatcher::{
-    ContractsEventDispatcherInterface, EventDispatcher, EventObject,
-};
+use symfony_event_dispatcher::{ContractsEventDispatcherInterface, EventDispatcher, EventObject};
 use symfony_form::exception::Error as FormError;
 use symfony_form::form_factory_interface::FormFactoryRef;
 use symfony_http_foundation::request::Request;

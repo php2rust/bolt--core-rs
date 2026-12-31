@@ -45,7 +45,9 @@ in `scripts/record`; each one says how to use it.
 
 `compare/pages.py` compares the pages of a site with those of the original while
 both run. `compare/signed_in.py` does this for the control panel: the sign-in,
-the permissions of each user, the dashboard and the lists.
+the permissions of each user, the dashboard and the lists. `compare/editor.py`
+sends the same forms of the editor to both, and compares the answers and the
+rows of the databases.
 
 ## Licence
 

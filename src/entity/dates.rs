@@ -53,7 +53,13 @@ pub fn to_utc(value: &Value) -> Value {
 pub fn parse(text: &str) -> Outcome<Value> {
     DateTimeImmutable::new(text, None)
         .map(DateTime::object)
-        .map_err(|error| Thrown::new("Carbon\\Exceptions\\InvalidFormatException", error.to_string(), 0))
+        .map_err(|error| {
+            Thrown::new(
+                "Carbon\\Exceptions\\InvalidFormatException",
+                error.to_string(),
+                0,
+            )
+        })
 }
 
 /// The time of a date in seconds, `None` when there is no date.

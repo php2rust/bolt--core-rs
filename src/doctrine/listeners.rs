@@ -52,7 +52,7 @@ impl EventListener for EntityListener {
 fn after_load(object: &Object, manager: &Manager) -> Outcome<()> {
     let site = site::current()?;
     if let Some(content) = Content::of(object) {
-        fill_content(&content, manager, &site)
+        fill_loaded(&content, manager, &site)
     } else if let Some(field) = Field::of(object) {
         set_locales(&field, &site)
     } else if let Some(taxonomy) = Taxonomy::of(object) {
@@ -108,8 +108,13 @@ fn set_locales(field: &Field, site: &Site) -> Outcome<()> {
 }
 
 /// `ContentFillListener::postLoad()`.
-pub(crate) fn fill_content(content: &Content, manager: &Manager, site: &Site) -> Outcome<()> {
-    content.set_definition_from(&site.section("contenttypes"))?;
+pub(crate) fn fill_content(content: &Content, site: &Site) -> Outcome<()> {
+    content.set_definition_from(&site.section("contenttypes"))
+}
+
+/// `postLoad()` of a record: also fills its fields.
+fn fill_loaded(content: &Content, manager: &Manager, site: &Site) -> Outcome<()> {
+    fill_content(content, site)?;
     let content_type = content.definition()?.unwrap_or_default();
     let falls_back = site
         .config()
@@ -167,7 +172,7 @@ fn fill_avatar(user: &User, site: &Site) -> Outcome<()> {
 /// `ContentFillListener::guaranteeUniqueSlug()`: adds a number to the slug
 /// until no other record of the content type has it.
 fn make_slug_unique(content: &Content, manager: &Manager) -> Outcome<()> {
-    let mut slug = content.slug(None)?;
+    let mut slug = content.slug(None)?.unwrap_or_default();
     if slug.is_empty() || slug == "0" {
         slug = next_slug(&next_slug(&content.content_type_singular_slug()?));
         content.set_field_value("slug", slug.as_str().into(), None)?;
@@ -175,7 +180,7 @@ fn make_slug_unique(content: &Content, manager: &Manager) -> Outcome<()> {
     while is_taken(content, &slug, manager)? {
         slug = next_slug(&slug);
         content.set_field_value("slug", slug.as_str().into(), None)?;
-        slug = content.slug(None)?;
+        slug = content.slug(None)?.unwrap_or_default();
     }
     Ok(())
 }

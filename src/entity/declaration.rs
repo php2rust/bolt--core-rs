@@ -5,7 +5,7 @@ use php2rs_doctrine_orm::mapping::attributes::{
     ClassAttributes, Column, Entity, GeneratedValue, Id, MappingAttribute, register_attributes,
 };
 use php2rs_doctrine_persistence::php_reflection::{
-    ClassInfo, PropertyInfo, Visibility, register_class,
+    ClassInfo, MethodInfo, PropertyInfo, Visibility, register_class,
 };
 
 /// A class of an entity that is not registered yet.
@@ -119,6 +119,7 @@ impl EntityClass {
     /// Adds an attribute to a method: a callback of the ORM.
     #[must_use]
     pub fn callback(mut self, method: &str, attributes: Vec<MappingAttribute>) -> Self {
+        self.info = self.info.method(MethodInfo::new(method));
         self.attributes = self.attributes.method(method, attributes);
         self
     }

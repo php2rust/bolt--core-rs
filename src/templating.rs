@@ -182,7 +182,8 @@ impl PhpObject for OldRequest {
     }
 
     fn instance_of(&self, class: &str) -> bool {
-        self.object().is_some_and(|object| object.instance_of(class))
+        self.object()
+            .is_some_and(|object| object.instance_of(class))
     }
 }
 

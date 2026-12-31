@@ -270,9 +270,8 @@ fn template_names(definition: &PhpArray) -> Outcome<Vec<String>> {
     let pattern = template_pattern(&filter);
     let paths = arr::isset(definition, "path").map_or_default(arr::cast);
     let paths: Vec<String> = paths.values().map(arr::text).collect();
-    let failed = |error: symfony_finder::Error| {
-        Thrown::new("RuntimeException", error.to_string(), 0)
-    };
+    let failed =
+        |error: symfony_finder::Error| Thrown::new("RuntimeException", error.to_string(), 0);
     let mut finder = Finder::create();
     finder.files().path(paths).sort_by_name(false);
     finder.r#in(folder.as_str()).map_err(failed)?;

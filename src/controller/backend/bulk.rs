@@ -1,7 +1,7 @@
 //! Port of `src/Controller/Backend/BulkOperationsController.php`: changes to
 //! the records that are selected in a list.
 
-use php2rs_compatibility_tools::value::{Value, ops};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
 use php2rs_doctrine_orm::run_now::run_now;
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_kernel::controller::{Parameter, ResponseHandle};
@@ -10,8 +10,7 @@ use symfony_http_kernel::controller_resolver::Class;
 use crate::controller::backend::content_edit::{dispatch, form_data};
 use crate::controller::backend::{deny_access_unless_granted, services};
 use crate::controller::{
-    BACKEND_ZONE, Page, action, add_flash, class as class_of, redirect_to_route, throwable,
-    validate_csrf,
+    BACKEND_ZONE, Page, action, add_flash, class as class_of, throwable, url, validate_csrf,
 };
 use crate::entity::{Content, Entity, Outcome};
 use crate::events::ContentEvent;
@@ -48,12 +47,15 @@ fn selected(services: &Services, request: &RequestHandle) -> Outcome<Vec<Content
 /// The page that the user came from.
 fn back(services: &Services, request: &RequestHandle) -> Page {
     let referer = request.with(|request| request.headers().get("referer", None));
-    if let (Some(utils), Some(referer)) = (services.http_utils(), referer) {
-        let redirect = request
-            .with_mut(|request| utils.create_redirect_response(request, referer.as_bytes(), 302));
-        return Ok(ResponseHandle::new(redirect?.into()));
-    }
-    redirect_to_route("bolt_dashboard", php2rs_compatibility_tools::value::PhpArray::new())
+    let page = match referer {
+        Some(referer) => referer.as_bytes().to_vec(),
+        None => url("bolt_dashboard", PhpArray::new())?.into_bytes(),
+    };
+    let utils = services
+        .http_utils()
+        .ok_or_else(|| throwable(Thrown::new("LogicException", "There is no security", 0)))?;
+    let redirect = request.with_mut(|request| utils.create_redirect_response(request, &page, 302));
+    Ok(ResponseHandle::new(redirect?.into()))
 }
 
 fn change_status(request: &RequestHandle, status: &str) -> Page {

@@ -7,10 +7,12 @@ use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 use php2rs_doctrine_orm::run_now::run_now;
 use symfony_http_foundation::json_response::JsonResponse;
+use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_kernel::controller::{Parameter, ResponseHandle};
 use symfony_http_kernel::controller_resolver::Class;
 use symfony_http_kernel::exception::Throwable;
+use symfony_validator::constraint_violation_list::{ConstraintViolationList, ListObject};
 
 use crate::controller::backend::{deny_access_unless_granted, page, services};
 use crate::controller::{
@@ -26,7 +28,7 @@ use crate::routing::Target;
 use crate::security::voters::content;
 use crate::services::Services;
 use crate::support::arr;
-use crate::{presentation, site};
+use crate::{presentation, site, validation};
 
 const EDITOR: &str = "@bolt/content/edit.html.twig";
 
@@ -115,7 +117,10 @@ fn new(request: &RequestHandle, content_type: &str) -> Page {
     let services = services()?;
     let make = || -> Outcome<Content> {
         let record = Content::new()?;
-        record.write("author", services.user().map_or(Value::Null, |user| user.value()))?;
+        record.write(
+            "author",
+            services.user().map_or(Value::Null, |user| user.value()),
+        )?;
         record.write("contentType", content_type)?;
         Ok(record)
     };
@@ -123,7 +128,7 @@ fn new(request: &RequestHandle, content_type: &str) -> Page {
     deny_access_unless_granted(content::CREATE, &record.value())?;
     let fill = || {
         let site = site::current()?;
-        fill_content(&record, services.manager(), &site)
+        fill_content(&record, &site)
     };
     fill().map_err(throwable)?;
     let is_post = request.with_mut(|request| request.is_method("POST"));
@@ -179,7 +184,10 @@ fn duplicate(request: &RequestHandle, record: &Content) -> Page {
         }
         manager.detach(record.object())?;
         record.write("id", 0)?;
-        record.write("author", services.user().map_or(Value::Null, |user| user.value()))?;
+        record.write(
+            "author",
+            services.user().map_or(Value::Null, |user| user.value()),
+        )?;
         for name in ["createdAt", "modifiedAt", "depublishedAt", "publishedAt"] {
             record.set_date(name, &Value::Null)?;
         }
@@ -251,6 +259,10 @@ fn save(request: &RequestHandle, record: &Content, is_new: IsNew) -> Page {
     if old.changes_to(&Publication::of(record).map_err(throwable)?) {
         deny_access_unless_granted(content::CHANGE_STATUS, &record.value())?;
     }
+    let errors = violations(&services, record).map_err(throwable)?;
+    if !errors.is_empty() {
+        return refuse(request, &services, record, errors);
+    }
     dispatch(&services, record, ContentEvent::PRE_SAVE)?;
     store(&services, record).map_err(throwable)?;
     let parameters = php_array![
@@ -258,18 +270,75 @@ fn save(request: &RequestHandle, record: &Content, is_new: IsNew) -> Page {
         "edit_locale" => edit_locale(request, record).map_err(throwable)?,
     ];
     dispatch(&services, record, ContentEvent::POST_SAVE)?;
-    if request.with(|request| request.is_xml_http_request()) {
+    if request.with(Request::is_xml_http_request) {
         let url = services
             .urls()
             .generate("bolt_content_edit", parameters, Target::Path)
             .map_err(|error| Arc::new(error) as Throwable)?;
-        let mut answer = saved_answer(&services, record, author.as_ref())
-            .map_err(throwable)?;
+        let mut answer = saved_answer(&services, record, author.as_ref()).map_err(throwable)?;
         answer.insert("url", url.into());
         return json(answer, 200);
     }
     add_flash(request, "success", "content.updated_successfully")?;
     redirect_to_route("bolt_content_edit", parameters)
+}
+
+/// What the constraints of the content type have against the record. Bolt does
+/// not check them unless the site asks for it.
+fn violations(services: &Services, record: &Content) -> Outcome<ConstraintViolationList> {
+    if site::current()?
+        .config()
+        .is_on("general/validator_options/enable")
+    {
+        validation::validate(record, Some(services.shared_translator()))
+    } else {
+        Ok(ConstraintViolationList::default())
+    }
+}
+
+/// Shows the editor again, with the errors.
+fn refuse(
+    request: &RequestHandle,
+    services: &Services,
+    record: &Content,
+    errors: ConstraintViolationList,
+) -> Page {
+    if request.with(Request::is_xml_http_request) {
+        let answer = refused_answer(services, &errors).map_err(throwable)?;
+        return json(answer, 422);
+    }
+    add_flash(request, "danger", "content.validation_errors")?;
+    let mut parameters = editor_parameters(request, record).map_err(throwable)?;
+    parameters.insert("errors", ListObject::value(errors));
+    page(EDITOR, parameters)
+}
+
+/// `renderValidationErrors()`.
+fn refused_answer(services: &Services, errors: &ConstraintViolationList) -> Outcome<PhpArray> {
+    let text = |id: &str| {
+        services
+            .translator()
+            .trans(
+                Some(id.as_bytes()),
+                &PhpArray::new(),
+                None,
+                Some(&services.locale()),
+            )
+            .map(Value::from)
+    };
+    let errors = errors.iter().map(|error| {
+        let line = php_array![
+            "property" => error.get_property_path(),
+            "message" => error.get_message().to_value(),
+        ];
+        Value::from(line)
+    });
+    Ok(php_array![
+        "status" => "danger",
+        "type" => text("warning")?,
+        "notification" => text("flash_messages.notification")?,
+        "errors" => PhpArray::list(errors),
+    ])
 }
 
 /// Stores the record, and then its text for lists, which needs its id.
@@ -283,11 +352,7 @@ fn store(services: &Services, record: &Content) -> Outcome<()> {
 }
 
 /// The answer for the script that saved the record.
-fn saved_answer(
-    services: &Services,
-    record: &Content,
-    author: Option<&User>,
-) -> Outcome<PhpArray> {
+fn saved_answer(services: &Services, record: &Content, author: Option<&User>) -> Outcome<PhpArray> {
     let locale = match author {
         Some(author) => author.locale()?,
         None => Some(services.locale()),

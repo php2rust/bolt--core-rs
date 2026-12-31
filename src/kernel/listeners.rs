@@ -212,6 +212,20 @@ fn widgets(dispatcher: &EventDispatcher, services: &Arc<Services>) -> Outcome<()
             Ok(())
         },
     )?;
+    // `ExtensionSubscriber`: for each controller, so an error page has the
+    // widgets of the extensions two times, as in PHP.
+    let own = Arc::clone(services);
+    listen(
+        dispatcher,
+        KernelEvents::CONTROLLER,
+        0,
+        move |_: &mut ControllerEvent| {
+            for editor in [RichText::Article, RichText::Redactor] {
+                own.widgets().register(Arc::new(Injector(editor)));
+            }
+            Ok(())
+        },
+    )?;
     let own = Arc::clone(services);
     listen(
         dispatcher,
@@ -256,9 +270,6 @@ fn register_widgets(services: &Services) -> Outcome<()> {
     }
     if !config.is_on("general/headers/allow_floc") {
         widgets.register(Arc::new(Header::FLOC));
-    }
-    for editor in [RichText::Article, RichText::Redactor] {
-        widgets.register(Arc::new(Injector(editor)));
     }
     if config.is_on("general/headers/powered_by") {
         widgets.register(Arc::new(Header::BOLT));

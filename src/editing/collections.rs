@@ -147,7 +147,10 @@ impl Editor<'_> {
 fn position(items: &PhpArray, id: &Key) -> Outcome<i64> {
     let id = arr::key_text(id);
     let order = arr::part(items, "order");
-    let found = order.iter().filter(|(_, held)| arr::text(held) == id).last();
+    let found = order
+        .iter()
+        .filter(|(_, held)| arr::text(held) == id)
+        .last();
     let message = format!("There is no order for the field `{id}` of the collection.");
     found
         .map(|(place, _)| ops::to_int(&arr::key_text(place).into()))

@@ -228,14 +228,19 @@ fn response(content: Vec<u8>, status: i64) -> Page {
     Ok(ResponseHandle::new(response))
 }
 
-/// `redirectToRoute()`.
-fn redirect_to_route(name: &str, parameters: PhpArray) -> Page {
+/// `generateUrl()`.
+fn url(name: &str, parameters: PhpArray) -> Result<String, Throwable> {
     let services = site::current().and_then(|site| site.services());
-    let services = services.map_err(throwable)?;
-    let url = services
+    services
+        .map_err(throwable)?
         .urls()
         .generate(name, parameters, Target::Path)
-        .map_err(|error| Arc::new(error) as Throwable)?;
+        .map_err(|error| Arc::new(error) as Throwable)
+}
+
+/// `redirectToRoute()`.
+fn redirect_to_route(name: &str, parameters: PhpArray) -> Page {
+    let url = url(name, parameters)?;
     let redirect = RedirectResponse::new(url, 302, [("", ""); 0]).map_err(foundation)?;
     Ok(ResponseHandle::new(redirect.into()))
 }

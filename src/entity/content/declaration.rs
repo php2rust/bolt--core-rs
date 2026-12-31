@@ -74,6 +74,8 @@ pub(super) fn declare() {
             "updateModifiedAt",
             vec![PrePersist.into(), PreUpdate.into()],
         )
+        .callback("setTitle", vec![PrePersist.into(), PreUpdate.into()])
+        .callback("setListFormat", vec![PrePersist.into(), PreUpdate.into()])
         .register();
 }
 
