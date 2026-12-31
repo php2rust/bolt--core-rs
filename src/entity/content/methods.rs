@@ -7,7 +7,6 @@ use crate::entity::field::Field;
 use crate::entity::{Entity, Outcome, accessors, dates, list, on, status};
 use crate::presentation;
 use crate::support::arr;
-use crate::support::collection::{COLLECTION, Collection};
 use crate::support::str::ucfirst;
 
 pub(super) fn register() {
@@ -64,6 +63,10 @@ fn register_record() {
         Ok(Value::Null)
     });
     on::<Content>("getListFormat", |this, _| this.read("listFormat"));
+    on::<Content>("setListFormat", |this, _| {
+        this.set_list_format()?;
+        Ok(this.value())
+    });
     on::<Content>("getSlug", |this, call| {
         let locale = optional(&call.argument(0));
         this.slug(locale.as_deref()).map(Value::from)
@@ -96,10 +99,7 @@ fn register_type() {
     on::<Content>("hasContentTypeLocales", |this, _| {
         Ok(Value::Bool(!this.content_type_locales()?.is_empty()))
     });
-    on::<Content>("getLocales", |this, _| {
-        let locales = this.content_type_locales()?.into_iter().map(Value::from);
-        Ok(Collection::value(COLLECTION, PhpArray::list(locales)))
-    });
+    on::<Content>("getLocales", |this, _| this.locales());
 }
 
 fn register_fields() {

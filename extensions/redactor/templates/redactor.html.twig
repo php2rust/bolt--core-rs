@@ -1,0 +1,7 @@
+{% extends '@bolt/_partials/fields/_base.html.twig' %}
+
+{% block field %}
+
+    <textarea name="{{ name }}" id="{{ id }}" class="{{ has_rich_text('redactor') ? 'redactor-field d-none' : 'form-control redactor-field' }}"{{ has_rich_text('redactor') ? '' : ' rows="10"' }}>{{ value|default(field.definition.get('default')) }}</textarea>
+
+{% endblock %}

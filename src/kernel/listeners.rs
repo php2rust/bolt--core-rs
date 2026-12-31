@@ -34,9 +34,11 @@ use symfony_security_http::remember_me::ResponseListener as RememberMeResponseLi
 use symfony_web_link::event_listener::add_link_header_listener::AddLinkHeaderListener;
 
 use crate::controller::{self, ASYNC_ZONE, BACKEND_ZONE, ERROR_ZONE, FRONTEND_ZONE, throwable};
+use crate::editing::subscriber;
 use crate::entity::Outcome;
 use crate::events::{listen, subscribe};
 use crate::kernel::{headers, session_options};
+use crate::rich_text::{Injector, RichText};
 use crate::routing::RouteMatcher;
 use crate::security::{self, SecurityOptions};
 use crate::services::Services;
@@ -100,6 +102,7 @@ fn links(dispatcher: &EventDispatcher, services: &Arc<Services>) -> Outcome<()> 
 pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outcome<()> {
     symfony(dispatcher, parts)?;
     widgets(dispatcher, parts.services)?;
+    subscriber::register(dispatcher, parts.services)?;
     let classes = Arc::clone(parts.classes);
     listen(
         dispatcher,
@@ -179,9 +182,12 @@ fn symfony(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outcome<()> {
         Arc::new(ValidateRequestListener),
         Arc::new(session),
         Arc::new(router),
-        Arc::new(LocaleListener::with_default(
+        Arc::new(LocaleListener::new(
             requests.clone(),
             parts.default_locale,
+            Some(Arc::new(parts.matcher.clone())),
+            false,
+            &PhpArray::new(),
         )),
         Arc::new(ResponseListener::new("UTF-8", false)),
         Arc::new(errors),
@@ -250,6 +256,9 @@ fn register_widgets(services: &Services) -> Outcome<()> {
     }
     if !config.is_on("general/headers/allow_floc") {
         widgets.register(Arc::new(Header::FLOC));
+    }
+    for editor in [RichText::Article, RichText::Redactor] {
+        widgets.register(Arc::new(Injector(editor)));
     }
     if config.is_on("general/headers/powered_by") {
         widgets.register(Arc::new(Header::BOLT));

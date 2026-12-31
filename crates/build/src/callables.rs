@@ -51,12 +51,14 @@ fn html(callable: TwigCallable) -> TwigCallable {
 /// The functions.
 pub fn functions() -> Vec<TwigCallable> {
     [
+        choice_functions(),
         record_functions(),
         list_functions(),
         locale_functions(),
         page_functions(),
         image_functions(),
         encore_functions(),
+        rich_text_functions(),
     ]
     .concat()
 }
@@ -236,6 +238,52 @@ fn record_functions() -> Vec<TwigCallable> {
             ],
         ),
     ]
+}
+
+fn related_options() -> (&'static str, &'static str, Vec<Parameter>) {
+    let parameters = vec![
+        required("fromContentType"),
+        required("toContentTypeSlug"),
+        optional("order"),
+        default("format", ""),
+        default("required", false),
+        default("allowEmpty", false),
+        default("linkToRecord", false),
+    ];
+    ("related_options", "choice::related", parameters)
+}
+
+/// The lists to choose from of `FieldExtension` and `RelatedExtension`.
+fn choice_functions() -> Vec<TwigCallable> {
+    let (name, rust, parameters) = related_options();
+    let mut functions = vec![function(name, rust, parameters)];
+    for (name, rust) in [
+        ("list_templates", "choice::templates"),
+        ("select_options", "choice::options"),
+        ("select_options_url", "choice::options_url"),
+    ] {
+        functions.push(function(name, rust, vec![required("field")]));
+    }
+    functions
+}
+
+/// The functions of `bolt/article` and `bolt/redactor`.
+fn rich_text_functions() -> Vec<TwigCallable> {
+    let mut functions = vec![function(
+        "has_rich_text",
+        "rich_text::is_installed",
+        vec![required("name")],
+    )];
+    for name in [
+        "article_includes",
+        "article_settings",
+        "redactor_includes",
+        "redactor_settings",
+    ] {
+        let rust = format!("rich_text::{name}");
+        functions.push(html(function(name, &rust, Vec::new())));
+    }
+    functions
 }
 
 /// `ArrayExtension` and the pager of `ContentExtension`.
@@ -549,7 +597,9 @@ fn field_filters() -> Vec<TwigCallable> {
 
 /// `RelatedExtension`.
 fn related_filters() -> Vec<TwigCallable> {
+    let (name, rust, parameters) = related_options();
     vec![
+        filter(name, rust, parameters),
         filter("related", "related::all", related_parameters()),
         filter(
             "related_by_type",

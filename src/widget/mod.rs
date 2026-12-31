@@ -9,10 +9,12 @@ use symfony_http_foundation::response::Response;
 use twig::Environment;
 
 use crate::entity::Outcome;
+use crate::support::str::slug;
 
 mod bolt;
 mod injector;
 
+pub(crate) use bolt::render;
 pub use bolt::{Canonical, Header, MaintenanceMode, Snippet};
 pub use injector::Target;
 
@@ -193,6 +195,13 @@ impl Widgets {
         }
         Ok(())
     }
+}
+
+/// The HTML of a widget with the element that `BaseWidget::run()` puts around
+/// it.
+pub(crate) fn boxed(name: &str, html: &str) -> String {
+    let id = slug(name);
+    format!("<div class=\"widget\" id=\"widget-{id}\" name=\"{name}\">{html}</div>")
 }
 
 /// The error of a response as a PHP exception.

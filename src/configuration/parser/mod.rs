@@ -68,7 +68,7 @@ impl Files {
 }
 
 /// The defaults of a file, which are a YAML file of this crate.
-fn defaults(yaml: &str) -> Result<PhpArray, ConfigurationError> {
+pub fn defaults(yaml: &str) -> Result<PhpArray, ConfigurationError> {
     match symfony_yaml::parse(yaml.as_bytes(), Flags::default())? {
         Value::Array(defaults) => Ok(defaults),
         _ => Ok(PhpArray::new()),

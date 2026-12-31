@@ -15,8 +15,13 @@ use crate::entity::taxonomy::Taxonomy;
 use crate::entity::user::User;
 use crate::entity::{Entity, Outcome, dates, entity, list, status};
 use crate::error::FieldError;
+use crate::excerpt::excerpt;
+use crate::presentation;
 use crate::support::arr;
-use crate::support::collection::{CONTENT_TYPE, Collection};
+use crate::support::collection::{COLLECTION, CONTENT_TYPE, Collection};
+
+/// The length of the column with the text for lists.
+const LIST_FORMAT_LENGTH: i64 = 191;
 
 entity! {
     /// A record of a content type.
@@ -202,6 +207,19 @@ impl Content {
     pub fn content_type_locales(&self) -> Outcome<Vec<String>> {
         let locales = arr::isset(&self.initialized()?, "locales").map_or_default(arr::cast);
         Ok(locales.values().map(arr::text).collect())
+    }
+
+    /// `getLocales()`.
+    pub fn locales(&self) -> Outcome<Value> {
+        let locales = self.content_type_locales()?.into_iter().map(Value::from);
+        Ok(Collection::value(COLLECTION, PhpArray::list(locales)))
+    }
+
+    /// `setListFormat()`: the text of the record in lists.
+    pub fn set_list_format(&self) -> Outcome<()> {
+        let extras = presentation::extras(self)?;
+        let text = excerpt(&arr::text_of(&extras, "listFormat"), LIST_FORMAT_LENGTH, None);
+        self.write("listFormat", text)
     }
 
     /// `getDefaultLocale()`: the first locale of the content type.

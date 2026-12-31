@@ -179,11 +179,13 @@ pub fn firewall(
     let provider = EntityUserProvider::new(registry, User::CLASS, Some("username"), None);
     let hasher = HasherConfig::options(php_array!["algorithm" => "auto"]);
     register_session_classes();
+    let http_utils = http::utils(services.urls(), matcher);
+    services.set_http_utils(Arc::clone(&http_utils));
     let parts = Parts {
         services,
         kernel,
         options,
-        http_utils: http::utils(services.urls(), matcher),
+        http_utils,
         provider: Arc::new(provider),
         hashers: Arc::new(PasswordHasherFactory::new([(User::CLASS, hasher)])),
     };

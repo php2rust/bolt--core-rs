@@ -18,7 +18,9 @@ use symfony_http_kernel::controller_resolver::{
 use symfony_http_kernel::exception::{HttpArgs, HttpException, Throwable};
 use symfony_http_kernel::http_kernel::HttpKernelInterface;
 use symfony_security_core::authentication::token::storage::token_storage::TokenStorageInterface;
+use symfony_security_core::exception::{Class as ErrorClass, Error as SecurityError};
 use symfony_security_core::user::user_interface::user_value;
+use symfony_security_csrf::CsrfToken;
 
 use crate::entity::Outcome;
 use crate::routing::Target;
@@ -169,6 +171,21 @@ fn set_flash(request: &RequestHandle, kind: &str, message: &str) -> Result<(), T
         .get_flash_bag()
         .and_then(|messages| messages.set(kind, message.into()))
         .map_err(foundation)
+}
+
+/// `CsrfTrait::validateCsrf()`: refuses a request without the token of the
+/// session.
+fn validate_csrf(request: &RequestHandle, id: &str) -> Result<(), Throwable> {
+    let token = parameter(request, "_csrf_token").or_else(|| parameter(request, "token"));
+    let token = CsrfToken::new(id, token.as_ref().map(arr::text).as_deref());
+    let services = site::current().and_then(|site| site.services());
+    let services = services.map_err(throwable)?;
+    let is_valid = services.csrf().is_token_valid(&token);
+    if is_valid.map_err(|error| Arc::new(error) as Throwable)? {
+        return Ok(());
+    }
+    let error = SecurityError::new(ErrorClass::InvalidCsrfToken, "");
+    Err(Arc::new(error))
 }
 
 /// `$request->setLocale()`.

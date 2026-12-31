@@ -7,10 +7,14 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
 use php2rs_compatibility_tools::hash::{Output, hash};
 use php2rs_compatibility_tools::value::{Thrown, Value};
+use symfony_event_dispatcher::{
+    ContractsEventDispatcherInterface, EventDispatcher, EventObject,
+};
 use symfony_form::exception::Error as FormError;
 use symfony_form::form_factory_interface::FormFactoryRef;
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::{RequestHandle, RequestStack};
+use symfony_http_kernel::exception::Throwable;
 use symfony_http_kernel::http_kernel::{HttpKernelInterface, KernelRef};
 use symfony_security_core::authentication::token::storage::token_storage::TokenStorageInterface;
 use symfony_security_core::authentication::token::storage::{
@@ -20,6 +24,7 @@ use symfony_security_core::authorization::AuthorizationCheckerInterface;
 use symfony_security_csrf::CsrfTokenManagerRef;
 use symfony_security_csrf::csrf_token_manager::{CsrfTokenManager, Namespace};
 use symfony_security_csrf::token_storage::SessionTokenStorage;
+use symfony_security_http::http_utils::HttpUtils;
 use symfony_translation_contracts::TranslatorInterface;
 
 use crate::canonical::{Canonical, Link};
@@ -72,6 +77,8 @@ pub struct Services {
     widgets: Widgets,
     printed: Mutex<Vec<u8>>,
     kernel: OnceLock<Weak<dyn HttpKernelInterface>>,
+    dispatcher: OnceLock<Weak<EventDispatcher>>,
+    http_utils: OnceLock<Arc<HttpUtils>>,
     untracked: Arc<TokenStorage>,
     tokens: Arc<UsageTrackingTokenStorage>,
     access: Access,
@@ -108,6 +115,8 @@ impl Services {
             widgets: Widgets::default(),
             printed: Mutex::default(),
             kernel: OnceLock::new(),
+            dispatcher: OnceLock::new(),
+            http_utils: OnceLock::new(),
             untracked,
             tokens,
             access,
@@ -127,6 +136,31 @@ impl Services {
     pub fn set_kernel(&self, kernel: &KernelRef) {
         // It is set one time, when the kernel is made.
         let _ = self.kernel.set(Arc::downgrade(kernel));
+    }
+
+    /// Sets the dispatcher of the kernel, whose listeners have these services.
+    pub fn set_dispatcher(&self, dispatcher: &Arc<EventDispatcher>) {
+        // It is set one time, when the kernel is made.
+        let _ = self.dispatcher.set(Arc::downgrade(dispatcher));
+    }
+
+    /// `$dispatcher->dispatch()`: calls the listeners for an event.
+    pub fn dispatch(&self, event: &mut dyn EventObject, name: &str) -> Result<(), Throwable> {
+        match self.dispatcher.get().and_then(Weak::upgrade) {
+            Some(dispatcher) => dispatcher.dispatch(event, Some(name)).map_err(Arc::from),
+            None => Ok(()),
+        }
+    }
+
+    /// `security.http_utils`: makes redirects that do not leave the site.
+    pub fn http_utils(&self) -> Option<&Arc<HttpUtils>> {
+        self.http_utils.get()
+    }
+
+    /// Sets the utilities, which the firewall uses too.
+    pub fn set_http_utils(&self, utils: Arc<HttpUtils>) {
+        // It is set one time, when the kernel is made.
+        let _ = self.http_utils.set(utils);
     }
 
     /// Who is signed in.

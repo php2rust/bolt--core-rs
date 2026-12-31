@@ -5,7 +5,10 @@
 use std::sync::{Arc, PoisonError, RwLock};
 
 use php2rs_compatibility_tools::value::iteration::{PairsIterator, PhpIterator};
-use php2rs_compatibility_tools::value::{Key, Object, PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::compare::loose_equals;
+use php2rs_compatibility_tools::value::{
+    Key, Object, PhpArray, PhpObject, PhpString, Thrown, Value,
+};
 
 /// The class of the parts of the configuration.
 pub const DEEP_COLLECTION: &str = "Bolt\\Collection\\DeepCollection";
@@ -102,11 +105,17 @@ impl Collection {
             "count" => count(&items),
             "contains" => {
                 let needle = argument(0);
-                Value::Bool(items.values().any(|item| *item == needle))
+                Value::Bool(items.values().any(|item| loose_equals(item, &needle)))
             }
             "implode" => {
                 let glue = argument(0).to_php_string().unwrap_or_default();
                 super::arr::implode(&glue.to_string_lossy(), &items).into()
+            }
+            "put" => {
+                if let Some(key) = Key::from_value(&argument(0)) {
+                    self.put(key, argument(1));
+                }
+                Value::Null
             }
             "getslug" if self.has_magic_call() => self.get("slug"),
             _ if self.has_magic_call() => self.get(name),
@@ -157,6 +166,11 @@ impl PhpObject for Collection {
         ]
         .iter()
         .any(|known| known.eq_ignore_ascii_case(class))
+    }
+
+    /// `__toString()`: the items as JSON.
+    fn to_php_string(&self) -> Option<PhpString> {
+        super::json::encoded(&Value::Array(self.items())).to_php_string()
     }
 
     fn json_serialize(&self) -> Option<Result<Value, Thrown>> {

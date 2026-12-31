@@ -108,7 +108,7 @@ fn set_locales(field: &Field, site: &Site) -> Outcome<()> {
 }
 
 /// `ContentFillListener::postLoad()`.
-fn fill_content(content: &Content, manager: &Manager, site: &Site) -> Outcome<()> {
+pub(crate) fn fill_content(content: &Content, manager: &Manager, site: &Site) -> Outcome<()> {
     content.set_definition_from(&site.section("contenttypes"))?;
     let content_type = content.definition()?.unwrap_or_default();
     let falls_back = site

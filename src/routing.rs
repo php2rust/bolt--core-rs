@@ -17,7 +17,7 @@ use symfony_routing::compiled_url_matcher::CompiledRoutes as MatcherRoutes;
 use symfony_routing::compiled_url_matcher_dumper::CompiledUrlMatcherDumper;
 use symfony_routing::exception::{Class, Error};
 use symfony_routing::redirectable_compiled_url_matcher::RedirectableCompiledUrlMatcher;
-use symfony_routing::request_context::RequestContext;
+use symfony_routing::request_context::{RequestContext, RequestContextAwareInterface};
 use symfony_routing::route::{Arguments, Route};
 use symfony_routing::route_collection::RouteCollection;
 use symfony_routing::url_generator::{ReferenceType, UrlGeneratorInterface};
@@ -32,6 +32,8 @@ const BACKEND: &str = include_str!("../config/routes/backend.yaml");
 const ASYNC: &str = include_str!("../config/routes/async.yaml");
 const API: &str = include_str!("../config/routes/api.yaml");
 const TRANSLATION: &str = include_str!("../config/routes/translation.yaml");
+/// The extensions `bolt/article` and `bolt/redactor`.
+const RICH_TEXT: &str = include_str!("../config/routes/rich_text.yaml");
 const IMAGES: &str = include_str!("../config/routes/images.yaml");
 
 /// The parameters in the definitions of routes, such as `%app_locales%`.
@@ -106,6 +108,7 @@ pub fn routes(parameters: &Parameters, backend: &str) -> Result<RouteCollection,
         (API, backend.to_owned()),
         (BACKEND, backend.to_owned()),
         (ASYNC, format!("{backend}/async")),
+        (RICH_TEXT, format!("{backend}/async")),
         (IMAGES, String::new()),
         (TRANSLATION, backend.to_owned()),
         (FRONTEND, String::new()),
@@ -213,6 +216,12 @@ impl RouteMatcher {
     /// `http` or `https`, as the current request has it.
     pub fn scheme(&self) -> PhpString {
         self.context.with(|context| context.scheme().clone())
+    }
+}
+
+impl RequestContextAwareInterface for RouteMatcher {
+    fn get_context(&self) -> Handle<RequestContext> {
+        self.context.clone()
     }
 }
 
