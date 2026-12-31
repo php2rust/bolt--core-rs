@@ -25,6 +25,7 @@ pub struct Site {
     locale: Option<String>,
     default_locale: String,
     host_url: String,
+    page: i64,
     renderer: Option<TextRenderer>,
 }
 
@@ -47,6 +48,7 @@ impl Site {
             locale: None,
             default_locale: default_locale.to_owned(),
             host_url: host_url.to_owned(),
+            page: 1,
             renderer: None,
         }
     }
@@ -55,6 +57,13 @@ impl Site {
     #[must_use]
     pub fn with_locale(mut self, locale: &str) -> Self {
         self.locale = Some(locale.to_owned());
+        self
+    }
+
+    /// Sets the number of the page that the request asks for.
+    #[must_use]
+    pub const fn with_page(mut self, page: i64) -> Self {
+        self.page = page;
         self
     }
 
@@ -89,6 +98,11 @@ impl Site {
     /// The locale of the site.
     pub fn default_locale(&self) -> &str {
         &self.default_locale
+    }
+
+    /// The number of the page in a list that the request asks for.
+    pub const fn page(&self) -> i64 {
+        self.page
     }
 
     /// The address without a path.

@@ -90,3 +90,32 @@ impl From<FieldError> for Thrown {
         Self::new(error.class(), error.to_string(), 0)
     }
 }
+
+/// A content query that cannot run.
+#[derive(Debug, Error)]
+pub enum QueryError {
+    /// The site has no content type with this name.
+    #[error(
+        "Tried to get content from ContentType '{0}', but no ContentType by that name/slug exists."
+    )]
+    UnknownContentType(String),
+    /// The text names no content type.
+    #[error("The query '{0}' has no ContentType.")]
+    NoContentType(String),
+    /// The content type has no field with this name.
+    #[error("The field '{0}' is not defined in the ContentType '{1}'.")]
+    UnknownField(String, String),
+    /// A value has both operators.
+    #[error("Mixed && and || operators are not supported")]
+    MixedOperators,
+    /// A condition has more than one name.
+    #[error("A condition for more than one name is not supported: '{0}'")]
+    MoreKeys(String),
+}
+
+impl From<QueryError> for Thrown {
+    fn from(error: QueryError) -> Self {
+        let code = i64::from(matches!(error, QueryError::MixedOperators));
+        Self::new("Exception", error.to_string(), code)
+    }
+}
