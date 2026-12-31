@@ -194,7 +194,7 @@ fn copy_themes(
             .extend(themes.map(|theme| (theme.clone(), theme.replacen("bolt/themes", "theme", 1))));
     }
     let wanted = text_argument(input, "theme")?.unwrap_or_default();
-    for package in theme_packages(&project).map_err(thrown)? {
+    for package in theme_packages(project).map_err(thrown)? {
         let name = package.rsplit('/').next().unwrap_or_default();
         if wanted.is_empty() || wanted == name {
             let target = format!("theme/{name}");

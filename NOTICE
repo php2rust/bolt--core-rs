@@ -79,6 +79,25 @@ It also has ports of parts of these packages:
   src/api/format.rs
     Copyright (c) William Durand. MIT licence:
     licenses/willdurand-negotiation.txt.
+  doctrine/migrations 3.10.0 (https://github.com/doctrine/migrations) and
+  doctrine/doctrine-migrations-bundle 3.7.1
+  (https://github.com/doctrine/DoctrineMigrationsBundle), in
+  crates/doctrine-migrations
+    Copyright (c) 2006-2018 and 2006-2013 Doctrine Project. MIT licence:
+    licenses/doctrine-migrations.txt and
+    licenses/doctrine-migrations-bundle.txt.
+  doctrine/data-fixtures 2.3.0 (https://github.com/doctrine/data-fixtures) and
+  doctrine/doctrine-fixtures-bundle 4.3.1
+  (https://github.com/doctrine/DoctrineFixturesBundle), in
+  crates/doctrine-fixtures
+    Copyright (c) 2006-2015 Doctrine Project, and 2011 Fabien Potencier, Doctrine
+    Project. MIT licence:
+    licenses/doctrine-data-fixtures.txt and
+    licenses/doctrine-fixtures-bundle.txt.
+  fakerphp/faker 1.24.1 (https://github.com/FakerPHP/Faker), in crates/faker,
+  with its lists of words
+    Copyright (c) 2011 François Zaninotto. MIT licence:
+    licenses/fakerphp-faker.txt.
 
 resources/uap-core/regexes.yaml is a copy from ua-parser/uap-core
 (https://github.com/ua-parser/uap-core), Copyright 2009 Google Inc., under the

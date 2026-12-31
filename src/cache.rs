@@ -28,9 +28,10 @@ pub fn clear_thumbnails(folder: &Path) -> bool {
     let folders = entries
         .map(|entry| entry.path())
         .filter(|path| path.is_dir());
-    let removed = folders.map(|path| {
+    let kept = folders.filter(|path| {
         let path = path.to_string_lossy();
-        Filesystem.remove(&[path.as_bytes()]).is_ok()
+        Filesystem.remove(&[path.as_bytes()]).is_err()
     });
-    removed.fold(true, |all, removed| all && removed)
+    // `count()` goes on after a folder that stays.
+    kept.count() == 0
 }

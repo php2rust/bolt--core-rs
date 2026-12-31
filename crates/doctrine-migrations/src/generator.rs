@@ -2,6 +2,11 @@
 //! `Generator/SqlGenerator.php`, `Generator/ClassNameGenerator.php` and
 //! `SchemaDumper.php`: makes the files of new migrations.
 
+#![expect(
+    clippy::future_not_send,
+    reason = "the schema manager and the platforms of DBAL are not `Send`"
+)]
+
 use std::fs;
 use std::path::PathBuf;
 

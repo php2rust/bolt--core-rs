@@ -1,6 +1,11 @@
 //! Port of `Metadata/Storage/TableMetadataStorage.php`: the table with the
 //! versions that were run.
 
+#![expect(
+    clippy::future_not_send,
+    reason = "the schema manager and the platforms of DBAL are not `Send`"
+)]
+
 use php2rs_compatibility_tools::date::DateTimeImmutable;
 use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, php_array};
 use php2rs_doctrine_dbal::schema::name::{OptionallyQualifiedName, UnqualifiedName};

@@ -21,7 +21,7 @@ editors, and themes with about 30 templates.
 5. **Images** (ready). Thumbnails.
 6. **API** (ready). The routes of API Platform that Bolt has: JSON-LD, JSON:API, JSON,
    the documents for clients and GraphQL.
-7. **Console.** The commands, the installation of the database, its updates
+7. **Console** (ready). The commands, the installation of the database, its updates
    and the test content.
 
 A phase is ready when its pages are the same as those of the original for a
@@ -101,5 +101,24 @@ site with test content, and each remaining difference has a reason.
   fail in PHP; the address of a field is its `id`, not a random value; the
   cursors with `last` are correct. Bolt switches the introspection off, and the
   port has none. There are no uploads and no GraphiQL.
+- **Commands.** `bin/console` is the program of the site. `bolt:server` shows how
+  to start it. The commands for the PHP container and its packages have no
+  meaning here and are not ported: `debug:*`, `secrets:*`,
+  `extensions:services` and `assets:install`.
+- **Migrations of the database** are SQL files (`migrations/Version*.sql`), not
+  PHP classes, so a site can change its database without a new build. A quote
+  in a text is written as two quotes. The PHP classes of an old site are not
+  read: if its database is current, run `doctrine:migrations:rollup` or
+  `doctrine:migrations:version --add --all`. These options are not ported:
+  `--configuration`, `--em`, `--conn`, `--namespace`, `--formatted`,
+  `--nowdoc`, `--line-length` and `--check-database-platform`.
+- **Test content.** With the same `general/fixtures_seed`, the port makes the
+  same records, values and relations as PHP. Images are not chosen with the
+  seed, as in PHP. `doctrine:fixtures:load --append` works for content types with a
+  taxonomy, where PHP stops with an error. The cache of Bolt gives all new
+  records the list text of the first one; the port writes the correct text. A
+  site without images needs the group `with-images`, which reads them from the
+  server of Bolt, or an image in `public/files`. The options `--em` and
+  `--purger` are not ported.
 - **Databases.** All comparisons use SQLite. MySQL and PostgreSQL are not tested
   yet.

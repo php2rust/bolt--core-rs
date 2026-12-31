@@ -266,8 +266,7 @@ fn execute(
     let versions = input.get_argument("versions")?;
     let versions: Vec<String> = versions
         .as_array()
-        .map(|versions| versions.values().filter_map(text).collect())
-        .unwrap_or_default();
+        .map_or_default(|versions| versions.values().filter_map(text).collect());
     let direction = if has(input, "down")? {
         Direction::Down
     } else {

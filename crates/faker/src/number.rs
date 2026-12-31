@@ -1,6 +1,8 @@
 //! Port of the numbers and dates of `Core/Number.php`, `Provider/Base.php`,
 //! `Provider/DateTime.php` and `Provider/Address.php`.
 
+use std::iter;
+
 use php2rs_compatibility_tools::date::DateTimeImmutable;
 use php2rs_compatibility_tools::value::dateparse::strtotime;
 use php2rs_compatibility_tools::value::numeric::round;
@@ -89,7 +91,9 @@ fn numerify(text: &str) -> String {
     while left > 0 {
         let size = left.min(AT_ONCE);
         let largest = (0..size).fold(1, |power, _| power * 10) - 1;
-        digits.push_str(&format!("{:0size$}", random(0, largest)));
+        let number = random(0, largest).to_string();
+        digits.extend(iter::repeat_n('0', size - number.len()));
+        digits.push_str(&number);
         left -= size;
     }
     let mut digits = digits.chars();

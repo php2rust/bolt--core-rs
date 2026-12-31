@@ -61,7 +61,7 @@ pub fn text(most: usize) -> String {
     }
     let next: fn() -> String = match most {
         ..25 => word,
-        ..100 => || sentence(6, true),
+        25..100 => || sentence(6, true),
         _ => || paragraph(3, true),
     };
     let mut parts: Vec<String> = Vec::new();

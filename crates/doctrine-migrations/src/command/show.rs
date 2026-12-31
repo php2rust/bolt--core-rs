@@ -242,15 +242,16 @@ fn up_to_date(
         style.success(&["Up-to-date! No migrations to execute."])?;
         return Ok(SUCCESS);
     }
-    let mut exit_code = SUCCESS;
-    if !new.is_empty() {
+    let mut exit_code = if new.is_empty() {
+        SUCCESS
+    } else {
         let end = if new.len() > 1 { "s are" } else { " is" };
         style.error(&[&format!(
             "Out-of-date! {} migration{end} available to execute.",
             new.len()
         )])?;
-        exit_code = 1;
-    }
+        1
+    };
     if !unavailable.is_empty() {
         let (verb, end) = if unavailable.len() > 1 {
             ("are not", "s")

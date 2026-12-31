@@ -138,6 +138,12 @@ pub fn by_id(manager: &Manager, id: i64) -> Outcome<Option<Content>> {
     one(&query(manager, dql, vec![("id", id.into())]))
 }
 
+/// `findAll()`.
+pub fn everything(manager: &Manager) -> Outcome<Vec<Content>> {
+    let dql = "SELECT content FROM Bolt\\Entity\\Content content";
+    all(&query(manager, dql, Vec::new()))
+}
+
 /// `findBy(['author' => $user])`.
 pub fn by_author(manager: &Manager, author: &User) -> Outcome<Vec<Content>> {
     let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.author = :author";

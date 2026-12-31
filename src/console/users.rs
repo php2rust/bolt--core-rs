@@ -205,6 +205,7 @@ fn ask_for_user(
         answers.push((name, answer));
     }
     let roles = ask_for_roles(context, input, &mut style)?;
+    *context.written = style.last_written();
     for (name, answer) in answers {
         input.set_argument(name, answer)?;
     }
@@ -278,6 +279,7 @@ fn add(
         Ok((described(&user)?, ops::to_int(&user.id()?)))
     })?;
     let mut style = SymfonyStyle::new(input, output)?;
+    style.set_last_written(context.written);
     style.success(&[&format!("User was successfully created: {user}")])?;
     if style.output().is_verbose() {
         let time = start.elapsed().as_secs_f64() * 1000.0;

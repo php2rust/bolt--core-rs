@@ -74,7 +74,7 @@ pub fn parse(text: &str) -> String {
 /// `name` or `jobTitle`, or `None` when the port does not have the format.
 pub fn format(name: &str) -> Option<String> {
     Some(match name {
-        "boolean" => boolean(50).then(|| "1".to_owned()).unwrap_or_default(),
+        "boolean" => if boolean(50) { "1" } else { "" }.to_owned(),
         "bs" | "catchPhrase" => {
             let parts = (1..=3).filter_map(|part| choose(&format!("{name}{part}")));
             parts.collect::<Vec<_>>().join(" ")

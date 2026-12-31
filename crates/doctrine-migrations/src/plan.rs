@@ -3,6 +3,11 @@
 //! `Version/CurrentMigrationStatusCalculator.php`: which migrations a command
 //! has to run.
 
+#![expect(
+    clippy::future_not_send,
+    reason = "the schema manager and the platforms of DBAL are not `Send`"
+)]
+
 use crate::exception::{class_not_found, unknown_version};
 use crate::migration::Migration;
 use crate::storage::Executed;

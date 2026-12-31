@@ -22,6 +22,7 @@ pub mod events;
 pub mod excerpt;
 pub mod extension;
 pub mod files;
+mod fixtures;
 pub mod form;
 pub mod image;
 pub mod journal;

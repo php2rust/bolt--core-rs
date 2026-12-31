@@ -161,8 +161,7 @@ fn dump(
     let without = input.get_option("filter-tables")?;
     let without: Vec<String> = without
         .as_array()
-        .map(|without| without.values().filter_map(text).collect())
-        .unwrap_or_default();
+        .map_or_default(|without| without.values().filter_map(text).collect());
     if !wait(State::read(migrations))?.available.is_empty() {
         let namespace = &migrations.configuration.namespace;
         return Err(ConsoleError::Thrown(no_dump(namespace)));

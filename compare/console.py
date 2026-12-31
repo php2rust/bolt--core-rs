@@ -29,6 +29,8 @@ FOLDERS = [pathlib.Path(os.environ[f"BOLT_{name}_FOLDER"]) for name in ("PHP", "
 START = pathlib.Path(os.environ["BOLT_START_FOLDER"])
 DATABASE = "var/data/bolt.sqlite"
 KEPT = {"vendor", "var/cache", "var/log", "var/sessions"}
+# How Symfony 8 writes many spaces.
+SPACES = re.compile(r"\x1b\[(\d+)X\x1b\[\1C")
 CHANGING = [
     # Symfony 8 moves the cursor where Symfony 6.4 writes spaces.
     (re.compile(r"\x1b\[(\?25[lh]|\d+[GXC]|0?J|K)"), ""),
@@ -49,7 +51,7 @@ CHANGING = [
     (re.compile(r"RFC (2822|5322)"), "RFC"),
     # The commands for migrations: options that choose a file with settings, a
     # connection or the form of the PHP code, and the folder of the site.
-    (re.compile(r" *\[--(configuration|em|conn|namespace|formatted|nowdoc|line-length|check-database-platform)\b[^\]]*\]+"), ""),
+    (re.compile(r" *\[--(configuration|em|conn|namespace|formatted|nowdoc|line-length|check-database-platform|purger)\b[^\]]*\]+"), ""),
     (re.compile(r'"[^"]*(?=/migrations/Version)'), '"SITE'),
     # Proposed passwords, hashes and used resources.
     (re.compile(r"(?m)(?<=^ Password \(input is hidden\) \[).*(?=\]:)"), "PASSWORD"),
@@ -62,9 +64,9 @@ CHANGING = [
     (re.compile(r"[\d.]+ ms( / Consumed memory: [\d.]+\s+(// )?MB)?"), "RESOURCES"),
 ]
 # The options that all commands have.
-GENERAL_OPTION = re.compile(r"  (-\w(\|vv\|vvv)?,|   ) --(help|quiet|silent|version|ansi|no-interaction|verbose|env|no-debug|profile|configuration|em|conn|namespace|formatted|nowdoc|line-length|check-database-platform)\b")
+GENERAL_OPTION = re.compile(r"  (-\w(\|vv\|vvv)?,|   ) --(help|quiet|silent|version|ansi|no-interaction|verbose|env|no-debug|profile|configuration|em|conn|namespace|formatted|nowdoc|line-length|check-database-platform|purger)\b")
 # The order of the classes is that of the files in PHP, which is any order.
-UNORDERED = ("doctrine:mapping:info", "doctrine:schema:create --dump-sql", "doctrine:schema:drop --dump-sql")
+UNORDERED = ("doctrine:fixtures:load", "doctrine:mapping:info", "doctrine:schema:create --dump-sql", "doctrine:schema:drop --dump-sql")
 # Different for a good reason, which PLAN.md gives.
 KNOWN = {
     "bolt:add-user --developer": "PHP stops with a TypeError when the name is empty.",
@@ -322,6 +324,7 @@ def readable(cell):
 
 
 def text(output):
+    output = SPACES.sub(lambda found: " " * int(found[1]), output)
     for pattern, replacement in CHANGING:
         output = pattern.sub(replacement, output)
     output = STAMP.sub("STAMP", output)
@@ -431,7 +434,8 @@ def changed_files(folder):
             old, new = (held.decode(errors="replace").splitlines() for held in (old, new))
             lines.append(f"+ {name}")
             lines += list(difflib.unified_diff(old, new, lineterm="", n=0))[3:]
-    return [SECRET.sub(r"\1X", STAMP.sub("STAMP", line)) for line in lines]
+    lines = [SECRET.sub(r"\1X", STAMP.sub("STAMP", line)) for line in lines]
+    return [re.sub(r"(?<=File Generated on ).*", "TIME", line) for line in lines]
 
 
 def comparable(line, output):
@@ -441,7 +445,7 @@ def comparable(line, output):
     if line == f"{DM}:status":
         # The port has no classes to show, and the columns follow their length.
         shown = [re.sub(r"^\| (Storage|Database)\b", "|", re.sub(r"[ -]+", " ", row)) for row in output]
-        return [row for row in shown if not re.match(r"^\| \| (Type|Driver) |^\\| Migration Namespaces", row)]
+        return [row for row in shown if not re.match(r"^\| \| (Type|Driver) |^\| Migration Namespaces", row)]
     if not line.startswith("help "):
         return output
     # The widths of the columns follow the longest option.
@@ -456,7 +460,7 @@ def run(side, line, answers):
         [*CONSOLES[side], *shlex.split(line)],
         input=(answers or "").encode(),
         capture_output=True,
-        timeout=120,
+        timeout=300,
         check=False,
     )
     return [

@@ -20,21 +20,24 @@ The public pages of a site, the sign-in, the permissions, the dashboard and the
 lists of records are ready, and so are the editor for records, the users, the
 files, the uploads, the thumbnails, the translations and the other pages of the
 control panel. They give the same HTML as the original. The API with JSON-LD,
-JSON:API, JSON and GraphQL is ready too. The console commands are the next part. [PLAN.md](PLAN.md) has the phases,
-what is ready, and what will not be ported.
+JSON:API, JSON and GraphQL is ready too, and so are the console commands, with
+the migrations of the database and the test content. [PLAN.md](PLAN.md) has the
+phases, what is ready, and what will not be ported.
 
 ## Start a site
 
 `site` is a site with the theme `base-2021`. Make a copy of it for a new site.
-Set `DATABASE_URL` and `APP_SECRET` in `.env.local`, then:
+Set `DATABASE_URL` in `.env.local`, then:
 
 ```sh
 cd site
+cargo run --release -- bolt:setup
 cargo run --release -- 127.0.0.1:8000
 ```
 
-The program cannot make the tables of a new database yet. Use the database of
-a Bolt site.
+`bolt:setup` makes the tables, a secret for the site, the first user and, if you
+want it, test content. To use the database of a Bolt site instead, give its
+address in `DATABASE_URL`. `cargo run --release -- list` shows all commands.
 
 The control panel needs the scripts and styles of Bolt. They are not in this
 repository. Copy them to the folder `public` of the site: the folder `assets` of
@@ -44,6 +47,16 @@ as `bundles/translation`. The pages of the API for people need
 `src/Symfony/Bundle/Resources/public` of
 [api-platform/core](https://github.com/api-platform/core) as
 `bundles/apiplatform`.
+
+## Parts for other projects
+
+These crates do not depend on Bolt:
+
+| Crate | What it ports |
+| --- | --- |
+| `crates/doctrine-migrations` | The commands of Doctrine Migrations, with SQL files |
+| `crates/doctrine-fixtures` | Doctrine Fixtures and its command |
+| `crates/faker` | The English texts, names and numbers of Faker, with the same values as PHP for a seed |
 
 ## Tests
 
@@ -73,6 +86,8 @@ the files. Each one says how to use it.
 | `api.py` | The API: records, filters, formats, errors and documents |
 | `api_writes.py` | The changes that the API makes |
 | `graphql.py` | The queries and changes of GraphQL |
+| `console.py` | The commands: their output, the database and the files |
+| `fixtures.py` | All rows of the test content |
 
 ## Licence
 

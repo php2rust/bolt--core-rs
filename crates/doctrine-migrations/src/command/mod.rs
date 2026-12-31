@@ -56,7 +56,7 @@ impl fmt::Debug for Handler {
 }
 
 impl CommandHandler for Handler {
-    fn class(&self) -> &str {
+    fn class(&self) -> &'static str {
         "Doctrine\\Migrations\\Tools\\Console\\Command\\DoctrineCommand"
     }
 

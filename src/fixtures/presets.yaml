@@ -1,0 +1,50 @@
+# `getPresetRecords()` of ContentFixtures.php: the first records of a content
+# type. The key `file` names a template that the theme must have, else the record
+# is not made.
+entries:
+  - title: This is a record in the "Entries" ContentType
+    slug: This is a record in the "Entries" ContentType
+    'taxonomy:categories': [love, books]
+blocks:
+  - { title: About This Site, slug: about }
+  - { title: Search, slug: search }
+  - { title: Our People, slug: people }
+  - { title: Call to Action, slug: call-to-action }
+  - title: Welcome to your new site
+    slug: hero-section
+    teaser: >-
+      Take a look around, this is Bolt's default 2021 theme. To edit your site's content,
+      go <a href="/bolt/">login with</a> your username and password. Documentation,
+      examples and support are available on the official <a
+      href="https://boltcms.io">Bolt website</a>. Happy building 👩🏾‍💻 🧑‍🎨
+  - { title: Introduction, slug: introduction }
+  - { title: Products, slug: products }
+  - { title: 404 Page not found, slug: 404-not-found, status: held }
+  - { title: 403 Forbidden, slug: 403-forbidden, status: held }
+  - title: 503 Service Unavailable (Maintenance Mode)
+    slug: 503-maintenance mode
+    status: held
+tests:
+  - selectfield: bar
+    multiselect: Michelangelo
+    slug: title-of-the-test
+    title: Title of the test
+    text_markup: Text with <em>markup allowed</em>.
+    text_plain: Text with <strong>no</strong> markup allowed.
+    textarea_field: Textarea field with <em>simple</em> HTML in it.
+    html_field: HTML field with <em>simple</em> HTML in it.
+    markdown_field: Markdown field with *simple* Markdown in it.
+    text_not_sanitised: Text field with <strong>markup</strong>, including <script>console.log('hoi')</script>. The end.
+    text_sanitised: Text field with <strong>markup</strong>, including <script>console.log('hoi')</script>. The end.
+    # The program adds a title.
+    attachment: { filename: joey.jpg, title: '', media: '' }
+pages:
+  - { heading: This is a page, slug: this-is-a-page }
+  - heading: Setcontent test page
+    slug: Setcontent test page
+    template: custom/setcontent_1.twig
+    file: theme/skeleton/custom/setcontent_1.twig
+  - heading: SetContent Where Checkbox test page
+    slug: Setwherecheckbox test page
+    template: custom/setwherecheckbox_1.twig
+    file: theme/skeleton/custom/setwherecheckbox_1.twig

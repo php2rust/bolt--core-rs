@@ -1,10 +1,12 @@
 [workspace]
-members = ["crates/build", "crates/doctrine-migrations", "crates/faker", "site"]
+members = ["crates/build", "crates/doctrine-fixtures", "crates/doctrine-migrations", "crates/faker", "site"]
 
 [workspace.dependencies]
 bolt_build = { package = "php2rs-bolt-build", path = "crates/build" }
 php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "dom-html", "hash", "regex", "value"] }
 php2rs-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", features = ["console", "pdo_mysql", "pdo_pgsql"] }
+php2rs-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
+php2rs-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main", features = ["console"] }
 nyholm-psr7 = { package = "php2rs-nyholm-psr7", git = "https://github.com/php2rust/nyholm--psr7-rs", branch = "main" }
 psr-container = { package = "php2rs-php-fig-container", git = "https://github.com/php2rust/php-fig--container-rs", branch = "main" }
 psr-http-client = { package = "php2rs-php-fig-http-client", git = "https://github.com/php2rust/php-fig--http-client-rs", branch = "main" }
@@ -81,6 +83,7 @@ path = "tests/main.rs"
 workspace = true
 
 [dependencies]
+doctrine_fixtures = { package = "php2rs-doctrine-fixtures", path = "crates/doctrine-fixtures" }
 faker = { package = "php2rs-faker", path = "crates/faker" }
 doctrine_migrations = { package = "php2rs-doctrine-migrations", path = "crates/doctrine-migrations" }
 # The ported packages, by branch "main"; Cargo.lock records the commits.
@@ -88,8 +91,8 @@ php2rs-compatibility-tools.workspace = true
 php2rs-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", branch = "main" }
 php2rs-doctrine-dbal.workspace = true
 php2rs-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
-php2rs-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main", features = ["console"] }
-php2rs-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
+php2rs-doctrine-orm.workspace = true
+php2rs-doctrine-persistence.workspace = true
 nyholm-psr7.workspace = true
 psr-container.workspace = true
 psr-http-client.workspace = true
@@ -159,12 +162,14 @@ tokio.workspace = true
 tower-http = { version = "0.7.1", features = ["fs"] }
 ua-parser = "0.2.3"
 xml = "1.4.0"
+zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [build-dependencies]
 bolt_build.workspace = true
 
 [dev-dependencies]
 rstest.workspace = true
+tempfile.workspace = true
 
 # The Google Rust style guide, as lints: https://google.github.io/styleguide/rustguide.html
 # From php2rust/symfony--symfony-rs; the notes on hits are of that repository.

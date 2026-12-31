@@ -112,7 +112,7 @@ fn statements(sql: &str) -> Vec<String> {
         end = ["'", "\"", "`", "$$"]
             .into_iter()
             .find(|quote| rest.starts_with(*quote));
-        let (text, after) = rest.split_at(end.map_or(character.len_utf8(), str::len));
+        let (text, after) = rest.split_at(end.map_or_else(|| character.len_utf8(), str::len));
         rest = after;
         if text == ";" {
             found.push(mem::take(&mut statement));

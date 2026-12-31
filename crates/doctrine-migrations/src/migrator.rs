@@ -1,6 +1,11 @@
 //! Port of `DbalMigrator.php`, `Version/DbalExecutor.php` and
 //! `FileQueryWriter.php`: runs the migrations of a plan.
 
+#![expect(
+    clippy::future_not_send,
+    reason = "the schema manager and the platforms of DBAL are not `Send`"
+)]
+
 use std::fs;
 use std::path::Path;
 use std::time::Instant;
@@ -73,7 +78,7 @@ pub fn log(output: &mut dyn OutputInterface, level: Level, message: &str) -> Res
     } else {
         output.writeln(&line)
     };
-    written.map_err(|error| error.into_thrown())
+    written.map_err(symfony_console::exception::ConsoleError::into_thrown)
 }
 
 /// Ends or cancels a transaction. MySQL ends it before a statement that
@@ -273,7 +278,7 @@ pub fn write(path: &Path, statements: &Statements, output: &mut dyn OutputInterf
     let time = now.format("Y-m-d H:i:s");
     let mut text = format!("-- Doctrine Migration File Generated on {time}\n");
     for (version, statements) in statements {
-        text.push_str(&format!("\n-- Version {version}\n"));
+        text.extend(["\n-- Version ", version, "\n"]);
         for statement in statements {
             text.extend([statement, ";\n"]);
         }

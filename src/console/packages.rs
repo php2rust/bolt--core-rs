@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 
+use doctrine_fixtures::command::load;
 use doctrine_migrations::{Configuration, Migrations, SchemaFuture, SchemaProvider, command};
 use php2rs_doctrine_dbal::tools::console::command::run_sql_command::RunSqlCommand;
 use php2rs_doctrine_orm::entity_manager_interface::EntityManagerInterface;
@@ -31,6 +32,7 @@ use symfony_yaml::command::lint_command::LintCommand;
 
 use crate::console::thrown;
 use crate::entity::{Entity, User};
+use crate::fixtures::Fixtures;
 use crate::kernel::Application;
 use crate::services::password_hashers;
 
@@ -106,6 +108,8 @@ pub(super) fn add(application: &mut ConsoleApplication, site: &Application) -> R
     for command in migrations(site, &*site.manager().map_err(thrown)?)? {
         application.add_command(command)?;
     }
+    let fixtures = Fixtures(site.clone());
+    application.add_command(load(Box::new(fixtures))?)?;
     let hashers = Arc::new(password_hashers());
     let hash = UserPasswordHashCommand::new(hashers, vec![User::CLASS.to_owned()]);
     let environment = Arc::new(Environment::default());
