@@ -1,0 +1,12 @@
+main:
+    - { label: Home, link: homepage, class: first }
+    - { label: Old, path: page/2 }
+    - { label: Both, path: page/2, link: page/3, extra: { a: 1 } }
+    - text only
+    - label: More
+      submenu:
+          - { label: A, path: a }
+          - { label: B, submenu: [ { label: C } ] }
+    - { label: Null, link: ~, path: page/9, submenu: ~ }
+    - 
+not_a_menu: text

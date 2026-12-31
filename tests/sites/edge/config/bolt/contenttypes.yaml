@@ -1,0 +1,62 @@
+__nodes:
+    field_defaults: &field_defaults
+        title: { type: text, group: main }
+        slug: { type: slug, uses: title }
+__ignored: { name: Ignored }
+text: only
+my-things:
+    name: Ma Ñiçe Things
+    singular_name: Ma Thing
+    fields: { <<: *field_defaults, body: { type: html }, photo: { type: image, group: media }, pdf: { type: file, extensions: pdf, upload: docs } }
+    sort: datepublish
+    icon_one: "fa:one"
+    default_status: wrong
+    taxonomy: tags
+    relations: { Other_Things: { multiple: true }, plain: ~ }
+second:
+    slug: second-things
+    singular_slug: second-thing
+    viewless: true
+    searchable: true
+    singleton: true
+    listing_records: 9
+    locales: nl
+    order: [ -created, title ]
+    title_format: "{name}"
+    fields:
+        someName: { type: text, pattern: url, allow_html: false }
+        Other-Field&amp;x: { type: textarea, label: '', localize: true }
+        mail: { type: email, pattern: email, default_locale: nl }
+        choice: { type: select, values: [ a, b c, 3, 1.5, true ] }
+        map: { type: select, values: { a: A, b: B }, multiple: true }
+        remote: { type: select, values: 'pages/{title}' }
+        not_a_set: { type: text, fields: { a: { type: text } } }
+        broken_set: { type: set, fields: text }
+        blocks:
+            type: collection
+            group: Blocks
+            fields:
+                slug: { type: slug }
+                template: { type: templateselect }
+                inner:
+                    type: set
+                    fields:
+                        deep: { type: set, fields: { deeper: { type: image, group: Deep } } }
+                        photo: { type: imagelist }
+                wrong: { type: text, fields: { a: { type: text } } }
+                after: { type: markdown }
+        last: { type: number }
+third:
+    name: Third
+    singular_name: One Third
+    order: -modified
+    relations: text
+    viewless: false
+    viewless_listing: true
+    list_format: "{id}"
+    fields: { first: { type: collection, fields: ~ }, name: { type: text } }
+fourth:
+    name: Fourth
+    singular_name: One Fourth
+    order: name-
+    fields: { gone: { type: text, fields: { a: 1 } }, name: { type: text }, slug: ~ }

@@ -1,0 +1,4 @@
+sitename: Local
+thumbnails: { cropping: fit }
+headers: { powered_by: false }
+custom: { a: { b: 1 } }
