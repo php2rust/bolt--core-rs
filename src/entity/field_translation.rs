@@ -3,7 +3,7 @@
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 use php2rs_doctrine_orm::mapping::attributes::{
-    Column, JoinColumn, JoinColumnProperties, ManyToOne, UniqueConstraint,
+    Column, JoinColumn, JoinColumnProperties, ManyToOne,
 };
 use php2rs_doctrine_orm::object::construct;
 
@@ -62,11 +62,6 @@ pub(super) fn declare() {
     let mut options = PhpArray::new();
     options.insert("jsonb", Value::Bool(true));
     EntityClass::new(FieldTranslation::CLASS)
-        .attribute(UniqueConstraint {
-            name: Some("field_translation_unique_translation".to_owned()),
-            columns: Some(vec!["translatable_id".to_owned(), "locale".to_owned()]),
-            ..UniqueConstraint::default()
-        })
         .id(Value::Null)
         .mapped(
             "value",

@@ -1,0 +1,86 @@
+{
+    "taken_slug": {
+        "id": 104,
+        "author": "tom_admin",
+        "published": true,
+        "fields": {
+            "slug": [
+                "debitis-aut-quia-fugit-1"
+            ],
+            "title": [
+                "One"
+            ]
+        }
+    },
+    "taken_again": {
+        "id": 105,
+        "author": "tom_admin",
+        "published": true,
+        "fields": {
+            "slug": [
+                "debitis-aut-quia-fugit-2"
+            ],
+            "title": [
+                "Two"
+            ]
+        }
+    },
+    "taken_in_other_type": {
+        "id": 106,
+        "author": "tom_admin",
+        "published": true,
+        "fields": {
+            "slug": [
+                "debitis-aut-quia-fugit"
+            ],
+            "title": [
+                "Three"
+            ]
+        }
+    },
+    "without_slug": {
+        "id": 107,
+        "author": "tom_admin",
+        "published": true,
+        "fields": {
+            "slug": [
+                "entry-2"
+            ],
+            "title": [
+                "Four"
+            ]
+        }
+    },
+    "unsafe_html": {
+        "id": 108,
+        "author": "tom_admin",
+        "published": true,
+        "fields": {
+            "slug": [
+                "five"
+            ],
+            "title": [
+                "<p onclick=\"x()\">Hello <script>alert(1)</script><b>you</b></p>"
+            ],
+            "body": [
+                "<p onclick=\"x()\">Hello <script>alert(1)</script><b>you</b></p>"
+            ]
+        }
+    },
+    "unsafe_change": {
+        "id": 109,
+        "author": "tom_admin",
+        "published": true,
+        "fields": {
+            "slug": [
+                "six"
+            ],
+            "title": [
+                "<p>Hello <b>you</b></p>"
+            ],
+            "body": [
+                "<p onclick=\"x()\">Hello <script>alert(1)</script><b>you</b></p>"
+            ]
+        }
+    }
+}

@@ -10,7 +10,7 @@ use php2rs_doctrine_orm::object::{Call, EntityObject, method, register_method};
 
 mod account;
 pub mod content;
-mod dates;
+pub(crate) mod dates;
 mod declaration;
 pub mod field;
 pub mod field_translation;

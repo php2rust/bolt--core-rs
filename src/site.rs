@@ -6,12 +6,13 @@ use std::cell::RefCell;
 use std::fmt;
 use std::sync::Arc;
 
-use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 use crate::configuration::Config;
 use crate::entity::Outcome;
 use crate::error::FieldError;
 use crate::sanitiser::Sanitiser;
+use crate::support::arr;
 
 /// Renders a text with Twig code, with a record as the variable `record`.
 pub type TextRenderer = Arc<dyn Fn(&str, &Value) -> Outcome<String> + Send + Sync>;
@@ -73,6 +74,11 @@ impl Site {
     /// The configuration.
     pub const fn config(&self) -> &Arc<Config> {
         &self.config
+    }
+
+    /// The definitions in a part of the configuration, such as `contenttypes`.
+    pub fn section(&self, name: &str) -> PhpArray {
+        self.config.get(name).as_ref().map_or_default(arr::cast)
     }
 
     /// The locale of the request, `None` outside a request.

@@ -6,7 +6,7 @@ editors, and themes with about 30 templates.
 
 ## Phases
 
-1. **Public pages.** Configuration files (ready), database entities, content
+1. **Public pages.** Configuration files and database entities (ready), content
    queries with `{% setcontent %}`, routes, and the pages of the theme
    `base-2021`: homepage, lists, records, taxonomies, search, errors.
 2. **Sign-in and dashboard.** Sign-in, remember-me, permissions, the menus and

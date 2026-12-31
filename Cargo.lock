@@ -1514,6 +1514,7 @@ dependencies = [
 [[package]]
 name = "php2rs-doctrine-orm"
 version = "0.1.0+3.8.0"
+source = "git+https://github.com/php2rust/doctrine--orm-rs?branch=main#821ef515c1f6acf95b29d7c8bb6532e5767a28c7"
 dependencies = [
  "md-5",
  "php2rs-compatibility-tools",

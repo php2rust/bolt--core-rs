@@ -1,0 +1,142 @@
+{
+    "for_taxonomy": {
+        "total": 6,
+        "pages": 2,
+        "items": [
+            29,
+            34,
+            39,
+            40
+        ]
+    },
+    "for_taxonomy_all": {
+        "total": 6,
+        "pages": 2,
+        "items": [
+            29,
+            34,
+            39,
+            40
+        ]
+    },
+    "latest": {
+        "total": 48,
+        "pages": 10,
+        "items": [
+            25,
+            26,
+            27,
+            28,
+            29
+        ]
+    },
+    "search": {
+        "total": 20,
+        "pages": 1,
+        "items": [
+            5,
+            20,
+            21,
+            22,
+            24,
+            26,
+            29,
+            31,
+            32,
+            33,
+            34,
+            35,
+            37,
+            40,
+            41,
+            43,
+            44,
+            45,
+            47,
+            48
+        ]
+    },
+    "search_all": {
+        "total": 31,
+        "pages": 1,
+        "items": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            49,
+            5,
+            9,
+            12,
+            18
+        ]
+    },
+    "search_quote": {
+        "total": 0,
+        "pages": 1,
+        "items": []
+    },
+    "by_id": 3,
+    "by_slug": 29,
+    "by_slug_in_type": 29,
+    "by_slug_in_other_type": null,
+    "by_field_value": 29,
+    "next": 31,
+    "previous": 26,
+    "next_by_date": 66,
+    "fields_by_slug": [
+        174
+    ],
+    "relations": [
+        1,
+        11
+    ],
+    "relations_from": [
+        1,
+        11
+    ],
+    "relations_to": [
+        1,
+        2,
+        12
+    ],
+    "relations_named": [
+        1
+    ],
+    "first_relation": 1,
+    "relation_between": 1,
+    "media": 1,
+    "user_by_name": 3,
+    "user_by_credentials": 3,
+    "users": [
+        4,
+        2,
+        5,
+        3,
+        6,
+        1
+    ],
+    "first_admin": 4
+}

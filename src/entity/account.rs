@@ -77,21 +77,6 @@ fn declare_token() {
 fn declare_reset_request() {
     let mixed = Type::Of("mixed");
     EntityClass::new(RESET_PASSWORD_REQUEST)
-        .implements("SymfonyCasts\\Bundle\\ResetPassword\\Model\\ResetPasswordRequestInterface")
-        .column("selector", mixed, Value::Null, text(20))
-        .column("hashedToken", mixed, Value::Null, text(100))
-        .column(
-            "requestedAt",
-            mixed,
-            Value::Null,
-            column("datetime_immutable"),
-        )
-        .column(
-            "expiresAt",
-            mixed,
-            Value::Null,
-            column("datetime_immutable"),
-        )
         .id(Value::Null)
         .mapped(
             "user",
@@ -109,6 +94,21 @@ fn declare_reset_request() {
                 })
                 .into(),
             ],
+        )
+        .implements("SymfonyCasts\\Bundle\\ResetPassword\\Model\\ResetPasswordRequestInterface")
+        .column("selector", mixed, Value::Null, text(20))
+        .column("hashedToken", mixed, Value::Null, text(100))
+        .column(
+            "requestedAt",
+            mixed,
+            Value::Null,
+            column("datetime_immutable"),
+        )
+        .column(
+            "expiresAt",
+            mixed,
+            Value::Null,
+            column("datetime_immutable"),
         )
         .register();
     on::<ResetPasswordRequest>("__construct", |this, call| {

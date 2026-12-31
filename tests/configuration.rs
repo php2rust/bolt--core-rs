@@ -11,7 +11,7 @@ use rstest::{fixture, rstest};
 
 const LOCALES: &str = "en|nl|es|fr|de|pl|it|hu|pt_BR|ja|nb|nn|nl_NL|nl_BE|is|ru|cs|bg";
 
-fn options(site: &str) -> SiteOptions {
+pub fn options(site: &str) -> SiteOptions {
     SiteOptions {
         project: PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("tests/sites")
