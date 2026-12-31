@@ -1,0 +1,490 @@
+{
+    "global": [
+        "dashboard",
+        "managefiles:files",
+        "about",
+        "upload",
+        "fetch_embed_data",
+        "maintenance-mode",
+        "ROLE_USER",
+        "ROLE_EDITOR",
+        "IS_AUTHENTICATED_REMEMBERED",
+        "IS_AUTHENTICATED_FULLY",
+        "PUBLIC_ACCESS"
+    ],
+    "types": {
+        "blocks": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "entries": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "homepage": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "pages": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "people": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "products": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ]
+    },
+    "records": {
+        "record 1": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 2": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 3": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 4": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 5": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 6": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 7": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 8": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 9": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 10": [
+            "edit",
+            "create",
+            "change-ownership",
+            "view",
+            "menu_listing",
+            "CONTENT_OWNER"
+        ],
+        "record 11": [
+            "edit",
+            "create",
+            "change-ownership",
+            "view",
+            "menu_listing",
+            "CONTENT_OWNER"
+        ],
+        "record 12": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 13": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 14": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 15": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 16": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 19": [
+            "edit",
+            "create",
+            "view",
+            "menu_listing"
+        ],
+        "record 24": [
+            "edit",
+            "create",
+            "change-ownership",
+            "view",
+            "menu_listing",
+            "CONTENT_OWNER"
+        ]
+    },
+    "menu": [
+        {
+            "name": "Bolt Dashboard",
+            "singular_name": null,
+            "slug": null,
+            "singular_slug": null,
+            "icon": "fa-tachometer-alt",
+            "link": "/bolt/",
+            "link_new": null,
+            "singleton": null,
+            "type": null,
+            "active": null,
+            "submenu": null
+        },
+        {
+            "name": "Content",
+            "singular_name": null,
+            "slug": null,
+            "singular_slug": null,
+            "icon": "fa-file",
+            "link": null,
+            "link_new": null,
+            "singleton": null,
+            "type": "separator",
+            "active": null,
+            "submenu": null
+        },
+        {
+            "name": "Homepage",
+            "singular_name": "Homepage",
+            "slug": "homepage",
+            "singular_slug": "homepage",
+            "icon": "fa-home",
+            "link": "/bolt/content/homepage",
+            "link_new": "/bolt/new/homepage",
+            "singleton": true,
+            "type": null,
+            "active": false,
+            "submenu": [
+                {
+                    "id": 1,
+                    "name": "Cupiditate molestiae ut.",
+                    "editLink": "/bolt/edit/1",
+                    "icon": "fa-home"
+                }
+            ]
+        },
+        {
+            "name": "Pages",
+            "singular_name": "Page",
+            "slug": "pages",
+            "singular_slug": "page",
+            "icon": "fa-copy",
+            "link": "/bolt/content/pages",
+            "link_new": "/bolt/new/pages",
+            "singleton": false,
+            "type": null,
+            "active": true,
+            "submenu": [
+                {
+                    "id": 2,
+                    "name": "Aliquid a minus.",
+                    "editLink": "/bolt/edit/2",
+                    "icon": "fa-file"
+                },
+                {
+                    "id": 3,
+                    "name": "Quis dolor quos provident et.",
+                    "editLink": "/bolt/edit/3",
+                    "icon": "fa-file"
+                },
+                {
+                    "id": 4,
+                    "name": "Autem rerum veniam.",
+                    "editLink": "/bolt/edit/4",
+                    "icon": "fa-file"
+                },
+                {
+                    "id": 5,
+                    "name": "Ut qui sunt amet.",
+                    "editLink": "/bolt/edit/5",
+                    "icon": "fa-file"
+                },
+                {
+                    "id": 6,
+                    "name": "Molestiae ratione ullam sunt.",
+                    "editLink": "/bolt/edit/6",
+                    "icon": "fa-file"
+                }
+            ]
+        },
+        {
+            "name": "Entries",
+            "singular_name": "Entry",
+            "slug": "entries",
+            "singular_slug": "entry",
+            "icon": "fa-file-alt",
+            "link": "/bolt/content/entries",
+            "link_new": "/bolt/new/entries",
+            "singleton": false,
+            "type": null,
+            "active": false,
+            "submenu": [
+                {
+                    "id": 20,
+                    "name": "This is a record in the \"Entries\" ContentType",
+                    "editLink": "/bolt/edit/20",
+                    "icon": "fa-file-alt"
+                },
+                {
+                    "id": 21,
+                    "name": "Tempore non fuga.",
+                    "editLink": "/bolt/edit/21",
+                    "icon": "fa-file-alt"
+                },
+                {
+                    "id": 22,
+                    "name": "Autem praesentium rerum voluptatem.",
+                    "editLink": "/bolt/edit/22",
+                    "icon": "fa-file-alt"
+                },
+                {
+                    "id": 23,
+                    "name": "Error ullam nihil.",
+                    "editLink": "/bolt/edit/23",
+                    "icon": "fa-file-alt"
+                },
+                {
+                    "id": 24,
+                    "name": "Facere odio consequatur sequi.",
+                    "editLink": "/bolt/edit/24",
+                    "icon": "fa-file-alt"
+                }
+            ]
+        },
+        {
+            "name": "People",
+            "singular_name": "Person",
+            "slug": "people",
+            "singular_slug": "person",
+            "icon": "fa-users",
+            "link": "/bolt/content/people",
+            "link_new": "/bolt/new/people",
+            "singleton": false,
+            "type": null,
+            "active": false,
+            "submenu": [
+                {
+                    "id": 50,
+                    "name": "Shayne Anderson (Auditor)",
+                    "editLink": "/bolt/edit/50",
+                    "icon": "fa-user"
+                },
+                {
+                    "id": 51,
+                    "name": "Bria Kub Sr. (Fashion Designer)",
+                    "editLink": "/bolt/edit/51",
+                    "icon": "fa-user"
+                },
+                {
+                    "id": 52,
+                    "name": "Dr. Marcellus Kerluke (Packer and Packager)",
+                    "editLink": "/bolt/edit/52",
+                    "icon": "fa-user"
+                },
+                {
+                    "id": 53,
+                    "name": "Rozella Moen (Occupational Health Safety Technician)",
+                    "editLink": "/bolt/edit/53",
+                    "icon": "fa-user"
+                },
+                {
+                    "id": 54,
+                    "name": "Aurelia Gibson (Correctional Officer)",
+                    "editLink": "/bolt/edit/54",
+                    "icon": "fa-user"
+                }
+            ]
+        },
+        {
+            "name": "Blocks",
+            "singular_name": "Block",
+            "slug": "blocks",
+            "singular_slug": "block",
+            "icon": "fa-cubes",
+            "link": "/bolt/content/blocks",
+            "link_new": "/bolt/new/blocks",
+            "singleton": false,
+            "type": null,
+            "active": false,
+            "submenu": [
+                {
+                    "id": 68,
+                    "name": "About This Site",
+                    "editLink": "/bolt/edit/68",
+                    "icon": "fa-cube"
+                },
+                {
+                    "id": 69,
+                    "name": "Search",
+                    "editLink": "/bolt/edit/69",
+                    "icon": "fa-cube"
+                },
+                {
+                    "id": 70,
+                    "name": "Our People",
+                    "editLink": "/bolt/edit/70",
+                    "icon": "fa-cube"
+                },
+                {
+                    "id": 71,
+                    "name": "Call to Action",
+                    "editLink": "/bolt/edit/71",
+                    "icon": "fa-cube"
+                },
+                {
+                    "id": 72,
+                    "name": "Welcome to your new site",
+                    "editLink": "/bolt/edit/72",
+                    "icon": "fa-cube"
+                }
+            ]
+        },
+        {
+            "name": "Products",
+            "singular_name": "Product",
+            "slug": "products",
+            "singular_slug": "product",
+            "icon": "fa-gifts",
+            "link": "/bolt/content/products",
+            "link_new": "/bolt/new/products",
+            "singleton": false,
+            "type": null,
+            "active": false,
+            "submenu": [
+                {
+                    "id": 100,
+                    "name": "Assimilated explicit customerloyalty",
+                    "editLink": "/bolt/edit/100",
+                    "icon": "fa-gift"
+                },
+                {
+                    "id": 101,
+                    "name": "Persistent foreground emulation",
+                    "editLink": "/bolt/edit/101",
+                    "icon": "fa-gift"
+                },
+                {
+                    "id": 102,
+                    "name": "Cross-group cohesive software",
+                    "editLink": "/bolt/edit/102",
+                    "icon": "fa-gift"
+                },
+                {
+                    "id": 103,
+                    "name": "Re-contextualized interactive policy",
+                    "editLink": "/bolt/edit/103",
+                    "icon": "fa-gift"
+                },
+                {
+                    "id": 86,
+                    "name": "Innovative tertiary protocol",
+                    "editLink": "/bolt/edit/86",
+                    "icon": "fa-gift"
+                }
+            ]
+        },
+        {
+            "name": "Settings",
+            "singular_name": null,
+            "slug": null,
+            "singular_slug": null,
+            "icon": "fa-wrench",
+            "link": null,
+            "link_new": null,
+            "singleton": null,
+            "type": "separator",
+            "active": null,
+            "submenu": null
+        },
+        {
+            "name": "Maintenance",
+            "singular_name": null,
+            "slug": "maintenance",
+            "singular_slug": null,
+            "icon": "fa-tools",
+            "link": "/bolt/menu/maintenance",
+            "link_new": null,
+            "singleton": null,
+            "type": null,
+            "active": null,
+            "submenu": [
+                {
+                    "name": "About Bolt",
+                    "icon": "fa-award",
+                    "editLink": "/bolt/about",
+                    "active": null
+                }
+            ]
+        },
+        {
+            "name": "File management",
+            "singular_name": null,
+            "slug": "filemanagement",
+            "singular_slug": null,
+            "icon": "fa-folder-open",
+            "link": "/bolt/menu/filemanagement",
+            "link_new": null,
+            "singleton": null,
+            "type": null,
+            "active": null,
+            "submenu": [
+                {
+                    "name": "Uploaded files",
+                    "icon": "fa-archive",
+                    "editLink": "/bolt/filemanager/files",
+                    "active": null
+                }
+            ]
+        }
+    ]
+}

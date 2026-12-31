@@ -12,11 +12,10 @@ use crate::support::collection::{COLLECTION, Collection};
 use crate::twig::{Arguments, or_null, warn};
 
 /// `checkforContent()`.
-fn content(call: &Call<'_>, arguments: &Arguments, keyword: &str) -> R<Option<Content>> {
+fn content(arguments: &Arguments, keyword: &str) -> R<Option<Content>> {
     let content = arguments.content(0);
     if content.is_none() {
         warn(
-            call,
             &format!("Incorrect usage of `{keyword}`-filter or function"),
             &format!("The `{keyword}`-filter or function can only be applied to a single Record."),
         )?;
@@ -91,9 +90,9 @@ fn related(
 }
 
 /// `getRelatedContent()`.
-pub fn all(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn all(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
-    let Some(content) = content(call, &arguments, "related")? else {
+    let Some(content) = content(&arguments, "related")? else {
         return Ok(PhpArray::new().into());
     };
     let name = arguments.optional_text(1)?;
@@ -102,10 +101,10 @@ pub fn all(call: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `getRelatedContentByType()`: the records in groups by content type.
-pub fn by_type(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn by_type(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
     let mut groups = PhpArray::new();
-    if let Some(content) = content(call, &arguments, "related_by_type")? {
+    if let Some(content) = content(&arguments, "related_by_type")? {
         for record in related(&content, None, &arguments, 1)? {
             let slug = record.content_type_slug()?;
             let mut group = arr::isset(&groups, &slug).map_or_default(arr::cast);
@@ -117,9 +116,9 @@ pub fn by_type(call: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `getFirstRelatedContent()`.
-pub fn first(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn first(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
-    let Some(content) = content(call, &arguments, "related_first")? else {
+    let Some(content) = content(&arguments, "related_first")? else {
         return Ok(Value::Null);
     };
     let name = arguments.optional_text(1)?;
@@ -138,10 +137,10 @@ pub fn first(call: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `getRelatedValues()`: the numbers of the records of one content type.
-pub fn values(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn values(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
     let mut ids = Vec::new();
-    if let Some(content) = content(call, &arguments, "related_values")? {
+    if let Some(content) = content(&arguments, "related_values")? {
         let name = arguments.text(1)?;
         let services = site::current()?.services()?;
         let relations = of_content(

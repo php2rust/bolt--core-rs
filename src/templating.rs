@@ -18,13 +18,15 @@ use symfony_asset::version_strategy::{
 use symfony_asset::{Package, PackageInterface, Packages, PathPackage};
 use symfony_http_foundation::url_helper::UrlHelper;
 use symfony_http_kernel::fragment::{FragmentHandler, InlineFragmentRenderer};
-use symfony_security_core::authorization::{AccessDecisionManager, AuthorizationChecker};
 use symfony_twig_bridge::app_variable::AppVariable;
+use symfony_twig_bridge::extension::form_extension::{FORM_RENDERER, FormRendererRuntime};
 use symfony_twig_bridge::extension::security_extension::SecurityChecker;
 use symfony_twig_bridge::extension::{
-    AssetExtension, HttpFoundationExtension, HttpKernelExtension, HttpKernelRuntime,
-    RoutingExtension, SecurityExtension, TranslationExtension, WebLinkExtension,
+    AssetExtension, CsrfExtension, CsrfRuntime, FormExtension, HttpFoundationExtension,
+    HttpKernelExtension, HttpKernelRuntime, RoutingExtension, SecurityExtension,
+    TranslationExtension, WebLinkExtension,
 };
+use symfony_twig_bridge::form::{TwigRendererEngine, templates as form_templates};
 use symfony_twig_bridge::service::thrown;
 use twig::extension::Extension;
 use twig::loader::{CompiledArrayLoader, CompiledEntry, TemplateLoader};
@@ -41,7 +43,14 @@ use crate::services::Services;
 use crate::site::Site;
 use crate::support::arr;
 use crate::support::collection::wrap;
-use crate::templates;
+use crate::{templates, version};
+
+/// `twig.form_themes`: the templates with the blocks of the forms.
+const FORM_THEMES: [&str; 3] = [
+    "form_div_layout.html.twig",
+    "@bolt/form/layout.html.twig",
+    "@bolt/form/fields.html.twig",
+];
 
 /// The compiled templates of a theme: the list that `bolt_build::compile()`
 /// writes.
@@ -113,16 +122,20 @@ fn app(services: &Services) -> AppVariable {
 /// Makes the environment for the current request. The templates of the theme
 /// replace those of Bolt that have the same name.
 #[expect(clippy::disallowed_types, reason = "see the import")]
-pub fn environment(site: &Site, services: &Arc<Services>, theme: Theme) -> Outcome<Environment> {
-    let decisions = Arc::new(AccessDecisionManager::new(Vec::new(), None));
-    let checker = AuthorizationChecker::new(services.tokens().clone(), decisions);
-    let checker = SecurityChecker::with_user_checker(Arc::new(checker));
+pub fn environment(
+    site: &Site,
+    services: &Arc<Services>,
+    theme: Theme,
+) -> Outcome<Rc<Environment>> {
+    let checker = SecurityChecker::with_user_checker(Arc::clone(&services.access().checker) as _);
     let translator = services.shared_translator();
     let extensions: Vec<Rc<dyn Extension>> = vec![
         Rc::new(AssetExtension::new(Arc::new(packages(
             site.config(),
             services,
         )?))),
+        Rc::new(CsrfExtension),
+        Rc::new(FormExtension::new(Some(Arc::clone(&translator)))),
         Rc::new(HtmlExtension::new(None)),
         Rc::new(HttpFoundationExtension::new(UrlHelper::new(
             services.requests().clone(),
@@ -146,6 +159,14 @@ pub fn environment(site: &Site, services: &Arc<Services>, theme: Theme) -> Outco
         let config = ConfigObject(Arc::clone(site.config()));
         environment.add_global("config", Value::new_object(config))?;
         environment.add_global("defaultLocale", site.default_locale().into())?;
+        for (name, value) in [
+            ("VERSION", version::VERSION),
+            ("CODENAME", version::CODENAME),
+        ] {
+            let name = format!("Bolt\\Version::{name}");
+            let mut options = environment.core_options_mut();
+            options.constants.push((name.into_bytes(), value.into()));
+        }
         Ok(environment)
     };
     let environment = make().map_err(|error| thrown(&error))?;
@@ -158,7 +179,32 @@ pub fn environment(site: &Site, services: &Arc<Services>, theme: Theme) -> Outco
         });
         environment.add_runtime_loader(Rc::new(loader));
     }
+    let environment = Rc::new(environment);
+    add_forms(&environment, services);
     Ok(environment)
+}
+
+/// The renderer of the forms, and the function `csrf_token()`.
+#[expect(clippy::disallowed_types, reason = "see the import")]
+fn add_forms(environment: &Rc<Environment>, services: &Services) {
+    let csrf = Arc::clone(services.csrf());
+    let manager = Arc::clone(&csrf);
+    let owner = Rc::downgrade(environment);
+    let loader = FactoryRuntimeLoader::default()
+        .with(CsrfRuntime::CLASS, move || {
+            Ok(Rc::new(CsrfRuntime::new(Arc::clone(&csrf))))
+        })
+        .with(FORM_RENDERER, move || {
+            let environment = owner
+                .upgrade()
+                .ok_or_else(|| Error::logic("The page has ended."))?;
+            let themes = FORM_THEMES.map(Value::from).to_vec();
+            let engine = TwigRendererEngine::new(themes, &environment);
+            let manager = Some(Arc::clone(&manager));
+            let renderer = FormRendererRuntime::with_csrf_token_manager(engine, manager);
+            Ok(Rc::new(renderer))
+        });
+    environment.add_runtime_loader(Rc::new(loader));
 }
 
 #[expect(clippy::disallowed_types, reason = "see the import")]
@@ -170,8 +216,8 @@ mod current {
     }
 
     /// Sets the environment of the request that this thread handles.
-    pub fn set(environment: Option<Environment>) {
-        CURRENT.with(|current| current.replace(environment.map(Rc::new)));
+    pub fn set(environment: Option<Rc<Environment>>) {
+        CURRENT.with(|current| current.replace(environment));
     }
 
     /// The environment of the request.
@@ -225,22 +271,32 @@ pub fn render(names: &[String], context: Context) -> Result<Vec<u8>, RenderError
     })
 }
 
-/// The templates of a theme, then those of Bolt.
-struct TemplateSet([CompiledArrayLoader; 2]);
+/// The templates of a theme, then those of Bolt, then those of Symfony for
+/// forms.
+struct TemplateSet([CompiledArrayLoader; 3]);
 
 impl TemplateSet {
-    const fn new(theme: Theme) -> Self {
+    fn new(theme: Theme) -> Self {
         let core = templates::TEMPLATES;
         Self([
             CompiledArrayLoader { templates: theme },
             CompiledArrayLoader { templates: core },
+            CompiledArrayLoader {
+                templates: form_templates::templates(),
+            },
         ])
     }
 
     /// The set that has the template.
     fn set(&self, name: &[u8]) -> &CompiledArrayLoader {
-        let [theme, core] = &self.0;
-        if theme.exists(name) { theme } else { core }
+        let [first, others @ ..] = &self.0;
+        let mut others = others.iter();
+        let mut other = || others.find(|set| set.exists(name));
+        if first.exists(name) {
+            first
+        } else {
+            other().unwrap_or(first)
+        }
     }
 }
 

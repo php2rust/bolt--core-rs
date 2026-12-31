@@ -4,13 +4,13 @@
 
 use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 use twig::Environment;
-use twig::runtime::{Call, Context, R};
+use twig::runtime::{Context, R};
 
 use crate::entity::{Content, Outcome};
-use crate::site;
 use crate::storage::content_for_twig;
 use crate::support::arr;
 use crate::support::collection::unwrap;
+use crate::{notifications, site};
 
 pub mod extension;
 pub mod field;
@@ -18,6 +18,7 @@ pub mod image;
 pub mod list;
 pub mod locale;
 pub mod page;
+pub mod php_syntax;
 pub mod record;
 pub mod related;
 pub mod text;
@@ -77,20 +78,9 @@ fn render(env: &Environment, template: &str, context: Context) -> R<String> {
     Ok(String::from_utf8_lossy(&html).into_owned())
 }
 
-/// `Notifications::warning()`: tells the author of a template that a function
-/// is used in a wrong way. The message stands before the page, because a
-/// function cannot write in the output of the template. It has no list of the
-/// PHP functions that were called.
-fn warn(call: &Call<'_>, subject: &str, body: &str) -> R {
-    let mut context = Context::new();
-    context.insert("subject", format!("Warning: {subject}").into());
-    context.insert("body", body.into());
-    context.insert("type", "warning".into());
-    context.insert("backtrace", PhpArray::new().into());
-    let html = call
-        .env
-        .render(b"@bolt/_partials/notification.html.twig", context)?;
-    site::current()?.services()?.print(&html);
+/// Tells the author of a template that a function is used in a wrong way.
+fn warn(subject: &str, body: &str) -> R {
+    notifications::warn(subject, body)?;
     Ok(Value::Null)
 }
 

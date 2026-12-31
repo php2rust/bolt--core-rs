@@ -6,18 +6,30 @@ bolt_build = { package = "php2rs-bolt-build", path = "crates/build" }
 php2rs-compatibility-tools = { git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "regex", "value"] }
 psr-container = { package = "php2rs-php-fig-container", git = "https://github.com/php2rust/php-fig--container-rs", branch = "main" }
 symfony-asset = { package = "php2rs-rustfony-asset", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-cache = { package = "php2rs-rustfony-cache", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-doctrine-bridge = { package = "php2rs-rustfony-doctrine-bridge", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["security"] }
 symfony-dotenv = { package = "php2rs-rustfony-dotenv", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-error-handler = { package = "php2rs-rustfony-error-handler", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-event-dispatcher = { package = "php2rs-rustfony-event-dispatcher", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-filesystem = { package = "php2rs-rustfony-filesystem", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-form = { package = "php2rs-rustfony-form", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-http-foundation = { package = "php2rs-rustfony-http-foundation", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-http-kernel = { package = "php2rs-rustfony-http-kernel", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-intl = { package = "php2rs-rustfony-intl", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-options-resolver = { package = "php2rs-rustfony-options-resolver", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-password-hasher = { package = "php2rs-rustfony-password-hasher", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-property-access = { package = "php2rs-rustfony-property-access", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-rate-limiter = { package = "php2rs-rustfony-rate-limiter", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-routing = { package = "php2rs-rustfony-routing", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-runtime = { package = "php2rs-rustfony-runtime", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-security-core = { package = "php2rs-rustfony-security-core", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-security-core = { package = "php2rs-rustfony-security-core", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["signature"] }
+symfony-security-csrf = { package = "php2rs-rustfony-security-csrf", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-security-http = { package = "php2rs-rustfony-security-http", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-serializer = { package = "php2rs-rustfony-serializer", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-translation = { package = "php2rs-rustfony-translation", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-translation-contracts = { package = "php2rs-rustfony-translation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-validator = { package = "php2rs-rustfony-validator", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-web-link = { package = "php2rs-rustfony-web-link", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-yaml = { package = "php2rs-rustfony-yaml", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony_twig_bridge = { package = "php2rs-rustfony-twig-bridge", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread"] }
@@ -63,18 +75,30 @@ php2rs-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", br
 php2rs-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
 psr-container.workspace = true
 symfony-asset.workspace = true
+symfony-cache.workspace = true
+symfony-doctrine-bridge.workspace = true
 symfony-dotenv.workspace = true
 symfony-error-handler.workspace = true
 symfony-event-dispatcher.workspace = true
 symfony-filesystem.workspace = true
+symfony-form.workspace = true
 symfony-http-foundation.workspace = true
 symfony-http-kernel.workspace = true
 symfony-intl.workspace = true
+symfony-options-resolver.workspace = true
+symfony-password-hasher.workspace = true
+symfony-property-access.workspace = true
+symfony-rate-limiter.workspace = true
 symfony-routing.workspace = true
 symfony-runtime.workspace = true
 symfony-security-core.workspace = true
+symfony-security-csrf.workspace = true
+symfony-security-http.workspace = true
+symfony-serializer.workspace = true
 symfony-translation.workspace = true
 symfony-translation-contracts.workspace = true
+symfony-validator.workspace = true
+symfony-web-link.workspace = true
 symfony-yaml.workspace = true
 symfony_twig_bridge.workspace = true
 twig.workspace = true
@@ -91,10 +115,12 @@ pulldown-cmark = { version = "0.13.6", default-features = false, features = ["ht
 pulldown-cmark-escape = "0.11.0"
 regex = "1.12.2"
 serde = { version = "1.0.228", features = ["derive"] }
+serde-saphyr = "3.2.0"
 serde_json = "1.0.154"
 thiserror = "2.0.17"
 tokio.workspace = true
 tower-http = { version = "0.7.1", features = ["fs"] }
+ua-parser = "0.2.3"
 
 [build-dependencies]
 bolt_build.workspace = true

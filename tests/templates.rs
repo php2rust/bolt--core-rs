@@ -27,6 +27,23 @@ mod compiled {
     include!(concat!(env!("OUT_DIR"), "/test_templates.rs"));
 }
 
+/// The kernel of the reference site, with a database of its own.
+pub fn kernel() -> Arc<bolt::kernel::Kernel> {
+    let application = Application::new(Settings {
+        options: options("project"),
+        theme: compiled::TEMPLATES,
+        translations: "{}",
+        table_prefix: "bolt_".to_owned(),
+        backend_url: "/bolt".to_owned(),
+        remember_lifetime: 2_592_000,
+        extensions: Vec::new(),
+    });
+    application
+        .unwrap()
+        .kernel_with(Arc::new(manager()))
+        .unwrap()
+}
+
 /// The request for the page of a record.
 fn request() -> RequestHandle {
     let mut request = Request::create("http://localhost:8000/entry/29").unwrap();
@@ -73,18 +90,7 @@ fn render_blocks(environment: &Environment, name: &str) -> PhpArray {
 #[case::related("related")]
 #[case::text("text")]
 fn blocks_are_the_same_as_in_php(#[case] name: &str) {
-    let application = Application::new(Settings {
-        options: options("project"),
-        theme: compiled::TEMPLATES,
-        translations: "{}",
-        table_prefix: "bolt_".to_owned(),
-        backend_url: "/bolt".to_owned(),
-        extensions: Vec::new(),
-    });
-    let kernel = application
-        .unwrap()
-        .kernel_with(Arc::new(manager()))
-        .unwrap();
+    let kernel = kernel();
     let file = format!("tests/{name}.twig");
 
     let blocks = kernel.with_templates(&request(), |environment| render_blocks(environment, &file));

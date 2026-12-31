@@ -6,20 +6,31 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
 use php2rs_compatibility_tools::hash::{Output, hash};
-use php2rs_compatibility_tools::value::Thrown;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use symfony_form::exception::Error as FormError;
+use symfony_form::form_factory_interface::FormFactoryRef;
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::{RequestHandle, RequestStack};
 use symfony_http_kernel::http_kernel::{HttpKernelInterface, KernelRef};
+use symfony_security_core::authentication::token::storage::token_storage::TokenStorageInterface;
 use symfony_security_core::authentication::token::storage::{
     TokenStorage, UsageTrackingTokenStorage,
 };
+use symfony_security_core::authorization::AuthorizationCheckerInterface;
+use symfony_security_csrf::CsrfTokenManagerRef;
+use symfony_security_csrf::csrf_token_manager::{CsrfTokenManager, Namespace};
+use symfony_security_csrf::token_storage::SessionTokenStorage;
 use symfony_translation_contracts::TranslatorInterface;
 
 use crate::canonical::{Canonical, Link};
+use crate::configuration::Config;
 use crate::doctrine::Manager;
-use crate::entity::Outcome;
+use crate::encore::Encore;
+use crate::entity::{Outcome, User};
 use crate::extension::Extension;
+use crate::form;
 use crate::routing::Urls;
+use crate::security::{Access, user_entity};
 use crate::widget::Widgets;
 
 /// What a site gives to all its requests.
@@ -35,6 +46,11 @@ pub struct Shared {
     pub secret: String,
     /// The extensions of the site.
     pub extensions: Vec<Extension>,
+    /// `bolt.remember_lifetime`: for how many seconds a browser can remember
+    /// a user that signed in.
+    pub remember_lifetime: i64,
+    /// The configuration, which has the permissions.
+    pub config: Arc<Config>,
 }
 
 impl fmt::Debug for Shared {
@@ -56,7 +72,13 @@ pub struct Services {
     widgets: Widgets,
     printed: Mutex<Vec<u8>>,
     kernel: OnceLock<Weak<dyn HttpKernelInterface>>,
+    untracked: Arc<TokenStorage>,
     tokens: Arc<UsageTrackingTokenStorage>,
+    access: Access,
+    csrf: CsrfTokenManagerRef,
+    csrf_storage: Arc<SessionTokenStorage>,
+    forms: OnceLock<FormFactoryRef>,
+    encore: Encore,
 }
 
 impl fmt::Debug for Services {
@@ -71,7 +93,12 @@ impl Services {
     /// The services for the requests of a stack.
     pub fn new(shared: Shared, manager: Arc<Manager>, requests: RequestStack, urls: Urls) -> Self {
         let storage = Arc::new(TokenStorage::new());
+        let untracked = Arc::clone(&storage);
         let tokens = Arc::new(UsageTrackingTokenStorage::new(storage, requests.clone()));
+        let access = Access::new(&shared.config, tokens.clone());
+        let csrf_storage = Arc::new(SessionTokenStorage::new(requests.clone(), None));
+        let namespace = Namespace::RequestStack(requests.clone());
+        let csrf = CsrfTokenManager::new(None, Some(csrf_storage.clone()), namespace);
         Self {
             shared,
             manager,
@@ -81,7 +108,13 @@ impl Services {
             widgets: Widgets::default(),
             printed: Mutex::default(),
             kernel: OnceLock::new(),
+            untracked,
             tokens,
+            access,
+            csrf: Arc::new(csrf),
+            csrf_storage,
+            forms: OnceLock::new(),
+            encore: Encore::default(),
         }
     }
 
@@ -99,6 +132,64 @@ impl Services {
     /// Who is signed in.
     pub const fn tokens(&self) -> &Arc<UsageTrackingTokenStorage> {
         &self.tokens
+    }
+
+    /// The same, for the listener that reads the session.
+    pub fn untracked_tokens(&self) -> Arc<TokenStorage> {
+        Arc::clone(&self.untracked)
+    }
+
+    /// `getUser()`: the user of the site that is signed in.
+    pub fn user(&self) -> Option<User> {
+        let token = self.tokens.get_token().ok().flatten()?;
+        user_entity(&token.get_user()?)
+    }
+
+    /// What each user can do.
+    pub const fn access(&self) -> &Access {
+        &self.access
+    }
+
+    /// `isGranted()`: whether the user can do something, with `subject` when
+    /// the permission is for one record or content type.
+    pub fn is_granted(&self, attribute: &str, subject: &Value) -> Outcome<bool> {
+        let checker = &self.access.checker;
+        let granted = checker.is_granted(&attribute.into(), subject, None);
+        granted.map_err(|error| error.to_thrown())
+    }
+
+    /// The tokens that protect forms.
+    pub const fn csrf(&self) -> &CsrfTokenManagerRef {
+        &self.csrf
+    }
+
+    /// Where the session keeps those tokens.
+    pub fn csrf_storage(&self) -> Arc<SessionTokenStorage> {
+        Arc::clone(&self.csrf_storage)
+    }
+
+    /// The factory of the forms.
+    pub fn forms(&self) -> Result<&FormFactoryRef, FormError> {
+        if let Some(forms) = self.forms.get() {
+            return Ok(forms);
+        }
+        let forms = form::factory(self)?;
+        Ok(self.forms.get_or_init(|| forms))
+    }
+
+    /// The scripts and styles of the control panel.
+    pub const fn encore(&self) -> &Encore {
+        &self.encore
+    }
+
+    /// `bolt.remember_lifetime`.
+    pub const fn remember_lifetime(&self) -> i64 {
+        self.shared.remember_lifetime
+    }
+
+    /// `APP_SECRET`.
+    pub fn secret(&self) -> &str {
+        &self.shared.secret
     }
 
     /// The requests that the kernel handles now.

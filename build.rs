@@ -4,7 +4,7 @@ use std::error::Error;
 use std::path::{Path, PathBuf};
 use std::{env, fs};
 
-use bolt_build::{Folder, compile, translations};
+use bolt_build::{Folder, compile, core_translations};
 
 fn main() -> Result<(), Box<dyn Error>> {
     for folder in ["templates", "translations", "tests/templates"] {
@@ -25,7 +25,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if tests.path.exists() {
         fs::write(out.join("test_templates.rs"), compile(&[tests])?)?;
     }
-    let messages = translations(&[Path::new("translations")])?;
+    let messages = core_translations(Path::new("translations"))?;
     fs::write(out.join("translations.json"), messages)?;
     Ok(())
 }

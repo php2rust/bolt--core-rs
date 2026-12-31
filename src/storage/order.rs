@@ -7,9 +7,9 @@ use regex::Regex;
 
 use crate::entity::Outcome;
 use crate::repository::content::sort_by;
-use crate::site;
 use crate::storage::select::{CORE_FIELDS, SelectQuery, numeric_cast};
 use crate::support::arr;
+use crate::{notifications, site};
 
 static FIELD_NAMES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\{(\w+)\}").ok());
 
@@ -49,8 +49,7 @@ pub fn apply(select: &mut SelectQuery, order: &str) -> Outcome<()> {
     Ok(())
 }
 
-/// `setOrderBy()`. PHP warns the editor about a name that does not exist;
-/// here it has no effect.
+/// `setOrderBy()`.
 fn add(select: &mut SelectQuery, name: &str, direction: &str) -> Outcome<()> {
     let direction = Some(Order::from(direction));
     let (name, column) = name.split_once('.').unwrap_or((name, "name"));
@@ -78,6 +77,13 @@ fn add(select: &mut SelectQuery, name: &str, direction: &str) -> Outcome<()> {
             .add_order_by(format!("{alias}.{column}").as_str(), direction)?;
     } else if select.has_field(name) {
         add_field(select, name, direction)?;
+    } else {
+        let body = format!(
+            "A query with ordering on a Field or Taxonomy (`{name}`) that's not defined, will \
+             yield unexpected results. Update your `{{% setcontent %}}`-statement"
+        );
+        let subject = "Incorrect OrderBy clause for field that does not exist";
+        notifications::warn(subject, &body)?;
     }
     Ok(())
 }

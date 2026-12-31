@@ -8,3 +8,4 @@
 /site/.env.local
 /site/public/files/*
 !/site/public/files/.gitkeep
+__pycache__/

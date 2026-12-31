@@ -2,7 +2,8 @@
 //! the parameters are those of PHP, because a template can use them.
 
 use twig::TwigCallable;
-use twig::node::Attr;
+use twig::expression_parser::{Associativity, ExpressionParser};
+use twig::node::{Attr, NodeClass};
 use twig::util::callable_arguments::Parameter;
 
 /// A parameter that a call must have.
@@ -55,6 +56,7 @@ pub fn functions() -> Vec<TwigCallable> {
         locale_functions(),
         page_functions(),
         image_functions(),
+        encore_functions(),
     ]
     .concat()
 }
@@ -68,17 +70,62 @@ pub fn filters() -> Vec<TwigCallable> {
         text_filters(),
         list_filters(),
         image_filters(),
+        php_filters(),
     ]
     .concat()
 }
 
-/// The tests.
+/// The tests, with those of `squirrelphp/twig-php-syntax`.
 pub fn tests() -> Vec<TwigCallable> {
-    vec![
+    let mut tests = vec![
         TwigCallable::test("json", None).rust(&path("text::is_json"), vec![required("string")]),
         TwigCallable::test("extension", None)
             .rust(&path("extension::exists"), vec![required("name")]),
+    ];
+    tests.extend(
+        [
+            ("true", "true"),
+            ("false", "false"),
+            ("array", "array"),
+            ("bool", "bool"),
+            ("boolean", "bool"),
+            ("callable", "callable"),
+            ("float", "float"),
+            ("int", "int"),
+            ("integer", "int"),
+            ("object", "object"),
+            ("scalar", "scalar"),
+            ("string", "string"),
+        ]
+        .map(|(name, kind)| {
+            let rust = path(&format!("php_syntax::is_{kind}"));
+            TwigCallable::test(name, None).rust(&rust, vec![required("value")])
+        }),
+    );
+    tests
+}
+
+/// The filters of `squirrelphp/twig-php-syntax`.
+fn php_filters() -> Vec<TwigCallable> {
+    let mut filters: Vec<_> = ["intval", "floatval", "strval", "boolval"]
+        .into_iter()
+        .map(|name| filter(name, &format!("php_syntax::{name}"), vec![required("var")]))
+        .collect();
+    let parameters = vec![required("time"), optional("now")];
+    filters.push(filter("strtotime", "php_syntax::strtotime", parameters));
+    filters
+}
+
+/// The operators of `squirrelphp/twig-php-syntax` that Twig does not have.
+pub fn operators() -> Vec<ExpressionParser> {
+    [
+        (NodeClass::OrBinary, "||", 10),
+        (NodeClass::AndBinary, "&&", 15),
     ]
+    .map(|(class, name, precedence)| {
+        ExpressionParser::binary(class, name, precedence, Associativity::Left)
+    })
+    .to_vec()
 }
 
 fn excerpt_parameters() -> Vec<Parameter> {
@@ -247,6 +294,7 @@ fn locale_functions() -> Vec<TwigCallable> {
 /// `FrontendMenuExtension` and `WidgetExtension`.
 fn page_functions() -> Vec<TwigCallable> {
     vec![
+        function("admin_menu_array", "page::admin_menu", Vec::new()),
         function(
             "asset",
             "page::asset",
@@ -311,6 +359,29 @@ fn page_functions() -> Vec<TwigCallable> {
             "widget",
             "page::widget",
             vec![required("name"), list("params")],
+        )),
+    ]
+}
+
+fn encore_functions() -> Vec<TwigCallable> {
+    let parameters = || {
+        vec![
+            required("entryName"),
+            optional("packageName"),
+            default("entrypointName", "_default"),
+            list("attributes"),
+        ]
+    };
+    vec![
+        html(function(
+            "encore_entry_script_tags",
+            "page::script_tags",
+            parameters(),
+        )),
+        html(function(
+            "encore_entry_link_tags",
+            "page::link_tags",
+            parameters(),
         )),
     ]
 }
@@ -410,6 +481,21 @@ fn record_filters() -> Vec<TwigCallable> {
                 required("contentOrTaxonomy"),
                 default("canonical", false),
                 optional("locale"),
+            ],
+        ),
+        filter(
+            "normalize_records",
+            "record::normalize",
+            vec![required("records"), default("locale", "")],
+        ),
+        filter(
+            "json_records",
+            "record::json",
+            vec![
+                required("records"),
+                default("includeDefinition", true),
+                default("options", 0),
+                default("locale", ""),
             ],
         ),
         filter("edit_link", "record::edit_link", vec![required("content")]),

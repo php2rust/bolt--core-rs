@@ -4,10 +4,12 @@ use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 use php2rs_doctrine_orm::mapping::attributes::{Column, OneToMany};
 use php2rs_doctrine_orm::object::construct;
+use php2rs_doctrine_orm::run_now::run_now;
 
-use crate::entity::account::USER_AUTH_TOKEN;
+use crate::doctrine::Manager;
+use crate::entity::account::{USER_AUTH_TOKEN, UserAuthToken};
 use crate::entity::declaration::{EntityClass, Type, cascade, column, nullable, text};
-use crate::entity::{Entity, Outcome, accessors, entity, list, on, status};
+use crate::entity::{Entity, Outcome, accessors, dates, entity, list, on, status};
 use crate::support::slugify::{Characters, slugify};
 use crate::support::{arr, json};
 
@@ -57,6 +59,38 @@ impl User {
     /// Whether the user can sign in.
     pub fn is_enabled(&self) -> Outcome<bool> {
         Ok(arr::text(&self.read("status")?) == status::USER_ENABLED)
+    }
+
+    /// `getId()`, `null` for a user that is not in the database.
+    pub fn id(&self) -> Outcome<Value> {
+        self.read("id")
+    }
+
+    /// `getLocale()`: the language of the control panel for this user.
+    pub fn locale(&self) -> Outcome<Option<String>> {
+        let locale = self.read("locale")?;
+        Ok((!locale.is_null()).then(|| arr::text(&locale)))
+    }
+
+    /// Stores that the user signed in: when, from which address, and in which
+    /// browser until when. Gives the number of the new
+    /// `UserAuthTokenRepository::factory()`.
+    pub fn start_session(
+        &self,
+        address: Option<String>,
+        browser: &str,
+        validity: Value,
+        manager: &Manager,
+    ) -> Outcome<Value> {
+        self.write("lastseenAt", dates::now())?;
+        self.write("lastIp", address.map_or(Value::Null, Value::from))?;
+        let token = construct(USER_AUTH_TOKEN, &[]).map(UserAuthToken::from_object)?;
+        token.write("useragent", browser)?;
+        token.write("validity", validity)?;
+        self.add_token(&token.value())?;
+        manager.persist(self.object())?;
+        run_now(manager.flush())?;
+        token.read("id")
     }
 
     /// `setUserAuthToken()`.
@@ -178,6 +212,22 @@ fn register_methods() {
     });
     on::<User>("eraseCredentials", |this, _| {
         this.write("plainPassword", Value::Null)?;
+        Ok(Value::Null)
+    });
+    // What a session keeps of a user.
+    on::<User>("__serialize", |this, _| {
+        let data = ["id", "username", "password"].map(|name| this.read(name));
+        let data: Vec<Value> = data.into_iter().collect::<Outcome<_>>()?;
+        Ok(PhpArray::list(data).into())
+    });
+    on::<User>("__unserialize", |this, call| {
+        let data = arr::cast(&call.argument(0));
+        for (name, value) in ["id", "username", "password"]
+            .into_iter()
+            .zip(data.values())
+        {
+            this.write(name, value.clone())?;
+        }
         Ok(Value::Null)
     });
     on::<User>("getUserAuthTokens", |this, _| {

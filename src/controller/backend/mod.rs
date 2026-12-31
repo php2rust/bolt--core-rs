@@ -1,0 +1,48 @@
+//! Port of `src/Controller/Backend`: the pages of the control panel.
+
+use std::iter;
+use std::sync::Arc;
+
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use symfony_http_kernel::controller_resolver::{ClassRegistry, DeclarationError};
+use symfony_http_kernel::exception::Throwable;
+use symfony_security_core::exception::Error as SecurityError;
+
+use crate::controller::{Page, render, throwable};
+use crate::services::Services;
+use crate::site;
+
+mod authentication;
+mod listing;
+
+/// Declares the controllers.
+pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
+    let lists = listing::classes();
+    for class in iter::once(authentication::class()).chain(lists) {
+        classes.declare_class(class)?;
+    }
+    Ok(())
+}
+
+/// The services of the request.
+fn services() -> Result<Arc<Services>, Throwable> {
+    site::current()
+        .and_then(|site| site.services())
+        .map_err(throwable)
+}
+
+/// `denyAccessUnlessGranted()`.
+fn deny_access_unless_granted(attribute: &str, subject: &Value) -> Result<(), Throwable> {
+    if services()?
+        .is_granted(attribute, subject)
+        .map_err(throwable)?
+    {
+        return Ok(());
+    }
+    Err(Arc::new(SecurityError::access_denied("Access Denied.")))
+}
+
+/// `render()` with the name of one template of Bolt.
+fn page(template: &str, parameters: PhpArray) -> Page {
+    render(&[template.to_owned()], parameters)
+}

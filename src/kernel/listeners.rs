@@ -8,9 +8,7 @@ use php2rs_compatibility_tools::value::{Handle, PhpArray, Thrown, Value, clock};
 use php2rs_doctrine_dbal::ParameterTypes;
 use php2rs_doctrine_orm::exception::from_dbal;
 use php2rs_doctrine_orm::run_now::run_now;
-use symfony_event_dispatcher::{
-    EventDispatcher, EventDispatcherInterface, EventObject, EventSubscriber, Listener,
-};
+use symfony_event_dispatcher::{EventDispatcher, EventSubscriber};
 use symfony_http_foundation::exception::Error as FoundationError;
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
@@ -32,18 +30,19 @@ use symfony_http_kernel::session_listener::{
 };
 use symfony_http_kernel::validate_request_listener::ValidateRequestListener;
 use symfony_routing::request_context::RequestContext;
+use symfony_security_http::remember_me::ResponseListener as RememberMeResponseListener;
+use symfony_web_link::event_listener::add_link_header_listener::AddLinkHeaderListener;
 
 use crate::controller::{self, ASYNC_ZONE, BACKEND_ZONE, ERROR_ZONE, FRONTEND_ZONE, throwable};
 use crate::entity::Outcome;
+use crate::events::{listen, subscribe};
 use crate::kernel::{headers, session_options};
 use crate::routing::RouteMatcher;
+use crate::security::{self, SecurityOptions};
 use crate::services::Services;
 use crate::support::arr;
-use crate::widget::{Canonical, Header, MaintenanceMode, Snippet, Target, Zone};
+use crate::widget::{Canonical, Header, MaintenanceMode, Snippet, Target, ZONE, Zone};
 use crate::{site, templating};
-
-/// The name of the attribute with the zone of a request.
-const ZONE: &str = "zone";
 
 /// What the listeners work with.
 pub(super) struct Parts<'a> {
@@ -53,6 +52,7 @@ pub(super) struct Parts<'a> {
     pub(super) classes: &'a Arc<ClassRegistry>,
     pub(super) default_locale: &'a str,
     pub(super) table_prefix: &'a str,
+    pub(super) security: &'a SecurityOptions,
 }
 
 /// The sessions of `framework.session`.
@@ -70,19 +70,30 @@ impl SessionSource for Sessions {
     }
 }
 
-/// Adds a function that is called for an event of the type `E`.
-fn listen<E: EventObject>(
-    dispatcher: &EventDispatcher,
-    name: &str,
-    priority: i64,
-    function: impl Fn(&mut E) -> Result<(), Throwable> + Send + Sync + 'static,
-) -> Outcome<()> {
-    let listener = Listener::closure(move |event, _, _| match event.downcast_mut::<E>() {
-        Some(event) => function(event).map_err(|error| Box::new(error) as _),
-        None => Ok(()),
-    });
-    let added = dispatcher.add_listener(name, listener, priority);
-    added.map_err(|error| Thrown::new("LogicException", error.to_string(), 0))
+/// The header `Link` with the files that a page needs.
+fn links(dispatcher: &EventDispatcher, services: &Arc<Services>) -> Outcome<()> {
+    let services = Arc::clone(services);
+    listen(
+        dispatcher,
+        KernelEvents::RESPONSE,
+        50,
+        move |event: &mut ResponseEvent| {
+            if event.is_main_request() {
+                let encore = services.encore();
+                event
+                    .get_request()
+                    .with_mut(|request| encore.add_links(request));
+            }
+            Ok(())
+        },
+    )?;
+    let headers = AddLinkHeaderListener::default();
+    listen(
+        dispatcher,
+        KernelEvents::RESPONSE,
+        0,
+        move |event: &mut ResponseEvent| headers.on_kernel_response(event),
+    )
 }
 
 /// Registers all listeners.
@@ -118,20 +129,10 @@ pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outco
         20,
         move |event: &mut RequestEvent| set_locale(event.get_request(), &default_locale),
     )?;
-    let services = Arc::clone(parts.services);
-    listen(
-        dispatcher,
-        KernelEvents::REQUEST,
-        8,
-        move |event: &mut RequestEvent| {
-            // `ContextListener`: from here, a look at the user counts as a use
-            // of the session.
-            if event.is_main_request() {
-                services.tokens().enable_usage_tracking();
-            }
-            Ok(())
-        },
-    )?;
+    let firewall = security::firewall(dispatcher, parts.services, &parts.matcher, parts.security)?;
+    subscribe(dispatcher, firewall)?;
+    subscribe(dispatcher, Arc::new(RememberMeResponseListener))?;
+    links(dispatcher, parts.services)?;
     let classes = Arc::clone(parts.classes);
     listen(
         dispatcher,
@@ -186,9 +187,7 @@ fn symfony(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outcome<()> {
         Arc::new(errors),
     ];
     for subscriber in subscribers {
-        dispatcher
-            .add_subscriber(subscriber)
-            .map_err(|error| Thrown::new("LogicException", error.to_string(), 0))?;
+        subscribe(dispatcher, subscriber)?;
     }
     Ok(())
 }

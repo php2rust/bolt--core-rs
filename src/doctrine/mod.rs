@@ -18,6 +18,7 @@ use php2rs_doctrine_orm::tools::SchemaTool;
 pub mod dialect;
 mod functions;
 mod listeners;
+pub mod registry;
 mod table_prefix;
 
 use crate::doctrine::table_prefix::TablePrefix;

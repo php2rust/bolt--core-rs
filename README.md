@@ -16,8 +16,9 @@ the core of the Bolt CMS. It uses the ported
 
 ## State
 
-The public pages of a site are ready: they give the same HTML as the original.
-The pages for the editors are the next part. [PLAN.md](PLAN.md) has the phases,
+The public pages of a site, the sign-in, the permissions, the dashboard and the
+lists of records are ready: they give the same HTML as the original. The editor
+for records is the next part. [PLAN.md](PLAN.md) has the phases,
 what is ready, and what will not be ported.
 
 ## Start a site
@@ -43,7 +44,8 @@ The expected results are recorded from the original with PHP. The scripts are
 in `scripts/record`; each one says how to use it.
 
 `compare/pages.py` compares the pages of a site with those of the original while
-both run.
+both run. `compare/signed_in.py` does this for the control panel: the sign-in,
+the permissions of each user, the dashboard and the lists.
 
 ## Licence
 

@@ -9,6 +9,13 @@ pub fn now() -> Value {
     DateTime::object(DateTimeImmutable::now())
 }
 
+/// `(new DateTime())->modify('+' . $seconds . ' second')`.
+pub fn in_seconds(seconds: i64) -> Value {
+    let now = DateTimeImmutable::now();
+    let later = now.modify(&format!("{seconds:+} second"));
+    DateTime::object(later.unwrap_or(now))
+}
+
 fn utc() -> Option<DateTimeZone> {
     DateTimeZone::new("UTC").ok()
 }

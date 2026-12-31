@@ -1,15 +1,17 @@
 //! Port of `src/Twig/ContentExtension.php` and `UserExtension.php`: the
 //! functions for one record.
 
-use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
-use twig::runtime::{Call, Markup, R};
+use php2rs_compatibility_tools::value::json::EncodeFailure;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, json};
+use twig::runtime::{Call, Markup, R, iteration};
 
 use crate::entity::{Content, Entity, Field, Taxonomy, status};
 use crate::excerpt::excerpt as short;
-use crate::presentation::{self, Address, ExcerptOptions};
+use crate::presentation::{self, Address, ExcerptOptions, UserLink};
 use crate::repository::content::{self, Neighbour};
 use crate::repository::user::by_columns;
 use crate::routing::{Target, thrown};
+use crate::serialiser::{self, Options};
 use crate::site;
 use crate::storage::{ContentQuery, Found, Scope};
 use crate::support::arr;
@@ -123,7 +125,7 @@ fn neighbour(arguments: &Arguments, neighbour: Neighbour) -> R {
 }
 
 /// `getLink()`: of a record or of a taxonomy.
-pub fn link(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn link(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
     if let Some(content) = arguments.content(0) {
         let address = if arguments.is_on(1) {
@@ -151,21 +153,73 @@ pub fn link(call: &Call<'_>, arguments: Vec<Value>) -> R {
          <code>|link</code> accepts record (Content) or taxonomy.",
         arguments.value(0).gettype()
     );
-    warn(call, "Incorrect use of <code>|link</code> filter", &body)
+    warn("Incorrect use of <code>|link</code> filter", &body)
 }
 
-/// `getEditLink()`: `null` for a visitor. Sign-in is a later phase of the
-/// port.
-#[expect(
-    clippy::unnecessary_wraps,
-    reason = "compiled templates call all functions in one way"
-)]
-pub fn edit_link(_: &Call<'_>, _arguments: Vec<Value>) -> R {
-    Ok(Value::Null)
+/// `getEditLink()`: `null` for a visitor.
+pub fn edit_link(_: &Call<'_>, arguments: Vec<Value>) -> R {
+    let link = match Arguments(arguments).content(0) {
+        Some(content) => presentation::user_link(&content, UserLink::Edit)?,
+        None => None,
+    };
+    Ok(or_null(link))
+}
+
+/// `normalizeRecords()`: the array of a record, or those of a list.
+fn normalized(call: &Call<'_>, records: &Value, options: &Options) -> R {
+    if let Some(content) = Content::of_value(records) {
+        return Ok(serialiser::record(&content, options)?);
+    }
+    let mut rows = PhpArray::new();
+    for (key, record) in iteration::pairs(call.env, records)? {
+        if let Some(content) = Content::of_value(&record) {
+            rows.insert(
+                Key::from_value(&key).unwrap_or(Key::Int(0)),
+                serialiser::record(&content, options)?,
+            );
+        }
+    }
+    Ok(rows.into())
+}
+
+/// `normalizeRecords()`.
+pub fn normalize(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    let arguments = Arguments(arguments);
+    let options = Options {
+        with_definition: true,
+        locale: arguments.text(1)?,
+    };
+    normalized(call, arguments.value(0), &options)
+}
+
+/// What `Json::json_encode()` throws.
+fn encode_failure(failure: EncodeFailure) -> Thrown {
+    match failure {
+        EncodeFailure::Json { error, .. } => {
+            Thrown::new("JsonException", error.message(), error.code())
+        }
+        EncodeFailure::Thrown(thrown) => thrown,
+    }
+}
+
+/// `jsonRecords()`.
+pub fn json(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    let arguments = Arguments(arguments);
+    let options = Options {
+        with_definition: arguments.is_on(1),
+        locale: arguments.text(3)?,
+    };
+    let records = normalized(call, arguments.value(0), &options)?;
+    let encoded = json::encode(&records, arguments.int(2), 512);
+    Ok(encoded
+        .map_err(encode_failure)?
+        .json
+        .unwrap_or_default()
+        .into())
 }
 
 /// `getTaxonomies()`: the taxonomies of a record by their types.
-pub fn taxonomies(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn taxonomies(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
     let mut groups = PhpArray::new();
     let Some(content) = arguments.content(0) else {
@@ -174,11 +228,7 @@ pub fn taxonomies(call: &Call<'_>, arguments: Vec<Value>) -> R {
              but <code>|taxonomies</code> accepts record (Content).",
             arguments.value(0).gettype()
         );
-        warn(
-            call,
-            "Incorrect use of <code>|taxonomies</code> filter",
-            &body,
-        )?;
+        warn("Incorrect use of <code>|taxonomies</code> filter", &body)?;
         return Ok(Collection::value(COLLECTION, groups));
     };
     let definition = content.definition()?.unwrap_or_default();
