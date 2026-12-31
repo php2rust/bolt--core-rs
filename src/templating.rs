@@ -11,6 +11,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use bolt_build::Declarations;
+use jasny_twig_extensions::{ArrayExtension, PcreExtension, TextExtension};
 use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
 use symfony_asset::version_strategy::{
     EmptyVersionStrategy, JsonManifestVersionStrategy, VersionStrategyInterface,
@@ -23,14 +24,17 @@ use symfony_http_kernel::fragment::{FragmentHandler, InlineFragmentRenderer};
 use symfony_twig_bridge::app_variable::AppVariable;
 use symfony_twig_bridge::extension::form_extension::{FORM_RENDERER, FormRendererRuntime};
 use symfony_twig_bridge::extension::security_extension::SecurityChecker;
+use symfony_twig_bridge::extension::serializer_extension::SerializerRuntime;
 use symfony_twig_bridge::extension::{
-    AssetExtension, CsrfExtension, CsrfRuntime, FormExtension, HttpFoundationExtension,
-    HttpKernelExtension, HttpKernelRuntime, RoutingExtension, SecurityExtension,
-    TranslationExtension, WebLinkExtension,
+    AssetExtension, CsrfExtension, CsrfRuntime, ExpressionExtension, FormExtension,
+    HttpFoundationExtension, HttpKernelExtension, HttpKernelRuntime, LogoutUrlExtension,
+    RoutingExtension, SecurityExtension, SerializerExtension, TranslationExtension,
+    WebLinkExtension, YamlExtension,
 };
 use symfony_twig_bridge::form::{TwigRendererEngine, templates as form_templates};
 use symfony_twig_bridge::service::thrown;
 use twig::extension::Extension;
+use twig::extension::string_loader::StringLoaderExtension;
 use twig::loader::{CompiledArrayLoader, CompiledEntry, TemplateLoader};
 use twig::runtime::{CompiledTemplate, Context};
 use twig::runtime_loader::FactoryRuntimeLoader;
@@ -46,7 +50,7 @@ use crate::services::Services;
 use crate::site::Site;
 use crate::support::arr;
 use crate::support::collection::wrap;
-use crate::{templates, version};
+use crate::{serialiser, templates, version};
 
 /// `twig.form_themes`: the templates with the blocks of the forms.
 const FORM_THEMES: [&str; 3] = [
@@ -226,8 +230,16 @@ pub fn environment(
         ))),
         Rc::new(SecurityExtension::new(Some(checker), None)),
         Rc::new(StringExtension::new()),
+        Rc::new(StringLoaderExtension),
         Rc::new(TranslationExtension::new(Some(translator))),
         Rc::new(WebLinkExtension::new(services.requests().clone())),
+        Rc::new(ExpressionExtension),
+        Rc::new(LogoutUrlExtension::new(Arc::clone(services.logout_urls()))),
+        Rc::new(SerializerExtension),
+        Rc::new(YamlExtension),
+        Rc::new(ArrayExtension),
+        Rc::new(PcreExtension),
+        Rc::new(TextExtension),
         Rc::new(Declarations),
     ];
     let make = || -> Result<Environment, Error> {
@@ -269,6 +281,11 @@ fn add_forms(environment: &Rc<Environment>, services: &Services) {
     let manager = Arc::clone(&csrf);
     let owner = Rc::downgrade(environment);
     let loader = FactoryRuntimeLoader::default()
+        .with(SerializerRuntime::CLASS, || {
+            let runtime = SerializerRuntime::new(serialiser::component()?);
+            let runtime = runtime.ok_or_else(|| Error::logic("There is no serializer."))?;
+            Ok(Rc::new(runtime))
+        })
         .with(CsrfRuntime::CLASS, move || {
             Ok(Rc::new(CsrfRuntime::new(Arc::clone(&csrf))))
         })

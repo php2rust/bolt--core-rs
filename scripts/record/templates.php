@@ -54,7 +54,10 @@ foreach (glob($repository . '/tests/templates/*.twig') as $file) {
             // The port has no backtrace in a notification.
             $blocks[$name] = preg_replace('~<ul>\s*<li>\s*<code><abbr title=.*?</ul>~s', "<ul>\n            </ul>", $text);
         } catch (Throwable $exception) {
-            $blocks[$name] = ['error' => ($exception->getPrevious() ?? $exception)->getMessage()];
+            $exception = $exception->getPrevious() ?? $exception;
+            // The names of the templates and the lines of PHP are others in the port.
+            $message = $exception instanceof Twig\Error\Error ? $exception->getRawMessage() : $exception->getMessage();
+            $blocks[$name] = ['error' => explode(', called in ', $message)[0]];
         }
     }
     $target = $repository . '/tests/data/templates/' . basename($file, '.twig') . '.json';

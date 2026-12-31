@@ -1,0 +1,41 @@
+{# The filters of jasny/twig-extensions. #}
+{% block sum %}{{ [1, 2, 3]|sum }} {{ {a: 4, b: '5'}|sum }} {{ []|sum }} {{ null|sum|json_encode }}{% endblock %}
+{% block sum_of_fractions %}{{ [1.5, 2.25]|sum }}{% endblock %}
+{% block sum_of_whole_fractions %}{{ [1.5, 2.5]|sum|json_encode }}{% endblock %}
+{% block sum_of_words %}{{ ['a', 2, true, null]|sum }}{% endblock %}
+{% block sum_of_text %}{{ 'a'|sum }}{% endblock %}
+{% block product %}{{ [2, 3, '4']|product }} {{ []|product }} {{ null|product|json_encode }}{% endblock %}
+{% block product_of_fractions %}{{ [1.5, 3]|product }}{% endblock %}
+{% block values %}{{ {a: 1, b: [2]}|values|json_encode|raw }} {{ null|values|json_encode }} {{ 'x'|values|json_encode|raw }}{% endblock %}
+{% block as_array %}{{ 'x'|as_array|json_encode|raw }} {{ null|as_array|json_encode|raw }} {{ {a: 1}|as_array|json_encode|raw }} {{ 0|as_array|json_encode|raw }}{% endblock %}
+{% block html_attr %}<a {{ {href: '/x?a=1&b="2"', class: 'it\'s', hidden: true, title: null, download: false, tabindex: 0}|html_attr|raw }}>{{ {title: '<'}|html_attr }} {{ null|html_attr|json_encode }}{{ {}|html_attr|json_encode }}{% endblock %}
+{% block html_attr_of_list %}{{ ['a', true]|html_attr|raw }}{% endblock %}
+{% block html_attr_of_text %}{{ 'a'|html_attr|raw }}{% endblock %}
+{% block preg_quote %}{{ 'a.b/c#d'|preg_quote }} {{ 'a.b/c#d'|preg_quote('#') }} {{ null|preg_quote|json_encode }}{% endblock %}
+{% block preg_match %}{{ 'Bolt 6'|preg_match('/\\d/')|json_encode }} {{ 'Bolt'|preg_match('/\\d/')|json_encode }} {{ null|preg_match('/x/')|json_encode }}{% endblock %}
+{% block preg_match_wrong %}{{ 'Bolt'|preg_match('/(/') }}{% endblock %}
+{% block preg_match_no_delimiter %}{{ 'Bolt'|preg_match('abc') }}{% endblock %}
+{% block preg_get %}{{ 'Bolt 6.1'|preg_get('/(\\d)\\.(\\d)/') }} {{ 'Bolt 6.1'|preg_get('/(\\d)\\.(\\d)/', 2) }} {{ 'Bolt 6.1'|preg_get('/(\\d)/', 4)|json_encode }} {{ 'x'|preg_get('/(\\d)/')|json_encode }} {{ null|preg_get('/x/')|json_encode }}{% endblock %}
+{% block preg_get_empty_group %}{{ 'ac'|preg_get('/a(b)?(c)/', 1)|json_encode }} {{ 'a'|preg_get('/a(b)?/', 1)|json_encode }}{% endblock %}
+{% block preg_get_all %}{{ 'a1 b2 c'|preg_get_all('/([a-z])(\\d)?/')|json_encode }} {{ 'a1 b2 c'|preg_get_all('/([a-z])(\\d)?/', 2)|json_encode }} {{ 'a'|preg_get_all('/x/')|json_encode }} {{ 'a'|preg_get_all('/a/', 3)|json_encode }} {{ null|preg_get_all('/a/')|json_encode }}{% endblock %}
+{% block preg_grep %}{{ {a: 'x1', b: 'y', c: 3}|preg_grep('/\\d/')|json_encode }} {{ ['x1', 'y']|preg_grep('/\\d/', 'invert')|json_encode }} {{ ['x1', 'y']|preg_grep('/\\d/', 'other')|json_encode }} {{ null|preg_grep('/a/')|json_encode }}{% endblock %}
+{% block preg_replace %}{{ 'Bolt 6'|preg_replace('/(\\d)/', '<$1>') }} {{ 'Bolt 6'|preg_replace('/o/') }} {{ 'aaa'|preg_replace('/a/', 'b', 2) }} {{ null|preg_replace('/a/')|json_encode }} {{ 'x'|preg_replace('/(y)?x/', '[\\1${1}\\0]') }}{% endblock %}
+{% block preg_replace_lists %}{{ 'abc'|preg_replace(['/a/', '/b/'], ['b', 'c']) }} {{ 'abc'|preg_replace(['/a/', '/b/'], ['1']) }} {{ 'abc'|preg_replace(['/a/', '/b/'], '-') }} {{ {k: 'abc', l: 'd'}|preg_replace('/a/', '-')|json_encode }}{% endblock %}
+{% block preg_replace_eval %}{{ 'a'|preg_replace('/a/e', 'b') }}{% endblock %}
+{% block preg_replace_wrong %}{{ 'a'|preg_replace('/(/', 'b') }}{% endblock %}
+{% block preg_replace_list_for_text %}{{ 'a'|preg_replace('/a/', ['b']) }}{% endblock %}
+{% block preg_filter %}{{ 'abc'|preg_filter('/a/', '-') }} {{ {k: 'abc', l: 'd'}|preg_filter('/a/', '-')|json_encode }} {{ null|preg_filter('/a/')|json_encode }} {{ 'abc'|preg_filter(['/a/', '/x/'], ['1', '2']) }}{% endblock %}
+{% block preg_filter_without_match %}{{ 'abc'|preg_filter('/x/', '-') }}{% endblock %}
+{% block preg_split %}{{ 'a, b,c'|preg_split('/,\\s*/')|json_encode }} {{ 'abc'|preg_split('//')|json_encode }} {{ null|preg_split('/a/')|json_encode }}{% endblock %}
+{% block preg_split_wrong %}{{ 'a'|preg_split('/[/') }}{% endblock %}
+{% block paragraph %}{{ "  One\ntwo\n\nThree <b>\n \n\n  Four\n"|paragraph }}{{ null|paragraph|json_encode }}{% endblock %}
+{% block paragraph_of_html %}{{ "<i>One</i>\n\ntwo"|raw|paragraph }}{% endblock %}
+{% block line %}{{ "One\ntwo"|line }} {{ "One\ntwo"|line(2) }} {{ "One"|line(2)|json_encode }} {{ "One"|line(0)|json_encode }} {{ null|line|json_encode }}{% endblock %}
+{% block less %}{{ 'a <!-- PageBreak --> b'|raw|less }} {{ 'a <!-- pagebreak --> b'|less }} {{ 'a | b'|less('!', '|') }} {{ 'a b'|less }} {{ null|less|json_encode }}{% endblock %}
+{% block truncate %}{{ 'Something long'|truncate(8) }} {{ 'Short'|truncate(5) }} {{ 'Something'|truncate(4, '~') }} {{ '<b>Something'|truncate(6) }} {{ 'Something'|truncate(2) }} {{ null|truncate(3)|json_encode }}{% endblock %}
+{% block linkify %}{{ 'See https://bolt.cm/docs/, www.example.org. Or mail bob@example.org!'|linkify }}{% endblock %}
+{% block linkify_html %}{{ '<a href="https://a.example">https://a.example</a> <b title="http://b.example">http://c.example/x?y=1&z</b>'|raw|linkify }}{% endblock %}
+{% block linkify_attributes %}{{ 'http://a.example www.b.example'|linkify('https', {class: 'x"é', rel: 'nofollow'}) }}{% endblock %}
+{% block linkify_others %}{{ 'ftp://a.example/x tel:123 mailto:me ssh://host'|linkify(['ftp', 'tel', 'ssh://']) }}{% endblock %}
+{% block linkify_all %}{{ 'example.org, a.b.c: x ftp.example'|linkify('http', {}, 'all') }} {{ 'a b.'|linkify('ftp', {}, 'all') }}{% endblock %}
+{% block linkify_number %}{{ '<1> http://a.example'|raw|linkify }} {{ null|linkify|json_encode }}{% endblock %}

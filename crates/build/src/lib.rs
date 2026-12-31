@@ -7,6 +7,7 @@
 
 pub mod callables;
 mod dump;
+mod loops;
 mod setcontent;
 mod translations;
 
@@ -22,21 +23,25 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use jasny_twig_extensions::{ArrayExtension, PcreExtension, TextExtension};
 use symfony_asset::Packages;
 use symfony_http_foundation::request_stack::RequestStack;
 use symfony_http_foundation::url_helper::UrlHelper;
 use symfony_routing::request_context::RequestContext;
 use symfony_routing::route_collection::RouteCollection;
 use symfony_routing::url_generator::UrlGenerator;
+use symfony_security_http::logout::LogoutUrlGenerator;
 use symfony_twig_bridge::extension::{
-    AssetExtension, CsrfExtension, FormExtension, HttpFoundationExtension, HttpKernelExtension,
-    RoutingExtension, SecurityExtension, TranslationExtension, WebLinkExtension,
+    AssetExtension, CsrfExtension, ExpressionExtension, FormExtension, HttpFoundationExtension,
+    HttpKernelExtension, LogoutUrlExtension, RoutingExtension, SecurityExtension,
+    SerializerExtension, TranslationExtension, WebLinkExtension, YamlExtension,
 };
 pub use translations::core_translations;
 use twig::compiler::{self, Compiler};
 use twig::environment::Autoescape;
 use twig::expression_parser::ExpressionParser;
 use twig::extension::Extension;
+use twig::extension::string_loader::StringLoaderExtension;
 use twig::token_parser::TokenParser;
 use twig::{Environment, EnvironmentOptions, Node, TwigCallable};
 use twig_html_extra::HtmlExtension;
@@ -78,6 +83,9 @@ impl Extension for Declarations {
         vec![
             Rc::new(setcontent::SetcontentTokenParser),
             Rc::new(dump::DumpTokenParser),
+            Rc::new(loops::ForeachTokenParser),
+            Rc::new(loops::BreakTokenParser),
+            Rc::new(loops::ContinueTokenParser),
         ]
     }
 
@@ -86,7 +94,15 @@ impl Extension for Declarations {
         compiler: &mut Compiler<'_>,
         node: &Node,
     ) -> Result<(), twig::Error> {
-        setcontent::compile(compiler, node)
+        match node.attr_bytes("class").as_deref() {
+            Some(class) if class == loops::BREAK.as_bytes() => {
+                loops::compile(compiler, node, loops::BREAK)
+            }
+            Some(class) if class == loops::CONTINUE.as_bytes() => {
+                loops::compile(compiler, node, loops::CONTINUE)
+            }
+            _ => setcontent::compile(compiler, node),
+        }
     }
 
     fn as_any(&self) -> Option<&dyn Any> {
@@ -125,8 +141,18 @@ fn environment() -> Result<Environment, twig::Error> {
         Rc::new(RoutingExtension::new(Box::new(urls))),
         Rc::new(SecurityExtension::default()),
         Rc::new(StringExtension::new()),
+        Rc::new(StringLoaderExtension),
         Rc::new(TranslationExtension::new(None)),
         Rc::new(WebLinkExtension::new(RequestStack::default())),
+        Rc::new(ExpressionExtension),
+        Rc::new(LogoutUrlExtension::new(Arc::new(LogoutUrlGenerator::new(
+            None, None, None,
+        )))),
+        Rc::new(SerializerExtension),
+        Rc::new(YamlExtension),
+        Rc::new(ArrayExtension),
+        Rc::new(PcreExtension),
+        Rc::new(TextExtension),
         // The last one, because its `asset`, `date`, `length` and `title`
         // replace those of Twig and of Symfony.
         Rc::new(Declarations),

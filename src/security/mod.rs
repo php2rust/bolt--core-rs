@@ -1,7 +1,7 @@
 //! Port of `src/Security`, and of `config/packages/security.yaml` of
 //! `bolt/project`: who can sign in, and what each user can do.
 
-use std::sync::{Arc, Once, OnceLock, Weak};
+use std::sync::{Arc, LazyLock, Once, OnceLock, Weak};
 
 use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Thrown};
@@ -21,6 +21,9 @@ use symfony_property_access::PropertyAccess;
 use symfony_rate_limiter::RateLimiterFactory;
 use symfony_rate_limiter::storage::cache_storage::CacheStorage;
 use symfony_security_core::authentication::AuthenticationTrustResolver;
+use symfony_security_core::authorization::authorization_checker::AuthorizationCheckerObject;
+use symfony_security_core::authorization::expression_language::{Evaluate, expression_language};
+use symfony_security_core::authorization::voter::expression_voter::ExpressionVoter;
 use symfony_security_core::authorization::voter::{AuthenticatedVoter, RoleVoter, VoterInterface};
 use symfony_security_core::authorization::{
     AccessDecisionManager, AccessDecisionManagerInterface, AuthorizationChecker,
@@ -70,6 +73,7 @@ use crate::services::Services;
 
 mod authenticator;
 mod http;
+pub mod logout;
 pub mod reset_password;
 pub mod subscribers;
 
@@ -119,6 +123,18 @@ fn refused(error: &(impl std::error::Error + ?Sized)) -> Thrown {
     Thrown::new("LogicException", error.to_string(), 0)
 }
 
+const AUTHORIZATION_CHECKER: &str =
+    "Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationChecker";
+
+/// `security.expression_language`, for `is_granted(expression('...'))`.
+fn language() -> Option<Arc<dyn Evaluate>> {
+    static LANGUAGE: LazyLock<Option<Arc<dyn Evaluate>>> = LazyLock::new(|| {
+        let language = expression_language(None, &[]).ok()?;
+        Some(Arc::new(language))
+    });
+    LANGUAGE.clone()
+}
+
 /// What the site asks to know if a user can do something.
 #[derive(Clone)]
 pub struct Access {
@@ -143,8 +159,14 @@ impl Access {
             let resolver = AuthenticationTrustResolver::default();
             let mut voters: Vec<Box<dyn VoterInterface>> = vec![
                 Box::new(AuthenticatedVoter::new(Box::new(resolver))),
-                Box::new(RoleVoter::with_hierarchy(Box::new(roles), "ROLE_")),
+                Box::new(RoleVoter::with_hierarchy(Box::new(roles.clone()), "ROLE_")),
             ];
+            if let Some(language) = language() {
+                let own = Arc::new(voters::Checker(Weak::clone(checker)));
+                let own = AuthorizationCheckerObject::value(AUTHORIZATION_CHECKER, own);
+                let voter = ExpressionVoter::new(language, None, own, Some(Arc::new(roles)));
+                voters.push(Box::new(voter));
+            }
             voters.extend(voters::all(&voters::Checker(Weak::clone(checker)), config));
             let manager: Arc<dyn AccessDecisionManagerInterface> =
                 Arc::new(AccessDecisionManager::new(voters, None));
@@ -233,6 +255,7 @@ impl Parts<'_> {
         let entry_point: Arc<dyn AuthenticationEntryPointInterface> = basic.clone();
         Ok(FirewallListeners {
             authentication: vec![
+                self.current(name),
                 self.context(name, &dispatcher)?,
                 self.authenticators(&[basic], name, &dispatcher),
                 self.access()?,
@@ -277,7 +300,7 @@ impl Parts<'_> {
             Arc::clone(&self.http_utils),
             dispatcher.clone(),
             LogoutOptions {
-                logout_path: Some("bolt_logout".to_owned()),
+                logout_path: Some(logout::ROUTE.to_owned()),
                 ..LogoutOptions::default()
             },
             None,
@@ -285,6 +308,7 @@ impl Parts<'_> {
         let entry_point = Arc::new(authenticator::EntryPoint(Arc::clone(self.services)));
         Ok(FirewallListeners {
             authentication: vec![
+                self.current(name),
                 self.context(name, &dispatcher)?,
                 self.authenticators(&[form, Arc::new(remembered)], name, &dispatcher),
                 self.switch_user(&checker, name, &dispatcher)?,
@@ -401,6 +425,11 @@ impl Parts<'_> {
 
     /// Reads the user from the session. After the answer of the kernel it
     /// writes the user into the session.
+    fn current(&self, name: &'static str) -> Arc<dyn FirewallListenerInterface> {
+        let generator = Arc::clone(self.services.logout_urls());
+        Arc::new(logout::CurrentFirewall { name, generator })
+    }
+
     fn context(
         &self,
         name: &str,

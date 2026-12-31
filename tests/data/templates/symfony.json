@@ -1,0 +1,31 @@
+{
+    "yaml_encode": "{ a: 1, b: [x, &#039;y: z&#039;], c: { d: null, e: é } }",
+    "yaml_encode_inline": "a:\n    b: { c: 1 }\n a:\n    b:\n        c: 1",
+    "yaml_encode_scalars": "x null 1.5 true",
+    "yaml_dump": "%array% { a: 1 } %array% [1, 2] x 5",
+    "logout": "/bolt/logout http://localhost/bolt/logout",
+    "logout_unknown": {
+        "error": "No LogoutListener found for firewall key \"nothing\"."
+    },
+    "logout_current": {
+        "error": "This request is not behind a firewall, pass the firewall name manually to generate a logout URL."
+    },
+    "expression": "1 + 2 false",
+    "serialize": "{&quot;a&quot;:1,&quot;b&quot;:[&quot;x&quot;]} {\"a\":\"\\u00e9\"}",
+    "encore": "2",
+    "encore_exists": "true",
+    "csp_nonce": "24",
+    "serialize_formats": "<?xml version=\"1.0\"?>\n<response><a>1</a><b>x</b><b>y</b></response>\n { a: 1 } a,b\n1,x;y",
+    "serialize_unknown": {
+        "error": "Serialization for the format \"ini\" is not supported."
+    },
+    "csp_nonce_same": "same",
+    "csp_nonce_wrong": {
+        "error": "Invalid usage provided"
+    },
+    "encore_files": "/assets/52.css /assets/bolt.css",
+    "encore_unknown": "false",
+    "expression_roles": "false true false",
+    "from_string": "2&lt;b&gt;",
+    "notes": "title title"
+}

@@ -1,0 +1,22 @@
+{# The functions and filters of the packages of Symfony. #}
+{% block yaml_encode %}{{ {a: 1, b: ['x', 'y: z'], c: {d: null, e: 'é'}}|yaml_encode }}{% endblock %}
+{% block yaml_encode_inline %}{{ {a: {b: {c: 1}}}|yaml_encode(2) }} {{ {a: {b: {c: 1}}}|yaml_encode(3, 1024) }}{% endblock %}
+{% block yaml_encode_scalars %}{{ 'x'|yaml_encode }} {{ null|yaml_encode }} {{ 1.5|yaml_encode }} {{ true|yaml_encode }}{% endblock %}
+{% block yaml_dump %}{{ {a: 1}|yaml_dump }} {{ [1, 2]|yaml_dump }} {{ 'x'|yaml_dump }} {{ 5|yaml_dump }}{% endblock %}
+{% block logout %}{{ logout_path('main') }} {{ logout_url('main')|replace({':8000': ''}) }}{% endblock %}
+{% block logout_unknown %}{{ logout_path('nothing') }}{% endblock %}
+{% block logout_current %}{{ logout_path() }}{% endblock %}
+{% block expression %}{{ expression('1 + 2') }} {{ is_granted(expression('is_authenticated()'))|json_encode }}{% endblock %}
+{% block serialize %}{{ {a: 1, b: ['x']}|serialize }} {{ {a: 'é'}|serialize('json')|raw }}{% endblock %}
+{% block encore %}{{ encore_entry_js_files('bolt')|length }}{% endblock %}
+{% block encore_exists %}{{ encore_entry_exists('bolt')|json_encode }}{% endblock %}
+{% block csp_nonce %}{{ csp_nonce('script')|length }}{% endblock %}
+{% block serialize_formats %}{{ {a: 1, b: ['x', 'y']}|serialize('xml')|raw }} {{ {a: 1}|serialize('yaml')|raw }} {{ [{a: 1, b: 'x;y'}]|serialize('csv')|raw }}{% endblock %}
+{% block serialize_unknown %}{{ {a: 1}|serialize('ini') }}{% endblock %}
+{% block csp_nonce_same %}{{ csp_nonce('script') == csp_nonce('style') ? 'same' : 'other' }}{% endblock %}
+{% block csp_nonce_wrong %}{{ csp_nonce('image') }}{% endblock %}
+{% block encore_files %}{{ encore_entry_css_files('bolt')|join(' ') }}{% endblock %}
+{% block encore_unknown %}{{ encore_entry_exists('nothing')|json_encode }}{% endblock %}
+{% block expression_roles %}{{ is_granted(expression('"ROLE_ADMIN" in role_names'))|json_encode }} {{ is_granted(expression('user == null and not is_fully_authenticated()'))|json_encode }} {{ is_granted(expression('is_granted("ROLE_ADMIN")'))|json_encode }}{% endblock %}
+{% block from_string %}{{ include(template_from_string('{{ 1 + 1 }}{% if name is defined %}{{ name }}{% endif %}', 'own'), {name: '<b>'}) }}{% endblock %}
+{% block notes %}{{ 'title'|desc('A title') }} {{ 'title'|trans|meaning('The heading') }}{% endblock %}

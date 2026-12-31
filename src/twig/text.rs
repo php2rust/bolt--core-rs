@@ -183,30 +183,6 @@ pub fn ucwords(_: &Call<'_>, arguments: Vec<Value>) -> R {
     Ok(words.into())
 }
 
-/// `pregReplace()`.
-pub fn preg_replace(_: &Call<'_>, arguments: Vec<Value>) -> R {
-    let arguments = Arguments(arguments);
-    let text = arguments.text(0)?;
-    let pattern = compiled(&arguments.text(1)?)?;
-    let failed = |error: php2rs_compatibility_tools::regex::MatchError| {
-        Thrown::new("RuntimeException", error.to_string(), 0)
-    };
-    // The part of the text that is after the last allowed replacement.
-    let mut end = text.len();
-    if let Ok(limit) = usize::try_from(arguments.int(3)) {
-        let found = pattern.captures_all(text.as_bytes()).map_err(failed)?;
-        if let Some(Some((start, _))) = found.get(limit).and_then(|groups| groups.first()) {
-            end = *start;
-        }
-    }
-    let replacement = arguments.text(2)?;
-    let mut replaced = pattern
-        .replace(&text.as_bytes()[..end], replacement.as_bytes())
-        .map_err(failed)?;
-    replaced.extend_from_slice(&text.as_bytes()[end..]);
-    Ok(Value::String(PhpString::from(replaced)))
-}
-
 /// `formatBytes()`: `1536` is `1.5 KB`.
 #[expect(
     clippy::unnecessary_wraps,

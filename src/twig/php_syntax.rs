@@ -1,6 +1,6 @@
 //! Port of the package `squirrelphp/twig-php-syntax`: tests and filters with
 //! the names of PHP functions. The tags `foreach`, `break` and `continue` are
-//! not ported.
+//! in `bolt_build`.
 
 use php2rs_compatibility_tools::value::{Thrown, Value, clock, dateparse, ops};
 use twig::runtime::{Call, R};

@@ -123,6 +123,8 @@ pub fn operators() -> Vec<ExpressionParser> {
     [
         (NodeClass::OrBinary, "||", 10),
         (NodeClass::AndBinary, "&&", 15),
+        (NodeClass::SameAsBinary, "===", 20),
+        (NodeClass::NotSameAsBinary, "!==", 20),
     ]
     .map(|(class, name, precedence)| {
         ExpressionParser::binary(class, name, precedence, Associativity::Left)
@@ -358,6 +360,7 @@ fn page_functions() -> Vec<TwigCallable> {
             "text::markdown",
             vec![required("content")],
         )),
+        function("redirect", "page::redirect", vec![required("path")]),
         function(
             "absolute_link",
             "page::absolute_link",
@@ -420,7 +423,12 @@ fn encore_functions() -> Vec<TwigCallable> {
             list("attributes"),
         ]
     };
+    let entry = || vec![required("entryName"), default("entrypointName", "_default")];
     vec![
+        function("encore_entry_js_files", "page::script_files", entry()),
+        function("encore_entry_css_files", "page::style_files", entry()),
+        function("encore_entry_exists", "page::entry_exists", entry()),
+        function("csp_nonce", "page::csp_nonce", vec![required("usage")]),
         html(function(
             "encore_entry_script_tags",
             "page::script_tags",
@@ -660,21 +668,21 @@ fn text_filters() -> Vec<TwigCallable> {
             "text::title_case",
             vec![required("str")],
         )),
+        filter(
+            "desc",
+            "page::note",
+            vec![required("text"), optional("description")],
+        ),
+        filter(
+            "meaning",
+            "page::note",
+            vec![required("text"), optional("description")],
+        ),
         filter("slug", "text::slug", vec![required("str")]),
         filter(
             "ucwords",
             "text::ucwords",
             vec![required("string"), default("delimiters", "")],
-        ),
-        filter(
-            "preg_replace",
-            "text::preg_replace",
-            vec![
-                required("str"),
-                required("pattern"),
-                default("replacement", ""),
-                default("limit", -1),
-            ],
         ),
         filter(
             "format_bytes",

@@ -8,7 +8,9 @@ use php2rs_compatibility_tools::value::compare::loose_equals;
 use symfony_security_core::Error;
 use symfony_security_core::authentication::token::TokenRef;
 use symfony_security_core::authorization::voter::{Vote, Voter, VoterInterface, voter};
-use symfony_security_core::authorization::{AuthorizationChecker, AuthorizationCheckerInterface};
+use symfony_security_core::authorization::{
+    AccessDecision, AuthorizationChecker, AuthorizationCheckerInterface,
+};
 
 use crate::configuration::Config;
 use crate::entity::{Content, Entity, Outcome, User};
@@ -63,6 +65,20 @@ impl Checker {
             }
         }
         Ok(false)
+    }
+}
+
+impl AuthorizationCheckerInterface for Checker {
+    fn is_granted(
+        &self,
+        attribute: &Value,
+        subject: &Value,
+        decision: Option<&mut AccessDecision>,
+    ) -> Result<bool, Error> {
+        match self.0.upgrade() {
+            Some(checker) => checker.is_granted(attribute, subject, decision),
+            None => Ok(false),
+        }
     }
 }
 

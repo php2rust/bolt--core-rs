@@ -1,0 +1,58 @@
+{
+    "sum": "6 9 0 null",
+    "sum_of_fractions": "3",
+    "sum_of_whole_fractions": "4",
+    "sum_of_words": "3",
+    "sum_of_text": {
+        "error": "Jasny\\Twig\\ArrayExtension::sum(): Argument #1 ($array) must be of type ?array, string given"
+    },
+    "product": "24 1 null",
+    "product_of_fractions": "4",
+    "values": "[1,[2]] null [\"x\"]",
+    "as_array": "[\"x\"] [] {\"a\":1} [0]",
+    "html_attr": "<a href=\"/x?a=1&b=\\\"2\\\"\" class=\"it's\" hidden=\"hidden\" tabindex=\"0\">title=&quot;&lt;&quot; null&quot;&quot;",
+    "html_attr_of_list": "0=\"a\" 1=\"1\"",
+    "html_attr_of_text": "",
+    "preg_quote": "a\\.b\\/c\\#d a\\.b/c\\#d null",
+    "preg_match": "true false false",
+    "preg_match_wrong": {
+        "error": "Error in regular expression: /(/"
+    },
+    "preg_match_no_delimiter": {
+        "error": "Error in regular expression: abc"
+    },
+    "preg_get": "6.1 1 null null null",
+    "preg_get_empty_group": "&quot;&quot; null",
+    "preg_get_all": "[&quot;a1&quot;,&quot;b2&quot;,&quot;c&quot;] [&quot;1&quot;,&quot;2&quot;,&quot;&quot;] [] [] null",
+    "preg_grep": "{&quot;a&quot;:&quot;x1&quot;,&quot;c&quot;:3} {&quot;1&quot;:&quot;y&quot;} [&quot;x1&quot;] null",
+    "preg_replace": "Bolt &lt;6&gt; Blt 6 bba null [x]",
+    "preg_replace_lists": "ccc 1c --c {&quot;k&quot;:&quot;-bc&quot;,&quot;l&quot;:&quot;d&quot;}",
+    "preg_replace_eval": {
+        "error": "Using the eval modifier for regular expressions is not allowed"
+    },
+    "preg_replace_wrong": {
+        "error": "Error in regular expression: /(/"
+    },
+    "preg_replace_list_for_text": {
+        "error": "preg_replace(): Argument #1 ($pattern) must be of type array when argument #2 ($replacement) is an array, string given"
+    },
+    "preg_filter": "-bc {&quot;k&quot;:&quot;-bc&quot;} null 1bc",
+    "preg_filter_without_match": {
+        "error": "Error in regular expression: /x/"
+    },
+    "preg_split": "[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;] [&quot;&quot;,&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;&quot;] []",
+    "preg_split_wrong": {
+        "error": "Error in regular expression: /[/"
+    },
+    "paragraph": "<p>One<br>\ntwo</p>\n<p>Three <b></p>\n <br>\n<p>Four</p>null",
+    "paragraph_of_html": "<p><i>One</i></p>\n<p>two</p>",
+    "line": "One two null null null",
+    "less": "a ... a ... a ! a b null",
+    "truncate": "Somet... Short Som~ <b>... Somethin... null",
+    "linkify": "See <a href=\"https://bolt.cm/docs/\">bolt.cm/docs</a>, <a href=\"http://www.example.org\">www.example.org</a>. Or mail <a href=\"mailto:bob@example.org\">bob@example.org</a>!",
+    "linkify_html": "<a href=\"https://a.example\">https://a.example</a> <b title=\"http://b.example\"><a href=\"http://c.example/x?y=1&z\">c.example/x?y=1&z</a></b>",
+    "linkify_attributes": "<a class=\"x&quot;&eacute;\" rel=\"nofollow\" href=\"http://a.example\">a.example</a> <a class=\"x&quot;&eacute;\" rel=\"nofollow\" href=\"https://www.b.example\">www.b.example</a>",
+    "linkify_others": "<a href=\"ftp://a.example/x\">a.example/x</a> <a href=\"tel:123\">123</a> mailto:me <a href=\"ssh://host\">host</a>",
+    "linkify_all": "<a href=\"http://example.org\">example.org</a>, <a href=\"http://a.b.c\">a.b.c</a>: x <a href=\"http://ftp.example\">ftp.example</a> <a href=\"ftp://a\">a</a> <a href=\"ftp://b\">b</a>.",
+    "linkify_number": "<1> <a href=\"http://a.example\">a.example</a> null"
+}

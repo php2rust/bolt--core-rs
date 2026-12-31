@@ -16,7 +16,7 @@ use crate::routing::{RouteMatcher, Urls};
 /// the session is only sent with HTTPS, so the address must have it too.
 const OWN_ADDRESS: &str = "{^https://%s$}i";
 
-struct Generator(Urls);
+pub(super) struct Generator(pub(super) Urls);
 
 impl UrlGenerator for Generator {
     fn generate(
