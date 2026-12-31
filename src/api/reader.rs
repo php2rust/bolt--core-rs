@@ -18,7 +18,7 @@ use crate::site;
 use crate::support::arr;
 
 /// The number of things on a page of a list.
-const PER_PAGE: i64 = 30;
+pub(super) const PER_PAGE: i64 = 30;
 
 /// Lets a query find only what a visitor of the site can see: the published
 /// records of content types that have pages, their fields, and the relations
@@ -41,7 +41,9 @@ fn only_visible(conditions: &mut Conditions, resource: Resource) -> Outcome<()> 
     let hidden = without_pages()?;
     let hidden = (!hidden.is_empty()).then(|| conditions.parameter(hidden));
     for record in records {
-        conditions.wheres.push(format!("{record}.status = {published}"));
+        conditions
+            .wheres
+            .push(format!("{record}.status = {published}"));
         if let Some(hidden) = &hidden {
             let condition = format!("{record}.contentType NOT IN ({hidden})");
             conditions.wheres.push(condition);
@@ -54,9 +56,10 @@ fn only_visible(conditions: &mut Conditions, resource: Resource) -> Outcome<()> 
 fn without_pages() -> Outcome<PhpArray> {
     let types = site::current()?.config().get("contenttypes");
     let types = types.as_ref().map_or_default(arr::cast);
-    let hidden = types.values().map(arr::cast).filter(|definition| {
-        arr::isset(definition, "viewless").is_some_and(Value::is_truthy)
-    });
+    let hidden = types
+        .values()
+        .map(arr::cast)
+        .filter(|definition| arr::isset(definition, "viewless").is_some_and(Value::is_truthy));
     let slugs = hidden.map(|definition| arr::text_of(&definition, "slug").into());
     Ok(PhpArray::list(slugs))
 }
@@ -76,7 +79,9 @@ fn find(
         resource.class(),
         wheres.join(" AND ")
     );
-    let parameters = parameters.iter().map(|(name, value)| (&**name, value.clone()));
+    let parameters = parameters
+        .iter()
+        .map(|(name, value)| (&**name, value.clone()));
     query(manager, &dql, parameters.collect())
 }
 
@@ -107,6 +112,20 @@ pub fn filters(request: &RequestHandle, format: Format) -> PhpArray {
         }
     }
     parameters
+}
+
+/// A part of a list, and the number of all things in it. `range` is that of
+/// [`Pager::window`].
+pub(super) fn window(
+    manager: &Manager,
+    resource: Resource,
+    filters: &PhpArray,
+    range: impl FnOnce(i64) -> (i64, i64),
+) -> Result<(PhpArray, i64), Refused> {
+    let mut conditions = Conditions::default();
+    only_visible(&mut conditions, resource)?;
+    conditions.filter(manager, resource, filters)?;
+    Ok(Pager::window(find(manager, resource, conditions), range)?)
 }
 
 /// The page of a list that a request asks for. `content` is the record that

@@ -80,6 +80,21 @@ impl Pager {
         })
     }
 
+    /// A part of the results that does not start at a page. `range` gets the
+    /// number of all results and gives the first one and how many to read.
+    pub fn window(query: Query, range: impl FnOnce(i64) -> (i64, i64)) -> Outcome<(PhpArray, i64)> {
+        let mut paginator = Paginator::new(query, true);
+        paginator.set_use_output_walkers(Some(true));
+        let total = run_now(paginator.count())?;
+        let (first, count) = range(total);
+        if count == 0 {
+            return Ok((PhpArray::new(), total));
+        }
+        paginator.get_query().set_first_result(first);
+        paginator.get_query().set_max_results(Some(count));
+        Ok((run_now(paginator.get_iterator())?, total))
+    }
+
     /// A page of an array: `ArrayAdapter`.
     pub fn of_array(items: &PhpArray, page: i64, per_page: i64) -> Outcome<Self> {
         if per_page < 1 {

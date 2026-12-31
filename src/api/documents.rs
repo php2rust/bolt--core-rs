@@ -17,13 +17,28 @@ const DOCUMENTATION: &str = include_str!("../../data/api/documentation.json");
 const OPEN_API: &str = include_str!("../../data/api/openapi.json");
 /// The words of the documents in JSON-LD, by the names of the resources.
 const CONTEXTS: [(&str, &str); 7] = [
-    ("Content", include_str!("../../data/api/context_content.json")),
+    (
+        "Content",
+        include_str!("../../data/api/context_content.json"),
+    ),
     ("Field", include_str!("../../data/api/context_field.json")),
-    ("Relation", include_str!("../../data/api/context_relation.json")),
+    (
+        "Relation",
+        include_str!("../../data/api/context_relation.json"),
+    ),
     ("Error", include_str!("../../data/api/context_error.json")),
-    ("ConstraintViolation", include_str!("../../data/api/context_constraintviolation.json")),
-    ("ConstraintViolationList", include_str!("../../data/api/context_constraintviolationlist.json")),
-    ("Entrypoint", include_str!("../../data/api/context_entrypoint.json")),
+    (
+        "ConstraintViolation",
+        include_str!("../../data/api/context_constraintviolation.json"),
+    ),
+    (
+        "ConstraintViolationList",
+        include_str!("../../data/api/context_constraintviolationlist.json"),
+    ),
+    (
+        "Entrypoint",
+        include_str!("../../data/api/context_entrypoint.json"),
+    ),
 ];
 
 /// A document as an array. Only an empty object stays an object.
@@ -45,7 +60,9 @@ fn without_objects(value: &Value) -> Value {
         }
         _ => return value.clone(),
     };
-    let members = members.iter().map(|(name, value)| (name.clone(), without_objects(value)));
+    let members = members
+        .iter()
+        .map(|(name, value)| (name.clone(), without_objects(value)));
     members.collect::<PhpArray>().into()
 }
 

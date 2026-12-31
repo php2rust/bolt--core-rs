@@ -5,8 +5,7 @@
 //! that the document does not have. Here a `PUT` changes only the members that
 //! the document has.
 
-use php2rs_compatibility_tools::value::json;
-use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, json, ops};
 use php2rs_doctrine_orm::run_now::run_now;
 use symfony_http_foundation::request::ContentValue;
 use symfony_http_foundation::request_stack::RequestHandle;
@@ -23,7 +22,7 @@ use crate::support::arr;
 
 /// Why a thing was not changed.
 #[derive(Debug)]
-enum Refused {
+pub(super) enum Refused {
     /// The document is wrong. The text says how.
     Document(String),
     Failed(Thrown),
@@ -46,7 +45,7 @@ impl Refused {
     }
 }
 
-type Change<T = ()> = Result<T, Refused>;
+pub(super) type Change<T = ()> = Result<T, Refused>;
 
 fn refused<T>(message: impl Into<String>) -> Change<T> {
     Err(Refused::Document(message.into()))
@@ -126,7 +125,9 @@ fn check_address(format: Format, resource: Resource, id: i64, members: &PhpArray
     if resource.id_of_address(&address) == Some(&*id.to_string()) {
         return Ok(());
     }
-    refused(format!("The iri \"{address}\" does not reference the correct resource."))
+    refused(format!(
+        "The iri \"{address}\" does not reference the correct resource."
+    ))
 }
 
 /// A member that must be a text.
@@ -144,7 +145,13 @@ fn record(manager: &Manager, members: &PhpArray, name: &str) -> Change<Option<Co
         None => return Ok(None),
         Some(value @ Value::String(_)) => arr::text(value),
         Some(other) if name == "content" => return not_a_document(Resource::Contents, other),
-        Some(other) => return wrong_type(name, r#""array" (nested document) or "string" (IRI)"#, other),
+        Some(other) => {
+            return wrong_type(
+                name,
+                r#""array" (nested document) or "string" (IRI)"#,
+                other,
+            );
+        }
     };
     let Some(id) = Resource::Contents.id_of_address(&address) else {
         return refused(format!("Invalid IRI \"{address}\"."));
@@ -229,7 +236,10 @@ fn change_field(manager: &Manager, field: &Field, members: &PhpArray) -> Change 
         return refused(format!("The content type has no field \"{name}\"."));
     }
     field.set_name(&name)?;
-    field.write("content", content.as_ref().map_or(Value::Null, Entity::value))?;
+    field.write(
+        "content",
+        content.as_ref().map_or(Value::Null, Entity::value),
+    )?;
     if let Some(value) = members.get_bytes(b"value") {
         field.set_value(value.clone())?;
     }
@@ -247,14 +257,37 @@ fn change_relation(manager: &Manager, relation: &Relation, members: &PhpArray) -
             relation.write(name, record.value())?;
         }
     }
-    relation.set_definition().map_err(|error| {
-        Refused::Document(error.message.to_string_lossy().into_owned())
-    })?;
+    relation
+        .set_definition()
+        .map_err(|error| Refused::Document(error.message.to_string_lossy().into_owned()))?;
     match members.get_bytes(b"position") {
         None => Ok(()),
         Some(Value::Int(position)) => Ok(relation.write("position", *position)?),
         Some(other) => wrong_type("position", "\"int\"", other),
     }
+}
+
+/// Changes a thing and stores it. After an error the manager forgets all
+/// entities, so that no later change of the request stores a part of this one.
+pub(super) fn apply(manager: &Manager, entity: &Value, members: &PhpArray) -> Change {
+    let write = || -> Change {
+        if let Some(content) = Content::of_value(entity) {
+            change_content(&content, members)?;
+            content.set_title()?;
+            content.set_list_format()?;
+        } else if let Some(field) = Field::of_value(entity) {
+            change_field(manager, &field, members)?;
+        } else if let Some(relation) = Relation::of_value(entity) {
+            change_relation(manager, &relation, members)?;
+        }
+        run_now(manager.flush())?;
+        Ok(())
+    };
+    let written = write();
+    if written.is_err() {
+        manager.clear()?;
+    }
+    written
 }
 
 /// Changes a thing with the document of a request.
@@ -269,22 +302,12 @@ pub fn change(
         let missing = HttpArgs::message("The \"Content-Type\" header must exist.");
         return Err(HttpException::unsupported_media_type(missing).throwable());
     };
-    let write = || -> Change {
-        let members = members(request, format, resource)?;
-        check_address(format, resource, id, &members)?;
-        if let Some(content) = Content::of_value(entity) {
-            change_content(&content, &members)?;
-            content.set_title()?;
-            content.set_list_format()?;
-        } else if let Some(field) = Field::of_value(entity) {
-            change_field(manager, &field, &members)?;
-        } else if let Some(relation) = Relation::of_value(entity) {
-            change_relation(manager, &relation, &members)?;
-        }
-        run_now(manager.flush())?;
-        Ok(())
-    };
-    write().map_err(Refused::throwable)
+    members(request, format, resource)
+        .and_then(|members| {
+            check_address(format, resource, id, &members)?;
+            apply(manager, entity, &members)
+        })
+        .map_err(Refused::throwable)
 }
 
 /// Deletes a thing.

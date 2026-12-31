@@ -152,21 +152,16 @@ def cases():
             yield f"PUT {path} as JSON:API {number}", "eddie", [put(path, text, FORMATS[".jsonapi"])]
 
 
-def with_role():
-    """Gives the role and returns the roles that were there."""
+def with_role(compare):
+    """Runs a function while the user has the role."""
     held = []
     for path in DATABASES:
         with sqlite3.connect(path) as database:
             roles = database.execute("SELECT roles FROM bolt_user WHERE username = 'eddie'").fetchone()
             held.append((path, roles))
             database.execute("UPDATE bolt_user SET roles = ? WHERE username = 'eddie'", (ROLE,))
-    return held
-
-
-def main():
-    held = with_role()
     try:
-        return run(cases(), KNOWN, servers=Clients)
+        return compare()
     finally:
         for path, roles in held:
             with sqlite3.connect(path) as database:
@@ -174,4 +169,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(with_role(lambda: run(cases(), KNOWN, servers=Clients)))

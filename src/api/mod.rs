@@ -14,6 +14,7 @@ pub mod answer;
 pub mod documents;
 mod filters;
 pub mod format;
+pub mod graphql;
 mod links;
 pub mod output;
 pub mod reader;
@@ -41,7 +42,9 @@ impl Resource {
     pub fn of_request(request: &RequestHandle) -> Option<Self> {
         let name = request.with(|request| request.attributes().get("_api_resource", Value::Null));
         let name = arr::text(&name);
-        Self::ALL.into_iter().find(|resource| resource.path() == name)
+        Self::ALL
+            .into_iter()
+            .find(|resource| resource.path() == name)
     }
 
     /// The part of the addresses after [`PREFIX`].

@@ -13,7 +13,7 @@ use crate::serialiser;
 use crate::support::arr;
 
 /// The address of an entity.
-fn address(resource: Resource, entity: &Value) -> Outcome<String> {
+pub(super) fn address(resource: Resource, entity: &Value) -> Outcome<String> {
     let id = match resource {
         Resource::Contents => read_id::<Content>(entity)?,
         Resource::Fields => read_id::<Field>(entity)?,
@@ -41,10 +41,12 @@ fn ends(entity: &Value) -> Outcome<Vec<(&'static str, String)>> {
 
 /// The members of an entity. PHP gives an empty list for a field that is a
 /// collection or a set, because its class is a list for the serializer.
-fn members(resource: Resource, entity: &Value) -> Outcome<PhpArray> {
+pub(super) fn members(resource: Resource, entity: &Value) -> Outcome<PhpArray> {
     if resource == Resource::Relations {
         let ends = ends(entity)?.into_iter();
-        return Ok(ends.map(|(name, address)| (name, Value::from(address))).collect());
+        return Ok(ends
+            .map(|(name, address)| (name, Value::from(address)))
+            .collect());
     }
     if let Some(field) = Field::of_value(entity) {
         return Ok(php_array![
@@ -154,7 +156,12 @@ pub fn item(
         Ok(document)
     } else if format == JSON_API {
         let mut document = php_array!["data" => data(resource, entity)?];
-        include(&mut document, request, resource, std::slice::from_ref(entity))?;
+        include(
+            &mut document,
+            request,
+            resource,
+            std::slice::from_ref(entity),
+        )?;
         Ok(document)
     } else {
         members(resource, entity)

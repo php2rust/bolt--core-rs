@@ -102,7 +102,10 @@ impl Conditions {
         mut values: Vec<String>,
     ) -> Result<(), Refused> {
         if name == "id" {
-            values = values.into_iter().map(id_of_address).collect::<Result<_, _>>()?;
+            values = values
+                .into_iter()
+                .map(id_of_address)
+                .collect::<Result<_, _>>()?;
         }
         let kind = metadata.get_type_of_field(name).unwrap_or_default();
         if kind == "integer" && !values.iter().all(|value| is_integer(value)) {
@@ -120,7 +123,12 @@ impl Conditions {
 
     /// The entities with a link to one of these others. For a relation PHP has
     /// an error here, because it looks for a part of the number.
-    fn association(&mut self, metadata: &ClassMetadataInfo, name: &str, values: Vec<String>) -> Result<(), Refused> {
+    fn association(
+        &mut self,
+        metadata: &ClassMetadataInfo,
+        name: &str,
+        values: Vec<String>,
+    ) -> Result<(), Refused> {
         let id = |value: String| {
             if is_numeric(value.as_bytes()) {
                 Ok(value)
@@ -176,7 +184,9 @@ fn id_of_address(value: String) -> Result<String, Refused> {
     if value.starts_with(|c: char| c <= ' ') || value.ends_with(|c: char| c <= ' ') {
         return Err(Refused::Address);
     }
-    let id = Resource::ALL.iter().find_map(|resource| resource.id_of_address(&value));
+    let id = Resource::ALL
+        .iter()
+        .find_map(|resource| resource.id_of_address(&value));
     Ok(id.map(str::to_owned).unwrap_or(value))
 }
 
@@ -206,6 +216,9 @@ mod tests {
     #[case::list("/api/contents", "/api/contents")]
     #[case::other("5", "5")]
     fn reads_the_id_of_an_address(#[case] value: &str, #[case] expected: &str) {
-        assert_eq!(id_of_address(value.to_owned()).ok().as_deref(), Some(expected));
+        assert_eq!(
+            id_of_address(value.to_owned()).ok().as_deref(),
+            Some(expected)
+        );
     }
 }

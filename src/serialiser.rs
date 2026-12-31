@@ -143,12 +143,29 @@ fn create() -> Result<Arc<Serializer>, Error> {
 
 /// `NormalizerInterface::normalize()` with groups.
 pub fn normalize(value: &Value, groups: &[&str]) -> Outcome<Value> {
+    let groups = PhpArray::list(groups.iter().map(|&group| group.into()));
+    with_context(value, &php_array!["groups" => groups])
+}
+
+/// One member of an entity, `null` when the group does not have it.
+pub fn member(value: &Value, group: &str, name: &str) -> Outcome<Value> {
+    let context = php_array![
+        "groups" => PhpArray::list([group.into()]),
+        "attributes" => PhpArray::list([name.into()]),
+    ];
+    let members = with_context(value, &context)?;
+    Ok(crate::support::arr::cast(&members)
+        .get_bytes(name.as_bytes())
+        .cloned()
+        .unwrap_or_default())
+}
+
+fn with_context(value: &Value, context: &PhpArray) -> Outcome<Value> {
     static SERIALIZER: LazyLock<Result<Arc<Serializer>, Thrown>> =
         LazyLock::new(|| create().map_err(|error| error.to_thrown()));
     let serializer = SERIALIZER.as_ref().map_err(Clone::clone)?;
-    let groups = PhpArray::list(groups.iter().map(|&group| group.into()));
     serializer
-        .normalize(value, None, &php_array!["groups" => groups])
+        .normalize(value, None, context)
         .map_err(|error| error.to_thrown())
 }
 

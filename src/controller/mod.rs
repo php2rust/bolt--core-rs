@@ -31,7 +31,7 @@ use crate::support::str::PHP_WHITESPACE;
 use crate::templating::{self, RenderError};
 
 mod api;
-mod backend;
+pub(crate) mod backend;
 pub mod error;
 pub mod frontend;
 mod image;

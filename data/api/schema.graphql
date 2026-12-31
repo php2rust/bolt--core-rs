@@ -1,0 +1,316 @@
+type Query {
+  node(id: ID!): Node
+  content(id: ID!): Content
+  contents(
+    "Returns the first n elements from the list."
+    first: Int
+
+    "Returns the last n elements from the list."
+    last: Int
+
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+
+    id: Int
+    id_list: [Int]
+    contentType: String
+    contentType_list: [String]
+    status: String
+    status_list: [String]
+    createdAt: String
+    createdAt_list: [String]
+    modifiedAt: String
+    modifiedAt_list: [String]
+    publishedAt: String
+    publishedAt_list: [String]
+    depublishedAt: String
+    depublishedAt_list: [String]
+    title: String
+    title_list: [String]
+    listFormat: String
+    listFormat_list: [String]
+  ): ContentCursorConnection
+  field(id: ID!): Field
+  fields(
+    "Returns the first n elements from the list."
+    first: Int
+
+    "Returns the last n elements from the list."
+    last: Int
+
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+
+    id: Int
+    id_list: [Int]
+    name: String
+    name_list: [String]
+    sortorder: Int
+    sortorder_list: [Int]
+    version: Int
+    version_list: [Int]
+  ): FieldCursorConnection
+  relation(id: ID!): Relation
+  relations(
+    "Returns the first n elements from the list."
+    first: Int
+
+    "Returns the last n elements from the list."
+    last: Int
+
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+
+    id: Int
+    fromContent: String
+    fromContent_list: [String]
+    toContent: String
+    toContent_list: [String]
+    position: Int
+  ): RelationCursorConnection
+}
+
+"A node, according to the Relay specification."
+interface Node {
+  "The id of this node."
+  id: ID!
+}
+
+type Content implements Node {
+  id: ID!
+  _id: Int!
+  contentType: String!
+  status: String!
+  createdAt: String!
+  modifiedAt: String
+  publishedAt: String
+  depublishedAt: String
+  fieldValues: Iterable!
+  taxonomyValues: Iterable!
+  authorName: String
+  extras: Iterable!
+}
+
+"The `Iterable` scalar type represents an array or a Traversable with any kind of data."
+scalar Iterable
+
+"Cursor connection for Content."
+type ContentCursorConnection {
+  edges: [ContentEdge]
+  pageInfo: ContentPageInfo!
+  totalCount: Int!
+}
+
+"Edge of Content."
+type ContentEdge {
+  node: Content
+  cursor: String!
+}
+
+"Information about the current page."
+type ContentPageInfo {
+  endCursor: String
+  startCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type Field implements Node {
+  id: ID!
+  name: String!
+  definition: Iterable!
+  type: String!
+}
+
+"Cursor connection for Field."
+type FieldCursorConnection {
+  edges: [FieldEdge]
+  pageInfo: FieldPageInfo!
+  totalCount: Int!
+}
+
+"Edge of Field."
+type FieldEdge {
+  node: Field
+  cursor: String!
+}
+
+"Information about the current page."
+type FieldPageInfo {
+  endCursor: String
+  startCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type Relation implements Node {
+  id: ID!
+  fromContent: Content!
+  toContent: Content!
+}
+
+"Cursor connection for Relation."
+type RelationCursorConnection {
+  edges: [RelationEdge]
+  pageInfo: RelationPageInfo!
+  totalCount: Int!
+}
+
+"Edge of Relation."
+type RelationEdge {
+  node: Relation
+  cursor: String!
+}
+
+"Information about the current page."
+type RelationPageInfo {
+  endCursor: String
+  startCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type Mutation {
+  "Update_contents a Content."
+  update_contentContent(input: update_contentContentInput!): update_contentContentPayload
+
+  "Delete_contents a Content."
+  delete_contentContent(input: delete_contentContentInput!): delete_contentContentPayload
+
+  "Update_fields a Field."
+  update_fieldField(input: update_fieldFieldInput!): update_fieldFieldPayload
+
+  "Delete_fields a Field."
+  delete_fieldField(input: delete_fieldFieldInput!): delete_fieldFieldPayload
+
+  "Update_relations a Relation."
+  update_relationRelation(input: update_relationRelationInput!): update_relationRelationPayload
+
+  "Delete_relations a Relation."
+  delete_relationRelation(input: delete_relationRelationInput!): delete_relationRelationPayload
+}
+
+"Update_contents a Content."
+input update_contentContentInput {
+  id: ID!
+  contentType: String!
+  status: String!
+  createdAt: String!
+  modifiedAt: String
+  publishedAt: String
+  depublishedAt: String
+  fields: [FieldNestedInput]
+  clientMutationId: String
+}
+
+input FieldNestedInput {
+  id: ID
+  name: String!
+  content: ContentNestedInput!
+  value: Iterable!
+}
+
+input ContentNestedInput {
+  id: ID
+  contentType: String!
+  status: String!
+  createdAt: String!
+  modifiedAt: String
+  publishedAt: String
+  depublishedAt: String
+  fields: [FieldNestedInput]
+}
+
+"Update_contents a Content."
+type update_contentContentPayload {
+  content: Content
+  clientMutationId: String
+}
+
+"Delete_contents a Content."
+input delete_contentContentInput {
+  id: ID!
+  contentType: String!
+  status: String!
+  createdAt: String!
+  modifiedAt: String
+  publishedAt: String
+  depublishedAt: String
+  fields: [FieldNestedInput]
+  clientMutationId: String
+}
+
+"Delete_contents a Content."
+type delete_contentContentPayload {
+  content: Content
+  clientMutationId: String
+}
+
+"Update_fields a Field."
+input update_fieldFieldInput {
+  id: ID!
+  name: String!
+  content: ContentNestedInput!
+  value: Iterable!
+  clientMutationId: String
+}
+
+"Update_fields a Field."
+type update_fieldFieldPayload {
+  field: Field
+  clientMutationId: String
+}
+
+"Delete_fields a Field."
+input delete_fieldFieldInput {
+  id: ID!
+  name: String!
+  content: ContentNestedInput!
+  value: Iterable!
+  clientMutationId: String
+}
+
+"Delete_fields a Field."
+type delete_fieldFieldPayload {
+  field: Field
+  clientMutationId: String
+}
+
+"Update_relations a Relation."
+input update_relationRelationInput {
+  id: ID!
+  fromContent: String!
+  toContent: String!
+  position: Int!
+  clientMutationId: String
+}
+
+"Update_relations a Relation."
+type update_relationRelationPayload {
+  relation: Relation
+  clientMutationId: String
+}
+
+"Delete_relations a Relation."
+input delete_relationRelationInput {
+  id: ID!
+  fromContent: String!
+  toContent: String!
+  position: Int!
+  clientMutationId: String
+}
+
+"Delete_relations a Relation."
+type delete_relationRelationPayload {
+  relation: Relation
+  clientMutationId: String
+}

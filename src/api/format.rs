@@ -195,10 +195,18 @@ fn negotiate(
     };
     let types: Vec<&str> = match named {
         Some(format) => format.types.to_vec(),
-        None => formats.iter().flat_map(|format| format.types).copied().collect(),
+        None => formats
+            .iter()
+            .flat_map(|format| format.types)
+            .copied()
+            .collect(),
     };
-    let media_type = best(accept, &types)
-        .or_else(|| accept.contains("*/*").then(|| types.first().copied()).flatten());
+    let media_type = best(accept, &types).or_else(|| {
+        accept
+            .contains("*/*")
+            .then(|| types.first().copied())
+            .flatten()
+    });
     media_type
         .and_then(|found| formats.iter().find(|format| format.types.contains(&found)))
         .copied()
@@ -249,16 +257,25 @@ pub fn is_error_in_hydra(request: &RequestHandle) -> bool {
 
 /// `getInputFormat()`: the format of the document in a request, `None` when the
 /// request does not say it.
-pub fn of_content(request: &RequestHandle, formats: &[Format]) -> Result<Option<Format>, Throwable> {
+pub fn of_content(
+    request: &RequestHandle,
+    formats: &[Format],
+) -> Result<Option<Format>, Throwable> {
     let stated = request.with(|request| request.headers().get("Content-Type", None));
     let stated = stated.map_or_default(|stated| stated.to_string_lossy().into_owned());
     if stated.is_empty() {
         return Ok(None);
     }
     let media_type = stated.split(';').next().unwrap_or_default().trim();
-    let found = formats.iter().find(|format| format.types.contains(&media_type));
+    let found = formats
+        .iter()
+        .find(|format| format.types.contains(&media_type));
     found.copied().map(Some).ok_or_else(|| {
-        let types: Vec<&str> = formats.iter().flat_map(|format| format.types).copied().collect();
+        let types: Vec<&str> = formats
+            .iter()
+            .flat_map(|format| format.types)
+            .copied()
+            .collect();
         let message = format!(
             "The content-type \"{stated}\" is not supported. Supported MIME types are \"{}\".",
             types.join("\", \"")

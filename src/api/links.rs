@@ -1,11 +1,11 @@
 //! Port of `ApiPlatform\Metadata\Util\IriHelper`: the addresses of the pages
 //! of a list, with the same parameters as the address of the request.
 
-use php2rs_compatibility_tools::value::{PhpArray, PhpString};
 use php2rs_compatibility_tools::value::url::{
     QueryEncoding, bin2hex, hex2bin, http_build_query_with, urldecode,
 };
 use php2rs_compatibility_tools::value::vars::parse_str;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString};
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
 
@@ -26,7 +26,9 @@ impl Address {
     pub(super) fn of_request(request: &RequestHandle) -> Self {
         // `getUri()` sorts the parameters.
         let address = lossy(request.with_mut(Request::get_uri));
-        let address = address.split_once("://").map_or(&*address, |(_, rest)| rest);
+        let address = address
+            .split_once("://")
+            .map_or(&*address, |(_, rest)| rest);
         let address = address.find('/').map_or("/", |start| &address[start..]);
         let (path, query) = address.split_once('?').unwrap_or((address, ""));
         let mut parameters = parameters(query);
@@ -44,7 +46,9 @@ impl Address {
 
     /// Whether the address has parameters that can make the list smaller.
     pub(super) fn has_filters(&self) -> bool {
-        self.parameters.iter().any(|(name, _)| arr::key_text(name) != "pagination")
+        self.parameters
+            .iter()
+            .any(|(name, _)| arr::key_text(name) != "pagination")
     }
 
     /// `createIri()`.
@@ -119,7 +123,6 @@ impl Pages {
         (self.is_paginated() && self.current != 1).then(|| self.current - 1)
     }
 }
-
 
 #[cfg(test)]
 mod tests {

@@ -12,7 +12,7 @@ use crate::api::answer::{self, Headers, Problem};
 use crate::api::format::{
     self, DOCUMENTATION, Format, HTML, JSON_LD, OPEN_API, OPEN_API_YAML, RESOURCES,
 };
-use crate::api::{PREFIX, Resource, documents, output, reader, writer};
+use crate::api::{PREFIX, Resource, documents, graphql, output, reader, writer};
 use crate::controller::backend::{deny_access_unless_granted, services};
 use crate::controller::{Page, action, class, not_found, render, throwable};
 
@@ -28,9 +28,11 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
         action("collection", Vec::new(), |arguments| {
             collection(&arguments.request()?)
         }),
-        action("fieldsOfContent", vec![Parameter::new("contentId")], |arguments| {
-            fields_of_content(&arguments.request()?, &arguments.text(1))
-        }),
+        action(
+            "fieldsOfContent",
+            vec![Parameter::new("contentId")],
+            |arguments| fields_of_content(&arguments.request()?, &arguments.text(1)),
+        ),
         action("item", id(), |arguments| {
             item(&arguments.request()?, &arguments.text(1))
         }),
@@ -42,6 +44,9 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
         }),
         action("documentation", Vec::new(), |arguments| {
             documentation(&arguments.request()?)
+        }),
+        action("graphql", Vec::new(), |arguments| {
+            graphql::answer(&arguments.request()?)
         }),
         action("context", vec![Parameter::new("shortName")], |arguments| {
             context(&arguments.request()?, &arguments.text(1))
@@ -77,22 +82,25 @@ fn fields_of_content(request: &RequestHandle, content: &str) -> Page {
     list(request, Resource::Fields, format, Some(content))
 }
 
-fn list(
-    request: &RequestHandle,
-    resource: Resource,
-    format: Format,
-    content: Option<i64>,
-) -> Page {
+fn list(request: &RequestHandle, resource: Resource, format: Format, content: Option<i64>) -> Page {
     let services = services()?;
     let parameters = reader::filters(request, format);
     let pager = reader::collection(services.manager(), resource, &parameters, content)?;
     let address = match content {
-        Some(content) => format!("{}/fields", Resource::Contents.address(&content.to_string())),
+        Some(content) => format!(
+            "{}/fields",
+            Resource::Contents.address(&content.to_string())
+        ),
         None => format!("{PREFIX}/{}", resource.path()),
     };
     let document = output::collection(request, format, resource, &pager, &address);
     let headers = Headers::of_resource(request, format, &address, LIST);
-    answer::document(request, format, &document.map_err(throwable)?.into(), headers)
+    answer::document(
+        request,
+        format,
+        &document.map_err(throwable)?.into(),
+        headers,
+    )
 }
 
 fn item(request: &RequestHandle, id: &str) -> Page {
@@ -118,7 +126,13 @@ fn replace(request: &RequestHandle, id: &str) -> Page {
     let input = format::of_content(request, RESOURCES)?;
     deny_access_unless_granted("api:post", &Value::Null)?;
     let (id, entity) = find(resource, id)?;
-    writer::change(services()?.manager(), request, input, resource, (id, &entity))?;
+    writer::change(
+        services()?.manager(),
+        request,
+        input,
+        resource,
+        (id, &entity),
+    )?;
     shown(request, resource, format, id, &entity)
 }
 
@@ -181,10 +195,12 @@ fn documentation_page(request: &RequestHandle) -> Page {
         ],
     )?;
     let link = answer::documentation_link(request);
-    let page = response.with(|response| response.get_content().map(|page| page.as_bytes().to_vec()));
+    let page =
+        response.with(|response| response.get_content().map(|page| page.as_bytes().to_vec()));
     let tag = answer::tag(&page.unwrap_or_default())?;
     for (name, value) in [("Link", &*link), ("ETag", &*tag), ("Vary", "Accept")] {
-        let set = |response: &mut Response| response.headers_mut().set(name.as_bytes(), value, true);
+        let set =
+            |response: &mut Response| response.headers_mut().set(name.as_bytes(), value, true);
         response.with_mut(set).map_err(super::foundation)?;
     }
     Ok(response)

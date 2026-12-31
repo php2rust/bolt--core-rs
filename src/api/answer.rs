@@ -31,7 +31,10 @@ const HYDRA_ERROR: &str =
 /// A part of the address of a request. The router has refused a request with a
 /// wrong one.
 pub(super) fn lossy<E>(part: Result<PhpString, E>) -> String {
-    part.map_or_else(|_| String::new(), |part| part.to_string_lossy().into_owned())
+    part.map_or_else(
+        |_| String::new(),
+        |part| part.to_string_lossy().into_owned(),
+    )
 }
 
 /// The address of the documentation, with the name of the site.
@@ -81,7 +84,12 @@ pub struct Headers {
 
 impl Headers {
     /// The headers for a list or for one thing.
-    pub fn of_resource(request: &RequestHandle, format: Format, address: &str, allow: &'static str) -> Self {
+    pub fn of_resource(
+        request: &RequestHandle,
+        format: Format,
+        address: &str,
+        allow: &'static str,
+    ) -> Self {
         let method = request.with_mut(Request::get_method);
         let query = request.with_mut(|request| request.server().get("QUERY_STRING", Value::Null));
         let query = crate::support::arr::text(&query);
@@ -96,11 +104,20 @@ impl Headers {
     }
 }
 
-fn respond(content: Vec<u8>, status: i64, headers: &[(&str, String)]) -> Result<ResponseHandle, Throwable> {
+fn respond(
+    content: Vec<u8>,
+    status: i64,
+    headers: &[(&str, String)],
+) -> Result<ResponseHandle, Throwable> {
     let headers = headers.iter().map(|(name, value)| (*name, value.as_str()));
     let headers = ResponseHeaderBag::new(headers.collect::<Vec<_>>()).map_err(foundation)?;
     let response = Response::new(Some(content), status, headers).map_err(foundation)?;
     Ok(ResponseHandle::new(response))
+}
+
+/// An answer with JSON and no other headers.
+pub(super) fn plain_json(content: Vec<u8>) -> Result<ResponseHandle, Throwable> {
+    respond(content, 200, &[("Content-Type", JSON.types[0].to_owned())])
 }
 
 /// The headers that all answers have.
@@ -151,10 +168,7 @@ pub fn document(
 }
 
 /// An answer without a document, after a thing is deleted.
-pub fn empty(
-    request: &RequestHandle,
-    allow: &'static str,
-) -> Result<ResponseHandle, Throwable> {
+pub fn empty(request: &RequestHandle, allow: &'static str) -> Result<ResponseHandle, Throwable> {
     let mut headers = common("", documentation_link(request));
     headers.retain(|(name, _)| *name != "Content-Type");
     headers.push(("Allow", allow.to_owned()));
@@ -267,7 +281,11 @@ pub fn problem(
         problem.json_api()
     };
     let content = encode(&document.into(), format == JSON).map_err(throwable)?;
-    let media_type = if format == JSON { PROBLEM } else { format.types[0] };
+    let media_type = if format == JSON {
+        PROBLEM
+    } else {
+        format.types[0]
+    };
     let response = text(request, media_type, content, Headers::default())?;
     if format == JSON_LD {
         let link = format!("{HYDRA_ERROR},{}", documentation_link(request));

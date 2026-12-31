@@ -7,6 +7,12 @@ api_doc:
         _format: null
         _controller: Bolt\Api\Controller::documentation
         _api_respond: true
+api_graphql_entrypoint:
+    path: /graphql
+    defaults:
+        _controller: Bolt\Api\Controller::graphql
+        _api_respond: true
+        _graphql: true
 api_genid:
     path: /.well-known/genid/{id}
     methods: [GET, HEAD]
