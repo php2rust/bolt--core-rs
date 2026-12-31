@@ -12,7 +12,7 @@ use symfony_http_kernel::exception::Throwable;
 use symfony_security_core::authentication_events;
 use symfony_security_http::security_events;
 
-use crate::entity::{Content, Outcome};
+use crate::entity::{Content, Outcome, User};
 
 /// Adds a function that is called for an event of the type `E`.
 pub fn listen<E: EventObject>(
@@ -121,5 +121,40 @@ impl ContentEvent {
 impl EventObject for ContentEvent {
     fn class(&self) -> &'static str {
         "Bolt\\Event\\ContentEvent"
+    }
+}
+
+/// Port of `src/Event/UserEvent.php`: something happens to a user.
+#[derive(Clone, Debug)]
+pub struct UserEvent {
+    user: User,
+}
+
+impl UserEvent {
+    /// Before the form for a new user.
+    pub const ON_ADD: &str = "bolt.users_pre_add";
+    /// Before the form for a user.
+    pub const ON_EDIT: &str = "bolt.users_pre_edit";
+    /// Before a user is stored. It has the same name as [`ON_POST_SAVE`].
+    ///
+    /// [`ON_POST_SAVE`]: Self::ON_POST_SAVE
+    pub const ON_PRE_SAVE: &str = "bolt.users_post_save";
+    /// After a user is stored.
+    pub const ON_POST_SAVE: &str = "bolt.users_post_save";
+
+    /// The event for a user.
+    pub const fn new(user: User) -> Self {
+        Self { user }
+    }
+
+    /// `getUser()`.
+    pub const fn user(&self) -> &User {
+        &self.user
+    }
+}
+
+impl EventObject for UserEvent {
+    fn class(&self) -> &'static str {
+        "Bolt\\Event\\UserEvent"
     }
 }

@@ -15,9 +15,10 @@ editors, and themes with about 30 templates.
    menus and the lists of records.
 3. **Editor** (ready). All field types, storage with translations, status changes,
    duplicates, deletion, relations and taxonomies.
-4. **Administration.** Users, profile, password reset, media, file manager and
-   file editor, logs, translations, maintenance mode, extensions.
-5. **Images.** Thumbnails and uploads.
+4. **Administration** (ready). Users, profile, password reset, media, file
+   manager and file editor, uploads, embeds, logs, translations, maintenance
+   mode, extensions and the widgets of the dashboard.
+5. **Images** (ready). Thumbnails.
 6. **API.** The routes of API Platform that Bolt has.
 7. **Console.** The commands, the installation of the database, its updates
    and the test content.
@@ -52,4 +53,37 @@ site with test content, and each remaining difference has a reason.
   configuration of Bolt has, does not exist in Symfony 6.4 or later. Remove it.
 - **Extensions in PHP** cannot run. An extension must be ported too. The three
   that `bolt/project` installs (news, weather and configuration notices on the
-  dashboard) are not ported yet.
+  dashboard) are ported. The notices have no checks of PHP itself, such as its
+  extensions. The news widget sends only the version of Bolt.
+- **Changes work at once.** PHP needs a cleared cache after a change of the
+  configuration or of a translation.
+- **Users.** The page after a request for a new password always leads back to
+  the form. The page About has no data about PHP.
+- **Files.** The port refuses to delete the folder of a location itself, where
+  Bolt deletes all its files when the request has no path. The address
+  `config.maxupload` does not read `php.ini`.
+- **Uploads.** An SVG file is cleaned by the crate `svg-hush`. The uploads and
+  the lists of the text editors ask for the permission of the location that the
+  request names, and refuse a folder outside of it. A request can have only one
+  file. A refused file leaves no new folder. A file from an address on the web
+  is read only up to the maximum size, and more addresses count as private.
+- **Embeds.** The title that goes in the code of a video is escaped; Bolt does
+  not escape it. Bolt needs the package `nyholm/psr7` for embeds, but it
+  requires this only for its own tests: without it, each embed fails there.
+- **Thumbnails.** The pixels are those of GD, and a PNG file has exactly them.
+  JPEG, WebP and AVIF files come from other encoders, so their bytes and small
+  parts of their colours are different. Transparent colours keep 8 bits, GD has
+  7. The size of an image is limited to 50 million pixels. There is no support
+  for BMP and TGA. The copies of each location are apart, and the location must
+  be one of the configuration.
+- **Translations.** Symfony 8 writes other `id` values in XLIFF files, the
+  state of a segment and a line `Plural-Forms` in PO files. A request without a
+  key gives error 400, where PHP gives 500. When two files have the same
+  message, the order is that of their names; in PHP it is that of the file
+  system. The option `auto_add_missing_translations` needs the profiler of
+  Symfony and is not ported. The last message of a domain cannot be deleted, as
+  in PHP.
+- **Select fields** with wrong options for a list of records are empty, where
+  PHP gives error 500.
+- **Databases.** All comparisons use SQLite. MySQL and PostgreSQL are not tested
+  yet.

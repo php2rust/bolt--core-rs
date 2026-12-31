@@ -3,8 +3,9 @@
 
 use std::sync::Arc;
 
-use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops, php_array};
 use symfony_http_foundation::header_bag::ResponseHeaderBag;
+use symfony_http_foundation::json_response::JsonResponse;
 use symfony_http_foundation::redirect_response::RedirectResponse;
 use symfony_http_foundation::request::{Duplicate, Request};
 use symfony_http_foundation::request_stack::RequestHandle;
@@ -32,6 +33,7 @@ use crate::templating::{self, RenderError};
 mod backend;
 pub mod error;
 pub mod frontend;
+mod image;
 mod redirect;
 
 /// `FrontendZoneInterface`: the controllers of the public pages.
@@ -68,6 +70,7 @@ pub fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
     }
     frontend::declare(classes)?;
     backend::declare(classes)?;
+    image::declare(classes)?;
     redirect::declare(classes)?;
     error::declare(classes)
 }
@@ -226,6 +229,24 @@ fn response(content: Vec<u8>, status: i64) -> Page {
     let headers = ResponseHeaderBag::new([("", ""); 0]).map_err(foundation)?;
     let response = Response::new(Some(content), status, headers).map_err(foundation)?;
     Ok(ResponseHandle::new(response))
+}
+
+/// `new JsonResponse()`.
+fn json(data: impl Into<Value>, status: i64) -> Page {
+    let response = JsonResponse::new(data.into(), status, [("", ""); 0], false);
+    let response = response.map_err(|error| Arc::new(error) as Throwable)?;
+    Ok(ResponseHandle::new(response.into()))
+}
+
+/// The answer to a script that has an error.
+fn json_error(message: &str, status: i64) -> Page {
+    let error = php_array!["message" => message];
+    json(php_array!["error" => error], status)
+}
+
+/// The answer to a script without the token of the session.
+fn refused_token() -> Page {
+    json_error("Invalid CSRF token", 403)
 }
 
 /// `generateUrl()`.

@@ -1,0 +1,115 @@
+[
+    {
+        "contents": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"34\"/>",
+        "size": [
+            12,
+            34
+        ]
+    },
+    {
+        "contents": "<svg width=\"12px\" height=\"34mm\"></svg>",
+        "size": [
+            12,
+            34
+        ]
+    },
+    {
+        "contents": "<svg width=\"1.5\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<svg width=\"100%\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<svg viewBox=\"0 0 12 34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<svg width=\"12\"/>",
+        "size": null
+    },
+    {
+        "contents": "<svg width=\"\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<svg width=\"-12\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<svg width=\" 12\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<svg width=\"px\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<SVG width=\"12\" height=\"34\"/>",
+        "size": [
+            12,
+            34
+        ]
+    },
+    {
+        "contents": "<svg WIDTH=\"12\" HEIGHT=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<s:svg xmlns:s=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"34\"/>",
+        "size": [
+            12,
+            34
+        ]
+    },
+    {
+        "contents": "<html width=\"12\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "<html><svg width=\"12\" height=\"34\"/></html>",
+        "size": null
+    },
+    {
+        "contents": "<?xml version=\"1.0\"?><!-- text --><!DOCTYPE svg><svg width=\"12\" height=\"34\"/>",
+        "size": [
+            12,
+            34
+        ]
+    },
+    {
+        "contents": "<svg width='12' height='34'>",
+        "size": [
+            12,
+            34
+        ]
+    },
+    {
+        "contents": "<!-- text -->\n<svg width='12' height='34'>text",
+        "size": [
+            12,
+            34
+        ]
+    },
+    {
+        "contents": "\n<svg width='12' height='34'>",
+        "size": null
+    },
+    {
+        "contents": " <svg width=\"12\" height=\"34\"/>",
+        "size": null
+    },
+    {
+        "contents": "﻿<svg width='12' height='34'>",
+        "size": null
+    },
+    {
+        "contents": "text",
+        "size": null
+    },
+    {
+        "contents": "",
+        "size": null
+    }
+]

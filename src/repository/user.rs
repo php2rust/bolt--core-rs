@@ -1,6 +1,6 @@
 //! Port of `src/Repository/UserRepository.php`.
 
-use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use crate::doctrine::Manager;
 use crate::entity::{Outcome, User};
@@ -8,6 +8,12 @@ use crate::repository::{all, one, query};
 
 /// The columns that the list of users can be searched in.
 const COLUMNS: [&str; 6] = ["id", "displayName", "username", "roles", "email", "lastIp"];
+
+/// `find()`.
+pub fn by_id(manager: &Manager, id: i64) -> Outcome<Option<User>> {
+    let dql = "SELECT user FROM Bolt\\Entity\\User user WHERE user.id = :id";
+    one(&query(manager, dql, vec![("id", id.into())]))
+}
 
 /// `findOneByUsername()`.
 pub fn by_username(manager: &Manager, username: &str) -> Outcome<Option<User>> {
@@ -42,9 +48,15 @@ pub fn search(manager: &Manager, like: &str, order: &str) -> Outcome<Vec<User>> 
     let (order, direction) = order
         .strip_prefix('-')
         .map_or((order, "ASC"), |order| (order, "DESC"));
-    if let Some(column) = COLUMNS.iter().find(|column| **column == order) {
-        dql = format!("{dql} ORDER BY user.{column} {direction}");
+    if !order.chars().all(|c| c.is_ascii_alphanumeric()) {
+        let message = format!("There is no column \"{order}\"");
+        return Err(Thrown::new(
+            "Doctrine\\ORM\\Query\\QueryException",
+            message,
+            0,
+        ));
     }
+    dql = format!("{dql} ORDER BY user.{order} {direction}");
     all(&query(manager, &dql, parameters))
 }
 

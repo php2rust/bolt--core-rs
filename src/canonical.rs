@@ -87,7 +87,7 @@ pub fn route_of(request: &RequestHandle) -> Option<Link> {
 
 /// `setRequest()`: the start of each address, from the setting `canonical`
 /// or from the request.
-fn base(request: &RequestHandle) -> Outcome<String> {
+pub(crate) fn base(request: &RequestHandle) -> Outcome<String> {
     let own = request
         .with_mut(Request::get_scheme_and_http_host)
         .map_or_default(|own| own.to_string_lossy().into_owned());

@@ -213,17 +213,22 @@ pub fn preg_replace(_: &Call<'_>, arguments: Vec<Value>) -> R {
     reason = "compiled templates call all functions in one way"
 )]
 pub fn format_bytes(_: &Call<'_>, arguments: Vec<Value>) -> R {
-    const UNITS: [&str; 5] = ["B", "KB", "MB", "GB", "TB"];
     let arguments = Arguments(arguments);
+    Ok(bytes(arguments.int(0), arguments.int(1)).into())
+}
+
+/// A number of bytes as a text for people.
+pub fn bytes(size: i64, precision: i64) -> String {
+    const UNITS: [&str; 5] = ["B", "KB", "MB", "GB", "TB"];
     #[expect(clippy::cast_precision_loss, reason = "PHP divides as floats too")]
-    let mut size = arguments.int(0).max(0) as f64;
+    let mut size = size.max(0) as f64;
     let mut unit = 0;
     while size >= 1024.0 && unit + 1 < UNITS.len() {
         size /= 1024.0;
         unit += 1;
     }
-    let size = numeric::float_to_string(numeric::round(size, arguments.int(1)));
-    Ok(format!("{size} {}", UNITS[unit]).into())
+    let size = numeric::float_to_string(numeric::round(size, precision));
+    format!("{size} {}", UNITS[unit])
 }
 
 /// `urlDecode()`: a text, or an array for the query of an address.

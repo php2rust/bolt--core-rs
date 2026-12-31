@@ -6,7 +6,8 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
 use php2rs_compatibility_tools::hash::{Output, hash};
-use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value, php_array};
+use symfony_cache::FilesystemAdapter;
 use symfony_event_dispatcher::{ContractsEventDispatcherInterface, EventDispatcher, EventObject};
 use symfony_form::exception::Error as FormError;
 use symfony_form::form_factory_interface::FormFactoryRef;
@@ -14,6 +15,10 @@ use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::{RequestHandle, RequestStack};
 use symfony_http_kernel::exception::Throwable;
 use symfony_http_kernel::http_kernel::{HttpKernelInterface, KernelRef};
+use symfony_mime::Email;
+use symfony_password_hasher::{
+    HasherConfig, HasherSubject, PasswordHasherFactory, PasswordHasherFactoryInterface,
+};
 use symfony_security_core::authentication::token::storage::token_storage::TokenStorageInterface;
 use symfony_security_core::authentication::token::storage::{
     TokenStorage, UsageTrackingTokenStorage,
@@ -29,24 +34,33 @@ use crate::canonical::{Canonical, Link};
 use crate::configuration::Config;
 use crate::doctrine::Manager;
 use crate::encore::Encore;
-use crate::entity::{Outcome, User};
+use crate::entity::{Entity, Outcome, User};
 use crate::extension::Extension;
-use crate::form;
 use crate::routing::Urls;
 use crate::security::{Access, user_entity};
+use crate::translations::files::Folder;
 use crate::widget::Widgets;
+use crate::{form, mailer};
 
 /// What a site gives to all its requests.
 #[derive(Clone)]
 pub struct Shared {
     /// The translator of the user interface.
     pub translator: Arc<dyn TranslatorInterface>,
+    /// The files with the translations of the site.
+    pub translations: Folder,
     /// `app_locales`: all locales of the site.
     pub locales: Vec<String>,
     /// The folder of the public files.
     pub public_folder: PathBuf,
+    /// The folder of the caches, which "Clear the cache" removes.
+    pub cache_folder: PathBuf,
+    /// `bolt.backend_url`: the path of the control panel.
+    pub backend_url: String,
     /// `APP_SECRET`.
     pub secret: String,
+    /// `MAILER_DSN`: how mails are sent.
+    pub mailer: String,
     /// The extensions of the site.
     pub extensions: Vec<Extension>,
     /// `bolt.remember_lifetime`: for how many seconds a browser can remember
@@ -83,6 +97,7 @@ pub struct Services {
     csrf: CsrfTokenManagerRef,
     csrf_storage: Arc<SessionTokenStorage>,
     forms: OnceLock<FormFactoryRef>,
+    hashers: Arc<PasswordHasherFactory>,
     encore: Encore,
 }
 
@@ -104,6 +119,7 @@ impl Services {
         let csrf_storage = Arc::new(SessionTokenStorage::new(requests.clone(), None));
         let namespace = Namespace::RequestStack(requests.clone());
         let csrf = CsrfTokenManager::new(None, Some(csrf_storage.clone()), namespace);
+        let hasher = HasherConfig::options(php_array!["algorithm" => "auto"]);
         Self {
             shared,
             manager,
@@ -121,6 +137,7 @@ impl Services {
             csrf: Arc::new(csrf),
             csrf_storage,
             forms: OnceLock::new(),
+            hashers: Arc::new(PasswordHasherFactory::new([(User::CLASS, hasher)])),
             encore: Encore::default(),
         }
     }
@@ -148,6 +165,12 @@ impl Services {
             Some(dispatcher) => dispatcher.dispatch(event, Some(name)).map_err(Arc::from),
             None => Ok(()),
         }
+    }
+
+    /// `$mailer->send()`.
+    pub fn send(&self, mail: Email) -> Result<(), Throwable> {
+        let dispatcher = self.dispatcher.get().and_then(Weak::upgrade);
+        mailer::send(&self.shared.mailer, dispatcher, mail)
     }
 
     /// `security.http_utils`: makes redirects that do not leave the site.
@@ -200,6 +223,21 @@ impl Services {
         Arc::clone(&self.csrf_storage)
     }
 
+    /// The makers of the hashes of passwords.
+    pub fn hashers(&self) -> Arc<PasswordHasherFactory> {
+        Arc::clone(&self.hashers)
+    }
+
+    /// Gives a user another password.
+    pub fn set_password(&self, user: &User, password: &str) -> Outcome<()> {
+        let hash = self
+            .hashers
+            .get_password_hasher(HasherSubject::name(User::CLASS))
+            .and_then(|hasher| hasher.hash(password, None))
+            .map_err(|error| error.to_thrown())?;
+        user.write("password", hash)
+    }
+
     /// The factory of the forms.
     pub fn forms(&self) -> Result<&FormFactoryRef, FormError> {
         if let Some(forms) = self.forms.get() {
@@ -244,6 +282,11 @@ impl Services {
         &self.widgets
     }
 
+    /// The files with the translations of the site.
+    pub fn translations(&self) -> &Folder {
+        &self.shared.translations
+    }
+
     /// The translator of the user interface.
     pub fn translator(&self) -> &dyn TranslatorInterface {
         &*self.shared.translator
@@ -262,6 +305,23 @@ impl Services {
     /// The folder of the public files.
     pub const fn public_folder(&self) -> &PathBuf {
         &self.shared.public_folder
+    }
+
+    /// The path of the control panel.
+    pub fn backend_url(&self) -> &str {
+        &self.shared.backend_url
+    }
+
+    /// `cache.app`: the cache of the program, in files.
+    pub fn cache(&self) -> Outcome<FilesystemAdapter> {
+        let folder = self.shared.cache_folder.join("pools/app");
+        FilesystemAdapter::create(b"app", 0, Some(folder.to_string_lossy().as_bytes()), None)
+            .map_err(|error| Thrown::new("RuntimeException", error.to_string(), 0))
+    }
+
+    /// The folder of the caches.
+    pub const fn cache_folder(&self) -> &PathBuf {
+        &self.shared.cache_folder
     }
 
     /// `CommonExtension::generateSecret()`: the code in the address of the

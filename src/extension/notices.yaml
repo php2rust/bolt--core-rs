@@ -1,0 +1,92 @@
+# The texts of the package `bolt/configuration-notices-widget`. The program
+# puts its values at `%s`.
+
+slug_without_uses:
+    severity: 2
+    notice: "The <b>ContentType %s</b> has a slug field '%s', which does not define the <code>uses</code> attribute."
+    info: &uses 'Make sure to define the <code>uses:</code> attribute of the <code>slug</code>. It should refer to existing Fields.'
+
+slug_of_nothing:
+    severity: 2
+    notice: 'The <b>ContentType %s</b> has an incorrectly defined <code>slug</code>. It refers to <code>%s</code>, but there is no such Field defined.'
+    info: *uses
+
+field_type:
+    severity: 1
+    notice: "A field of type <code>%s</code> was added to the '%s' ContentType, but this is not a valid field type."
+    info: 'Edit your <code>contenttypes.yaml</code> to ensure that the <code>%s/%s</code> field has a valid type.'
+
+inferred_slug:
+    severity: 2
+    notice: 'There is an ambiguity in the <code>slug</code> of the <strong>%s</strong> ContentType: It can be either <code>%s</code> or <code>%s</code>.'
+    info: "You should either make the ContentType's key and its <code>name</code>-field consistent, or explicitly define the <code>slug</code> as you'd like to reference this ContentType. For now, Bolt will use <code>%s</code>"
+
+name_in_set:
+    severity: 2
+    notice: 'A Set field in <strong>%s</strong> has a name <code>%s</code>. You may not be able to access a field with that name in Twig, because it is a reserved Bolt word.'
+    info: 'You should not use a <code>%s</code> field inside a set. Please rename it.'
+
+name:
+    severity: 2
+    notice: 'A field with name <code>%s</code> was found inside the <strong>%s</strong> ContentType. You may not be able to access a field with that name in Twig.'
+    info: ''
+
+locales_without_fields:
+    severity: 1
+    notice: 'The <code>locales</code> option is set on ContentType(s) <code>%s</code>, but no fields are localized.'
+    info: 'Make sure to update your <code>contenttypes.yaml</code> by removing the <code>locales</code> option <b>or</b> by adding <code>localize: true</code> to fields that can be translated.'
+
+fields_without_locales:
+    severity: 2
+    notice: 'The <code>localize: true</code> option is set for field(s) <code>%s</code>, but their ContentType <code>%s</code> has no locales set.'
+    info: 'Make sure to add the <code>locales</code> option with the enabled languages to the <code>%s</code> ContentType.'
+
+overlap:
+    severity: 2
+    notice: 'The ContentTypes and Taxonomies contain <strong>overlapping identifiers</strong>: <code>%s</code>.'
+    info: 'Edit your <code>contenttypes.yaml</code> or your <code>taxonomies.yaml</code>, to ensure that all the used <code>slug</code>s and <code>singular_slug</code>s are unique.'
+
+single_host_name:
+    severity: 1
+    notice: 'You are using <code>%s</code> as host name. Some browsers have problems with sessions on hostnames that do not have a <code>.tld</code> in them.'
+    info: 'If you experience difficulties logging on, either configure your webserver to use a hostname with a dot in it, or use another browser.'
+
+ip_address:
+    severity: 1
+    notice: 'You are using the <strong>IP address</strong> <code>%s</code> as host name. This is known to cause problems with sessions on certain browsers.'
+    info: 'If you experience difficulties logging on, either configure your webserver to use a proper hostname, or use another browser.'
+
+subfolder:
+    severity: 1
+    notice: 'You are using Bolt in a subfolder, <strong>instead of the webroot</strong>.'
+    info: |-
+        It is recommended to use Bolt from the 'web root', so that it is in the top level. If you wish to
+                        use Bolt for only part of a website, we recommend setting up a subdomain like <code>news.example.org</code>.
+
+folder:
+    severity: 2
+    notice: "Bolt needs to be able to <strong>write files to</strong> the \"%s\" folder, but it doesn't seem to be writable."
+    info: 'Make sure the folder <code>%s</code> exists, and is writable to the webserver.'
+
+thumbs:
+    severity: 2
+    notice: "Bolt is configured to save thumbnails to disk for performance, but the <code>thumbs/</code> folder doesn't seem to be writable."
+    info: 'Make sure the folder exists, and is writable to the webserver.'
+
+canonical:
+    severity: 1
+    notice: |-
+        The <strong>canonical hostname</strong> is set to <code>%s</code> in <code>config.yaml</code>,
+                        but you are currently logged in using another hostname. This might cause issues with uploaded files, or
+                        links inserted in the content.
+    info: "Log in on Bolt using the proper URL: <code><a href='%s'>%s</a></code>."
+
+theme_files:
+    severity: 3
+    notice: 'Twig files in the theme folder are accessible publicly, but best practice is to forbid direct access to such files in your theme.'
+    info: 'Check the <a target="_blank" href="https://docs.bolt.cm/4.0/installation/webserver/apache#htaccess-update-for-bolt-versions-lower-than-4-1-13">webserver configuration documentation for Apache"</a> or <a href="https://docs.bolt.cm/4.0/installation/webserver/nginx" target="_blank">Nginx</a> to fix this vulnerability.'
+
+maintenance:
+    severity: 1
+    notice: "Bolt's <strong>maintenance mode</strong> is enabled. This means that non-authenticated users will not be able to see the website."
+    info: 'To make the site available to the general public again, set <code>maintenance_mode: false</code> in your <code>config.yaml</code> file.'

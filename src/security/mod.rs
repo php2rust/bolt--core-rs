@@ -16,7 +16,7 @@ use symfony_http_foundation::request_matcher_interface::RequestMatcherInterface;
 use symfony_http_foundation::session::storage::mock_file_session_storage::register_classes;
 use symfony_http_kernel::event::ResponseEvent;
 use symfony_http_kernel::http_kernel::KernelEvents;
-use symfony_password_hasher::{HasherConfig, PasswordHasherFactory};
+use symfony_password_hasher::PasswordHasherFactory;
 use symfony_property_access::PropertyAccess;
 use symfony_rate_limiter::RateLimiterFactory;
 use symfony_rate_limiter::storage::cache_storage::CacheStorage;
@@ -70,7 +70,10 @@ use crate::services::Services;
 
 mod authenticator;
 mod http;
+pub mod reset_password;
 pub mod subscribers;
+
+pub use subscribers::register_for_site;
 pub mod user_agent;
 mod user_checker;
 pub mod voters;
@@ -177,7 +180,6 @@ pub fn firewall(
 ) -> Outcome<Arc<Firewall>> {
     let registry = Arc::new(Registry(Arc::clone(services.manager())));
     let provider = EntityUserProvider::new(registry, User::CLASS, Some("username"), None);
-    let hasher = HasherConfig::options(php_array!["algorithm" => "auto"]);
     register_session_classes();
     let http_utils = http::utils(services.urls(), matcher);
     services.set_http_utils(Arc::clone(&http_utils));
@@ -187,7 +189,7 @@ pub fn firewall(
         options,
         http_utils,
         provider: Arc::new(provider),
-        hashers: Arc::new(PasswordHasherFactory::new([(User::CLASS, hasher)])),
+        hashers: services.hashers(),
     };
     let mut map = FirewallMap::new();
     let no_security = "^/(_(profiler|wdt)|css|images|js)/";

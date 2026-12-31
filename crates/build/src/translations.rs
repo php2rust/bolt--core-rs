@@ -1,5 +1,5 @@
-//! Reads the translations of a site when it is built, as the cache of
-//! Symfony's translator does.
+//! Reads the translations of Bolt when it is built, as the cache of Symfony's
+//! translator does.
 
 use std::error::Error;
 use std::fs;
@@ -12,23 +12,9 @@ use symfony_translation::loader::{LoaderInterface, XliffFileLoader};
 use symfony_translation::message_catalogue::MessageCatalogue;
 use symfony_validator::translations as validator;
 
-/// The messages in the files of the folders, such as `messages.en.xlf`, as a
-/// JSON object by locale, domain and key. A later folder replaces the messages
-/// of the folders before it.
-///
-/// # Errors
-///
-/// A folder or a file cannot be read.
-pub fn translations(folders: &[&Path]) -> Result<String, Box<dyn Error>> {
-    let mut texts = Texts::default();
-    for folder in folders {
-        texts.add_folder(folder)?;
-    }
-    texts.into_json()
-}
-
 /// The messages of a folder, with those of Symfony for forms, for the
-/// validation and for the sign-in, in the locales of the folder.
+/// validation and for the sign-in, in the locales of the folder: a JSON object by
+/// locale, domain and key.
 ///
 /// # Errors
 ///

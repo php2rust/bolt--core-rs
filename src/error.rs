@@ -26,6 +26,13 @@ impl ConfigurationError {
     }
 }
 
+impl From<ConfigurationError> for Thrown {
+    fn from(error: ConfigurationError) -> Self {
+        let class = "Bolt\\Exception\\ConfigurationException";
+        Self::new(class, error.to_string(), 0)
+    }
+}
+
 /// A field or a record that is used in a wrong way: a `RuntimeException` or an
 /// `InvalidArgumentException` of PHP.
 #[derive(Debug, Error)]

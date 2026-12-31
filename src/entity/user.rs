@@ -1,7 +1,7 @@
 //! Port of `src/Entity/User.php`: a person who can sign in.
 
 use php2rs_compatibility_tools::php_array;
-use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 use php2rs_doctrine_orm::mapping::attributes::{Column, OneToMany};
 use php2rs_doctrine_orm::object::construct;
 use php2rs_doctrine_orm::run_now::run_now;
@@ -59,6 +59,16 @@ impl User {
     /// Whether the user can sign in.
     pub fn is_enabled(&self) -> Outcome<bool> {
         Ok(arr::text(&self.read("status")?) == status::USER_ENABLED)
+    }
+
+    /// `setStatus()`: only takes a text.
+    pub fn set_status(&self, status: &Value) -> Outcome<()> {
+        if !matches!(status, Value::String(_)) {
+            let message =
+                "Bolt\\Entity\\User::setStatus(): Argument #1 ($status) must be of type string";
+            return Err(Thrown::new("TypeError", message, 0));
+        }
+        self.write("status", status.clone())
     }
 
     /// `getId()`, `null` for a user that is not in the database.
@@ -189,6 +199,10 @@ fn register_methods() {
     ]);
     on::<User>("__construct", |this, _| {
         this.write("userAuthTokens", list::empty())?;
+        Ok(Value::Null)
+    });
+    on::<User>("setStatus", |this, call| {
+        this.set_status(&call.argument(0))?;
         Ok(Value::Null)
     });
     on::<User>("getId", |this, _| this.read("id"));

@@ -1,0 +1,2404 @@
+[
+    {
+        "name": "page https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "address": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ&format=json"
+        ]
+    },
+    {
+        "name": "page https://youtu.be/dQw4w9WgXcQ?t=3",
+        "address": "https://youtu.be/dQw4w9WgXcQ?t=3",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://youtu.be/dQw4w9WgXcQ?t=3",
+            "https://www.youtube.com/oembed?url=https%3A%2F%2Fyoutu.be%2FdQw4w9WgXcQ%3Ft%3D3&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.youtube.com/playlist?list=PL1",
+        "address": "https://www.youtube.com/playlist?list=PL1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.youtube.com/playlist?list=PL1",
+            "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fplaylist%3Flist%3DPL1&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.youtube.com/shorts/abc",
+        "address": "https://www.youtube.com/shorts/abc",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.youtube.com/shorts/abc",
+            "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fshorts%2Fabc&format=json"
+        ]
+    },
+    {
+        "name": "page https://vimeo.com/76979871",
+        "address": "https://vimeo.com/76979871",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://vimeo.com/76979871",
+            "https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F76979871&format=json"
+        ]
+    },
+    {
+        "name": "page https://player.vimeo.com/video/76979871",
+        "address": "https://player.vimeo.com/video/76979871",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://player.vimeo.com/video/76979871",
+            "https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F76979871&format=json"
+        ]
+    },
+    {
+        "name": "page https://VIMEO.com/76979871#t=1",
+        "address": "https://VIMEO.com/76979871#t=1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://vimeo.com/76979871#t=1",
+            "https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F76979871%23t%3D1&format=json"
+        ]
+    },
+    {
+        "name": "page https://soundcloud.com/a/b",
+        "address": "https://soundcloud.com/a/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://soundcloud.com/a/b",
+            "https://soundcloud.com/oembed?url=https%3A%2F%2Fsoundcloud.com%2Fa%2Fb&format=json"
+        ]
+    },
+    {
+        "name": "page https://open.spotify.com/track/abc",
+        "address": "https://open.spotify.com/track/abc",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://open.spotify.com/track/abc",
+            "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Ftrack%2Fabc&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.flickr.com/photos/a/123/",
+        "address": "https://www.flickr.com/photos/a/123/",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.flickr.com/photos/a/123/",
+            "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Fa%2F123%2F&format=json"
+        ]
+    },
+    {
+        "name": "page https://flic.kr/p/abc",
+        "address": "https://flic.kr/p/abc",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://flic.kr/p/abc",
+            "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2Fabc&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.dailymotion.com/video/x1",
+        "address": "https://www.dailymotion.com/video/x1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.dailymotion.com/video/x1",
+            "https://www.dailymotion.com/services/oembed?url=https%3A%2F%2Fwww.dailymotion.com%2Fvideo%2Fx1&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.ted.com/talks/a_b",
+        "address": "https://www.ted.com/talks/a_b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.ted.com/talks/a_b",
+            "https://www.ted.com/services/v1/oembed.json?url=https%3A%2F%2Fwww.ted.com%2Ftalks%2Fa_b&format=json"
+        ]
+    },
+    {
+        "name": "page https://codepen.io/a/pen/b",
+        "address": "https://codepen.io/a/pen/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://codepen.io/a/pen/b",
+            "https://codepen.io/api/oembed?url=https%3A%2F%2Fcodepen.io%2Fa%2Fpen%2Fb&format=json"
+        ]
+    },
+    {
+        "name": "page https://twitter.com/bolt/status/1234567",
+        "address": "https://twitter.com/bolt/status/1234567",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ],
+            "url": "https://twitter.com/bolt/status/1234567"
+        },
+        "read": [
+            "https://twitter.com/bolt/status/1234567",
+            "https://publish.twitter.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fbolt%2Fstatus%2F1234567&format=json"
+        ]
+    },
+    {
+        "name": "page https://mobile.twitter.com/bolt/statuses/1234567?s=20",
+        "address": "https://mobile.twitter.com/bolt/statuses/1234567?s=20",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ],
+            "url": "https://twitter.com/bolt/status/1234567"
+        },
+        "read": [
+            "https://mobile.twitter.com/bolt/statuses/1234567?s=20",
+            "https://publish.twitter.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fbolt%2Fstatus%2F1234567&format=json"
+        ]
+    },
+    {
+        "name": "page https://x.com/bolt/status/1234567/photo/1",
+        "address": "https://x.com/bolt/status/1234567/photo/1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ],
+            "url": "https://x.com/bolt/status/1234567"
+        },
+        "read": [
+            "https://x.com/bolt/status/1234567/photo/1",
+            "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2Fbolt%2Fstatus%2F1234567&format=json"
+        ]
+    },
+    {
+        "name": "page https://twitter.com/bolt",
+        "address": "https://twitter.com/bolt",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://twitter.com/bolt",
+            "https://publish.twitter.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fbolt&format=json"
+        ]
+    },
+    {
+        "name": "page https://x.com/bolt",
+        "address": "https://x.com/bolt",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://x.com/bolt",
+            "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fbolt&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.instagram.com/p/abc/",
+        "address": "https://www.instagram.com/p/abc/",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.instagram.com/p/abc/",
+            "https://graph.facebook.com/v25.0/instagram_oembed?url=https%3A%2F%2Fwww.instagram.com%2Fp%2Fabc%2F&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.instagram.com/accounts/login/?next=/p/abc/",
+        "address": "https://www.instagram.com/accounts/login/?next=/p/abc/",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.instagram.com/accounts/login/?next=/p/abc/",
+            "https://graph.facebook.com/v25.0/instagram_oembed?url=https%3A%2F%2Fwww.instagram.com%2Faccounts%2Flogin%2F%3Fnext%3D%2Fp%2Fabc%2F&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.facebook.com/a/videos/1/",
+        "address": "https://www.facebook.com/a/videos/1/",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.facebook.com/a/videos/1/",
+            "https://graph.facebook.com/v25.0/oembed_video?url=https%3A%2F%2Fwww.facebook.com%2Fa%2Fvideos%2F1%2F&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.facebook.com/video.php?v=1",
+        "address": "https://www.facebook.com/video.php?v=1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.facebook.com/video.php?v=1",
+            "https://graph.facebook.com/v25.0/oembed_video?url=https%3A%2F%2Fwww.facebook.com%2Fvideo.php%3Fv%3D1&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.facebook.com/a/reel/1",
+        "address": "https://www.facebook.com/a/reel/1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.facebook.com/a/reel/1",
+            "https://graph.facebook.com/v25.0/oembed_video?url=https%3A%2F%2Fwww.facebook.com%2Fa%2Freel%2F1&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.facebook.com/a/posts/1",
+        "address": "https://www.facebook.com/a/posts/1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.facebook.com/a/posts/1",
+            "https://graph.facebook.com/v25.0/oembed_post?url=https%3A%2F%2Fwww.facebook.com%2Fa%2Fposts%2F1&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.facebook.com/photo.php?fbid=1",
+        "address": "https://www.facebook.com/photo.php?fbid=1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.facebook.com/photo.php?fbid=1",
+            "https://graph.facebook.com/v25.0/oembed_post?url=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D1&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.facebook.com/a",
+        "address": "https://www.facebook.com/a",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.facebook.com/a",
+            "https://graph.facebook.com/v25.0/oembed_page?url=https%3A%2F%2Fwww.facebook.com%2Fa&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fa%2Fposts%2F1",
+        "address": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fa%2Fposts%2F1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fa%2Fposts%2F1",
+            "https://graph.facebook.com/v25.0/oembed_post?url=https%3A%2F%2Fwww.facebook.com%2Fa%2Fposts%2F1&format=json"
+        ]
+    },
+    {
+        "name": "page https://notfacebook.com/a/posts/1",
+        "address": "https://notfacebook.com/a/posts/1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://notfacebook.com/a/posts/1"
+        ]
+    },
+    {
+        "name": "page https://music.163.com/#/song?id=5",
+        "address": "https://music.163.com/#/song?id=5",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://music.163.com/song?id=5"
+        ]
+    },
+    {
+        "name": "page https://music.163.com/#/m/playlist?id=5",
+        "address": "https://music.163.com/#/m/playlist?id=5",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://music.163.com/playlist?id=5"
+        ]
+    },
+    {
+        "name": "page https://example.com/#/song?id=5",
+        "address": "https://example.com/#/song?id=5",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/#/song?id=5"
+        ]
+    },
+    {
+        "name": "page https://example.com",
+        "address": "https://example.com",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com"
+        ]
+    },
+    {
+        "name": "page https://example.com/ä b?q=ü&x=%C3%A4#part",
+        "address": "https://example.com/ä b?q=ü&x=%C3%A4#part",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/%C3%A4%20b?q=%C3%BC&x=%C3%A4#part"
+        ]
+    },
+    {
+        "name": "page http://example.com:80/",
+        "address": "http://example.com:80/",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "http://example.com/"
+        ]
+    },
+    {
+        "name": "page http://example.com:8080/A/../b//c",
+        "address": "http://example.com:8080/A/../b//c",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "http://example.com:8080/A/../b//c"
+        ]
+    },
+    {
+        "name": "page HTTPS://EXAMPLE.COM/A",
+        "address": "HTTPS://EXAMPLE.COM/A",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/A"
+        ]
+    },
+    {
+        "name": "page https://www.reddit.com/r/a/comments/b/c",
+        "address": "https://www.reddit.com/r/a/comments/b/c",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.reddit.com/r/a/comments/b/c",
+            "https://www.reddit.com/oembed?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fa%2Fcomments%2Fb%2Fc&format=json"
+        ]
+    },
+    {
+        "name": "page https://giphy.com/gifs/a",
+        "address": "https://giphy.com/gifs/a",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://giphy.com/gifs/a",
+            "https://giphy.com/services/oembed?url=https%3A%2F%2Fgiphy.com%2Fgifs%2Fa&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.slideshare.net/a/b",
+        "address": "https://www.slideshare.net/a/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.slideshare.net/a/b",
+            "https://www.slideshare.net/api/oembed/2?url=https%3A%2F%2Fwww.slideshare.net%2Fa%2Fb&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.tiktok.com/@a/video/1",
+        "address": "https://www.tiktok.com/@a/video/1",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.tiktok.com/@a/video/1",
+            "https://www.tiktok.com/oembed?url=https%3A%2F%2Fwww.tiktok.com%2F%40a%2Fvideo%2F1&format=json"
+        ]
+    },
+    {
+        "name": "page https://speakerdeck.com/a/b",
+        "address": "https://speakerdeck.com/a/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://speakerdeck.com/a/b",
+            "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fa%2Fb&format=json"
+        ]
+    },
+    {
+        "name": "page https://issuu.com/a/docs/b",
+        "address": "https://issuu.com/a/docs/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://issuu.com/a/docs/b",
+            "https://issuu.com/oembed?url=https%3A%2F%2Fissuu.com%2Fa%2Fdocs%2Fb&format=json"
+        ]
+    },
+    {
+        "name": "page https://www.kickstarter.com/projects/a/b",
+        "address": "https://www.kickstarter.com/projects/a/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://www.kickstarter.com/projects/a/b",
+            "http://www.kickstarter.com/services/oembed?url=https%3A%2F%2Fwww.kickstarter.com%2Fprojects%2Fa%2Fb&format=json"
+        ]
+    },
+    {
+        "name": "page https://imgur.com/a/b",
+        "address": "https://imgur.com/a/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://imgur.com/a/b"
+        ]
+    },
+    {
+        "name": "page https://www.mixcloud.com/a/b",
+        "address": "https://www.mixcloud.com/a/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://www.mixcloud.com/a/b"
+        ]
+    },
+    {
+        "name": "page https://sketchfab.com/models/a",
+        "address": "https://sketchfab.com/models/a",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://sketchfab.com/models/a",
+            "http://sketchfab.com/oembed?url=https%3A%2F%2Fsketchfab.com%2Fmodels%2Fa&format=json"
+        ]
+    },
+    {
+        "name": "page https://observablehq.com/@a/b",
+        "address": "https://observablehq.com/@a/b",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://observablehq.com/@a/b",
+            "https://api.observablehq.com/oembed?url=https%3A%2F%2Fobservablehq.com%2F%40a%2Fb&format=json"
+        ]
+    },
+    {
+        "name": "link full",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"https://api.example.com/o?url=a%20b&amp;x[]=1&amp;x[]=2&amp;e=\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://api.example.com/o?url=a+b&x%5B0%5D=1&x%5B1%5D=2&e="
+        ]
+    },
+    {
+        "name": "link without a query",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"https://api.example.com/o\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://api.example.com/o"
+        ]
+    },
+    {
+        "name": "link other site",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"//api.example.com/o?a=1\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://api.example.com/o?a=1"
+        ]
+    },
+    {
+        "name": "link path",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o?a=1\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o?a=1"
+        ]
+    },
+    {
+        "name": "link relative path",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"../o/./p/?a=1\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o/p/?a=1"
+        ]
+    },
+    {
+        "name": "link only a query",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"?a=1\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/a/b?a=1"
+        ]
+    },
+    {
+        "name": "link only a part",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"#a\"></head><body>B</body></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link empty",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"\"></head><body>B</body></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link spaces",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\" https://api.example.com/o \"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/a/%20https:/api.example.com/o%20"
+        ]
+    },
+    {
+        "name": "link other scheme",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"ftp://api.example.com/o\"></head><body>B</body></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link script",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"javascript:alert(1)\"></head><body>B</body></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link text type",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"text/json+oembed\" href=\"/o\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "link capitals",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"Application/JSON+OEMBED\" href=\"/o\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "link no value",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<link rel=alternate type=application/json+oembed><link rel=alternate type=application/json+oembed href=/second>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link XML first",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/xml+oembed\" href=\"/x\"></head><body>B</body></html><html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/j\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/j"
+        ]
+    },
+    {
+        "name": "link letters",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/ö/é?ü=ñ\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/%C3%B6/%C3%A9?%C3%BC=%C3%B1"
+        ]
+    },
+    {
+        "name": "link jsessionid",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o;jsessionid=1?a=1\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o?a=1"
+        ]
+    },
+    {
+        "name": "link two slashes",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/a//b///c\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/a/b/c"
+        ]
+    },
+    {
+        "name": "link feed",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/rss+xml\" href=\"/o\"></head><body>B</body></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link in the body",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<body><p>A<div><LINK REL=\"Alternate\" TYPE=\"application/json+oembed\" HREF=\"/body\"></div>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/body"
+        ]
+    },
+    {
+        "name": "link broken",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/a\""
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/a"
+        ]
+    },
+    {
+        "name": "link user",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"https://a:b@api.example.com/o\"></head><body>B</body></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link port",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"https://api.example.com:8443/o\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://api.example.com:8443/o"
+        ]
+    },
+    {
+        "name": "link comment",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<!-- <html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"></head><body>B</body></html> -->"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "link two types",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\" rel=\"other\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "refresh full",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"0; url=https://vimeo.com/76979871\"></head></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://vimeo.com/76979871",
+            "https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F76979871&format=json"
+        ]
+    },
+    {
+        "name": "refresh path",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"3;URL='/other'\"></head></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/other"
+        ]
+    },
+    {
+        "name": "refresh no address",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"5\"></head></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "refresh entities",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"0; url=/a?b=1&amp;amp;c=2\"></head></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/a?b=1&c=2"
+        ]
+    },
+    {
+        "name": "refresh script",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"0;url=javascript:alert(1)\"></head></html>"
+            }
+        },
+        "error": "Uri string must use http or https scheme (javascript:alert(1))",
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "refresh user",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"0;url=https://a:b@example.com/\"></head></html>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d"
+        ]
+    },
+    {
+        "name": "refresh link and refresh",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"><meta http-equiv=\"refresh\" content=\"0;url=/other\"></head><body>B</body></html>"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "refresh to a page with a link",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"0;url=/other\"></head></html>"
+            },
+            "https://example.com/other": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/data\"></head><body>B</body></html>"
+            },
+            "https://example.com/data": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/other",
+            "https://example.com/data"
+        ]
+    },
+    {
+        "name": "refresh to a page with a refresh",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"0;url=/other\"></head></html>"
+            },
+            "https://example.com/other": {
+                "body": "<html><head><meta http-equiv=\"Refresh\" content=\"0;url=/third\"></head></html>"
+            },
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/other"
+        ]
+    },
+    {
+        "name": "location of the contents",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"o\"></head><body>B</body></html>",
+                "location": "https://other.example.com/x/y"
+            },
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://other.example.com/x/o"
+        ]
+    },
+    {
+        "name": "location of a known site",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "location": "https://vimeo.com/76979871"
+            },
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F76979871&format=json"
+        ]
+    },
+    {
+        "name": "location of an unknown site",
+        "address": "https://vimeo.com/76979871",
+        "pages": {
+            "https://vimeo.com/76979871": {
+                "location": "https://example.com/x"
+            },
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ],
+            "url": "https://vimeo.com/76979871"
+        },
+        "read": [
+            "https://vimeo.com/76979871",
+            "https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F76979871&format=json"
+        ]
+    },
+    {
+        "name": "encoding text/html; charset=ISO-8859-1",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/é\"></head><body>B</body></html>",
+                "type": "text/html; charset=ISO-8859-1",
+                "encoding": "ISO-8859-1"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/%C3%A9"
+        ]
+    },
+    {
+        "name": "encoding text/html; charset=\"windows-1251\"",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/я\"></head><body>B</body></html>",
+                "type": "text/html; charset=\"windows-1251\"",
+                "encoding": "Windows-1251"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/%D1%8F"
+        ]
+    },
+    {
+        "name": "encoding text/html; charset=nothing",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/é\"></head><body>B</body></html>",
+                "type": "text/html; charset=nothing",
+                "encoding": "UTF-8"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/%C3%A9"
+        ]
+    },
+    {
+        "name": "encoding text/html;charset=Shift_JIS",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/日本\"></head><body>B</body></html>",
+                "type": "text/html;charset=Shift_JIS",
+                "encoding": "SJIS"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/%E6%97%A5%E6%9C%AC"
+        ]
+    },
+    {
+        "name": "encoding in the page",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "*": {
+                "body": "{\"title\": \"T\", \"html\": \"<p>É</p>\", \"width\": 10, \"ratio\": 1.50, \"nothing\": null, \"list\": [1, {\"a\": true}]}"
+            },
+            "https://example.com/a/b?c=d": {
+                "body": "<meta charset=\"iso-8859-1\"><html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/é\"></head><body>B</body></html>",
+                "encoding": "ISO-8859-1"
+            }
+        },
+        "data": {
+            "title": "T",
+            "html": "<p>É</p>",
+            "width": 10,
+            "ratio": 1.5,
+            "nothing": null,
+            "list": [
+                1,
+                {
+                    "a": true
+                }
+            ]
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/%C3%A9"
+        ]
+    },
+    {
+        "name": "answer list",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "[1, 2]"
+            }
+        },
+        "data": [
+            1,
+            2
+        ],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "answer text",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "\"a\""
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "answer empty",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": ""
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "answer empty object",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "{}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "answer broken",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "{\"a\": "
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "answer XML as JSON",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?><oembed><a>1</a></oembed>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o"
+        ]
+    },
+    {
+        "name": "answer XML by format",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o?format=XML\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>\n<oembed>\n <title> A &amp; B </title><html>&lt;p&gt;C&lt;/p&gt;</html><html>last</html><empty/><deep>x<y>z</y>w</deep><c><![CDATA[<b>D</b>]]></c></oembed>\n"
+            }
+        },
+        "data": {
+            "title": "A & B",
+            "html": "last",
+            "empty": "",
+            "deep": "xw",
+            "c": "<b>D</b>"
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o?format=XML"
+        ]
+    },
+    {
+        "name": "answer XML by name",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o.xml\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "<oembed><title>É</title></oembed>"
+            }
+        },
+        "data": {
+            "title": "É"
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o.xml"
+        ]
+    },
+    {
+        "name": "answer XML that is broken",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o.xml\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "<oembed><title>A</oembed>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o.xml"
+        ]
+    },
+    {
+        "name": "answer XML without elements",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o.xml\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "<oembed>A</oembed>"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o.xml"
+        ]
+    },
+    {
+        "name": "answer XML with a type",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o.xml\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "<!DOCTYPE oembed SYSTEM \"oembed.dtd\"><oembed><title>A</title></oembed>"
+            }
+        },
+        "data": {
+            "title": "A"
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o.xml"
+        ]
+    },
+    {
+        "name": "answer JSON as XML",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o.xml\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "{\"a\": 1}"
+            }
+        },
+        "data": [],
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o.xml"
+        ]
+    },
+    {
+        "name": "answer XML with a comment",
+        "address": "https://example.com/a/b?c=d",
+        "pages": {
+            "https://example.com/a/b?c=d": {
+                "body": "<html><head><title>A</title><link rel=\"alternate\" type=\"application/json+oembed\" href=\"/o.xml\"></head><body>B</body></html>"
+            },
+            "*": {
+                "body": "<oembed><!-- a --><title>A<!-- b -->B</title></oembed>"
+            }
+        },
+        "data": {
+            "title": "AB"
+        },
+        "read": [
+            "https://example.com/a/b?c=d",
+            "https://example.com/o.xml"
+        ]
+    }
+]

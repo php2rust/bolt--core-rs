@@ -16,6 +16,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         prefixes: &["", "@bolt/"],
         skipped: &[],
     };
+    let bundle = Folder {
+        path: Path::new("templates/bundles/TranslationBundle"),
+        prefixes: &["@Translation/"],
+        skipped: &[],
+    };
     let extension = |path, prefixes| Folder {
         path: Path::new(path),
         prefixes,
@@ -23,10 +28,24 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     let article = extension("extensions/article/templates", &["@article/"]);
     let redactor = extension("extensions/redactor/templates", &["@redactor/"]);
-    fs::write(
-        out.join("templates.rs"),
-        compile(&[core, article, redactor])?,
-    )?;
+    let news = extension("extensions/news-widget/templates", &["@news-widget/"]);
+    let weather = extension("extensions/weather-widget/templates", &["@weather-widget/"]);
+    let notices = extension(
+        "extensions/configuration-notices-widget/templates",
+        &["@configuration-notices-widget/"],
+    );
+    let translation = extension("extensions/translation/templates", &["@Translation/"]);
+    let folders = [
+        core,
+        bundle,
+        article,
+        redactor,
+        news,
+        weather,
+        notices,
+        translation,
+    ];
+    fs::write(out.join("templates.rs"), compile(&folders)?)?;
     let tests = Folder {
         path: Path::new("tests/templates"),
         prefixes: &["tests/"],

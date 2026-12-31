@@ -15,7 +15,7 @@ use symfony_options_resolver::OptionsResolver;
 use symfony_security_http::authentication::authentication_utils::AuthenticationUtils;
 use symfony_translation_contracts::TranslatorInterface;
 
-use crate::form::{constraints, not_blank, option_error};
+use crate::form::{constraints, message, not_blank};
 use crate::services::Services;
 
 /// The number of seconds in a day.
@@ -41,12 +41,7 @@ impl LoginType {
     }
 
     fn message(&self, id: &str) -> Result<String, Error> {
-        let parameters = PhpArray::new();
-        let message = self
-            .translator
-            .trans(Some(id.as_bytes()), &parameters, None, None);
-        let message = message.map_err(Error::php)?;
-        Ok(message.to_string_lossy().into_owned())
+        message(&*self.translator, id)
     }
 }
 
@@ -109,7 +104,7 @@ impl FormTypeInterface for LoginType {
                 ("csrf_token_id", "login_csrf_token".into()),
             ])
             .map(drop)
-            .map_err(|error| option_error(&error))
+            .map_err(Error::from)
     }
 
     fn get_block_prefix(&self) -> String {
