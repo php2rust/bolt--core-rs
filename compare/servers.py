@@ -2,7 +2,8 @@
 list of steps of one user. After the steps the program compares the answers and
 all rows of the tables.
 
-BOLT_PHP_DB and BOLT_RUST_DB are the SQLite files of the two servers. Each case
+BOLT_PHP_DB and BOLT_RUST_DB are the databases of the two servers: SQLite files,
+or addresses as in `stores.py`. Each case
 starts with the rows that were there at the start of the program; the program
 puts them back at its end.
 """
@@ -17,6 +18,7 @@ import re
 import sqlite3
 import sys
 
+import stores
 from signed_in import HEADERS, PASSWORD, PHP, RUST, Browser, sign_in
 
 DATABASES = [os.environ["BOLT_PHP_DB"], os.environ["BOLT_RUST_DB"]]
@@ -53,6 +55,9 @@ CHANGING = [
     (re.compile(r' aria-describedby="\w+_error\d+"'), ""),
     (re.compile(r' aria-invalid="true"'), ""),
     (re.compile(r'(?<=<li)(?: id="\w+_error\d+")'), ""),
+    # Bolt adds the name of a field to the definition that all records share, when
+    # a record before has no value for the field.
+    (re.compile(r',"name":"\w+"\}(?=[,}])'), "}"),
     # The page of a record says when it was made.
     (re.compile(datetime.datetime.now(datetime.UTC).strftime(r"%B %-d, %Y \d\d:\d\d")), "NOW"),
 ]
@@ -82,11 +87,11 @@ def get(path):
 
 def rows(path):
     found = {}
-    with sqlite3.connect(path) as database:
-        for table, columns in TABLES.items():
-            kept = found[table] = set()
-            for row in database.execute(f'SELECT {columns} FROM {table}'):
-                kept.add(tuple(row))
+    for table, columns in TABLES.items():
+        if path.startswith("postgres"):
+            # A word of the language there.
+            columns = columns.replace(" user,", ' "user",')
+        found[table] = set(stores.query(path, f"SELECT {columns} FROM {table}"))
     return found
 
 
@@ -96,7 +101,7 @@ def readable(row):
     cells = ["NOW" if isinstance(v, str) and now.match(v) and v.startswith(today) else v for v in row]
     line = json.dumps(cells, ensure_ascii=False, sort_keys=True)
     line = HASH.sub("HASH", TOKEN.sub("TOKEN", TIMED.sub("TIME_", line)))
-    return re.sub(r'client_ip\\":\\"[\d.]+', "client_ip", line)
+    return re.sub(r'client_ip\\": ?\\"[\d.]+', "client_ip", line)
 
 
 def changes(before, after):
@@ -125,20 +130,12 @@ class Servers:
         self.refused = 0
         self.both = concurrent.futures.ThreadPoolExecutor(2)
         self.names = [PHP, RUST]
-        self.saved = [self.copy_of(path) for path in DATABASES]
+        self.saved = [stores.save(path) for path in DATABASES]
         self.start = [rows(path) for path in DATABASES]
-
-    @staticmethod
-    def copy_of(path):
-        copy = sqlite3.connect(":memory:")
-        with sqlite3.connect(path) as database:
-            database.backup(copy)
-        return copy
 
     def reset(self):
         for path, saved in zip(DATABASES, self.saved):
-            with sqlite3.connect(path, timeout=20) as database:
-                saved.backup(database)
+            stores.restore(path, saved)
 
     def users(self, user):
         if user not in self.browsers:

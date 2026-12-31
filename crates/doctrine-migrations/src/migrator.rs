@@ -84,10 +84,13 @@ pub fn log(output: &mut dyn OutputInterface, level: Level, message: &str) -> Res
 /// Ends or cancels a transaction. MySQL ends it before a statement that
 /// changes a table, and then there is nothing to do.
 fn ended(result: std::result::Result<(), Exception>) -> Result<()> {
+    // DBAL puts its own text before that of the driver.
+    let is_ended = |error: &Exception| {
+        let message = error.message().to_string_lossy();
+        message.ends_with("There is no active transaction")
+    };
     match result {
-        Err(error) if error.message().to_string_lossy() != "There is no active transaction" => {
-            Err(dbal(&error))
-        }
+        Err(error) if !is_ended(&error) => Err(dbal(&error)),
         _ => Ok(()),
     }
 }

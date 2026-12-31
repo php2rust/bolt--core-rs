@@ -88,6 +88,7 @@ the files. Each one says how to use it.
 | `graphql.py` | The queries and changes of GraphQL |
 | `console.py` | The commands: their output, the database and the files |
 | `fixtures.py` | All rows of the test content |
+| `databases.py` | The commands on MySQL and PostgreSQL. The other programs that change a site can use these databases too |
 
 ## Licence
 
