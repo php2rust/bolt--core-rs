@@ -6,6 +6,8 @@
 /site/var/data/*
 !/site/var/data/.gitkeep
 /site/.env.local
+/site/public/assets
+/site/public/bundles
 /site/public/files/*
 !/site/public/files/.gitkeep
 __pycache__/

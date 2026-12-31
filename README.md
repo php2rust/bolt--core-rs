@@ -17,8 +17,10 @@ the core of the Bolt CMS. It uses the ported
 ## State
 
 The public pages of a site, the sign-in, the permissions, the dashboard and the
-lists of records are ready: they give the same HTML as the original. The editor
-for records is the next part. [PLAN.md](PLAN.md) has the phases,
+lists of records are ready, and so are the editor for records, the users, the
+files, the uploads, the thumbnails, the translations and the other pages of the
+control panel. They give the same HTML as the original. The API and the console
+commands are the next parts. [PLAN.md](PLAN.md) has the phases,
 what is ready, and what will not be ported.
 
 ## Start a site
@@ -34,6 +36,12 @@ cargo run --release -- 127.0.0.1:8000
 The program cannot make the tables of a new database yet. Use the database of
 a Bolt site.
 
+The control panel needs the scripts and styles of Bolt. They are not in this
+repository. Copy them to the folder `public` of the site: the folder `assets` of
+[bolt/assets](https://github.com/bolt/assets), and `Resources/public` of
+[php-translation/symfony-bundle](https://github.com/php-translation/symfony-bundle)
+as `bundles/translation`.
+
 ## Tests
 
 ```sh
@@ -43,11 +51,22 @@ cargo test
 The expected results are recorded from the original with PHP. The scripts are
 in `scripts/record`; each one says how to use it.
 
-`compare/pages.py` compares the pages of a site with those of the original while
-both run. `compare/signed_in.py` does this for the control panel: the sign-in,
-the permissions of each user, the dashboard and the lists. `compare/editor.py`
-sends the same forms of the editor to both, and compares the answers and the
-rows of the databases.
+The programs in `compare` send the same requests to the port and to the
+original while both run. They compare the answers, the rows of the databases and
+the files. Each one says how to use it.
+
+| Program | What it compares |
+| --- | --- |
+| `pages.py` | The public pages |
+| `signed_in.py` | The sign-in, the permissions of each user, the dashboard and the lists |
+| `editor.py` | The forms of the editor |
+| `administration.py` | Users and profiles |
+| `password_reset.py` | The password reset, with its mails |
+| `files.py` | The file manager, the file editor and the media library |
+| `uploads.py` | Uploads, select options, embeds and the files of the text editors |
+| `thumbnails.py` | The smaller copies of images, with their pixels |
+| `translations.py` | The pages with the translations, with their files |
+| `pages_of_site.py` | Logs, cache, maintenance mode, extensions, About and the widgets |
 
 ## Licence
 

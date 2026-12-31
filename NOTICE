@@ -23,10 +23,45 @@ It also has ports of parts of these packages:
     Copyright (c) 2020 Andreas Leathley. MIT licence:
     licenses/squirrelphp-twig-php-syntax.txt.
   php-translation/symfony-bundle 0.16.1
-  (https://github.com/php-translation/symfony-bundle), the routes in
-  config/routes/translation.yaml
+  (https://github.com/php-translation/symfony-bundle), in src/translations,
+  src/controller/backend/translation.rs, extensions/translation,
+  templates/bundles and config/routes/translation.yaml
     Copyright (c) PHP Translation team. MIT licence:
     licenses/php-translation-symfony-bundle.txt.
+  php-translation/symfony-storage 2.4.0
+  (https://github.com/php-translation/symfony-storage), in
+  src/translations/files.rs
+    Copyright (c) PHP Translation team. MIT licence:
+    licenses/php-translation-symfony-storage.txt.
+  symfonycasts/reset-password-bundle 1.28.0
+  (https://github.com/SymfonyCasts/reset-password-bundle), in
+  src/security/reset_password.rs
+    Copyright (c) SymfonyCasts. MIT licence:
+    licenses/symfonycasts-reset-password-bundle.txt.
+  bolt/newswidget 2.0.0 (https://github.com/bolt/newswidget),
+  bolt/weatherwidget 3.0.0 (https://github.com/bolt/weatherwidget) and
+  bolt/configuration-notices-widget 3.0.0
+  (https://github.com/bolt/configuration-notices-widget), in src/extension and
+  extensions
+    Copyright (c) Bob den Otter. MIT licence: licenses/bolt-newswidget.txt,
+    licenses/bolt-weatherwidget.txt and
+    licenses/bolt-configuration-notices-widget.txt.
+  league/glide 4.2.3 (https://github.com/thephpleague/glide), in src/image
+    Copyright (c) 2015 Jonathan Reinink. MIT licence:
+    licenses/league-glide.txt.
+  intervention/image 4.4.4 (https://github.com/Intervention/image), in src/image
+    Copyright (c) 2013-present Oliver Vogel. MIT licence:
+    licenses/intervention-image.txt.
+  The GD library (https://github.com/libgd/libgd), in src/image/resample.rs
+    Its licence and its copyright holders: licenses/libgd.txt.
+  siriusphp/upload 4.0.0 (https://github.com/siriusphp/upload), in
+  src/files/upload.rs
+    Copyright (c) 2014 Adrian Miu. MIT licence: licenses/siriusphp-upload.txt.
+  embed/embed 4.8.2 (https://github.com/php-embed/Embed), in src/embed and
+  data/embeds, with a part of oscarotero/html-parser 0.1.8
+  (https://github.com/oscarotero/html-parser)
+    Copyright (c) 2017 and 2019 Oscar Otero. MIT licence:
+    licenses/embed-embed.txt and licenses/oscarotero-html-parser.txt.
   ua-parser/uap-php 3.10.0 (https://github.com/ua-parser/uap-php), in
   src/security/user_agent.rs
     Copyright (c) 2011-2012 Dave Olsen. MIT licence:
