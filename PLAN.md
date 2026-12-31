@@ -120,5 +120,10 @@ site with test content, and each remaining difference has a reason.
   site without images needs the group `with-images`, which reads them from the
   server of Bolt, or an image in `public/files`. The options `--em` and
   `--purger` are not ported.
-- **Databases.** All comparisons use SQLite. MySQL and PostgreSQL are not tested
-  yet.
+- **Databases.** SQLite, MySQL 8.4 and PostgreSQL 17 are compared with PHP. The
+  commands make the tables in another order. With MySQL, a filter or a search
+  that compares a date with another text finds nothing, where PHP gives error
+  500, because the port sends the values apart from the query. With PostgreSQL,
+  the first migration and the command `bolt:update-list-format` work, where they
+  fail in PHP. Lists for which Bolt asks no order, such as the taxonomies of a
+  record, can have another order there on each request, as in PHP.

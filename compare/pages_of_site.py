@@ -10,12 +10,12 @@ cases set it in `general/curl_options`. BOLT_PROXY_HOST is the address of this
 computer for the servers, 172.17.0.1 without it.
 """
 
+import contextlib
 import json
 import os
 import pathlib
 import re
 import socketserver
-import sqlite3
 import ssl
 import subprocess
 import sys
@@ -23,6 +23,7 @@ import tempfile
 import threading
 
 from files import FOLDERS, Sites
+import stores
 from servers import CHANGING, DATABASES, Servers, get, run
 from signed_in import CHANGING as SIGNED_IN
 from signed_in import PHP, USERS
@@ -154,13 +155,18 @@ def log(rows):
     """Adds rows to the log of a server."""
 
     def step(browser):
-        with sqlite3.connect(DATABASES[side(browser)], timeout=20) as database:
+        address = DATABASES[side(browser)]
+        # A word of the language in PostgreSQL.
+        user = '"user"' if address.startswith("postgres") else "user"
+        with contextlib.closing(stores.connect(address)) as database:
             for number, row in enumerate(rows):
                 cells = [json.dumps(cell) if isinstance(cell, (dict, list)) else cell for cell in row]
-                database.execute(
+                stores.run(
+                    database, address,
                     "INSERT INTO bolt_log (message, context, level, level_name, created_at, extra,"
-                    " user, content, location) VALUES (?, ?, 200, 'INFO', ?, ?, ?, ?, ?)",
+                    f" {user}, content, location) VALUES (?, ?, 200, 'INFO', ?, ?, ?, ?, ?)",
                     [*cells[:2], f"2099-01-01 00:{number // 60:02}:{number % 60:02}", *cells[2:]])
+            database.commit()
         return browser.ask("GET", "/bolt/logviewer")
 
     return "log", step

@@ -50,7 +50,12 @@ impl Executor<'_> {
             Ok(()) => run_now(self.manager.rollback()),
             Err(error) => {
                 self.manager.close();
-                run_now(self.manager.rollback())?;
+                // MySQL ends the transaction when it empties a table. As PHP
+                // does in `finally`, keep the first error with the second.
+                if self.manager.get_connection().is_transaction_active() {
+                    let undone = run_now(self.manager.rollback());
+                    undone.map_err(|second| second.append_previous(error.clone()))?;
+                }
                 Err(error)
             }
         }

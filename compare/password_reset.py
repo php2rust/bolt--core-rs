@@ -9,16 +9,17 @@ server of both: start Bolt with `MAILER_DSN=smtp://HOST:2525` and the port with
 mail goes further.
 """
 
+import datetime
 import email
 import email.policy
 import os
 import queue
 import re
 import socketserver
-import sqlite3
 import sys
 import threading
 
+import stores
 from servers import DATABASES, Servers, get, run
 from signed_in import HEADERS, PASSWORD, PHP, Browser, sign_in
 
@@ -148,16 +149,21 @@ def choose(first, second, **more):
     return f"choose {first[:9]!r}", step
 
 
-def change(statement):
+def ago(column, minutes):
+    """Moves a time of the request to some minutes before now."""
+    time = datetime.datetime.now(datetime.UTC) - datetime.timedelta(minutes=minutes)
+    return change(column, time.strftime("%Y-%m-%d %H:%M:%S"), f"{column} was {minutes} minutes ago")
+
+
+def change(column, value, name):
     """Changes the request in the database of the server."""
 
     def step(browser):
         path = DATABASES[browser.server != PHP]
-        with sqlite3.connect(path, timeout=20) as database:
-            database.execute(f"UPDATE bolt_reset_password_request SET {statement}")
+        stores.query(path, f"UPDATE bolt_reset_password_request SET {column} = ?", (value,))
         return shown("")
 
-    return statement, step
+    return name, step
 
 
 PAGE = get("/bolt/reset-password")
@@ -191,7 +197,7 @@ def cases():
         "two times, one hour later": [
             ask(ADDRESS),
             MAIL,
-            change("requested_at = datetime('now', '-61 minutes')"),
+            ago("requested_at", 61),
             ask(ADDRESS),
             MAIL,
             FOLLOW,
@@ -200,7 +206,7 @@ def cases():
         "a week later": [
             ask(ADDRESS),
             MAIL,
-            change("expires_at = datetime('now', '-8 days')"),
+            ago("expires_at", 8 * 24 * 60),
             FOLLOW,
             FORM,
             PAGE,
@@ -208,7 +214,7 @@ def cases():
         "an old link": [
             ask(ADDRESS),
             MAIL,
-            change("expires_at = datetime('now', '-1 minute')"),
+            ago("expires_at", 1),
             FOLLOW,
             FORM,
             PAGE,
@@ -216,7 +222,7 @@ def cases():
         "a changed request": [
             ask(ADDRESS),
             MAIL,
-            change("user_id = 1"),
+            change("user_id", 1, "the request of another user"),
             FOLLOW,
             FORM,
             PAGE,

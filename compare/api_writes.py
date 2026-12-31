@@ -10,10 +10,10 @@ user `eddie` the role ROLE_WEBSERVICE and takes it away at the end.
 
 import base64
 import json
-import sqlite3
 import sys
 
 import signed_in
+import stores
 from servers import DATABASES, PHP, RUST, Servers, run
 from signed_in import PASSWORD, Browser
 
@@ -156,16 +156,13 @@ def with_role(compare):
     """Runs a function while the user has the role."""
     held = []
     for path in DATABASES:
-        with sqlite3.connect(path) as database:
-            roles = database.execute("SELECT roles FROM bolt_user WHERE username = 'eddie'").fetchone()
-            held.append((path, roles))
-            database.execute("UPDATE bolt_user SET roles = ? WHERE username = 'eddie'", (ROLE,))
+        held.append((path, stores.query(path, "SELECT roles FROM bolt_user WHERE username = 'eddie'")[0]))
+        stores.query(path, "UPDATE bolt_user SET roles = ? WHERE username = 'eddie'", (ROLE,))
     try:
         return compare()
     finally:
         for path, roles in held:
-            with sqlite3.connect(path) as database:
-                database.execute("UPDATE bolt_user SET roles = ? WHERE username = 'eddie'", roles)
+            stores.query(path, "UPDATE bolt_user SET roles = ? WHERE username = 'eddie'", roles)
 
 
 if __name__ == "__main__":
