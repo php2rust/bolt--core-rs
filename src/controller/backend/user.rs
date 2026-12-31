@@ -159,14 +159,14 @@ fn assignable_roles() -> Outcome<PhpArray> {
 }
 
 /// `createForm()`.
-fn form(services: &Services, user: &User, options: PhpArray) -> Result<FormRef, Throwable> {
+fn form(services: &Services, user: &User, options: &PhpArray) -> Result<FormRef, Throwable> {
     let make = || -> Outcome<PhpArray> {
         let own = php_array![
             "suggested_password" => generate_password()?,
             "roles" => assignable_roles()?,
             "default_locale" => site::current()?.default_locale(),
         ];
-        Ok(PhpArray::merge(&[&own, &options]))
+        Ok(PhpArray::merge(&[&own, options]))
     };
     let options = make().map_err(throwable)?;
     let forms = services.forms().map_err(|error| refused(&error))?;
@@ -182,7 +182,7 @@ fn add(request: &RequestHandle) -> Page {
     let user = User::new().map_err(throwable)?;
     services.dispatch(&mut UserEvent::new(user.clone()), UserEvent::ON_ADD)?;
     let options = php_array!["require_username" => true, "require_password" => true];
-    let form = form(&services, &user, options)?;
+    let form = form(&services, &user, &options)?;
     if let Some(mut data) = submitted(request) {
         data.insert("roles", decoded(&data, "roles"));
         for name in ["locale", "status"] {
@@ -208,7 +208,7 @@ fn edit(request: &RequestHandle, user: &User, kind: Edit) -> Page {
         "require_password" => has_password,
         "is_profile_edit" => kind == Edit::Profile,
     ];
-    let form = form(&services, user, options)?;
+    let form = form(&services, user, &options)?;
     if let Some(mut data) = submitted {
         // The field of the name is disabled, so the request does not have it.
         data.insert("username", user.identifier().map_err(throwable)?.into());

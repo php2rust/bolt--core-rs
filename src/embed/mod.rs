@@ -206,11 +206,11 @@ fn data(sites: &impl Sites, page: &Page) -> Outcome<PhpArray> {
     Ok(data)
 }
 
-/// Adds the title to the code of YouTube when it has none, for programs that
+/// Adds the title to the code of `YouTube` when it has none, for programs that
 /// read the page aloud. Bolt does this in `EmbedController`, but it does not
 /// escape the title.
 fn with_title(mut data: PhpArray) -> PhpArray {
-    let text = |key: &str| data.get(&key.into()).map(arr::text).unwrap_or_default();
+    let text = |key: &str| data.get(&key.into()).map_or_default(arr::text);
     let html = text("html");
     let is_named = html
         .split("title=")

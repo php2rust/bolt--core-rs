@@ -23,10 +23,7 @@ pub fn read(address: &Uri, body: &[u8]) -> PhpArray {
 fn is_xml(address: &Uri) -> bool {
     let path = address.get_path();
     let query = parse_str(address.get_query().as_bytes());
-    let format = query
-        .get(&"format".into())
-        .map(arr::text)
-        .unwrap_or_default();
+    let format = query.get(&"format".into()).map_or_default(arr::text);
     pathinfo_extension(path.as_bytes()).eq_ignore_ascii_case(b"xml")
         || format.eq_ignore_ascii_case("xml")
 }

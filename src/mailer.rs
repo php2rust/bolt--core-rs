@@ -1,6 +1,10 @@
 //! The services of `config/packages/mailer.yaml`: sends mails that Twig
 //! templates make.
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "Twig shares its environment in an Rc"
+)]
 use std::rc::Rc;
 use std::sync::Arc;
 

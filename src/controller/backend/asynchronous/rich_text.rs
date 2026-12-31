@@ -122,13 +122,13 @@ fn list(request: &RequestHandle, editor: RichText, kind: Kind) -> Page {
                 "url" => format!("{prefix}{path}"),
             ]
         } else {
-            let size = file
+            let length = file
                 .get_size()
                 .map_err(|error| throwable(error.to_thrown()))?;
             php_array![
                 "title" => path.as_str(),
                 "url" => format!("/files/{path}"),
-                "size" => bytes(size, 1),
+                "size" => bytes(length, 1),
             ]
         };
         entries.push(entry.into());

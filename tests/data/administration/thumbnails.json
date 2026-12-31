@@ -1,0 +1,1010 @@
+[
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "contain",
+        "size": [
+            30,
+            23
+        ],
+        "pixels": "3a4852bcfc41e1dae0f6e0644aebbf3e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "contain",
+        "size": [
+            26,
+            20
+        ],
+        "pixels": "4db37e3baea7cc9178aa94a1603e973e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "contain",
+        "size": [
+            100,
+            77
+        ],
+        "pixels": "6674468b42620cf6fdc03c6cfbcc6539"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "contain",
+        "size": [
+            30,
+            23
+        ],
+        "pixels": "3a4852bcfc41e1dae0f6e0644aebbf3e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "max",
+        "size": [
+            30,
+            23
+        ],
+        "pixels": "3a4852bcfc41e1dae0f6e0644aebbf3e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "max",
+        "size": [
+            26,
+            20
+        ],
+        "pixels": "4db37e3baea7cc9178aa94a1603e973e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "max",
+        "size": [
+            61,
+            47
+        ],
+        "pixels": "5734310446817042646fa62bbcc24af1"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "max",
+        "size": [
+            30,
+            23
+        ],
+        "pixels": "3a4852bcfc41e1dae0f6e0644aebbf3e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "fill",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "487701129658c1805890c7c32f20b3fb"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "fill",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "002825cfd3af85e76d268fe4a9e5a3b2"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "fill",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "8e43c28b21504a47cc375516433b3d7c"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "fill",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "a416513f8d8ae851057be3ca646e373e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "stretch",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "2bb563ab16732f84b0ba5672157e39c8"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "stretch",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "8055f7b4882e1be9a8b5535c94314dd7"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "stretch",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "24ddaaea7e3b94190ef15a5f1691cb83"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "stretch",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "c5a1f29a2838a09c3099f1117ea3a635"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "7ca6824eff2fac78432b2b25cab7f956"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "b60d12e57b541618b527527270844e84"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "d7e2d2e4b5ed56a9b934fea87462749a"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "fcf0c00456ae78fb097d65ca55576704"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop-top-left",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "596da2e966cd58496f06b78de3bbfa83"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop-top-left",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "f4e4f3ab0623a157741bcee9db592083"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop-top-left",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "7c49630bd5ae75f041a55208592c6d5e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop-top-left",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "d3aa3decea45c1ef1679dddb60192ea3"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop-25-75",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "457ad860e01d5ed9dead367e69dbbbb4"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop-25-75",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "84721d03d3375f945ce9864f4d93593e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop-25-75",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "671e0e9368bad388996eac4d766e6c7d"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop-25-75",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "ad4b7db81fdb46c7e0e99a4836cd33be"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop-25-75-2",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "a90bdb56b62531484281e9325e1751bb"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop-25-75-2",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "c0ca2240af5be227b803657d53ff57d0"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop-25-75-2",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "11c89f2cdb8af25d2abf2affd15186c6"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop-25-75-2",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "15b8cdcddd46d4726d46a5869d2cff63"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "other",
+        "size": [
+            30,
+            23
+        ],
+        "pixels": "3a4852bcfc41e1dae0f6e0644aebbf3e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "other",
+        "size": [
+            26,
+            20
+        ],
+        "pixels": "4db37e3baea7cc9178aa94a1603e973e"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "other",
+        "size": [
+            100,
+            77
+        ],
+        "pixels": "6674468b42620cf6fdc03c6cfbcc6539"
+    },
+    {
+        "original": [
+            61,
+            47
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "other",
+        "size": [
+            30,
+            23
+        ],
+        "pixels": "3a4852bcfc41e1dae0f6e0644aebbf3e"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "contain",
+        "size": [
+            13,
+            30
+        ],
+        "pixels": "42ef1b21c37d24942f0eec5675b25fe9"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "contain",
+        "size": [
+            9,
+            20
+        ],
+        "pixels": "da6d4547036450c68be566144c00fd5b"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "contain",
+        "size": [
+            53,
+            120
+        ],
+        "pixels": "10aa1ca7fbd4ffca385d2788c089816d"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "contain",
+        "size": [
+            30,
+            68
+        ],
+        "pixels": "208804dbeac97448a9e1748ed49f13c3"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "max",
+        "size": [
+            13,
+            30
+        ],
+        "pixels": "42ef1b21c37d24942f0eec5675b25fe9"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "max",
+        "size": [
+            9,
+            20
+        ],
+        "pixels": "da6d4547036450c68be566144c00fd5b"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "max",
+        "size": [
+            40,
+            90
+        ],
+        "pixels": "d516c6a0225c5d2f3dcf840a49409327"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "max",
+        "size": [
+            30,
+            68
+        ],
+        "pixels": "208804dbeac97448a9e1748ed49f13c3"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "fill",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "3cb9b82f1b830e6467626d9a08857d3f"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "fill",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "b56d44c075798e488a5035aa57c3626f"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "fill",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "33d67ac61c22b6540415c98b4e02aaf6"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "fill",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "809073124b90b55f2a61673327a2ccbc"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "stretch",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "8ff8af3062ccb827a9a35b056b4a9e9b"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "stretch",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "0cc42816cbe6361c246828a18d8513e1"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "stretch",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "a6ae0aa4e7cb2c62db8045c8054fc666"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "stretch",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "177d81b4e5a2cb8b0c047c9887e8577f"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "e2b063b5c070be8b4bb7885d91c218fc"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "437eaa2900ce36f2e4fd8544472d53b0"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "e60c0b3e6d4ad76a3b3d575223b2011e"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "f8479ffe9685a066f28da20f34384f29"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop-top-left",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "e14209d91a664d59d1c89e3765b05c0d"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop-top-left",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "88d6c7ec57e615fbce7d764ba8794ea6"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop-top-left",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "3a6aaf0cee5768ed714341c8e316ef84"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop-top-left",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "f54b915721101f9d2c09d611e2034b04"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop-25-75",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "5b4047915c4c1d27ed32208e9072313a"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop-25-75",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "a65a8cb4f81f1c5efad976477cdd4fca"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop-25-75",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "0f5a70490a531f6aaff457cd7c1f4a5e"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop-25-75",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "ba030dbf1a7287f316ed373343759253"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "crop-25-75-2",
+        "size": [
+            30,
+            30
+        ],
+        "pixels": "693ae630f14d11d11ff4f249976ab16a"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "crop-25-75-2",
+        "size": [
+            100,
+            20
+        ],
+        "pixels": "d93053665c8a8f7e878a03df656eaa91"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "crop-25-75-2",
+        "size": [
+            100,
+            120
+        ],
+        "pixels": "58f0bf88d137863af6fc4383df42eced"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "crop-25-75-2",
+        "size": [
+            30,
+            300
+        ],
+        "pixels": "4caaee1c19dad5d80034fdc5f838f5bf"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 30,
+        "fit": "other",
+        "size": [
+            13,
+            30
+        ],
+        "pixels": "42ef1b21c37d24942f0eec5675b25fe9"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 20,
+        "fit": "other",
+        "size": [
+            9,
+            20
+        ],
+        "pixels": "da6d4547036450c68be566144c00fd5b"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 100,
+        "height": 120,
+        "fit": "other",
+        "size": [
+            53,
+            120
+        ],
+        "pixels": "10aa1ca7fbd4ffca385d2788c089816d"
+    },
+    {
+        "original": [
+            40,
+            90
+        ],
+        "width": 30,
+        "height": 300,
+        "fit": "other",
+        "size": [
+            30,
+            68
+        ],
+        "pixels": "208804dbeac97448a9e1748ed49f13c3"
+    }
+]

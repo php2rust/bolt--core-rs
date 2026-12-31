@@ -156,8 +156,8 @@ const IDE: &[u8] = b"phpstorm";
 pub fn file_link(_: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
     let line = ops::to_int(arguments.value(1));
-    let link = FileLinkFormatter::new(Some(IDE)).format(arguments.text(0)?.as_bytes(), line);
-    Ok(link.map_or(Value::Bool(false), Value::from))
+    let address = FileLinkFormatter::new(Some(IDE)).format(arguments.text(0)?.as_bytes(), line);
+    Ok(address.map_or(Value::Bool(false), Value::from))
 }
 
 /// `isCurrent()`: whether a record, an entry of a menu or a locale is that

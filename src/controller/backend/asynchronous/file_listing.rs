@@ -3,6 +3,7 @@
 
 use php2rs_compatibility_tools::value::path::basename_str;
 use php2rs_compatibility_tools::value::{PhpArray, Value};
+use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_kernel::controller_resolver::Class;
 use symfony_http_kernel::exception::Throwable;
@@ -38,7 +39,7 @@ fn index(request: &RequestHandle) -> Page {
     if !is_granted.map_err(throwable)? {
         return json("permission denied", 401);
     }
-    let address = request.with_mut(|request| request.get_path_info());
+    let address = request.with_mut(Request::get_path_info);
     let address = address.map_err(foundation)?.to_string_lossy().into_owned();
     let kind = string("type", "")?;
     let files = files(&services, &location, top, &kind, &address);

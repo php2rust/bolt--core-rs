@@ -5,7 +5,7 @@ use std::net::ToSocketAddrs;
 
 use php2rs_compatibility_tools::value::Thrown;
 use php2rs_compatibility_tools::value::random::random_bytes;
-use php2rs_compatibility_tools::value::url::parse_url;
+use php2rs_compatibility_tools::value::url::{bin2hex, parse_url};
 use symfony_http_foundation::ip_utils::is_private_ip;
 
 use crate::entity::Outcome;
@@ -67,5 +67,5 @@ pub fn look_up(host: &str) -> Host {
 /// `bin2hex(random_bytes(6))`: the name of a temporary file.
 pub fn random_name() -> Outcome<String> {
     let bytes = random_bytes(NAME_BYTES)?;
-    Ok(bytes.iter().map(|byte| format!("{byte:02x}")).collect())
+    Ok(String::from_utf8_lossy(&bin2hex(&bytes)).into_owned())
 }

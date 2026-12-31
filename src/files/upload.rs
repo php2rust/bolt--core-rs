@@ -81,7 +81,7 @@ impl Handler<'_> {
     pub fn store(&self, file: &UploadedFile) -> Result<String, Refusal> {
         let path = file.file().get_pathname();
         let unreadable = || {
-            let path = String::from_utf8_lossy(path.as_ref());
+            let path = String::from_utf8_lossy(path);
             Refusal::Failure(format!(
                 "The \"{path}\" file does not exist or is not readable."
             ))
@@ -89,7 +89,7 @@ impl Handler<'_> {
         if file.get_error() != ARRIVED {
             return Err(unreadable());
         }
-        let contents = php2rs_compatibility_tools::value::path::to_path(path.as_ref());
+        let contents = php2rs_compatibility_tools::value::path::to_path(path);
         let contents = contents
             .and_then(|path| std::fs::read(path).ok())
             .ok_or_else(unreadable)?;

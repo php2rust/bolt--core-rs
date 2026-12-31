@@ -102,10 +102,10 @@ impl Folder {
                 let mut parts = name.splitn(3, '.').map(str::to_owned);
                 let (domain, locale, format) = (parts.next()?, parts.next()?, parts.next()?);
                 Some(File {
+                    path,
                     domain,
                     locale,
                     format,
-                    path,
                 })
             })
             .collect();

@@ -2,7 +2,7 @@
 //! for files.
 
 use std::fs::File;
-use std::io::{BufReader, Read};
+use std::io::{BufRead, BufReader};
 use std::path::Path;
 
 use symfony_finder::SplFileInfo;
@@ -109,8 +109,12 @@ fn size(path: &Path) -> Option<(usize, usize)> {
 }
 
 /// The size of an SVG file. As PHP does, it reads only whole numbers with or
-/// without a unit, and does not look at `viewBox`.
-fn drawing_size(contents: impl Read) -> Option<(usize, usize)> {
+/// without a unit, and does not look at `viewBox`. The file must start with a
+/// tag, without a space before it.
+pub fn drawing_size(mut contents: impl BufRead) -> Option<(usize, usize)> {
+    if contents.fill_buf().ok()?.first() != Some(&b'<') {
+        return None;
+    }
     let side = |attributes: &[OwnedAttribute], name: &str| {
         let attribute = attributes
             .iter()
@@ -129,8 +133,8 @@ fn drawing_size(contents: impl Read) -> Option<(usize, usize)> {
         } = event.ok()?
         {
             let is_drawing = name.local_name.eq_ignore_ascii_case("svg");
-            let size = (side(&attributes, "width")?, side(&attributes, "height")?);
-            return is_drawing.then_some(size);
+            let dimensions = (side(&attributes, "width")?, side(&attributes, "height")?);
+            return is_drawing.then_some(dimensions);
         }
     }
     None

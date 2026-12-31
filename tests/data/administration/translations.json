@@ -1,0 +1,1019 @@
+{
+    "files": {
+        "shop.en.xlf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.0\" version=\"2.0\" srcLang=\"en\" trgLang=\"en\"><file id=\"shop.en\"><unit id=\"a\" name=\"cart\"><notes><note category=\"state\">new</note></notes><segment><source>cart</source><target>Cart</target></segment></unit></file></xliff>",
+        "shop.de.yaml": "cart: Wagen\nmore:\n    two: Zwei\n",
+        "shop.fr.json": "{\"cart\": \"Panier\", \"more\": {\"two\": \"Deux\"}}",
+        "shop.it.po": "msgid \"\"\nmsgstr \"\"\n\nmsgid \"cart\"\nmsgstr \"Carrello\"\n",
+        "shop.pl.csv": "cart;Koszyk\n",
+        "shop.es.ini": "cart = \"Carro\"\n",
+        "shop+intl-icu.cs.xlf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.0\" version=\"2.0\" srcLang=\"en\" trgLang=\"cs\"><file id=\"shop.en\"><unit id=\"a\" name=\"cart\"><notes><note category=\"state\">new</note></notes><segment><source>cart</source><target>Cart</target></segment></unit></file></xliff>"
+    },
+    "cases": [
+        {
+            "locale": "en",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.en.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.en.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.en.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "update",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.en.xlf"
+            ],
+            "messages": {
+                "cart": "Other"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.en.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.en.xlf"
+            ],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "en",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.en.xlf"
+            ],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "de",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.de.yaml"
+            ],
+            "messages": {
+                "cart": "Wagen",
+                "more.two": "Zwei",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Wagen",
+                "more.two": "Zwei"
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [],
+            "messages": {
+                "cart": "Wagen",
+                "more.two": "Zwei"
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.de.yaml"
+            ],
+            "messages": {
+                "cart": "Wagen",
+                "more.two": "Zwei",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "update",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.de.yaml"
+            ],
+            "messages": {
+                "cart": "Other",
+                "more.two": "Zwei"
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.de.yaml"
+            ],
+            "messages": {
+                "cart": "Wagen",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.de.yaml"
+            ],
+            "messages": {
+                "cart": "Wagen",
+                "more.two": "Zwei"
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.de.yaml"
+            ],
+            "messages": {
+                "more.two": "Zwei"
+            },
+            "notes": null
+        },
+        {
+            "locale": "de",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.de.yaml"
+            ],
+            "messages": {
+                "cart": "Wagen"
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.fr.json"
+            ],
+            "messages": {
+                "cart": "Panier",
+                "more.two": "Deux",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Panier",
+                "more.two": "Deux"
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [],
+            "messages": {
+                "cart": "Panier",
+                "more.two": "Deux"
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.fr.json"
+            ],
+            "messages": {
+                "cart": "Panier",
+                "more.two": "Deux",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "update",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.fr.json"
+            ],
+            "messages": {
+                "cart": "Other",
+                "more.two": "Deux"
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.fr.json"
+            ],
+            "messages": {
+                "cart": "Panier",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.fr.json"
+            ],
+            "messages": {
+                "cart": "Panier",
+                "more.two": "Deux"
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.fr.json"
+            ],
+            "messages": {
+                "more.two": "Deux"
+            },
+            "notes": null
+        },
+        {
+            "locale": "fr",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.fr.json"
+            ],
+            "messages": {
+                "cart": "Panier"
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.it.po"
+            ],
+            "messages": {
+                "cart": "Carrello",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Carrello"
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.it.po"
+            ],
+            "messages": {
+                "cart": "Carrello",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.it.po"
+            ],
+            "messages": {
+                "cart": "Carrello",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "update",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.it.po"
+            ],
+            "messages": {
+                "cart": "Other"
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.it.po"
+            ],
+            "messages": {
+                "cart": "Carrello",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.it.po"
+            ],
+            "messages": {
+                "cart": "Carrello"
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Carrello"
+            },
+            "notes": null
+        },
+        {
+            "locale": "it",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.it.po"
+            ],
+            "messages": {
+                "cart": "Carrello"
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.pl.csv"
+            ],
+            "messages": {
+                "cart": "Koszyk",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Koszyk"
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.pl.csv"
+            ],
+            "messages": {
+                "cart": "Koszyk",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.pl.csv"
+            ],
+            "messages": {
+                "cart": "Koszyk",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "update",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.pl.csv"
+            ],
+            "messages": {
+                "cart": "Other"
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.pl.csv"
+            ],
+            "messages": {
+                "cart": "Koszyk",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [],
+            "messages": {
+                "cart": "Koszyk"
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Koszyk"
+            },
+            "notes": null
+        },
+        {
+            "locale": "pl",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [],
+            "messages": {
+                "cart": "Koszyk"
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.es.ini"
+            ],
+            "messages": {
+                "cart": "Carro",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Carro"
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.es.ini"
+            ],
+            "messages": {
+                "cart": "Carro",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.es.ini"
+            ],
+            "messages": {
+                "cart": "Carro",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "update",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.es.ini"
+            ],
+            "messages": {
+                "cart": "Other"
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.es.ini"
+            ],
+            "messages": {
+                "cart": "Carro",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.es.ini"
+            ],
+            "messages": {
+                "cart": "Carro"
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Carro"
+            },
+            "notes": null
+        },
+        {
+            "locale": "es",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.es.ini"
+            ],
+            "messages": {
+                "cart": "Carro"
+            },
+            "notes": null
+        },
+        {
+            "locale": "cs",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop+intl-icu.cs.xlf",
+                "shop.cs.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "cs",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "cs",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop+intl-icu.cs.xlf",
+                "shop.cs.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "cs",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop+intl-icu.cs.xlf",
+                "shop.cs.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "cs",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop+intl-icu.cs.xlf",
+                "shop.cs.xlf"
+            ],
+            "messages": {
+                "cart": "Cart",
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "cs",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.cs.xlf"
+            ],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "cs",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "cs",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.cs.xlf"
+            ],
+            "messages": {
+                "cart": "Cart"
+            },
+            "notes": [
+                {
+                    "category": "state",
+                    "content": "new"
+                }
+            ]
+        },
+        {
+            "locale": "hu",
+            "change": "create",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.hu.xlf"
+            ],
+            "messages": {
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "create",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.hu.xlf"
+            ],
+            "messages": {
+                "cart": "Other"
+            },
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "create",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.hu.xlf"
+            ],
+            "messages": {
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "update",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [
+                "shop.hu.xlf"
+            ],
+            "messages": {
+                "new.key": "É <b> & \"x\""
+            },
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "update",
+            "key": "cart",
+            "text": "Other",
+            "changed": [
+                "shop.hu.xlf"
+            ],
+            "messages": {
+                "cart": "Other"
+            },
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "update",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [
+                "shop.hu.xlf"
+            ],
+            "messages": {
+                "more.two": " a ]]> b \n c "
+            },
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "delete",
+            "key": "new.key",
+            "text": "É <b> & \"x\"",
+            "changed": [],
+            "messages": [],
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "delete",
+            "key": "cart",
+            "text": "Other",
+            "changed": [],
+            "messages": [],
+            "notes": null
+        },
+        {
+            "locale": "hu",
+            "change": "delete",
+            "key": "more.two",
+            "text": " a ]]> b \n c ",
+            "changed": [],
+            "messages": [],
+            "notes": null
+        }
+    ]
+}
