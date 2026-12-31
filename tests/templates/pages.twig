@@ -1,0 +1,137 @@
+{# Compared with PHP, block by block: tests/templates.rs. #}
+{% block translate %}
+    {{ __('general.phrase.no-content-found') }}
+{% endblock %}
+
+{% block translate_locale %}
+    {{ __('action.save', {}, null, 'nl') }}
+{% endblock %}
+
+{% block translate_parameters %}
+    {{ __('general.greeting', {'%name%': 'Ann'}) }}
+{% endblock %}
+
+{% block translate_missing %}
+    {{ __('nothing.here') }}
+{% endblock %}
+
+{% block htmllang %}
+    {{ htmllang() }}
+{% endblock %}
+
+{% block locale %}
+    {{ locale('nl')|json_encode|raw }}
+{% endblock %}
+
+{% block locale_region %}
+    {{ locale('pt_BR')|json_encode|raw }}
+{% endblock %}
+
+{% block locale_unknown %}
+    {{ locale('xx')|json_encode|raw }}
+{% endblock %}
+
+{% block locales %}
+    {% for item in locales() %}{{ item.code }}={{ item.name }}={{ item.link|default('-') }} {% endfor %}
+{% endblock %}
+
+{% block flag %}
+    {{ flag('en') }}
+{% endblock %}
+
+{% block flag_region %}
+    {{ flag('pt_BR') }}
+{% endblock %}
+
+{% block flag_unknown %}
+    {{ flag('xx') }}
+{% endblock %}
+
+{% block asset %}
+    {{ asset('css/theme.css') }} {{ asset('kittens.jpg', 'files') }} {{ asset('robots.txt', 'public') }}
+{% endblock %}
+
+{% block asset_theme %}
+    {{ asset('css/theme.css', 'theme') }}
+{% endblock %}
+
+{% block canonical %}
+    {{ canonical() }}
+{% endblock %}
+
+{% block absolute_link %}
+    {{ absolute_link('page/this-is-a-page') }}
+{% endblock %}
+
+{% block absolute_link_host %}
+    {{ absolute_link('https://example.org/a') }}
+{% endblock %}
+
+{% block absolute_link_slash %}
+    {{ absolute_link('/contact') }} {{ absolute_link('example.org/a') }} {{ absolute_link('#top') }} {{ absolute_link('mailto:a@example.org') }}
+{% endblock %}
+
+{% block extension_exists %}
+    {{ extension_exists('bolt/forms')|json_encode }}
+{% endblock %}
+
+{% block is_extension %}
+    {{ 'Bolt\\Extension\\Nothing' is extension ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block menu %}
+    {{ menu() }}
+{% endblock %}
+
+{% block menu_named %}
+    {{ menu('main', 'helpers/_menu.html.twig', 'top', false) }}
+{% endblock %}
+
+{% block menu_missing %}
+    {{ menu('nothing') }}
+{% endblock %}
+
+{% block menu_array %}
+    {{ menu_array('main')|length }} {{ menu_array('main')|first|json_encode|raw }}
+{% endblock %}
+
+{% block countwidgets %}
+    {{ countwidgets('aside_top') }}
+{% endblock %}
+
+{% block listwidgets %}
+    {{ listwidgets('aside_top')|length }}
+{% endblock %}
+
+{% block haswidgets %}
+    {{ haswidgets('aside_top')|json_encode }}
+{% endblock %}
+
+{% block widgets %}
+    [{{ widgets('aside_top') }}]
+{% endblock %}
+
+{% block widget_missing %}
+    [{{ widget('Nothing') }}]
+{% endblock %}
+
+{% block config %}
+    {{ config.get('general/sitename') }} {{ config.get('general/nothing', 'none') }} {{ config.has('general/theme')|json_encode }}
+{% endblock %}
+
+{% block default_locale %}
+    {{ defaultLocale }}
+{% endblock %}
+
+{% block setcontent_none %}
+    {% setcontent found = 'entries' where {title: 'nothing at all'} %}{{ found|length }}
+{% endblock %}
+
+{% block setcontent_one %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entry/29' %}{{ found.id }}
+{% endblock %}
+
+{% block setcontent_returnsingle %}
+    {% setcontent found = 'entries' limit 1 order 'id' returnsingle %}{{ found.id }}
+{% endblock %}

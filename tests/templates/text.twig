@@ -1,0 +1,232 @@
+{# Compared with PHP, block by block: tests/templates.rs. #}
+{% block sanitise %}
+    {{ '<p onclick="a()">Text <b>bold</b></p>'|sanitise|raw }}
+{% endblock %}
+
+{% block sanitise_script %}
+    {{ '<p>One</p><script>alert(1)</script><a href="https://example.org/" target="_blank">two</a>'|sanitise|raw }}
+{% endblock %}
+
+{% block markdown %}
+    {{ '# Title\n\nSome *text* with a [link](https://example.org).\n\n- one\n- two'|markdown }}
+{% endblock %}
+
+{% block sanitise_style %}
+    {{ '<p style="color: red; position: fixed; width: 10px" class="a" id="b" data-x="1">x</p>'|sanitise|raw }}
+{% endblock %}
+
+{% block sanitise_links %}
+    {{ '<a href="javascript:alert(1)">a</a><a href="/b" target="other">b</a><a href="mailto:a@example.org" title="t">c</a>'|sanitise|raw }}
+{% endblock %}
+
+{% block sanitise_image %}
+    {{ '<img src="/a.jpg" onerror="x()" alt="A" width="10"><img src="data:image/png;base64,AAAA">'|sanitise|raw }}
+{% endblock %}
+
+{% block sanitise_nesting %}
+    {{ '<p>One<div>two</div><ul><li>three</ul><b><i>four</b></i>'|sanitise|raw }}
+{% endblock %}
+
+{% block sanitise_text %}
+    {{ 'a < b & c &amp; d &nbsp; é "q"'|sanitise|raw }}
+{% endblock %}
+
+{% block sanitise_frame %}
+    {{ '<iframe src="https://www.youtube.com/embed/x" allowfullscreen></iframe><object data="a"></object>'|sanitise|raw }}
+{% endblock %}
+
+{% block sanitise_table %}
+    {{ '<table><tbody><tr><td width="10">x</td></tr></tbody></table>'|sanitise|raw }}
+{% endblock %}
+
+{% block markdown_html %}
+    {{ '<b>bold</b> **strong** `code`'|markdown }}
+{% endblock %}
+
+{% block markdown_table %}
+    {{ 'a|b\n-|-\n1|2'|markdown }}
+{% endblock %}
+
+{% block markdown_table_aligned %}
+    {{ 'a|b|c\n:-|:-:|-:\n1|*2*|3\n4|5|6'|markdown }}
+{% endblock %}
+
+{% block markdown_code %}
+    {{ '```php\n<b>$a</b>\n```\n\n    indented'|markdown }}
+{% endblock %}
+
+{% block markdown_list %}
+    {{ '1. one\n2. two\n   - nested\n   - more\n\nText'|markdown }}
+{% endblock %}
+
+{% block markdown_loose_list %}
+    {{ '- one\n\n- two'|markdown }}
+{% endblock %}
+
+{% block markdown_quote %}
+    {{ '> quote\n> more\n\n---\n\nend'|markdown }}
+{% endblock %}
+
+{% block markdown_break %}
+    {{ 'one  \ntwo\nthree'|markdown }}
+{% endblock %}
+
+{% block markdown_image %}
+    {{ '![alt](/a.jpg "Title") [ref]\n\n[ref]: https://example.org "T"'|markdown }}
+{% endblock %}
+
+{% block markdown_autolink %}
+    {{ 'See https://example.org/a and <https://example.org/b> or <a@example.org>'|markdown }}
+{% endblock %}
+
+{% block markdown_strike %}
+    {{ '~~gone~~ _em_ __strong__ a_b_c'|markdown }}
+{% endblock %}
+
+{% block markdown_heading %}
+    {{ 'Title {#id .class}\n=====\n\nSub\n---\n\n### Three ###'|markdown }}
+{% endblock %}
+
+{% block markdown_definition %}
+    {{ 'Term\n: Meaning\n: Other'|markdown }}
+{% endblock %}
+
+{% block markdown_footnote %}
+    {{ 'Text[^1]\n\n[^1]: The note'|markdown }}
+{% endblock %}
+
+{% block markdown_abbreviation %}
+    {{ 'The HTML text\n\n*[HTML]: Hyper Text'|markdown }}
+{% endblock %}
+
+{% block markdown_quotes %}
+    {{ '"a" & \'b\' < c &copy;'|markdown }}
+{% endblock %}
+
+{% block markdown_block_html %}
+    {{ '<div>\n*text*\n</div>\n\nafter'|markdown }}
+{% endblock %}
+
+{% block markdown_empty %}
+    [{{ ''|markdown }}]
+{% endblock %}
+
+{% block markdown_function %}
+    {{ markdown('**strong**') }}
+{% endblock %}
+
+{% block shy %}
+    {{ 'incomprehensibilities and short'|shy }}
+{% endblock %}
+
+{% block placeholders %}
+    {{ 'Hello %name% and %other%'|placeholders({'%name%': 'World', name: 'You'}) }}
+{% endblock %}
+
+{% block placeholders_braces %}
+    {{ 'Hello {name}, {{ name }} (name)'|placeholders({name: 'You'}) }}
+{% endblock %}
+
+{% block safestring %}
+    {{ 'Hé, World! ©2024/a_b'|safestring }}
+{% endblock %}
+
+{% block safestring_strict %}
+    {{ 'Hé, World! ©2024/a_b'|safestring(true) }}
+{% endblock %}
+
+{% block safestring_extra %}
+    {{ 'Hé, World! ©2024/a_b'|safestring(false, '/!') }}
+{% endblock %}
+
+{% block plaintext %}
+    {{ '<p>One</p><p>two &amp; <i>three</i></p>'|plaintext }}
+{% endblock %}
+
+{% block title_case %}
+    {{ 'hello big world'|title_case }}
+{% endblock %}
+
+{% block title_case_camel %}
+    {{ 'helloBig_world-now'|title_case }}
+{% endblock %}
+
+{% block slug %}
+    {{ 'Hé, World! ©2024/a_b'|slug }}
+{% endblock %}
+
+{% block slug_empty %}
+    [{{ ''|slug }}]
+{% endblock %}
+
+{% block slug_german %}
+    {{ 'Größe Übung ß'|slug }}
+{% endblock %}
+
+{% block ucwords %}
+    {{ 'hello big-world'|ucwords }}
+{% endblock %}
+
+{% block ucwords_delimiters %}
+    {{ 'hello big-world'|ucwords('-') }}
+{% endblock %}
+
+{% block preg_replace %}
+    {{ 'one two three'|preg_replace('/t(\\w)/', '<$1>') }}
+{% endblock %}
+
+{% block preg_replace_limit %}
+    {{ 'aaa'|preg_replace('/a/', 'b', 2) }}
+{% endblock %}
+
+{% block preg_replace_remove %}
+    {{ 'a1b2'|preg_replace('/\\d/') }}
+{% endblock %}
+
+{% block format_bytes %}
+    {{ 0|format_bytes }} {{ 1023|format_bytes }} {{ 1024|format_bytes }} {{ 1234567|format_bytes }} {{ 1234567890|format_bytes(0) }}
+{% endblock %}
+
+{% block url_decode %}
+    {{ 'a%20b+c%C3%A9'|url_decode }}
+{% endblock %}
+
+{% block json_decode %}
+    {{ '{"a": [1, 2], "b": {"c": "d"}}'|json_decode.b.c }}
+{% endblock %}
+
+{% block json_decode_array %}
+    {{ '{"a": [1, 2], "b": {"c": "d"}}'|json_decode(true)|keys|join(',') }}
+{% endblock %}
+
+{% block json_decode_bad %}
+    [{{ '{bad'|json_decode }}]
+{% endblock %}
+
+{% block json_encode %}
+    {{ {a: 1.0, b: 'é/x', c: [], d: null}|json_encode|raw }}
+{% endblock %}
+
+{% block is_json %}
+    {{ '{"a": 1}' is json ? 'yes' : 'no' }} {{ 'x{' is json ? 'yes' : 'no' }} {{ '1' is json ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block localdate %}
+    {{ '2024-03-05 10:11:12'|localdate }}
+{% endblock %}
+
+{% block localdate_format %}
+    {{ '2024-03-05 10:11:12'|localdate('%A %e %B %Y') }}
+{% endblock %}
+
+{% block localdate_locale %}
+    {{ '2024-03-05 10:11:12'|localdate('D j M Y', 'nl') }}
+{% endblock %}
+
+{% block localdate_zone %}
+    {{ '2024-03-05 10:11:12'|localdate('H:i', 'en', 'Asia/Tokyo') }}
+{% endblock %}
+
+{% block localdate_php_format %}
+    {{ '2024-03-05 10:11:12'|localdate('F j, Y H:i', 'de') }}
+{% endblock %}

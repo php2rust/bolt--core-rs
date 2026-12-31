@@ -209,15 +209,7 @@ impl HttpKernelInterface for Kernel {
         catch: bool,
     ) -> Result<ResponseHandle, Throwable> {
         shut_down();
-        let host = request
-            .with_mut(Request::get_scheme_and_http_host)
-            .map_or_default(|host| host.to_string_lossy().into_owned());
-        let page = request
-            .with(|request| arr::isset(request.query().all(), "page").map_or(1, ops::to_int));
-        let site = self.site.clone().with_host_url(&host).with_page(page);
-        let environment = templating::environment(&site, &self.services, self.theme);
-        templating::set(Some(environment.map_err(controller::throwable)?));
-        let guard = site.enter();
+        let guard = self.enter(request).map_err(controller::throwable)?;
         let response = self.inner.handle(request, request_type, catch);
         if response.is_ok() {
             drop(guard);
@@ -227,6 +219,37 @@ impl HttpKernelInterface for Kernel {
             KEPT.set(Some(guard));
         }
         response
+    }
+}
+
+impl Kernel {
+    /// Makes the site and the templates the current ones of the thread.
+    fn enter(&self, request: &RequestHandle) -> Outcome<Guard> {
+        let host = request
+            .with_mut(Request::get_scheme_and_http_host)
+            .map_or_default(|host| host.to_string_lossy().into_owned());
+        let page = request
+            .with(|request| arr::isset(request.query().all(), "page").map_or(1, ops::to_int));
+        let site = self.site.clone().with_host_url(&host).with_page(page);
+        let environment = templating::environment(&site, &self.services, self.theme);
+        templating::set(Some(environment?));
+        Ok(site.enter())
+    }
+
+    /// Calls a function with the Twig environment of a request that no
+    /// controller answers, such as for the text of a mail.
+    pub fn with_templates<T>(
+        &self,
+        request: &RequestHandle,
+        run: impl FnOnce(&twig::Environment) -> T,
+    ) -> Outcome<Option<T>> {
+        let guard = self.enter(request)?;
+        self.services.requests().push(request.clone());
+        let result = templating::get().map(|environment| run(&environment));
+        self.services.requests().pop();
+        templating::set(None);
+        drop(guard);
+        Ok(result)
     }
 }
 

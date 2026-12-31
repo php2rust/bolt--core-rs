@@ -1,0 +1,94 @@
+//! The functions, filters and tests of Bolt in templates: the blocks of
+//! `tests/templates`, compared with those that PHP renders
+//! (`scripts/record/templates.php`).
+
+use std::sync::Arc;
+
+use bolt::kernel::{Application, Settings};
+use bolt::site;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Value};
+use rstest::rstest;
+use symfony_http_foundation::request::Request;
+use symfony_http_foundation::request_stack::RequestHandle;
+use twig::Environment;
+
+use crate::configuration::options;
+use crate::reference::{manager, recorded, to_json};
+
+#[allow(
+    clippy::all,
+    clippy::pedantic,
+    clippy::nursery,
+    clippy::disallowed_types,
+    unused,
+    reason = "generated code"
+)]
+mod compiled {
+    include!(concat!(env!("OUT_DIR"), "/test_templates.rs"));
+}
+
+/// The request for the page of a record.
+fn request() -> RequestHandle {
+    let mut request = Request::create("http://localhost:8000/entry/29").unwrap();
+    let parameters = [("contentTypeSlug", "entry"), ("slugOrId", "29")];
+    let attributes = request.attributes_mut();
+    attributes.set("_route", "record".into());
+    for (name, value) in parameters {
+        attributes.set(name, value.into());
+    }
+    let parameters = parameters.map(|(name, value)| (name, Value::from(value)));
+    let parameters = PhpArray::from_iter(parameters);
+    attributes.set("_route_params", parameters.into());
+    RequestHandle::new(request)
+}
+
+/// The text of each block, or the message of its error. PHP prints a
+/// notification at its place, the port before the page.
+fn render_blocks(environment: &Environment, name: &str) -> PhpArray {
+    let template = environment.load(name.as_bytes()).unwrap();
+    let mut blocks = PhpArray::new();
+    for block in template.block_names(environment, PhpArray::new()).unwrap() {
+        let result = match template.render_block(environment, &block, PhpArray::new()) {
+            Ok(text) => {
+                let services = site::current().unwrap().services().unwrap();
+                let text = [&services.take_printed(), text.trim_ascii()].concat();
+                PhpString::from(text.trim_ascii()).into()
+            }
+            Err(error) => {
+                let message = error.previous().unwrap_or(&error).to_string();
+                PhpArray::from_iter([("error", Value::from(message))]).into()
+            }
+        };
+        blocks.insert(String::from_utf8(block).unwrap().as_str(), result);
+    }
+    blocks
+}
+
+#[rstest]
+#[case::fields("fields")]
+#[case::images("images")]
+#[case::lists("lists")]
+#[case::pages("pages")]
+#[case::records("records")]
+#[case::related("related")]
+#[case::text("text")]
+fn blocks_are_the_same_as_in_php(#[case] name: &str) {
+    let application = Application::new(Settings {
+        options: options("project"),
+        theme: compiled::TEMPLATES,
+        translations: "{}",
+        table_prefix: "bolt_".to_owned(),
+        backend_url: "/bolt".to_owned(),
+        extensions: Vec::new(),
+    });
+    let kernel = application
+        .unwrap()
+        .kernel_with(Arc::new(manager()))
+        .unwrap();
+    let file = format!("tests/{name}.twig");
+
+    let blocks = kernel.with_templates(&request(), |environment| render_blocks(environment, &file));
+
+    let recorded = recorded(&format!("templates/{name}"));
+    assert_eq!(to_json(blocks.unwrap().unwrap()), to_json(recorded));
+}

@@ -315,13 +315,13 @@ fn listing(arguments: &Arguments<'_>) -> Page {
         return redirect_to_default_locale(request);
     }
     let parameters = query_parameters(request, &definition).map_err(throwable)?;
-    let make = || {
-        let size = arr::isset(&definition, "listing_records").map_or(0, ops::to_int);
+    let fetch = || {
+        let per_page = arr::isset(&definition, "listing_records").map_or(0, ops::to_int);
         let services = site.services()?;
         ContentQuery::new(services.manager(), &slug, &parameters, Scope::All)?
-            .fetch_page(page_number(request)?, size)
+            .fetch_page(page_number(request)?, per_page)
     };
-    let records = match make().map_err(throwable)? {
+    let records = match fetch().map_err(throwable)? {
         Found::One(Some(content)) => return forward_to_record(request, &content),
         Found::One(None) => Pager::empty(),
         Found::Many(records) => records,
@@ -410,8 +410,8 @@ fn taxonomy(arguments: &Arguments<'_>) -> Page {
     let site = site::current().map_err(throwable)?;
     let definition = taxonomy_type(&arguments.text(1), &site.section("taxonomies"));
     let make = || -> Outcome<Context> {
-        let size = match arr::isset(&definition, "listing_records") {
-            Some(size) => ops::to_int(size),
+        let per_page = match arr::isset(&definition, "listing_records") {
+            Some(per_page) => ops::to_int(per_page),
             None => ops::to_int(
                 &site
                     .config()
@@ -421,7 +421,7 @@ fn taxonomy(arguments: &Arguments<'_>) -> Page {
         };
         let page = PageOf {
             number: page_number(request)?,
-            size,
+            size: per_page,
         };
         let services = site.services()?;
         let records = contents::for_taxonomy(

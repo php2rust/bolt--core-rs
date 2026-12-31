@@ -15,5 +15,7 @@ It also has ports of parts of these packages:
   data/locales/dates.json
     Copyright (C) Brian Nesbitt. MIT licence: licenses/nesbot-carbon.txt.
 
-tests/sites has configuration files of bolt/core and bolt/project (MIT,
-Copyright (c) 2015-2021 Bob den Otter).
+templates and translations are copies from bolt/core. site has the configuration
+files and the theme base-2021 of bolt/project and bolt/themes, and tests/sites
+has configuration files of bolt/core and bolt/project (MIT, Copyright (c)
+2015-2021 Bob den Otter).

@@ -13,6 +13,7 @@ use crate::presentation::formatted;
 use crate::repository::Pager;
 use crate::site;
 use crate::support::arr;
+use crate::support::collection::Collection;
 use crate::twig::{Arguments, render};
 
 /// `getArray()`: a page of results or another list as an array.
@@ -22,6 +23,14 @@ fn array(call: &Call<'_>, value: &Value) -> R {
     };
     if let Some(pager) = object.downcast_ref::<Pager>() {
         return Ok(pager.items().clone().into());
+    }
+    if let Some(collection) = object.downcast_ref::<Collection>() {
+        // `(array) $collection` gives the two properties of the object, not
+        // its items. So `|length` is 2 for each collection.
+        let mut properties = PhpArray::new();
+        properties.insert("\0*\0items", collection.items().into());
+        properties.insert("\0*\0escapeWhenCastingToString", false.into());
+        return Ok(properties.into());
     }
     if !object.instance_of("Traversable") {
         return Ok(value.clone());

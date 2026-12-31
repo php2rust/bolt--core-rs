@@ -1,0 +1,74 @@
+{# Compared with PHP, block by block: tests/templates.rs. #}
+{% block related %}
+    {% set from = 26|record %}
+    {% for name, items in from|related %}{{ name }}:{% for item in items %} {{ item.id }}{% endfor %};{% endfor %}
+{% endblock %}
+
+{% block related_to %}
+    {% set to = 10|record %}
+    {% for name, items in to|related %}{{ name }}:{% for item in items %} {{ item.id }}{% endfor %};{% endfor %}
+{% endblock %}
+
+{% block related_one_way %}
+    {% set to = 10|record %}
+    {% for name, items in to|related(bidirectional=false) %}{{ name }}:{% for item in items %} {{ item.id }}{% endfor %};{% endfor %}
+{% endblock %}
+
+{% block related_type %}
+    {% set from = 26|record %}
+    {% for item in from|related('pages') %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block related_limit %}
+    {% set from = 26|record %}
+    {% for item in from|related('pages', true, 1) %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block related_unpublished %}
+    {% set from = 26|record %}
+    {% for item in from|related(null, true, null, false) %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block related_content %}
+    {% set from = 26|record %}
+    {% for item in related_content(from) %}{{ item.id }} {% endfor %}
+{% endblock %}
+
+{% block by_type %}
+    {% set from = 26|record %}
+    {% for name, items in from|related_by_type %}{{ name }}:{% for item in items %} {{ item.id }}{% endfor %};{% endfor %}
+{% endblock %}
+
+{% block by_type_function %}
+    {% set from = 26|record %}
+    {{ related_content_by_type(from)|keys|join(',') }}
+{% endblock %}
+
+{% block first %}
+    {% set from = 26|record %}
+    {{ (from|related_first).id ?? 'none' }}
+{% endblock %}
+
+{% block first_function %}
+    {% set to = 10|record %}
+    {{ first_related_content(to).id ?? 'none' }}
+{% endblock %}
+
+{% block first_type %}
+    {% set from = 26|record %}
+    {{ (from|related_first(null, 'people')).id ?? 'none' }}
+{% endblock %}
+
+{% block values %}
+    {% set from = 26|record %}
+    {{ from|related_values('pages')|json_encode|raw }}
+{% endblock %}
+
+{% block values_function %}
+    {% set from = 26|record %}
+    {{ related_values(from, 'people')|json_encode|raw }}
+{% endblock %}
+
+{% block not_a_record %}
+    {{ 'text'|related|length }}
+{% endblock %}

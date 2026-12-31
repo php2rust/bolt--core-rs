@@ -1,0 +1,17 @@
+{
+    "related": "0:;1:;",
+    "related_to": "0:;1:;2:;",
+    "related_one_way": "0:;1:;2:;",
+    "related_type": "10 17",
+    "related_limit": "10",
+    "related_unpublished": "10 17",
+    "related_content": "10 17",
+    "by_type": "pages: 10 17;",
+    "by_type_function": "pages",
+    "first": "10",
+    "first_function": "26",
+    "first_type": "10",
+    "values": "[10,17]",
+    "values_function": "[]",
+    "not_a_record": "<style>\n\n    .bolt__notification--default {\n        background-color: #e2e3e5 !important;\n        border-color: #d6d8db !important;\n    }\n\n    .bolt__notification--default h1, .bolt__notification--default p, .bolt__notification--default code {\n        color: #555 !important;\n    }\n\n    .bolt__notification--warning {\n        background: #fff3d4 !important;\n        border-left-color: #A46A1F !important;\n    }\n\n    .bolt__notification--warning h1 {\n        color: #A46A1F !important;\n    }\n\n    .bolt__notification--success {\n        background-color: #d4edda !important;\n        border-color: #171 !important;\n    }\n\n    .bolt__notification--success h1 {\n        color: #171 !important;\n    }\n\n    .bolt__notification--danger {\n        background-color: #f8d7da !important;\n        border-color: #721c24 !important;\n    }\n\n    .bolt__notification--danger h1 {\n        color: #721c24 !important;\n    }\n\n    .bolt__notification--info {\n        background-color: #d1ecf1 !important;\n        border-color: #0C5460 !important;\n    }\n\n    .bolt__notification--info h1 {\n        color: #0C5460 !important;\n    }\n\n    .bolt__notification {\n        border: none;\n        border-left-width: 5px !important;\n        border-left-style: solid !important;\n        font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\" !important;\n        font-size: 16px !important;\n        padding: 1rem !important;\n        margin: 1rem 0 !important;\n        line-height: 2.4rem !important;\n        font-weight: normal !important;\n    }\n\n    .bolt__notification h1, .bolt__notification p, .bolt__notification code {\n        letter-spacing: 0 !important;\n        margin: 0.5rem 0 !important;\n        padding: 0 !important;\n        background-color: transparent !important;\n    }\n\n    .bolt__notification h1 {\n        font-size: 133% !important;\n        margin: 0.5rem 0 1.5rem !important;\n        font-weight: bold !important;\n    }\n\n    .bolt__notification p {\n        font-size: 100% !important;\n    }\n\n    .bolt__notification li {\n        font-size: 85% !important;\n        line-height: 1.5rem !important;\n    }\n\n\n    .bolt__notification code {\n        font-family: Consolas, Menlo, Monaco, 'Lucida Console', 'Liberation Mono', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Courier New', monospace, serif !important;\n    }\n\n    .bolt__notification strong {\n        font-weight: bold !important;\n    }\n\n\n</style>\n<div class=\"bolt__notification bolt__notification--warning\">\n    <h1> Warning: Incorrect usage of <code>related</code>-filter or function</h1>\n    <p>The <code>related</code>-filter or function can only be applied to a single Record.</p>\n    <ul>\n            </ul>\n</div>\n0"
+}

@@ -1,0 +1,272 @@
+{# Compared with PHP, block by block: tests/templates.rs. #}
+{% block title %}
+    {% set entry = 29|record %}
+    {{ entry|title }}
+{% endblock %}
+
+{% block title_length %}
+    {% set entry = 29|record %}
+    {{ entry|title(length=8) }}
+{% endblock %}
+
+{% block title_locale %}
+    {% set entry = 29|record %}
+    {{ entry|title('nl') }}
+{% endblock %}
+
+{% block title_of_null %}
+    [{{ null|title }}]
+{% endblock %}
+
+{% block title_of_text %}
+    {{ 'text'|title }}
+{% endblock %}
+
+{% block title_fields_names %}
+    {% set entry = 29|record %}
+    {{ entry|title_fields_names }}
+{% endblock %}
+
+{% block title_fields_names_homepage %}
+    {% set page = 1|record %}
+    {{ page|title_fields_names }}
+{% endblock %}
+
+{% block image %}
+    {% set entry = 29|record %}
+    {{ entry|image }}
+{% endblock %}
+
+{% block image_values %}
+    {% set entry = 29|record %}
+    {{ entry|image(true)|merge({url: null})|json_encode|raw }}
+{% endblock %}
+
+{% block image_of_block %}
+    [{{ (70|record)|image|json_encode }}]
+{% endblock %}
+
+{% block excerpt %}
+    {% set entry = 29|record %}
+    {{ entry|excerpt }}
+{% endblock %}
+
+{% block excerpt_short %}
+    {% set entry = 29|record %}
+    {{ entry|excerpt(40) }}
+{% endblock %}
+
+{% block excerpt_title %}
+    {% set entry = 29|record %}
+    {{ entry|excerpt(60, true) }}
+{% endblock %}
+
+{% block excerpt_focus %}
+    {% set entry = 29|record %}
+    {{ entry|excerpt(90, false, 'dolor') }}
+{% endblock %}
+
+{% block excerpt_of_text %}
+    {{ '<p>One <b>two</b> three &amp; four</p>'|excerpt(12) }}
+{% endblock %}
+
+{% block excerpt_function %}
+    {% set entry = 29|record %}
+    {{ excerpt(entry, 50) }}
+{% endblock %}
+
+{% block excerpt_of_list %}
+    {{ ['one', 'two']|excerpt(50) }}
+{% endblock %}
+
+{% block previous %}
+    {% set entry = 29|record %}
+    {{ (entry|previous).id ?? 'none' }}
+{% endblock %}
+
+{% block previous_id %}
+    {% set entry = 29|record %}
+    {{ (entry|previous('id')).id ?? 'none' }}
+{% endblock %}
+
+{% block previous_any_type %}
+    {% set entry = 29|record %}
+    {{ (entry|previous('id', false)).id ?? 'none' }}
+{% endblock %}
+
+{% block next %}
+    {% set entry = 29|record %}
+    {{ (entry|next).id ?? 'none' }}
+{% endblock %}
+
+{% block next_function %}
+    {% set entry = 29|record %}
+    {{ next_record(entry, 'title').id ?? 'none' }}
+{% endblock %}
+
+{% block previous_function %}
+    {% set entry = 29|record %}
+    {{ previous_record(entry, 'title').id ?? 'none' }}
+{% endblock %}
+
+{% block next_unknown_column %}
+    {% set entry = 29|record %}
+    {{ (entry|next('nothing')).id ?? 'none' }}
+{% endblock %}
+
+{% block link %}
+    {% set entry = 29|record %}
+    {{ entry|link }}
+{% endblock %}
+
+{% block link_canonical %}
+    {% set entry = 29|record %}
+    {{ entry|link(true) }}
+{% endblock %}
+
+{% block link_locale %}
+    {% set entry = 29|record %}
+    {{ entry|link(false, 'nl') }}
+{% endblock %}
+
+{% block link_homepage %}
+    {% set page = 1|record %}
+    {{ page|link }}
+{% endblock %}
+
+{% block link_of_singleton %}
+    {{ (2|record)|link }}
+{% endblock %}
+
+{% block link_of_block %}
+    [{{ (70|record)|link }}]
+{% endblock %}
+
+{% block link_of_draft %}
+    [{{ (60|record)|link }}]
+{% endblock %}
+
+{% block link_of_null %}
+    {{ null|link }}
+{% endblock %}
+
+{% block link_of_taxonomy %}
+    {% set entry = 29|record %}
+    {% for item in (entry|taxonomies).categories ?? [] %}{{ item|link }} {% endfor %}
+{% endblock %}
+
+{% block taxonomies %}
+    {% set entry = 29|record %}
+    {% for type, items in entry|taxonomies %}{{ type }}:{% for key, item in items %} {{ key }}={{ item.name }}={{ item.slug }}{% endfor %};{% endfor %}
+{% endblock %}
+
+{% block has_path %}
+    {% set entry = 29|record %}
+    {{ entry|has_path('title')|json_encode }} {{ entry|has_path('/entries')|json_encode }}
+{% endblock %}
+
+{% block status_options %}
+    {% set entry = 29|record %}
+    {{ entry|status_options|json_encode|raw }}
+{% endblock %}
+
+{% block feature %}
+    {% set entry = 29|record %}
+    {{ entry|feature|json_encode|raw }}
+{% endblock %}
+
+{% block feature_homepage %}
+    {% set page = 1|record %}
+    {{ page|feature }}
+{% endblock %}
+
+{% block record %}
+    {{ (31|record).id }}
+{% endblock %}
+
+{% block record_of_text %}
+    {{ ('31'|record).id }}
+{% endblock %}
+
+{% block record_missing %}
+    [{{ 9999|record }}]
+{% endblock %}
+
+{% block current %}
+    {% set page = 1|record %}
+    {% set entry = 29|record %}
+    {{ entry|current|json_encode }} {{ page|current|json_encode }}
+{% endblock %}
+
+{% block icon %}
+    {% set entry = 29|record %}
+    {{ icon(entry) }}
+{% endblock %}
+
+{% block icon_null %}
+    {{ icon(null) }}
+{% endblock %}
+
+{% block icon_default %}
+    {{ icon(null, 'star') }}
+{% endblock %}
+
+{% block getuser %}
+    {{ getuser('admin').displayName }}
+{% endblock %}
+
+{% block getuser_id %}
+    {{ getuser(id=2).username }}
+{% endblock %}
+
+{% block getuser_email %}
+    {{ getuser(email=getuser('admin').email).id }}
+{% endblock %}
+
+{% block getuser_missing %}
+    [{{ getuser('nobody') }}]
+{% endblock %}
+
+{% block getuser_nothing %}
+    [{{ getuser() }}]
+{% endblock %}
+
+{% block author %}
+    {% set entry = 29|record %}
+    {{ entry.author.displayName }}
+{% endblock %}
+
+{% block fields %}
+    {% set entry = 29|record %}
+    {% for name, field in entry.fieldValues %}{{ name }} {% endfor %}
+{% endblock %}
+
+{% block field_value %}
+    {% set entry = 29|record %}
+    {{ entry.title }} {{ entry.slug }} {{ entry.id }}
+{% endblock %}
+
+{% block missing_field %}
+    {% set entry = 29|record %}
+    [{{ entry.nothing }}]
+{% endblock %}
+
+{% block missing_field_default %}
+    {% set entry = 29|record %}
+    {{ entry.nothing|default('empty') }}
+{% endblock %}
+
+{% block content_type %}
+    {% set entry = 29|record %}
+    {{ entry.contentType }} {{ entry.contentTypeSlug }} {{ entry.contentTypeName }} {{ entry.contentTypeSingularSlug }} {{ entry.contentTypeSingularName }}
+{% endblock %}
+
+{% block definition %}
+    {% set entry = 29|record %}
+    {{ entry.definition.name }} {{ entry.definition.singular_name }} {{ entry.definition.fields|keys|join(',') }}
+{% endblock %}
+
+{% block status %}
+    {% set entry = 29|record %}
+    {{ entry.status }} {{ entry.publishedAt|date('Y-m-d H:i:s') }} {{ entry.createdAt|date('c') }}
+{% endblock %}

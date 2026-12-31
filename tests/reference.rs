@@ -52,6 +52,14 @@ fn fill(manager: &Manager) {
     run("COMMIT");
 }
 
+/// The entity manager of a new database with the rows of the site.
+pub fn manager() -> Manager {
+    let connection = doctrine::connect("sqlite:///:memory:").unwrap();
+    let manager = doctrine::manager(connection, "bolt_").unwrap();
+    fill(&manager);
+    manager
+}
+
 /// The site in a language, with its database.
 pub struct Reference {
     /// The entity manager.
@@ -64,11 +72,8 @@ impl Reference {
     pub fn new(locale: &str) -> Self {
         let config = Arc::new(Config::load(&options("project")).unwrap());
         let site = Site::new(config, "en", HOST).with_locale(locale).enter();
-        let connection = doctrine::connect("sqlite:///:memory:").unwrap();
-        let manager = doctrine::manager(connection, "bolt_").unwrap();
-        fill(&manager);
         Self {
-            manager,
+            manager: manager(),
             _site: site,
         }
     }

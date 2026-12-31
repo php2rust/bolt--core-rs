@@ -1,0 +1,64 @@
+{# Compared with PHP, block by block: tests/templates.rs. #}
+{% block showimage %}
+    {% set entry = 29|record %}
+    {{ showimage(entry.image) }}
+{% endblock %}
+
+{% block showimage_size %}
+    {% set entry = 29|record %}
+    {{ showimage(entry.image, 100, 50) }}
+{% endblock %}
+
+{% block showimage_filter %}
+    {{ 'kittens.jpg'|showimage(10) }}
+{% endblock %}
+
+{% block popup %}
+    {{ popup('kittens.jpg') }}
+{% endblock %}
+
+{% block popup_size %}
+    {% set entry = 29|record %}
+    {{ entry.image|popup(200, 100) }}
+{% endblock %}
+
+{% block thumbnail %}
+    {{ thumbnail('kittens.jpg') }}
+{% endblock %}
+
+{% block thumbnail_size %}
+    {% set entry = 29|record %}
+    {{ thumbnail(entry.image, 400, 300) }}
+{% endblock %}
+
+{% block thumbnail_all %}
+    {{ thumbnail('kittens.jpg', 400, 300, 'files', null, 'crop', 80) }}
+{% endblock %}
+
+{% block thumbnail_width %}
+    {{ 'kittens.jpg'|thumbnail(400) }}
+{% endblock %}
+
+{% block thumbnail_named %}
+    {{ thumbnail('kittens.jpg', fit='fit', width=20) }}
+{% endblock %}
+
+{% block thumbnail_folder %}
+    {{ thumbnail('stock/a b.jpg', 20, 20) }}
+{% endblock %}
+
+{% block thumbnail_null %}
+    {{ thumbnail(null, 20, 20) }}
+{% endblock %}
+
+{% block media %}
+    {{ ('kittens.jpg'|media).filename ?? 'none' }}
+{% endblock %}
+
+{% block media_missing %}
+    {{ ('nothing.jpg'|media).filename ?? 'none' }}
+{% endblock %}
+
+{% block svg_missing %}
+    [{{ 'nothing.svg'|svg }}]
+{% endblock %}
