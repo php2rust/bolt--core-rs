@@ -11,3 +11,4 @@
 /site/public/files/*
 !/site/public/files/.gitkeep
 __pycache__/
+/tests/sites/*/var/

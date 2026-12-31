@@ -14,7 +14,7 @@ use base64::prelude::BASE64_STANDARD;
 use php2rs_compatibility_tools::value::json::{
     self, JSON_HEX_AMP, JSON_HEX_APOS, JSON_HEX_QUOT, JSON_HEX_TAG,
 };
-use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value, ops};
 use symfony_http_foundation::request::{ContentValue, Request};
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_kernel::exception::Throwable;
@@ -87,11 +87,11 @@ impl Asked {
             return Ok(asked);
         }
         let format = request.with(Request::get_content_type_format);
-        match format.as_ref().map(|format| format.as_bytes()) {
+        match format.as_ref().map(PhpString::as_bytes) {
             Some(b"json") => {
-                let content = match request.with_mut(|request| request.get_content(false)) {
-                    Ok(ContentValue::String(content)) => content,
-                    _ => return Err("GraphQL data is not valid JSON."),
+                let content = request.with_mut(|request| request.get_content(false));
+                let Ok(ContentValue::String(content)) = content else {
+                    return Err("GraphQL data is not valid JSON.");
                 };
                 match json::decode_assoc(content.as_bytes(), DEPTH, false) {
                     Ok(Value::Array(data)) => asked.read(&data)?,
@@ -227,12 +227,11 @@ impl Root<'_> {
 
     /// The thing with an address.
     fn find(&self, address: &str, expected: Option<Resource>) -> Result<Option<Thing>, FieldError> {
-        let is_expected =
-            |resource: &Resource| expected.is_none_or(|expected| expected == *resource);
-        let found = Resource::ALL.into_iter().filter(is_expected);
-        let found = found
-            .filter_map(|resource| resource.id_of_address(address).map(|id| (resource, id)))
-            .next();
+        let found = Resource::ALL.into_iter().find_map(|resource| {
+            let is_expected = expected.is_none_or(|expected| expected == resource);
+            let id = resource.id_of_address(address).filter(|_| is_expected)?;
+            Some((resource, id))
+        });
         let Some((resource, id)) = found else {
             let expected = expected.map_or("Node", Resource::name);
             return Err(FieldError {
@@ -379,12 +378,11 @@ impl Thing {
         if self.resource == Resource::Contents {
             return serialiser::member(&self.entity, self.resource.group(), name);
         }
-        let members = match self.members.get() {
-            Some(members) => members,
-            None => {
-                let members = output::members(self.resource, &self.entity)?;
-                self.members.get_or_init(|| members)
-            }
+        let members = if let Some(members) = self.members.get() {
+            members
+        } else {
+            let members = output::members(self.resource, &self.entity)?;
+            self.members.get_or_init(|| members)
         };
         Ok(arr::isset(members, name).cloned().unwrap_or_default())
     }
@@ -640,5 +638,5 @@ pub fn answer(request: &RequestHandle) -> Page {
     let text = json::encode(&value, FLAGS, DEPTH)
         .ok()
         .and_then(|encoded| encoded.json);
-    super::answer::plain_json(text.map(Into::into).unwrap_or_default())
+    super::answer::plain_json(text.map_or_default(Into::into))
 }

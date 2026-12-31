@@ -19,7 +19,8 @@ editors, and themes with about 30 templates.
    manager and file editor, uploads, embeds, logs, translations, maintenance
    mode, extensions and the widgets of the dashboard.
 5. **Images** (ready). Thumbnails.
-6. **API.** The routes of API Platform that Bolt has.
+6. **API** (ready). The routes of API Platform that Bolt has: JSON-LD, JSON:API, JSON,
+   the documents for clients and GraphQL.
 7. **Console.** The commands, the installation of the database, its updates
    and the test content.
 
@@ -85,5 +86,20 @@ site with test content, and each remaining difference has a reason.
   in PHP.
 - **Select fields** with wrong options for a list of records are empty, where
   PHP gives error 500.
+- **API, changes.** A `PUT` changes only the members that the document has. In
+  Bolt it loses data or gives error 500. The texts of some errors for a wrong
+  `id` are different.
+- **API, lists.** The filters for the records of a relation work, where PHP gives
+  error 500. The value of a field of the type collection or set shows its
+  members, where PHP gives an empty list. As in PHP, the fields and relations of
+  a record can be read without a permission.
+- **API, documents.** The parameter `spec_version` has no effect, and an error at
+  `/api/errors` has no HTML page. The pages for people use the scripts of API
+  Platform, which are not included.
+- **GraphQL.** The texts of errors in a query are those of the crate
+  `apollo-compiler`. The changes of records and fields work, where most of them
+  fail in PHP; the address of a field is its `id`, not a random value; the
+  cursors with `last` are correct. Bolt switches the introspection off, and the
+  port has none. There are no uploads and no GraphiQL.
 - **Databases.** All comparisons use SQLite. MySQL and PostgreSQL are not tested
   yet.

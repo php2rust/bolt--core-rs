@@ -71,6 +71,14 @@ It also has ports of parts of these packages:
   the editors Article and Redactor of Imperavi, which are commercial products
     Copyright (c) Bob den Otter. MIT licence: licenses/bolt-article.txt and
     licenses/bolt-redactor.txt.
+  api-platform/core 4.3.24 (https://github.com/api-platform/core), in src/api,
+  src/controller/api.rs, data/api and config/routes/api_platform.yaml
+    Copyright (c) 2015-present Kévin Dunglas. MIT licence:
+    licenses/api-platform-core.txt.
+  willdurand/negotiation (https://github.com/willdurand/Negotiation), in
+  src/api/format.rs
+    Copyright (c) William Durand. MIT licence:
+    licenses/willdurand-negotiation.txt.
 
 resources/uap-core/regexes.yaml is a copy from ua-parser/uap-core
 (https://github.com/ua-parser/uap-core), Copyright 2009 Google Inc., under the

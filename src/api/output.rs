@@ -229,9 +229,9 @@ fn hydra(
     document.insert("hydra:totalItems", pager.total().into());
     document.insert("hydra:member", PhpArray::list(found).into());
     let address = Address::of_request(request);
-    let pages = pages(pager);
-    if pages.is_paginated() || address.has_filters() {
-        document.insert("hydra:view", view(&address, &pages).into());
+    let numbers = pages(pager);
+    if numbers.is_paginated() || address.has_filters() {
+        document.insert("hydra:view", view(&address, &numbers).into());
     }
     document.insert("hydra:search", search(resource, address.path()).into());
     Ok(document)
@@ -247,16 +247,16 @@ fn pages(pager: &Pager) -> Pages {
 /// The list as a document of JSON:API.
 fn json_api(request: &RequestHandle, resource: Resource, pager: &Pager) -> Outcome<PhpArray> {
     let address = Address::of_request(request);
-    let pages = pages(pager);
-    let mut links = php_array!["self" => address.page(pages.this())];
-    if pages.is_paginated() {
+    let numbers = pages(pager);
+    let mut links = php_array!["self" => address.page(numbers.this())];
+    if numbers.is_paginated() {
         links.insert("first", address.page(Some(1)).into());
-        links.insert("last", address.page(Some(pages.last)).into());
-        if let Some(previous) = pages.previous() {
+        links.insert("last", address.page(Some(numbers.last)).into());
+        if let Some(previous) = numbers.previous() {
             links.insert("prev", address.page(Some(previous)).into());
         }
-        if pages.current != pages.last {
-            links.insert("next", address.page(Some(pages.current + 1)).into());
+        if numbers.current != numbers.last {
+            links.insert("next", address.page(Some(numbers.current + 1)).into());
         }
     }
     let entities: Vec<Value> = pager.items().values().cloned().collect();

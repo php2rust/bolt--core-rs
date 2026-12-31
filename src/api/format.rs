@@ -35,7 +35,7 @@ pub const JSON_API: Format = Format {
 };
 /// The formats of the resources: `api_platform.formats`.
 pub const RESOURCES: &[Format] = &[JSON, JSON_LD, JSON_API];
-/// The description of the API for OpenAPI.
+/// The description of the API for `OpenAPI`.
 pub const OPEN_API: Format = Format {
     name: "jsonopenapi",
     types: &["application/vnd.openapi+json"],

@@ -28,8 +28,8 @@ mod compiled {
     include!(concat!(env!("OUT_DIR"), "/test_templates.rs"));
 }
 
-/// The kernel of the reference site, with a database of its own.
-pub fn kernel() -> Arc<bolt::kernel::Kernel> {
+/// The program of the reference site.
+pub fn application() -> Application {
     let application = Application::new(Settings {
         options: options("project"),
         theme: compiled::TEMPLATES,
@@ -40,10 +40,12 @@ pub fn kernel() -> Arc<bolt::kernel::Kernel> {
             .map(RichText::extension)
             .to_vec(),
     });
-    application
-        .unwrap()
-        .kernel_with(Arc::new(manager()))
-        .unwrap()
+    application.unwrap()
+}
+
+/// The kernel of the reference site, with a database of its own.
+pub fn kernel() -> Arc<bolt::kernel::Kernel> {
+    application().kernel_with(Arc::new(manager())).unwrap()
 }
 
 /// The request for the page of a record.

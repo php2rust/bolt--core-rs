@@ -113,7 +113,7 @@ pub fn context(request: &RequestHandle, name: &str) -> Outcome<Option<PhpArray>>
     Ok(Some(document))
 }
 
-/// The documentation for OpenAPI.
+/// The documentation for `OpenAPI`.
 pub fn open_api() -> Outcome<PhpArray> {
     read(OPEN_API)
 }

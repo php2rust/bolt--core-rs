@@ -110,7 +110,7 @@ fn respond(
     headers: &[(&str, String)],
 ) -> Result<ResponseHandle, Throwable> {
     let headers = headers.iter().map(|(name, value)| (*name, value.as_str()));
-    let headers = ResponseHeaderBag::new(headers.collect::<Vec<_>>()).map_err(foundation)?;
+    let headers = ResponseHeaderBag::new(headers).map_err(foundation)?;
     let response = Response::new(Some(content), status, headers).map_err(foundation)?;
     Ok(ResponseHandle::new(response))
 }
