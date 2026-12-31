@@ -1,0 +1,31 @@
+# The routes in `src/Controller/Backend/Async/`, written by scripts/record/routes.php.
+bolt_async_embed:
+    path: /embed
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\Async\EmbedController::fetchEmbed'
+bolt_async_filelisting:
+    path: /list_files
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\Async\FileListingController::index'
+bolt_async_select_options:
+    path: /select-options
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\Async\SelectOptionsController::handleSelectOptions'
+bolt_async_upload_url:
+    path: /upload-url
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\Async\UploadController::handleURLUpload'
+bolt_async_upload:
+    path: /upload
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\Async\UploadController::handleUpload'

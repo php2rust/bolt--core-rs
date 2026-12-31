@@ -2,7 +2,7 @@
 
 use crate::doctrine::Manager;
 use crate::entity::{Entity, Outcome, Taxonomy};
-use crate::repository::{one, query};
+use crate::repository::{all, one, query};
 use crate::site;
 use crate::support::{arr, str};
 
@@ -41,4 +41,10 @@ fn option_name(kind: &str, slug: &str) -> Outcome<String> {
         .and_then(|taxonomy| arr::isset(taxonomy, "options"))
         .map_or_default(arr::cast);
     Ok(arr::isset(&options, slug).map_or_else(|| str::ucfirst(slug), arr::text))
+}
+
+/// `findBy(['type' => $kind])`.
+pub fn of_kind(manager: &Manager, kind: &str) -> Outcome<Vec<Taxonomy>> {
+    let dql = "SELECT taxonomy FROM Bolt\\Entity\\Taxonomy taxonomy WHERE taxonomy.type = :type";
+    all(&query(manager, dql, vec![("type", kind.into())]))
 }

@@ -7,7 +7,7 @@ use crate::doctrine::Manager;
 use crate::doctrine::dialect::Dialect;
 use crate::entity::{Content, Outcome, status};
 use crate::repository::relation::Visibility;
-use crate::repository::{Pager, one, query};
+use crate::repository::{Pager, all, one, query};
 use crate::support::arr;
 use crate::support::str::clean_whitespace;
 
@@ -136,6 +136,13 @@ fn encoded(term: &str) -> String {
 pub fn by_id(manager: &Manager, id: i64) -> Outcome<Option<Content>> {
     let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.id = :id";
     one(&query(manager, dql, vec![("id", id.into())]))
+}
+
+/// `findBy(['id' => $ids])`.
+pub fn by_ids(manager: &Manager, ids: Vec<Value>) -> Outcome<Vec<Content>> {
+    let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.id IN (:ids)";
+    let ids = Value::from(PhpArray::list(ids));
+    all(&query(manager, dql, vec![("ids", ids)]))
 }
 
 /// `findOneBySlug()`: `content_type` is the slug of one content type, or

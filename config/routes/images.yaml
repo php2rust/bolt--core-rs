@@ -1,0 +1,9 @@
+# The routes in `src/Controller/ImageController.php`, written by scripts/record/routes.php.
+thumbnail:
+    path: '/thumbs/{paramString}/{filename}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\ImageController::thumbnail'
+    requirements:
+        filename: .+

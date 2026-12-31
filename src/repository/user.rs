@@ -53,3 +53,18 @@ pub fn first_admin(manager: &Manager) -> Outcome<Option<User>> {
     let dql = "SELECT user FROM Bolt\\Entity\\User user WHERE user.roles LIKE :admin";
     one(&query(manager, dql, vec![("admin", "%ROLE_ADMIN%".into())]))
 }
+
+/// `findOneBy()`: the user with these values in these columns.
+pub fn by_columns(manager: &Manager, values: Vec<(&str, Value)>) -> Outcome<Option<User>> {
+    let mut dql = "SELECT user FROM Bolt\\Entity\\User user".to_owned();
+    let conditions: Vec<String> = values
+        .iter()
+        .filter(|(column, _)| COLUMNS.contains(column))
+        .map(|(column, _)| format!("user.{column} = :{column}"))
+        .collect();
+    if !conditions.is_empty() {
+        dql.push_str(" WHERE ");
+        dql.push_str(&conditions.join(" AND "));
+    }
+    one(&query(manager, &dql, values))
+}

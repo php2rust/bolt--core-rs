@@ -1,0 +1,24 @@
+[package]
+name = "php2rs-bolt-templates"
+version = "0.1.0+6.1.10"
+edition = "2024"
+license = "MIT"
+# Not published before the owner's decision.
+publish = false
+description = "The Twig functions, filters and tags of the port of bolt/core, for the template compiler. Not affiliated with or endorsed by the Bolt project"
+repository = "https://github.com/php2rust/bolt--core-rs"
+homepage = "https://www.php2rust.io/"
+
+[lib]
+name = "bolt_templates"
+
+[lints]
+workspace = true
+
+[dependencies]
+symfony-asset.workspace = true
+symfony-routing.workspace = true
+symfony_twig_bridge.workspace = true
+twig.workspace = true
+twig_intl_extra.workspace = true
+twig_string_extra.workspace = true

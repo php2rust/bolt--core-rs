@@ -1,0 +1,250 @@
+# The routes in `src/Controller/Backend/`, written by scripts/record/routes.php.
+bolt_login:
+    path: /login
+    defaults:
+        _controller: 'Bolt\Controller\Backend\AuthenticationController::login'
+bolt_logout:
+    path: /logout
+    defaults:
+        _controller: 'Bolt\Controller\Backend\AuthenticationController::logout'
+bolt_bulk_status:
+    path: '/bulk/status/{status}'
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\BulkOperationsController::status'
+bolt_bulk_delete:
+    path: /bulk/delete
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\BulkOperationsController::delete'
+bolt_clear_cache:
+    path: /clearcache
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ClearCacheController::index'
+bolt_content_new:
+    path: '/new/{contentType}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentEditController::new'
+bolt_content_edit:
+    path: '/edit/{id}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentEditController::edit'
+    requirements:
+        id: \d+
+bolt_content_edit_post:
+    path: '/edit/{id}'
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentEditController::save'
+    requirements:
+        id: \d+
+bolt_content_duplicate:
+    path: '/duplicate/{id}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentEditController::duplicate'
+    requirements:
+        id: \d+
+bolt_content_duplicate_post:
+    path: '/duplicate/{id}'
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentEditController::duplicateSave'
+    requirements:
+        id: \d+
+bolt_content_status:
+    path: '/status/{id}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentEditController::status'
+    requirements:
+        id: \d+
+bolt_content_delete:
+    path: '/delete/{id}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentEditController::delete'
+    requirements:
+        id: \d+
+bolt_content_edit_locales:
+    path: '/edit_locales/{id}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ContentLocalizationController::locales'
+bolt_dashboard:
+    path: /
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\DashboardController::index'
+bolt_extensions:
+    path: /extensions
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ExtensionsController::index'
+bolt_extensions_view:
+    path: '/extensions/{name}'
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ExtensionsController::viewExtension'
+    requirements:
+        name: .+
+bolt_file_edit:
+    path: '/file-edit/{location}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\FileEditController::edit'
+bolt_file-edit_post:
+    path: '/file-edit/{location}'
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\FileEditController::save'
+    requirements:
+        file: .+
+bolt_file_delete:
+    path: /file-delete/
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\FileEditController::handleDelete'
+bolt_file_duplicate:
+    path: /file-duplicate/
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\FileEditController::handleDuplicate'
+bolt_filemanager:
+    path: '/filemanager/{location}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\FilemanagerController::filemanager'
+bolt_filemanager_delete:
+    path: /filemanager-actions/delete/
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\FilemanagerController::delete'
+bolt_filemanager_create:
+    path: /filemanager-actions/create
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\FilemanagerController::create'
+bolt_about:
+    path: /about
+    defaults:
+        _controller: 'Bolt\Controller\Backend\GeneralController::about'
+bolt_kitchensink:
+    path: /kitchensink
+    defaults:
+        _controller: 'Bolt\Controller\Backend\GeneralController::kitchensink'
+bolt_content_overview:
+    path: '/content/{contentType}'
+    defaults:
+        contentType: ''
+        _controller: 'Bolt\Controller\Backend\ListingController::overview'
+bolt_logviewer:
+    path: /logviewer
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\LogViewerController::index'
+bolt_media_edit:
+    path: '/media/edit/{id}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\MediaEditController::edit'
+bolt_media_edit_post:
+    path: '/media/edit/{id}'
+    methods:
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\MediaEditController::save'
+bolt_media_new:
+    path: /media/new
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\MediaEditController::new'
+bolt_menupage:
+    path: '/menu/{slug}'
+    methods:
+        - GET
+    defaults:
+        _controller: 'Bolt\Controller\Backend\MenuPageController::menuPage'
+bolt_forgot_password_request:
+    path: /reset-password
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ResetPasswordController::request'
+bolt_check_email:
+    path: /reset-password/check-email
+    defaults:
+        _controller: 'Bolt\Controller\Backend\ResetPasswordController::checkEmail'
+bolt_reset_password:
+    path: '/reset-password/reset/{token}'
+    defaults:
+        token: null
+        _controller: 'Bolt\Controller\Backend\ResetPasswordController::reset'
+bolt_users:
+    path: /users
+    defaults:
+        _controller: 'Bolt\Controller\Backend\UserController::users'
+bolt_user_add:
+    path: /user-edit/add
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\UserEditController::add'
+bolt_profile_edit:
+    path: /profile-edit
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\UserEditController::editProfile'
+bolt_user_edit:
+    path: '/user-edit/{id}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\UserEditController::edit'
+    requirements:
+        id: \d+
+bolt_user_update_status:
+    path: '/user-status/{id}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\UserEditController::status'
+    requirements:
+        id: \d+
+bolt_user_delete:
+    path: '/user-delete/{id}'
+    methods:
+        - GET
+        - POST
+    defaults:
+        _controller: 'Bolt\Controller\Backend\UserEditController::delete'
+    requirements:
+        id: \d+

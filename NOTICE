@@ -11,6 +11,9 @@ It also has ports of parts of these packages:
   and data/slugify
     Copyright (c) 2012-2017 Florian Eckerstorfer. MIT licence:
     licenses/cocur-slugify.txt.
+  nesbot/carbon 3.17.0 (https://github.com/CarbonPHP/carbon), the names in
+  data/locales/dates.json
+    Copyright (C) Brian Nesbitt. MIT licence: licenses/nesbot-carbon.txt.
 
 tests/sites has configuration files of bolt/core and bolt/project (MIT,
 Copyright (c) 2015-2021 Bob den Otter).

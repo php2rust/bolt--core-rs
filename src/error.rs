@@ -71,6 +71,9 @@ pub enum FieldError {
     /// No site is open in this thread.
     #[error("There is no current site")]
     NoSite,
+    /// The site has no request in this thread.
+    #[error("There is no current request")]
+    NoRequest,
 }
 
 impl FieldError {
