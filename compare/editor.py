@@ -6,49 +6,15 @@
 The addresses of the servers and the users are those of `signed_in.py`, and the
 site is the one in the repository of bolt/core, with its example records. The
 option `allowEmptyString` in its contenttypes.yaml, which Symfony 6.4 refuses,
-is removed. The program also needs the SQLite files of the two servers:
-BOLT_PHP_DB and BOLT_RUST_DB. Each case starts with the records that were there at the start of
-the program; the program puts them back at its end.
-
-A case is a list of steps of one user. After the steps the program compares the
-answers and all rows of the tables.
+is removed. `servers.py` says what the program compares.
 """
 
-import argparse
-import concurrent.futures
-import datetime
-import difflib
-import json
-import os
-import re
-import sqlite3
 import sys
 import urllib.parse
 
-from signed_in import HEADERS, PASSWORD, PHP, RUST, USERS, Browser, sign_in
+from servers import get, run, token
+from signed_in import USERS
 
-DATABASES = [os.environ["BOLT_PHP_DB"], os.environ["BOLT_RUST_DB"]]
-TABLES = {
-    "bolt_content": "*",
-    "bolt_field": "*",
-    "bolt_field_translation": "*",
-    "bolt_taxonomy": "*",
-    "bolt_taxonomy_content": "*",
-    "bolt_relation": "*",
-    "bolt_media": "*",
-    "bolt_log": "id, message, context, level, level_name, extra, user, content",
-}
-TOKEN = re.compile(r"(?<=token=)[\w.-]+")
-CHANGING = [
-    # Bolt keeps the links that the rich text editors offer in its cache.
-    (re.compile(r'\{\s*"name": ?"[^"]*",\s*"url": ?"[^"]*"\s*\},?\s*'), ""),
-    (TOKEN, "TOKEN"),
-    (re.compile(r"path=[0-9a-f]{8}(?=\\/)"), "path=RANDOM"),
-    (re.compile(r'(?<=datetime-relative" title=")[^"]*">[^<]*'), "TIME"),
-    (re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00"), "TIME"),
-    # The page of a record says when it was made.
-    (re.compile(datetime.datetime.now(datetime.UTC).strftime(r"%B %-d, %Y \d\d:\d\d")), "NOW"),
-]
 # Cases where the port does not do what Bolt does.
 KNOWN = {
     "new test with the defaults": "Bolt stores the default of an image as an object of PHP",
@@ -58,28 +24,6 @@ KNOWN = {
     "preview of a showcase": "Bolt fails on a date in a list of fields",
 }
 JSON = {"X-Requested-With": "XMLHttpRequest"}
-
-
-def token(browser, name):
-    """The token of the forms (`editrecord`) or of the links of the lists."""
-    held = browser.__dict__.setdefault("tokens", {})
-    if name not in held:
-        if name == "editrecord":
-            browser.ask("GET", "/bolt/new/pages")
-            held[name] = browser.token("_csrf_token")
-        elif name == "batch":
-            browser.ask("GET", "/bolt/content/pages")
-            found = re.search(r'csrftoken="&quot;([^&]*)&quot;"', browser.body)
-            held[name] = found.group(1) if found else ""
-        else:
-            browser.ask("GET", "/bolt/edit/3")
-            found = re.search(rf"/bolt/{name}/\d+[^\"' ]*token=([\w.-]+)", browser.body)
-            held[name] = found.group(1) if found else ""
-    return held[name]
-
-
-def get(path):
-    return f"GET {path}", lambda browser: browser.ask("GET", path)
 
 
 def save(path, fields, headers=None, **general):
@@ -336,130 +280,5 @@ def cases():
     ]
 
 
-def rows(path):
-    found = {}
-    with sqlite3.connect(path) as database:
-        for table, columns in TABLES.items():
-            kept = found[table] = set()
-            for row in database.execute(f'SELECT {columns} FROM {table}'):
-                kept.add(tuple(row))
-    return found
-
-
-def readable(row):
-    now = re.compile(r"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$")
-    today = sqlite3.connect(":memory:").execute("SELECT date('now')").fetchone()[0]
-    cells = ["NOW" if isinstance(v, str) and now.match(v) and v.startswith(today) else v for v in row]
-    line = json.dumps(cells, ensure_ascii=False, sort_keys=True)
-    line = TOKEN.sub("TOKEN", line)
-    return re.sub(r'client_ip\\":\\"[\d.]+', "client_ip", line)
-
-
-def changes(before, after):
-    """The rows that a server removed and added."""
-    lines = []
-    for table in TABLES:
-        lines += sorted(f"- {table} {readable(row)}" for row in before[table] - after[table])
-        lines += sorted(f"+ {table} {readable(row)}" for row in after[table] - before[table])
-    return lines
-
-
-def text(answer):
-    shown = answer
-    for pattern, replacement in CHANGING:
-        shown = pattern.sub(replacement, shown)
-    # Long JSON in an attribute: one line for each object.
-    return shown.replace("{", "\n{")
-
-
-class Servers:
-    """The two servers, with the state of their databases at the start."""
-
-    def __init__(self):
-        self.browsers = {}
-        self.refused = 0
-        self.both = concurrent.futures.ThreadPoolExecutor(2)
-        self.names = [PHP, RUST]
-        self.saved = [self.copy_of(path) for path in DATABASES]
-        self.start = [rows(path) for path in DATABASES]
-
-    @staticmethod
-    def copy_of(path):
-        copy = sqlite3.connect(":memory:")
-        with sqlite3.connect(path) as database:
-            database.backup(copy)
-        return copy
-
-    def reset(self):
-        for path, saved in zip(DATABASES, self.saved):
-            with sqlite3.connect(path, timeout=20) as database:
-                saved.backup(database)
-
-    def users(self, user):
-        if user not in self.browsers:
-            held = [Browser(name) for name in self.names]
-            for browser in held:
-                location = sign_in(user, PASSWORD)[1](browser)[1]["location"]
-                if location and "login" in location[0]:
-                    sys.exit(f"{user} can not sign in")
-                for name in ["editrecord", "delete", "status", "batch"]:
-                    token(browser, name)
-            self.browsers[user] = held
-            self.reset()
-        return self.browsers[user]
-
-    def compare(self, user, steps):
-        found = []
-        browsers = self.users(user)
-        self.reset()
-        for title, step in steps:
-            php, rust = self.both.map(step, browsers)
-            self.refused += php[0] >= 400
-            if php[0] != rust[0]:
-                found.append(f"{title}: status: PHP {php[0]}, port {rust[0]}")
-                continue
-            for header in HEADERS:
-                if php[1][header] != rust[1][header]:
-                    found.append(f"{title}: {header}: PHP {php[1][header]}, port {rust[1][header]}")
-            found += difference(f"{title}: text", *(text(a[2]).splitlines() for a in (php, rust)))
-        stored = [changes(b, rows(path)) for b, path in zip(self.start, DATABASES)]
-        return found + difference("rows", *stored), len(stored[0])
-
-
-def difference(title, php, rust):
-    if php == rust:
-        return []
-    lines = list(difflib.unified_diff(php, rust, "PHP", "port", lineterm="", n=0))
-    return [title, *(line[:400] for line in lines[2:])]
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--show", type=int, default=12, help="lines for each case")
-    parser.add_argument("--only", default="", help="a part of the names of the cases")
-    options = parser.parse_args()
-    servers = Servers()
-    count = different = known = stored = 0
-    try:
-        for name, user, steps in cases():
-            if options.only not in name:
-                continue
-            count += 1
-            found, changed = servers.compare(user, steps)
-            stored += changed
-            if found and name in KNOWN:
-                known += 1
-            elif found:
-                different += 1
-                print(f"DIFFERENT {name}")
-                print("\n".join("    " + line for line in found[: options.show]))
-    finally:
-        servers.reset()
-    print(f"{count} cases with {stored} changed rows compared, "
-          f"{servers.refused} answers are refusals, {different} different, "
-          f"{known} known")
-    return 1 if different else 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run(cases(), KNOWN, ["editrecord", "delete", "status", "batch"]))

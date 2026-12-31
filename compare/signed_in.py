@@ -102,6 +102,7 @@ class Browser:
     """One browser with its cookies."""
 
     def __init__(self, server, agent=AGENT):
+        self.server = server
         self.address = urllib.parse.urlsplit(server)
         self.agent = agent
         self.cookies = {}

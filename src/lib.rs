@@ -20,6 +20,7 @@ pub mod form;
 pub mod journal;
 pub mod kernel;
 pub mod locale;
+pub mod mailer;
 mod markdown;
 pub mod menu;
 pub mod notifications;

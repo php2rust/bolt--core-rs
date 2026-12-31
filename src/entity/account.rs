@@ -8,9 +8,11 @@ use php2rs_doctrine_orm::mapping::attributes::{
     Column, HasLifecycleCallbacks, JoinColumn, JoinColumnProperties, ManyToOne, PrePersist, Table,
 };
 
+use php2rs_doctrine_orm::object::construct;
+
 use crate::entity::declaration::{EntityClass, Type, cascade, column, nullable, text};
 use crate::entity::user::User;
-use crate::entity::{Entity, accessors, dates, entity, on};
+use crate::entity::{Entity, Outcome, accessors, dates, entity, on};
 use crate::support::arr;
 
 /// A browser in which a user signed in.
@@ -33,6 +35,13 @@ entity! {
 entity! {
     /// An entry of the log.
     Log, "Bolt\\Entity\\Log"
+}
+
+impl ResetPasswordRequest {
+    /// `new ResetPasswordRequest($user, $expiresAt, $selector, $hashedToken)`.
+    pub fn make(arguments: &[Value; 4]) -> Outcome<Self> {
+        construct(Self::CLASS, arguments).map(Self::from_object)
+    }
 }
 
 pub(super) fn declare() {

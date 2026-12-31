@@ -1,5 +1,8 @@
 //! Port of `src/Str.php` of `bolt/common`.
 
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_compatibility_tools::value::random::random_int;
+
 use crate::support::slugify::{self, Characters};
 
 /// `Str::humanize()`: `someField_name` becomes `Some field name`.
@@ -64,4 +67,21 @@ pub fn make_safe(text: &str, more: &str) -> String {
 /// `Str::cleanWhitespace()`: one space for each group of white space.
 pub fn clean_whitespace(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// `Str::generatePassword()`: 12 characters; the special ones are rare.
+pub fn generate_password() -> Result<String, Thrown> {
+    const LETTERS_AND_DIGITS: &str =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const SPECIAL: &str = r"-=~!@#$%^&*()_+,./<>?;:[]{}\|";
+    const LENGTH: usize = 12;
+    let pool: Vec<char> = LETTERS_AND_DIGITS
+        .repeat(4)
+        .chars()
+        .chain(SPECIAL.chars())
+        .collect();
+    let last = i64::try_from(pool.len()).unwrap_or(i64::MAX) - 1;
+    (0..LENGTH)
+        .map(|_| random_int(0, last).map(|index| pool[usize::try_from(index).unwrap_or_default()]))
+        .collect()
 }

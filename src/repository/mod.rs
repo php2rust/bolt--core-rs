@@ -11,6 +11,7 @@ pub mod log;
 pub mod media;
 pub mod pager;
 pub mod relation;
+pub mod reset_password_request;
 pub mod taxonomy;
 pub mod user;
 

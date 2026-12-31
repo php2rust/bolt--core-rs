@@ -49,6 +49,31 @@ pub fn for_login() -> Outcome<Vec<String>> {
     Ok(candidates.0)
 }
 
+/// A page with which a user gets another password.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResetPage {
+    /// `forResetPasswordRequest()`.
+    Request,
+    /// `forResetPasswordCheckEmail()`.
+    CheckEmail,
+    /// `forResetPasswordReset()`.
+    Reset,
+}
+
+/// The templates of a [`ResetPage`].
+pub fn for_reset_password(page: ResetPage) -> Outcome<Vec<String>> {
+    let name = match page {
+        ResetPage::Request => "request",
+        ResetPage::CheckEmail => "check_email",
+        ResetPage::Reset => "reset",
+    };
+    let mut candidates = Candidates::default();
+    let setting = format!("reset_password_settings/{name}_template");
+    candidates.push_setting(site::current()?.config(), &setting);
+    candidates.push(format!("@bolt/reset_password/{name}.html.twig"));
+    Ok(candidates.0)
+}
+
 /// `forRecord()`.
 pub fn for_record(record: &Content) -> Outcome<Vec<String>> {
     let definition = record.definition()?.unwrap_or_default();

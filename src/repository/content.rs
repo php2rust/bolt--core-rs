@@ -5,7 +5,7 @@ use php2rs_doctrine_orm::run_now::run_now;
 
 use crate::doctrine::Manager;
 use crate::doctrine::dialect::Dialect;
-use crate::entity::{Content, Outcome, status};
+use crate::entity::{Content, Entity, Outcome, User, status};
 use crate::repository::relation::Visibility;
 use crate::repository::{Pager, all, one, query};
 use crate::support::arr;
@@ -136,6 +136,12 @@ fn encoded(term: &str) -> String {
 pub fn by_id(manager: &Manager, id: i64) -> Outcome<Option<Content>> {
     let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.id = :id";
     one(&query(manager, dql, vec![("id", id.into())]))
+}
+
+/// `findBy(['author' => $user])`.
+pub fn by_author(manager: &Manager, author: &User) -> Outcome<Vec<Content>> {
+    let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.author = :author";
+    all(&query(manager, dql, vec![("author", author.value())]))
 }
 
 /// `findBy(['id' => $ids])`.

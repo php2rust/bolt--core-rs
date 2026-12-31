@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
 use php2rs_compatibility_tools::hash::{Output, hash};
-use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value, php_array};
 use symfony_event_dispatcher::{ContractsEventDispatcherInterface, EventDispatcher, EventObject};
 use symfony_form::exception::Error as FormError;
 use symfony_form::form_factory_interface::FormFactoryRef;
@@ -19,6 +19,10 @@ use symfony_security_core::authentication::token::storage::{
     TokenStorage, UsageTrackingTokenStorage,
 };
 use symfony_security_core::authorization::AuthorizationCheckerInterface;
+use symfony_mime::Email;
+use symfony_password_hasher::{
+    HasherConfig, HasherSubject, PasswordHasherFactory, PasswordHasherFactoryInterface,
+};
 use symfony_security_csrf::CsrfTokenManagerRef;
 use symfony_security_csrf::csrf_token_manager::{CsrfTokenManager, Namespace};
 use symfony_security_csrf::token_storage::SessionTokenStorage;
@@ -29,9 +33,10 @@ use crate::canonical::{Canonical, Link};
 use crate::configuration::Config;
 use crate::doctrine::Manager;
 use crate::encore::Encore;
-use crate::entity::{Outcome, User};
+use crate::entity::{Entity, Outcome, User};
 use crate::extension::Extension;
 use crate::form;
+use crate::mailer;
 use crate::routing::Urls;
 use crate::security::{Access, user_entity};
 use crate::widget::Widgets;
@@ -47,6 +52,8 @@ pub struct Shared {
     pub public_folder: PathBuf,
     /// `APP_SECRET`.
     pub secret: String,
+    /// `MAILER_DSN`: how mails are sent.
+    pub mailer: String,
     /// The extensions of the site.
     pub extensions: Vec<Extension>,
     /// `bolt.remember_lifetime`: for how many seconds a browser can remember
@@ -83,6 +90,7 @@ pub struct Services {
     csrf: CsrfTokenManagerRef,
     csrf_storage: Arc<SessionTokenStorage>,
     forms: OnceLock<FormFactoryRef>,
+    hashers: Arc<PasswordHasherFactory>,
     encore: Encore,
 }
 
@@ -104,6 +112,7 @@ impl Services {
         let csrf_storage = Arc::new(SessionTokenStorage::new(requests.clone(), None));
         let namespace = Namespace::RequestStack(requests.clone());
         let csrf = CsrfTokenManager::new(None, Some(csrf_storage.clone()), namespace);
+        let hasher = HasherConfig::options(php_array!["algorithm" => "auto"]);
         Self {
             shared,
             manager,
@@ -121,6 +130,7 @@ impl Services {
             csrf: Arc::new(csrf),
             csrf_storage,
             forms: OnceLock::new(),
+            hashers: Arc::new(PasswordHasherFactory::new([(User::CLASS, hasher)])),
             encore: Encore::default(),
         }
     }
@@ -148,6 +158,12 @@ impl Services {
             Some(dispatcher) => dispatcher.dispatch(event, Some(name)).map_err(Arc::from),
             None => Ok(()),
         }
+    }
+
+    /// `$mailer->send()`.
+    pub fn send(&self, mail: Email) -> Result<(), Throwable> {
+        let dispatcher = self.dispatcher.get().and_then(Weak::upgrade);
+        mailer::send(&self.shared.mailer, dispatcher, mail)
     }
 
     /// `security.http_utils`: makes redirects that do not leave the site.
@@ -198,6 +214,21 @@ impl Services {
     /// Where the session keeps those tokens.
     pub fn csrf_storage(&self) -> Arc<SessionTokenStorage> {
         Arc::clone(&self.csrf_storage)
+    }
+
+    /// The makers of the hashes of passwords.
+    pub fn hashers(&self) -> Arc<PasswordHasherFactory> {
+        Arc::clone(&self.hashers)
+    }
+
+    /// Gives a user another password.
+    pub fn set_password(&self, user: &User, password: &str) -> Outcome<()> {
+        let hash = self
+            .hashers
+            .get_password_hasher(HasherSubject::name(User::CLASS))
+            .and_then(|hasher| hasher.hash(password, None))
+            .map_err(|error| error.to_thrown())?;
+        user.write("password", hash)
     }
 
     /// The factory of the forms.

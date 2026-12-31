@@ -142,6 +142,7 @@ impl Application {
             locales: options.locales.split('|').map(str::to_owned).collect(),
             public_folder: self.public_folder(),
             secret: self.variable("APP_SECRET"),
+            mailer: self.variable("MAILER_DSN"),
             extensions: self.settings.extensions.clone(),
             config: Arc::clone(&self.config),
             remember_lifetime: self.settings.remember_lifetime,

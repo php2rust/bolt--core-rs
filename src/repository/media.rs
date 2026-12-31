@@ -4,8 +4,8 @@ use php2rs_compatibility_tools::value::Thrown;
 use symfony_filesystem::Path;
 
 use crate::doctrine::Manager;
-use crate::entity::{Media, Outcome};
-use crate::repository::{one, query};
+use crate::entity::{Entity, Media, Outcome, User};
+use crate::repository::{all, one, query};
 
 /// `findOneByFullFilename()`: the entry for a file of a location.
 pub fn by_filename(manager: &Manager, filename: &str, location: &str) -> Outcome<Option<Media>> {
@@ -30,4 +30,10 @@ pub fn by_filename(manager: &Manager, filename: &str, location: &str) -> Outcome
 pub fn by_id(manager: &Manager, id: i64) -> Outcome<Option<Media>> {
     let dql = "SELECT media FROM Bolt\\Entity\\Media media WHERE media.id = :id";
     one(&query(manager, dql, vec![("id", id.into())]))
+}
+
+/// `findBy(['author' => $user])`.
+pub fn by_author(manager: &Manager, author: &User) -> Outcome<Vec<Media>> {
+    let dql = "SELECT media FROM Bolt\\Entity\\Media media WHERE media.author = :author";
+    all(&query(manager, dql, vec![("author", author.value())]))
 }

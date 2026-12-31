@@ -15,12 +15,15 @@ mod authentication;
 mod bulk;
 pub(super) mod content_edit;
 mod listing;
+mod reset_password;
+mod user;
 
 /// Declares the controllers.
 pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
-    let single = [authentication::class(), bulk::class()].into_iter();
+    let single = [
+ authentication::class(), bulk::class(), reset_password::class()].into_iter();
     let all = single.chain(content_edit::classes());
-    for class in all.chain(listing::classes()) {
+    for class in all.chain(listing::classes()).chain(user::classes()) {
         classes.declare_class(class)?;
     }
     Ok(())

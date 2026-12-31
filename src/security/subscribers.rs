@@ -16,8 +16,8 @@ use symfony_security_core::event::AuthenticationSuccessEvent;
 use symfony_security_http::event::{LoginSuccessEvent, LogoutEvent, TokenDeauthenticatedEvent};
 
 use crate::controller::throwable;
-use crate::entity::{Outcome, User, dates};
-use crate::events::listen;
+use crate::entity::{Entity, Outcome, User, dates};
+use crate::events::{UserEvent, listen};
 use crate::journal::{self, Level};
 use crate::security::{user_agent, user_entity};
 use crate::services::Services;
@@ -28,6 +28,29 @@ fn foundation(error: &FoundationError) -> Thrown {
 
 fn user_of(token: &TokenRef) -> Option<User> {
     token.get_user().and_then(|user| user_entity(&user))
+}
+
+/// Registers the subscriber for the events of the whole site.
+pub fn register_for_site(
+    dispatcher: &EventDispatcher,
+    services: &Arc<Services>,
+) -> Outcome<()> {
+    let own = Arc::clone(services);
+    listen(
+        dispatcher,
+        UserEvent::ON_POST_SAVE,
+        0,
+        move |event: &mut UserEvent| {
+            let user = event.user();
+            let is_own = own
+                .user()
+                .is_some_and(|current| current.is_same(user));
+            if is_own {
+                set_backend_locale(&own, user).map_err(throwable)?;
+            }
+            Ok(())
+        },
+    )
 }
 
 /// Registers the subscribers for the events of a firewall.

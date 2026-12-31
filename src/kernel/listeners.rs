@@ -44,7 +44,7 @@ use crate::security::{self, SecurityOptions};
 use crate::services::Services;
 use crate::support::arr;
 use crate::widget::{Canonical, Header, MaintenanceMode, Snippet, Target, ZONE, Zone};
-use crate::{site, templating};
+use crate::{mailer, site, templating};
 
 /// What the listeners work with.
 pub(super) struct Parts<'a> {
@@ -103,6 +103,7 @@ pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outco
     symfony(dispatcher, parts)?;
     widgets(dispatcher, parts.services)?;
     subscriber::register(dispatcher, parts.services)?;
+    mailer::register(dispatcher)?;
     let classes = Arc::clone(parts.classes);
     listen(
         dispatcher,
@@ -134,6 +135,7 @@ pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outco
     )?;
     let firewall = security::firewall(dispatcher, parts.services, &parts.matcher, parts.security)?;
     subscribe(dispatcher, firewall)?;
+    security::register_for_site(dispatcher, parts.services)?;
     subscribe(dispatcher, Arc::new(RememberMeResponseListener))?;
     links(dispatcher, parts.services)?;
     let classes = Arc::clone(parts.classes);
@@ -359,6 +361,17 @@ fn publish_timed(services: &Services, prefix: &str) -> Outcome<()> {
     Ok(())
 }
 
+/// The language of the control panel for the user, `None` for a public page.
+fn backend_locale(request: &RequestHandle) -> Result<Option<String>, Throwable> {
+    if zone_of(request) != Zone::Backend {
+        return Ok(None);
+    }
+    let session = request.with_mut(Request::get_session);
+    let locale = session.and_then(|session| session.get("_backend_locale", Value::Null));
+    let locale = locale.map_err(|error| Arc::new(error) as Throwable)?;
+    Ok((!locale.is_null()).then(|| arr::text(&locale)))
+}
+
 /// `LocaleSubscriber`.
 fn set_locale(request: &RequestHandle, default_locale: &str) -> Result<(), Throwable> {
     let given = request.with(|request| {
@@ -374,7 +387,7 @@ fn set_locale(request: &RequestHandle, default_locale: &str) -> Result<(), Throw
                 .map_err(|error| Arc::new(error) as Throwable)?;
             arr::text(&locale)
         }
-        None => default_locale.to_owned(),
+        None => backend_locale(request)?.unwrap_or_else(|| default_locale.to_owned()),
     };
     controller::set_locale(request, &locale).map_err(throwable)
 }

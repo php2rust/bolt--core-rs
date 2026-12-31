@@ -6,6 +6,7 @@ use std::sync::{Arc, Once};
 
 use php2rs_compatibility_tools::value::{Object, Thrown, Value};
 use php2rs_doctrine_orm::mapping;
+use symfony_doctrine_bridge::entity_classes;
 use php2rs_doctrine_orm::object::{Call, EntityObject, method, register_method};
 
 mod account;
@@ -152,6 +153,8 @@ pub fn declare() {
         taxonomy::declare();
         relation::declare();
         media::declare();
+        // The forms and the constraints read the class of a user.
+        entity_classes::declare(User::CLASS);
     });
 }
 

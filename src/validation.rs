@@ -23,6 +23,8 @@ use crate::site;
 use crate::support::arr;
 use crate::support::collection::unwrap;
 
+pub mod user;
+
 type Checked<T> = Result<T, Error>;
 
 /// The domain of the messages of the constraints.
