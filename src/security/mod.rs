@@ -1,10 +1,11 @@
 //! Port of `src/Security`, and of `config/packages/security.yaml` of
 //! `bolt/project`: who can sign in, and what each user can do.
 
-use std::sync::{Arc, OnceLock, Weak};
+use std::sync::{Arc, Once, OnceLock, Weak};
 
 use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Thrown};
+use php2rs_doctrine_orm::object;
 use symfony_cache::FilesystemAdapter;
 use symfony_doctrine_bridge::security::user::entity_user::EntityUser;
 use symfony_doctrine_bridge::security::user::entity_user_provider::EntityUserProvider;
@@ -12,6 +13,9 @@ use symfony_event_dispatcher::EventDispatcher;
 use symfony_http_foundation::chain_request_matcher::ChainRequestMatcher;
 use symfony_http_foundation::request_matcher::path_request_matcher::PathRequestMatcher;
 use symfony_http_foundation::request_matcher_interface::RequestMatcherInterface;
+use symfony_http_foundation::session::storage::mock_file_session_storage::register_classes;
+use symfony_http_kernel::event::ResponseEvent;
+use symfony_http_kernel::http_kernel::KernelEvents;
 use symfony_password_hasher::{HasherConfig, PasswordHasherFactory};
 use symfony_property_access::PropertyAccess;
 use symfony_rate_limiter::RateLimiterFactory;
@@ -26,7 +30,6 @@ use symfony_security_core::signature::SignatureHasher;
 use symfony_security_core::user::in_memory_user_checker::InMemoryUserChecker;
 use symfony_security_core::user::user_checker_interface::UserCheckerInterface;
 use symfony_security_core::user::user_interface::UserRef;
-use symfony_security_http::Firewall;
 use symfony_security_http::access_map::AccessMap;
 use symfony_security_http::authentication::authenticator_manager::{
     AuthenticatorInterface, AuthenticatorManager, AuthenticatorObject,
@@ -56,6 +59,7 @@ use symfony_security_http::remember_me::{
 use symfony_security_http::session::{
     SessionAuthenticationStrategy, SessionAuthenticationStrategyInterface,
 };
+use symfony_security_http::{Firewall, php};
 
 use crate::configuration::Config;
 use crate::doctrine::registry::Registry;
@@ -67,7 +71,7 @@ use crate::services::Services;
 mod authenticator;
 mod http;
 pub mod subscribers;
-mod user_agent;
+pub mod user_agent;
 mod user_checker;
 pub mod voters;
 
@@ -154,6 +158,7 @@ impl Access {
 /// The parts that the firewalls share.
 struct Parts<'a> {
     services: &'a Arc<Services>,
+    kernel: &'a EventDispatcher,
     options: &'a SecurityOptions,
     http_utils: Arc<HttpUtils>,
     provider: Arc<EntityUserProvider>,
@@ -162,7 +167,10 @@ struct Parts<'a> {
 
 /// `security.firewall`: the listener that signs a user in, and stops a visitor
 /// who may not see a page.
+/// It adds the listener that keeps the user in the session to the events of
+/// the kernel.
 pub fn firewall(
+    kernel: &EventDispatcher,
     services: &Arc<Services>,
     matcher: &RouteMatcher,
     options: &SecurityOptions,
@@ -170,8 +178,10 @@ pub fn firewall(
     let registry = Arc::new(Registry(Arc::clone(services.manager())));
     let provider = EntityUserProvider::new(registry, User::CLASS, Some("username"), None);
     let hasher = HasherConfig::options(php_array!["algorithm" => "auto"]);
+    register_session_classes();
     let parts = Parts {
         services,
+        kernel,
         options,
         http_utils: http::utils(services.urls(), matcher),
         provider: Arc::new(provider),
@@ -185,6 +195,18 @@ pub fn firewall(
     Ok(Arc::new(Firewall::new(Arc::new(map))))
 }
 
+/// Lets a session give back its user, and the error of a wrong sign-in.
+fn register_session_classes() {
+    static REGISTERED: Once = Once::new();
+    REGISTERED.call_once(|| {
+        EntityUser::register();
+        register_classes(|classes| {
+            php::allow_classes(classes);
+            php::allow_exception(classes, user_checker::DISABLED, user_checker::disabled);
+        });
+    });
+}
+
 fn path(expression: &str) -> Arc<dyn RequestMatcherInterface> {
     let matcher: Arc<dyn RequestMatcherInterface> = Arc::new(PathRequestMatcher::new(expression));
     Arc::new(ChainRequestMatcher::new([matcher]))
@@ -195,7 +217,7 @@ impl Parts<'_> {
     /// each request.
     fn api(&self) -> Outcome<FirewallListeners> {
         let name = "api";
-        let checker: Arc<dyn UserCheckerInterface> = Arc::new(InMemoryUserChecker::default());
+        let checker: Arc<dyn UserCheckerInterface> = Arc::new(InMemoryUserChecker);
         let dispatcher = Arc::new(EventDispatcher::new());
         self.before_users(&dispatcher, name)?;
         self.after_users(&dispatcher, &checker)?;
@@ -208,7 +230,7 @@ impl Parts<'_> {
         Ok(FirewallListeners {
             authentication: vec![
                 self.context(name, &dispatcher)?,
-                self.authenticators(vec![basic], name, &dispatcher),
+                self.authenticators(&[basic], name, &dispatcher),
                 self.access()?,
             ],
             exception: Some(self.exceptions(name, entry_point)),
@@ -244,7 +266,7 @@ impl Parts<'_> {
             services: Arc::clone(self.services),
             http_utils: Arc::clone(&self.http_utils),
         });
-        let tokens = self.services.tokens().clone();
+        let tokens = self.services.untracked_tokens();
         let remembered = RememberMeAuthenticator::new(remember_me, tokens, REMEMBER_ME, None);
         let logout = LogoutListener::new(
             self.services.tokens().clone(),
@@ -260,7 +282,7 @@ impl Parts<'_> {
         Ok(FirewallListeners {
             authentication: vec![
                 self.context(name, &dispatcher)?,
-                self.authenticators(vec![form, Arc::new(remembered)], name, &dispatcher),
+                self.authenticators(&[form, Arc::new(remembered)], name, &dispatcher),
                 self.switch_user(&checker, name, &dispatcher)?,
                 self.access()?,
             ],
@@ -373,7 +395,8 @@ impl Parts<'_> {
         )))
     }
 
-    /// Reads the user from the session, and writes the user into it.
+    /// Reads the user from the session. After the answer of the kernel it
+    /// writes the user into the session.
     fn context(
         &self,
         name: &str,
@@ -393,14 +416,23 @@ impl Parts<'_> {
             None,
             Some(track),
         );
-        listener
-            .map(|listener| listener as _)
-            .map_err(|error| symfony_http_kernel::exception::to_thrown(&*error))
+        let listener =
+            listener.map_err(|error| symfony_http_kernel::exception::to_thrown(&*error))?;
+        let listener =
+            listener.with_classes(|classes| object::allow_unserialize(classes, User::CLASS));
+        let writer = Arc::clone(&listener);
+        listen(
+            self.kernel,
+            KernelEvents::RESPONSE,
+            0,
+            move |event: &mut ResponseEvent| writer.on_kernel_response(event),
+        )?;
+        Ok(listener)
     }
 
     fn authenticators(
         &self,
-        authenticators: Vec<Arc<dyn AuthenticatorInterface>>,
+        authenticators: &[Arc<dyn AuthenticatorInterface>],
         name: &str,
         dispatcher: &Arc<EventDispatcher>,
     ) -> Arc<dyn FirewallListenerInterface> {

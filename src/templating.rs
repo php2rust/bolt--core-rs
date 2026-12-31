@@ -19,14 +19,14 @@ use symfony_asset::{Package, PackageInterface, Packages, PathPackage};
 use symfony_http_foundation::url_helper::UrlHelper;
 use symfony_http_kernel::fragment::{FragmentHandler, InlineFragmentRenderer};
 use symfony_twig_bridge::app_variable::AppVariable;
+use symfony_twig_bridge::extension::form_extension::{FORM_RENDERER, FormRendererRuntime};
 use symfony_twig_bridge::extension::security_extension::SecurityChecker;
 use symfony_twig_bridge::extension::{
-    AssetExtension, CsrfExtension, CsrfRuntime, FormExtension, HttpFoundationExtension, HttpKernelExtension, HttpKernelRuntime,
-    RoutingExtension, SecurityExtension, TranslationExtension, WebLinkExtension,
+    AssetExtension, CsrfExtension, CsrfRuntime, FormExtension, HttpFoundationExtension,
+    HttpKernelExtension, HttpKernelRuntime, RoutingExtension, SecurityExtension,
+    TranslationExtension, WebLinkExtension,
 };
-use symfony_twig_bridge::extension::form_extension::{FORM_RENDERER, FormRendererRuntime};
-use symfony_twig_bridge::form::TwigRendererEngine;
-use symfony_twig_bridge::form::templates as form_templates;
+use symfony_twig_bridge::form::{TwigRendererEngine, templates as form_templates};
 use symfony_twig_bridge::service::thrown;
 use twig::extension::Extension;
 use twig::loader::{CompiledArrayLoader, CompiledEntry, TemplateLoader};
@@ -43,7 +43,7 @@ use crate::services::Services;
 use crate::site::Site;
 use crate::support::arr;
 use crate::support::collection::wrap;
-use crate::templates;
+use crate::{templates, version};
 
 /// `twig.form_themes`: the templates with the blocks of the forms.
 const FORM_THEMES: [&str; 3] = [
@@ -122,7 +122,11 @@ fn app(services: &Services) -> AppVariable {
 /// Makes the environment for the current request. The templates of the theme
 /// replace those of Bolt that have the same name.
 #[expect(clippy::disallowed_types, reason = "see the import")]
-pub fn environment(site: &Site, services: &Arc<Services>, theme: Theme) -> Outcome<Rc<Environment>> {
+pub fn environment(
+    site: &Site,
+    services: &Arc<Services>,
+    theme: Theme,
+) -> Outcome<Rc<Environment>> {
     let checker = SecurityChecker::with_user_checker(Arc::clone(&services.access().checker) as _);
     let translator = services.shared_translator();
     let extensions: Vec<Rc<dyn Extension>> = vec![
@@ -155,6 +159,14 @@ pub fn environment(site: &Site, services: &Arc<Services>, theme: Theme) -> Outco
         let config = ConfigObject(Arc::clone(site.config()));
         environment.add_global("config", Value::new_object(config))?;
         environment.add_global("defaultLocale", site.default_locale().into())?;
+        for (name, value) in [
+            ("VERSION", version::VERSION),
+            ("CODENAME", version::CODENAME),
+        ] {
+            let name = format!("Bolt\\Version::{name}");
+            let mut options = environment.core_options_mut();
+            options.constants.push((name.into_bytes(), value.into()));
+        }
         Ok(environment)
     };
     let environment = make().map_err(|error| thrown(&error))?;

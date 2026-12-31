@@ -159,6 +159,18 @@ pub fn add_flash(request: &RequestHandle, kind: &str, message: &str) -> Result<(
         .map_err(foundation)
 }
 
+/// `$flashBag->set()`: a message in the place of those of the same kind.
+fn set_flash(request: &RequestHandle, kind: &str, message: &str) -> Result<(), Throwable> {
+    let session = request.with_mut(Request::get_session).map_err(foundation)?;
+    let Some(messages) = session.as_flash_bag_aware() else {
+        return Ok(());
+    };
+    messages
+        .get_flash_bag()
+        .and_then(|messages| messages.set(kind, message.into()))
+        .map_err(foundation)
+}
+
 /// `$request->setLocale()`.
 pub fn set_locale(request: &RequestHandle, locale: &str) -> Outcome<()> {
     request.with_mut(|request| request.set_locale(locale));

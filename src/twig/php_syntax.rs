@@ -66,7 +66,10 @@ fn scalar(arguments: Vec<Value>, filter: &str) -> Outcome<Value> {
     if value.is_null() || is_scalar_value(value) {
         return Ok(value.clone());
     }
-    if value.as_object().is_some_and(|object| object.is_stringable()) {
+    if value
+        .as_object()
+        .is_some_and(|object| object.is_stringable())
+    {
         return ops::to_string(value).map(Value::String);
     }
     Err(invalid(format!(
@@ -103,11 +106,9 @@ pub fn strtotime(_: &Call<'_>, arguments: Vec<Value>) -> R {
         Value::Null => clock::time(),
         _ => arguments.int(1),
     };
-    match dateparse::strtotime(text.as_bytes(), now) {
-        Ok(Some(time)) => Ok(time.into()),
-        Ok(None) | Err(_) => {
-            let message = format!("Given time string for strtotime seems to be invalid: {text}");
-            Err(invalid(message).into())
-        }
+    if let Ok(Some(time)) = dateparse::strtotime(text.as_bytes(), now) {
+        return Ok(time.into());
     }
+    let message = format!("Given time string for strtotime seems to be invalid: {text}");
+    Err(invalid(message).into())
 }

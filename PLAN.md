@@ -11,8 +11,8 @@ editors, and themes with about 30 templates.
    `base-2021`: homepage, lists, records, taxonomies, search, errors. The
    functions of the packages that `bolt/core` adds to Twig, such as
    `jasny/twig-extensions`, come later.
-2. **Sign-in and dashboard.** Sign-in, remember-me, permissions, the menus and
-   the lists of records.
+2. **Sign-in and dashboard** (ready). Sign-in, remember-me, permissions, the
+   menus and the lists of records.
 3. **Editor.** All field types, storage with translations, status changes,
    duplicates, deletion, relations and taxonomies.
 4. **Administration.** Users, profile, password reset, media, file manager and
@@ -38,6 +38,9 @@ site with test content, and each remaining difference has a reason.
   PHP this gives another text for some languages, because the library there
   reads the format a second time.
 - **Notifications for the editors** have no list of PHP functions.
+- **A sign-in without a `User-Agent`** gives error 500 in PHP. Here it works.
 - **The Redactor editor** is a commercial product and is not included. A plain
   editor takes its place.
-- **Extensions in PHP** cannot run. An extension must be ported too.
+- **Extensions in PHP** cannot run. An extension must be ported too. The three
+  that `bolt/project` installs (news, weather and configuration notices on the
+  dashboard) are not ported yet.

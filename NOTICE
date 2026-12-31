@@ -14,6 +14,27 @@ It also has ports of parts of these packages:
   nesbot/carbon 3.17.0 (https://github.com/CarbonPHP/carbon), the names in
   data/locales/dates.json
     Copyright (C) Brian Nesbitt. MIT licence: licenses/nesbot-carbon.txt.
+  symfony/webpack-encore-bundle 2.4.3
+  (https://github.com/symfony/webpack-encore-bundle), in src/encore.rs
+    Copyright (c) 2004-2018 Fabien Potencier. MIT licence:
+    licenses/symfony-webpack-encore-bundle.txt.
+  squirrelphp/twig-php-syntax 1.13
+  (https://github.com/squirrelphp/twig-php-syntax), in src/twig/php_syntax.rs
+    Copyright (c) 2020 Andreas Leathley. MIT licence:
+    licenses/squirrelphp-twig-php-syntax.txt.
+  php-translation/symfony-bundle 0.16.1
+  (https://github.com/php-translation/symfony-bundle), the routes in
+  config/routes/translation.yaml
+    Copyright (c) PHP Translation team. MIT licence:
+    licenses/php-translation-symfony-bundle.txt.
+  ua-parser/uap-php 3.10.0 (https://github.com/ua-parser/uap-php), in
+  src/security/user_agent.rs
+    Copyright (c) 2011-2012 Dave Olsen. MIT licence:
+    licenses/ua-parser-uap-php.txt.
+
+resources/uap-core/regexes.yaml is a copy from ua-parser/uap-core
+(https://github.com/ua-parser/uap-core), Copyright 2009 Google Inc., under the
+Apache License 2.0: resources/uap-core/LICENSE.
 
 templates and translations are copies from bolt/core. site has the configuration
 files and the theme base-2021 of bolt/project and bolt/themes, and tests/sites

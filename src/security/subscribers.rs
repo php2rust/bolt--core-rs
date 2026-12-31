@@ -22,8 +22,8 @@ use crate::journal::{self, Level};
 use crate::security::{user_agent, user_entity};
 use crate::services::Services;
 
-fn foundation(error: FoundationError) -> Thrown {
-    to_thrown(&error)
+fn foundation(error: &FoundationError) -> Thrown {
+    to_thrown(error)
 }
 
 fn user_of(token: &TokenRef) -> Option<User> {
@@ -80,21 +80,25 @@ fn remember_sign_in(services: &Services, token: &TokenRef) -> Outcome<()> {
     let request = services.request();
     let address = request
         .with_mut(Request::get_client_ip)
-        .map_err(foundation)?;
+        .map_err(|error| foundation(&error))?;
     let agent = request.with(|request| request.headers().get("User-Agent", None));
     let agent = agent.map_or_default(|agent| agent.to_string_lossy().into_owned());
-    let session = request.with_mut(Request::get_session).map_err(foundation)?;
+    let session = request
+        .with_mut(Request::get_session)
+        .map_err(|error| foundation(&error))?;
     let lifetime = session
         .get_metadata_bag()
         .get_lifetime()
-        .map_err(foundation)?;
+        .map_err(|error| foundation(&error))?;
     let id = user.start_session(
         address.map(|address| address.to_string_lossy().into_owned()),
         &user_agent::describe(&agent),
         dates::in_seconds(lifetime),
         services.manager(),
     )?;
-    session.set("user_auth_token_id", id).map_err(foundation)
+    session
+        .set("user_auth_token_id", id)
+        .map_err(|error| foundation(&error))
 }
 
 /// `UserLocaleSubscriber`: the control panel is in the language of the user.
@@ -104,10 +108,13 @@ pub fn set_backend_locale(services: &Services, user: &User) -> Outcome<()> {
         Some(locale) => locale,
         None => crate::site::current()?.default_locale().to_owned(),
     };
-    let session = services.requests().get_session().map_err(foundation)?;
+    let session = services
+        .requests()
+        .get_session()
+        .map_err(|error| foundation(&error))?;
     session
         .set("_backend_locale", locale.into())
-        .map_err(foundation)
+        .map_err(|error| foundation(&error))
 }
 
 /// `AuthSubscriber::onLogout()`.
@@ -116,13 +123,15 @@ fn sign_out(services: &Services, event: &LogoutEvent) -> Outcome<()> {
         return Ok(());
     };
     let request = event.get_request();
-    let session = request.with_mut(Request::get_session).map_err(foundation)?;
+    let session = request
+        .with_mut(Request::get_session)
+        .map_err(|error| foundation(&error))?;
     let token = session
         .get("user_auth_token_id", Value::Null)
-        .map_err(foundation)?;
+        .map_err(|error| foundation(&error))?;
     let address = request
         .with_mut(Request::get_client_ip)
-        .map_err(foundation)?;
+        .map_err(|error| foundation(&error))?;
     let context = php_array![
         "id" => user.id()?,
         "username" => user.identifier()?,
@@ -136,7 +145,10 @@ fn sign_out(services: &Services, event: &LogoutEvent) -> Outcome<()> {
         context,
         ("Bolt\\Event\\Subscriber\\AuthSubscriber", "onLogout"),
     )?;
-    session.invalidate(None).map(drop).map_err(foundation)
+    session
+        .invalidate(None)
+        .map(drop)
+        .map_err(|error| foundation(&error))
 }
 
 /// `TokenDeauthenticatedSubscriber`: the account changed since the sign-in.
@@ -146,7 +158,7 @@ fn log_lost_token(services: &Services, event: &TokenDeauthenticatedEvent) -> Out
     let request = event.get_request();
     let address = request
         .with_mut(Request::get_client_ip)
-        .map_err(foundation)?;
+        .map_err(|error| foundation(&error))?;
     let agent = request.with(|request| request.headers().get("User-Agent", None));
     // PHP writes the address as the user agent, and no address.
     let context = php_array![

@@ -29,8 +29,8 @@ use symfony_routing::request_context::RequestContext;
 use symfony_routing::route_collection::RouteCollection;
 use symfony_routing::url_generator::UrlGenerator;
 use symfony_twig_bridge::extension::{
-    AssetExtension, CsrfExtension, FormExtension, HttpFoundationExtension, HttpKernelExtension, RoutingExtension,
-    SecurityExtension, TranslationExtension, WebLinkExtension,
+    AssetExtension, CsrfExtension, FormExtension, HttpFoundationExtension, HttpKernelExtension,
+    RoutingExtension, SecurityExtension, TranslationExtension, WebLinkExtension,
 };
 pub use translations::{core_translations, translations};
 use twig::compiler::{self, Compiler};

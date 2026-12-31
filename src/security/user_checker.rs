@@ -12,10 +12,13 @@ use crate::security::user_entity;
 #[derive(Debug)]
 pub(super) struct UserChecker;
 
+/// The class of the error for a disabled user.
+pub(super) const DISABLED: &str = "Bolt\\Exception\\DisabledUserLoginAttemptException";
+
 /// `DisabledUserLoginAttemptException`.
-fn disabled() -> Error {
+pub(super) fn disabled() -> Error {
     let class = Class::Subclass(Box::new(Subclass {
-        name: "Bolt\\Exception\\DisabledUserLoginAttemptException",
+        name: DISABLED,
         parent: Class::BadCredentials,
         interfaces: &[],
         message_key: Some("User is disabled."),

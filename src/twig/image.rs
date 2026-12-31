@@ -144,7 +144,7 @@ pub fn thumbnail(_: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `getMedia()`: the entry of the media library for an image.
-pub fn media(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn media(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
     let services = site::current()?.services()?;
     let manager = services.manager();
@@ -164,7 +164,6 @@ pub fn media(call: &Call<'_>, arguments: Vec<Value>) -> R {
         by_id(manager, ops::to_int(id))?
     } else {
         return warn(
-            call,
             "Incorrect usage of `media`-filter",
             "The `media`-filter can only be applied to an `ImageField`, or an array that has a \
              key named `media` which holds an id.",

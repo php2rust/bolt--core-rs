@@ -41,7 +41,7 @@ pub fn kind(_: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `getSelected()`: the records that a field of the type `select` names.
-pub fn selected(call: &Call<'_>, arguments: Vec<Value>) -> R {
+pub fn selected(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let arguments = Arguments(arguments);
     let field = Field::of_value(arguments.value(0)).filter(|field| field.kind().name() == "select");
     let definition = match &field {
@@ -56,7 +56,6 @@ pub fn selected(call: &Call<'_>, arguments: Vec<Value>) -> R {
         field.filter(|_| names_records && arr::text_of(&definition, "mode") != "format")
     else {
         return warn(
-            call,
             "Incorrect usage of `selected`-filter",
             "The `selected`-filter can only be applied to a field of `type: select`, and it must \
              be used as a selector for other content, and without `mode: format`.",

@@ -40,7 +40,7 @@ fn members(names: &[&str], groups: &[&str]) -> Members {
     names.iter().map(member).collect()
 }
 
-fn declare(class: &str, properties: Vec<Members>, methods: Vec<Members>) {
+fn declare(class: &str, properties: &[Members], methods: &[Members]) {
     entity_classes::declare(class);
     let attributes = ClassAttributes {
         class: Vec::new(),
@@ -69,8 +69,8 @@ fn declare_entities() {
     ];
     declare(
         Content::CLASS,
-        vec![members(&columns, &all), members(&["fields"], &all[1..])],
-        vec![
+        &[members(&columns, &all), members(&["fields"], &all[1..])],
+        &[
             members(&["getDefinition"], &["get_definition"]),
             members(&computed, &all[..1]),
         ],
@@ -82,11 +82,11 @@ fn declare_entities() {
     }
     declare(
         Field::CLASS,
-        vec![
+        &[
             members(&["name"], &["get_field", "api_write"]),
             members(&["content"], &["api_write"]),
         ],
-        vec![
+        &[
             members(&["getDefinition"], &["get_field"]),
             value,
             members(&["setValue"], &["api_write"]),
@@ -95,27 +95,27 @@ fn declare_entities() {
     );
     declare(
         Taxonomy::CLASS,
-        vec![
+        &[
             members(&["id"], &["public"]),
             members(&["type", "slug", "name"], &["get_content", "public"]),
             members(&["sortorder"], &["public"]),
         ],
-        vec![members(&["getDefinition"], &["get_definition"])],
+        &[members(&["getDefinition"], &["get_definition"])],
     );
     let account = ["username", "email", "roles", "lastseenAt", "locale"];
     declare(
         User::CLASS,
-        vec![
+        &[
             members(&["id"], &["get_user"]),
             members(&["displayName"], &["get_content", "get_user"]),
             members(&account, &["get_user"]),
         ],
-        Vec::new(),
+        &[],
     );
     declare(
         Relation::CLASS,
-        vec![members(&["fromContent", "toContent"], &["get_relation"])],
-        Vec::new(),
+        &[members(&["fromContent", "toContent"], &["get_relation"])],
+        &[],
     );
 }
 

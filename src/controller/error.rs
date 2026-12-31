@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 use symfony_error_handler::error_renderer::html_error_renderer::{Debug, HtmlErrorRenderer};
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_kernel::controller::Parameter;
@@ -15,11 +15,14 @@ use symfony_http_kernel::throwable_object::throwable_of;
 use twig::runtime::Context;
 
 use crate::controller::{
-    ERROR_ZONE, Page, action, class, frontend, render_template, response, throwable,
+    ERROR_ZONE, Page, action, class, frontend, redirect_to_route, render_template, response,
+    set_flash, throwable,
 };
+use crate::services::Services;
 use crate::site;
 use crate::support::arr;
 use crate::templating::{self, RenderError};
+use crate::widget::{ZONE, Zone};
 
 /// The class of the controller.
 pub const CLASS: &str = "Bolt\\Controller\\ErrorController";
@@ -69,6 +72,11 @@ fn show(own: &RequestHandle, exception: &Value, throwable: &Throwable) -> Page {
         }
         _ => return default_page(throwable),
     };
+    if setting == "forbidden" && may_see_dashboard(&services, &request)? {
+        let message = "You do not have permission to access this page.";
+        set_flash(&request, "danger", message)?;
+        return redirect_to_route("bolt_dashboard", PhpArray::new());
+    }
     let pages = site.config().get(&format!("general/{setting}"));
     for page in pages.as_ref().map_or_default(arr::cast).values() {
         if let Some(page) = attempt(&request, &arr::text(page))? {
@@ -77,6 +85,18 @@ fn show(own: &RequestHandle, exception: &Value, throwable: &Throwable) -> Page {
     }
     let text = format!("{message} (and there was no proper page configured to display)");
     response(text.into_bytes(), 200)
+}
+
+/// Whether an error of the control panel is for a user who can go back to the
+/// dashboard.
+fn may_see_dashboard(services: &Services, request: &RequestHandle) -> Result<bool, Throwable> {
+    let zone = request.with(|request| request.attributes().get(ZONE, Value::Null));
+    if arr::text(&zone) != Zone::Backend.name() {
+        return Ok(false);
+    }
+    services
+        .is_granted("dashboard", &Value::Null)
+        .map_err(super::throwable)
 }
 
 /// `attemptToRender()`: a record such as `page/not-found`, or a template.

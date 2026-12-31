@@ -1,5 +1,6 @@
 //! Port of `src/Controller/Backend`: the pages of the control panel.
 
+use std::iter;
 use std::sync::Arc;
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
@@ -12,10 +13,15 @@ use crate::services::Services;
 use crate::site;
 
 mod authentication;
+mod listing;
 
 /// Declares the controllers.
 pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
-    classes.declare_class(authentication::class())
+    let lists = listing::classes();
+    for class in iter::once(authentication::class()).chain(lists) {
+        classes.declare_class(class)?;
+    }
+    Ok(())
 }
 
 /// The services of the request.

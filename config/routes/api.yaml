@@ -1,0 +1,5 @@
+# `config/routes/api_platform.yaml` of a Bolt project.
+api_entrypoint:
+    path: /api
+    defaults:
+        _controller: api_platform.action.documentation

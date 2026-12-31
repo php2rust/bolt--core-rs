@@ -1,0 +1,96 @@
+{
+    "global": [
+        "dashboard",
+        "ROLE_USER",
+        "IS_AUTHENTICATED_REMEMBERED",
+        "IS_AUTHENTICATED_FULLY",
+        "PUBLIC_ACCESS"
+    ],
+    "types": {
+        "blocks": [],
+        "entries": [],
+        "homepage": [],
+        "pages": [],
+        "people": [],
+        "products": []
+    },
+    "records": {
+        "record 1": [],
+        "record 2": [],
+        "record 3": [
+            "edit",
+            "change-ownership",
+            "view",
+            "menu_listing",
+            "CONTENT_OWNER"
+        ],
+        "record 4": [
+            "edit",
+            "change-ownership",
+            "view",
+            "menu_listing",
+            "CONTENT_OWNER"
+        ],
+        "record 5": [],
+        "record 6": [],
+        "record 7": [],
+        "record 8": [],
+        "record 9": [],
+        "record 10": [],
+        "record 11": [],
+        "record 12": [
+            "edit",
+            "change-ownership",
+            "view",
+            "menu_listing",
+            "CONTENT_OWNER"
+        ],
+        "record 13": [],
+        "record 14": [],
+        "record 15": [],
+        "record 16": [],
+        "record 19": [],
+        "record 24": []
+    },
+    "menu": [
+        {
+            "name": "Bolt Dashboard",
+            "singular_name": null,
+            "slug": null,
+            "singular_slug": null,
+            "icon": "fa-tachometer-alt",
+            "link": "/bolt/",
+            "link_new": null,
+            "singleton": null,
+            "type": null,
+            "active": null,
+            "submenu": null
+        },
+        {
+            "name": "Content",
+            "singular_name": null,
+            "slug": null,
+            "singular_slug": null,
+            "icon": "fa-file",
+            "link": null,
+            "link_new": null,
+            "singleton": null,
+            "type": "separator",
+            "active": null,
+            "submenu": null
+        },
+        {
+            "name": "Settings",
+            "singular_name": null,
+            "slug": null,
+            "singular_slug": null,
+            "icon": "fa-wrench",
+            "link": null,
+            "link_new": null,
+            "singleton": null,
+            "type": "separator",
+            "active": null,
+            "submenu": null
+        }
+    ]
+}

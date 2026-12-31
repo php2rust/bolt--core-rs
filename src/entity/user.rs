@@ -214,6 +214,22 @@ fn register_methods() {
         this.write("plainPassword", Value::Null)?;
         Ok(Value::Null)
     });
+    // What a session keeps of a user.
+    on::<User>("__serialize", |this, _| {
+        let data = ["id", "username", "password"].map(|name| this.read(name));
+        let data: Vec<Value> = data.into_iter().collect::<Outcome<_>>()?;
+        Ok(PhpArray::list(data).into())
+    });
+    on::<User>("__unserialize", |this, call| {
+        let data = arr::cast(&call.argument(0));
+        for (name, value) in ["id", "username", "password"]
+            .into_iter()
+            .zip(data.values())
+        {
+            this.write(name, value.clone())?;
+        }
+        Ok(Value::Null)
+    });
     on::<User>("getUserAuthTokens", |this, _| {
         let tokens = this.read("userAuthTokens")?;
         php2rs_doctrine_orm::run_now::run_now(php2rs_doctrine_orm::collection_object::to_array(

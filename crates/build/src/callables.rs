@@ -118,11 +118,14 @@ fn php_filters() -> Vec<TwigCallable> {
 
 /// The operators of `squirrelphp/twig-php-syntax` that Twig does not have.
 pub fn operators() -> Vec<ExpressionParser> {
-    [(NodeClass::OrBinary, "||", 10), (NodeClass::AndBinary, "&&", 15)]
-        .map(|(class, name, precedence)| {
-            ExpressionParser::binary(class, name, precedence, Associativity::Left)
-        })
-        .to_vec()
+    [
+        (NodeClass::OrBinary, "||", 10),
+        (NodeClass::AndBinary, "&&", 15),
+    ]
+    .map(|(class, name, precedence)| {
+        ExpressionParser::binary(class, name, precedence, Associativity::Left)
+    })
+    .to_vec()
 }
 
 fn excerpt_parameters() -> Vec<Parameter> {

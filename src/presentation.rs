@@ -341,12 +341,16 @@ pub fn user_link(content: &Content, kind: UserLink) -> Outcome<Option<String>> {
     if services.user().is_none() || !services.is_granted(permission, &content.value())? {
         return Ok(None);
     }
-    let mut parameters = match kind {
-        UserLink::Overview => php_array!["contentType" => content.content_type_slug()?],
-        _ => php_array!["id" => id],
+    let mut parameters = if kind == UserLink::Overview {
+        php_array!["contentType" => content.content_type_slug()?]
+    } else {
+        php_array!["id" => id]
     };
     if let Some(token) = token {
-        let token = services.csrf().get_token(token).map_err(|error| Thrown::new(&error.class_name(), error.message(), 0))?;
+        let token = services
+            .csrf()
+            .get_token(token)
+            .map_err(|error| Thrown::new(error.class_name(), error.message(), 0))?;
         parameters.insert("token", token.get_value().into());
     }
     let link = Link {

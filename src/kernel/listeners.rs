@@ -41,11 +41,8 @@ use crate::routing::RouteMatcher;
 use crate::security::{self, SecurityOptions};
 use crate::services::Services;
 use crate::support::arr;
-use crate::widget::{Canonical, Header, MaintenanceMode, Snippet, Target, Zone};
+use crate::widget::{Canonical, Header, MaintenanceMode, Snippet, Target, ZONE, Zone};
 use crate::{site, templating};
-
-/// The name of the attribute with the zone of a request.
-const ZONE: &str = "zone";
 
 /// What the listeners work with.
 pub(super) struct Parts<'a> {
@@ -132,7 +129,7 @@ pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outco
         20,
         move |event: &mut RequestEvent| set_locale(event.get_request(), &default_locale),
     )?;
-    let firewall = security::firewall(parts.services, &parts.matcher, parts.security)?;
+    let firewall = security::firewall(dispatcher, parts.services, &parts.matcher, parts.security)?;
     subscribe(dispatcher, firewall)?;
     subscribe(dispatcher, Arc::new(RememberMeResponseListener))?;
     links(dispatcher, parts.services)?;

@@ -30,6 +30,8 @@ use crate::support::arr;
 const FRONTEND: &str = include_str!("../config/routes/frontend.yaml");
 const BACKEND: &str = include_str!("../config/routes/backend.yaml");
 const ASYNC: &str = include_str!("../config/routes/async.yaml");
+const API: &str = include_str!("../config/routes/api.yaml");
+const TRANSLATION: &str = include_str!("../config/routes/translation.yaml");
 const IMAGES: &str = include_str!("../config/routes/images.yaml");
 
 /// The parameters in the definitions of routes, such as `%app_locales%`.
@@ -101,9 +103,11 @@ fn read(yaml: &str, parameters: &Parameters) -> Result<RouteCollection, Error> {
 pub fn routes(parameters: &Parameters, backend: &str) -> Result<RouteCollection, Error> {
     let mut all = RouteCollection::new();
     for (yaml, prefix) in [
+        (API, backend.to_owned()),
         (BACKEND, backend.to_owned()),
         (ASYNC, format!("{backend}/async")),
         (IMAGES, String::new()),
+        (TRANSLATION, backend.to_owned()),
         (FRONTEND, String::new()),
     ] {
         let mut routes = read(yaml, parameters)?;

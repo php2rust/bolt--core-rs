@@ -7,9 +7,7 @@ use std::sync::Arc;
 use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 use symfony_form::exception::Error;
-use symfony_form::extension::core::types::{
-    checkbox_type, hidden_type, password_type, text_type,
-};
+use symfony_form::extension::core::types::{checkbox_type, hidden_type, password_type, text_type};
 use symfony_form::form_builder_interface::{BuilderChild, FormBuilderInterface};
 use symfony_form::form_type_interface::FormTypeInterface;
 use symfony_http_foundation::request_stack::RequestStack;
@@ -17,7 +15,7 @@ use symfony_options_resolver::OptionsResolver;
 use symfony_security_http::authentication::authentication_utils::AuthenticationUtils;
 use symfony_translation_contracts::TranslatorInterface;
 
-use crate::form::{option_error, constraints, not_blank};
+use crate::form::{constraints, not_blank, option_error};
 use crate::services::Services;
 
 /// The number of seconds in a day.

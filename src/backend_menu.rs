@@ -8,15 +8,15 @@ use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use crate::configuration::Config;
 use crate::entity::{Content, Outcome};
+use crate::presentation::{self, UserLink};
 use crate::repository::content::{Page, latest};
 use crate::routing::{Target, thrown};
 use crate::security::voters::content;
 use crate::services::Services;
+use crate::site;
 use crate::support::arr;
 use crate::support::collection::{CONTENT_TYPE, Collection};
 use crate::support::str::slug as slugify_dashed;
-use crate::presentation::{self, UserLink};
-use crate::site;
 
 /// `MAX_LATEST_RECORDS`: the number of records below a content type.
 const LATEST: i64 = 5;
@@ -224,7 +224,10 @@ impl Builder {
     }
 
     fn content_types(&self) -> Vec<PhpArray> {
-        let types = self.config.get("contenttypes").map_or_default(|types| arr::cast(&types));
+        let types = self
+            .config
+            .get("contenttypes")
+            .map_or_default(|types| arr::cast(&types));
         types.values().map(arr::cast).collect()
     }
 
@@ -236,7 +239,10 @@ impl Builder {
     /// `addContentItems()`: the content types that are in the menu itself.
     fn add_content_types(&self, menu: &mut Item) -> Outcome<()> {
         for definition in self.content_types() {
-            let is_shown = matches!(definition.get_bytes(b"show_in_menu"), Some(Value::Bool(true)));
+            let is_shown = matches!(
+                definition.get_bytes(b"show_in_menu"),
+                Some(Value::Bool(true))
+            );
             if !is_shown || !self.may_with(content::MENU_LISTING, &definition)? {
                 continue;
             }

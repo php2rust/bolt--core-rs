@@ -13807,7 +13807,7 @@
             "last_ip": null,
             "locale": "en",
             "backend_theme": "default",
-            "status": "disabled",
+            "status": "enabled",
             "avatar": null,
             "about": null
         },
@@ -13837,7 +13837,7 @@
             "last_ip": null,
             "locale": "en",
             "backend_theme": "default",
-            "status": "disabled",
+            "status": "enabled",
             "avatar": null,
             "about": null
         }

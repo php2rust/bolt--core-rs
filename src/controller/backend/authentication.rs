@@ -11,8 +11,9 @@ use symfony_http_kernel::exception::Throwable;
 use symfony_security_http::authentication::authentication_utils::AuthenticationUtils;
 
 use crate::controller::backend::services;
-use crate::controller::{BACKEND_ZONE, Page, action, class as class_of};
-use crate::controller::{redirect_to_route, render, throwable};
+use crate::controller::{
+    BACKEND_ZONE, Page, action, class as class_of, redirect_to_route, render, throwable,
+};
 use crate::form::login::LoginType;
 use crate::form::{handled, is_accepted, refused};
 use crate::template_chooser;

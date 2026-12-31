@@ -16,6 +16,9 @@ mod injector;
 pub use bolt::{Canonical, Header, MaintenanceMode, Snippet};
 pub use injector::Target;
 
+/// The name of the attribute with the zone of a request.
+pub(crate) const ZONE: &str = "zone";
+
 /// `RequestZone`: the part of the site that a request is for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Zone {

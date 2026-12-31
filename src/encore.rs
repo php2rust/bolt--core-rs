@@ -74,8 +74,11 @@ fn read(folder: &Path) -> Outcome<PhpArray> {
             "Could not find the entrypoints file from Webpack: the file \"{path_text}\" does not exist."
         ))
     })?;
-    let data = json::decode_assoc(&text, 512, false)
-        .map_err(|_| refuse(format!("There was a problem JSON decoding the \"{path_text}\" file")))?;
+    let data = json::decode_assoc(&text, 512, false).map_err(|_| {
+        refuse(format!(
+            "There was a problem JSON decoding the \"{path_text}\" file"
+        ))
+    })?;
     let entries = arr::isset(&arr::cast(&data), "entrypoints").map(arr::cast);
     entries.ok_or_else(|| {
         refuse(format!(
@@ -141,8 +144,8 @@ impl Encore {
     pub fn add_links(&self, request: &mut Request) {
         let used = self.0.lock().unwrap_or_else(PoisonError::into_inner);
         let links = request.attributes().get("_links", Value::Null);
-        let mut links = GenericLinkProvider::of(&links)
-            .unwrap_or_else(|| GenericLinkProvider::new(Vec::new()));
+        let mut links =
+            GenericLinkProvider::of(&links).unwrap_or_else(|| GenericLinkProvider::new(Vec::new()));
         for wanted in [Kind::Script, Kind::Style] {
             for (kind, address) in &used.addresses {
                 if *kind == wanted {
