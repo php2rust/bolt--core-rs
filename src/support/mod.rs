@@ -2,5 +2,7 @@
 //! their own: `bolt/common` and `cocur/slugify`.
 
 pub mod arr;
+pub mod collection;
+pub mod json;
 pub mod slugify;
 pub mod str;
