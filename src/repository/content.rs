@@ -145,6 +145,23 @@ pub fn by_ids(manager: &Manager, ids: Vec<Value>) -> Outcome<Vec<Content>> {
     all(&query(manager, dql, vec![("ids", ids)]))
 }
 
+/// `findOneBy()`: the record of a content type with this number.
+pub fn of_type_by_id(manager: &Manager, content_type: &str, id: i64) -> Outcome<Option<Content>> {
+    let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.id = :id";
+    in_type(
+        manager,
+        dql.to_owned(),
+        vec![("id", id.into())],
+        Some(content_type),
+    )
+}
+
+/// `findOneBy()`: a record of a content type.
+pub fn first_of_type(manager: &Manager, content_type: &str) -> Outcome<Option<Content>> {
+    let dql = "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct";
+    one(&query(manager, dql, vec![("ct", content_type.into())]))
+}
+
 /// `findOneBySlug()`: `content_type` is the slug of one content type, or
 /// `None` for all.
 pub fn by_slug(

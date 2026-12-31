@@ -1,5 +1,5 @@
 //! Port of `src/Twig/*Extension.php`: the functions and filters that the
-//! templates of a site use. `bolt_templates` declares them to the compiler of
+//! templates of a site use. `bolt_build` declares them to the compiler of
 //! the templates by their paths in this module.
 
 use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
@@ -12,6 +12,7 @@ use crate::storage::content_for_twig;
 use crate::support::arr;
 use crate::support::collection::unwrap;
 
+pub mod extension;
 pub mod field;
 pub mod image;
 pub mod list;

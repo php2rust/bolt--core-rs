@@ -4,8 +4,7 @@
 
 use std::path::PathBuf;
 
-use php2rs_compatibility_tools::hash::{Output, hash};
-use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 use symfony_twig_bridge::extension::asset_extension::AssetExtension;
 use symfony_twig_bridge::service::extension_of;
 use twig::runtime::{Call, Context, R};
@@ -66,12 +65,7 @@ pub fn absolute_link(_: &Call<'_>, arguments: Vec<Value>) -> R {
 /// `generateSecret()`: the code in the address of a preview.
 pub fn secret(_: &Call<'_>, arguments: Vec<Value>) -> R {
     let slug = Arguments(arguments).text(0)?;
-    let services = site::current()?.services()?;
-    if services.secret().is_empty() {
-        return Err(Thrown::new("RuntimeException", "App secret not set", 0).into());
-    }
-    let text = format!("{}{slug}", services.secret());
-    Ok(Value::String(hash(b"md5", text.as_bytes(), Output::Hex)?))
+    Ok(site::current()?.services()?.secret_for(&slug)?.into())
 }
 
 /// `dump()`: nothing, as on each public site.

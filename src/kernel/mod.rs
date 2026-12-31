@@ -1,0 +1,222 @@
+//! The program of a site: `src/Kernel.php`, with the parts of Symfony that
+//! the packages of `config/packages` set up.
+
+use std::fmt;
+use std::path::PathBuf;
+use std::sync::Arc;
+
+use php2rs_compatibility_tools::value::{Handle, PhpArray, Thrown, Value, ops};
+use symfony_event_dispatcher::EventDispatcher;
+use symfony_http_foundation::request::Request;
+use symfony_http_foundation::request_stack::{RequestHandle, RequestStack};
+use symfony_http_kernel::argument_resolver::ArgumentResolver;
+use symfony_http_kernel::controller::ResponseHandle;
+use symfony_http_kernel::controller_resolver::{ClassRegistry, ControllerResolver};
+use symfony_http_kernel::exception::Throwable;
+use symfony_http_kernel::http_kernel::{HttpKernel, HttpKernelInterface, KernelRef, Options};
+use symfony_routing::request_context::RequestContext;
+use symfony_runtime::http_kernel_runner::RunnableKernel;
+use symfony_translation_contracts::TranslatorInterface;
+
+use crate::configuration::{Config, SiteOptions, environment};
+use crate::controller;
+use crate::doctrine::{self, Manager};
+use crate::entity::Outcome;
+use crate::extension::Extension;
+use crate::routing::{self, Parameters, Table};
+use crate::services::{Services, Shared};
+use crate::site::Site;
+use crate::support::arr;
+use crate::templating::{self, Theme};
+use crate::translations::{self, RequestTranslator};
+
+mod headers;
+mod listeners;
+
+/// What a site gives to make its program.
+#[derive(Clone)]
+pub struct Settings {
+    /// The folders, the locales and the environment.
+    pub options: SiteOptions,
+    /// The templates of the theme.
+    pub theme: Theme,
+    /// The translations of the site, as `bolt_build::translations()` writes
+    /// them.
+    pub translations: &'static str,
+    /// `bolt.table_prefix`: the start of the names of the tables.
+    pub table_prefix: String,
+    /// `bolt.backend_url`: the path of the control panel.
+    pub backend_url: String,
+    /// The extensions of the site.
+    pub extensions: Vec<Extension>,
+}
+
+/// A site that can answer requests.
+#[derive(Clone)]
+pub struct Application {
+    settings: Settings,
+    config: Arc<Config>,
+    routes: Table,
+    classes: Arc<ClassRegistry>,
+    translator: Arc<dyn TranslatorInterface>,
+}
+
+impl fmt::Debug for Application {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Application")
+            .field("config", &self.config)
+            .field("routes", &self.routes)
+            .finish_non_exhaustive()
+    }
+}
+
+fn thrown(class: &str, error: &dyn std::error::Error) -> Thrown {
+    Thrown::new(class.to_owned(), error.to_string(), 0)
+}
+
+impl Application {
+    /// Reads the configuration, and makes what all requests share.
+    pub fn new(settings: Settings) -> Outcome<Self> {
+        let options = &settings.options;
+        let config = Config::load(options)
+            .map_err(|error| thrown("Bolt\\Exception\\ConfigurationException", &error))?;
+        let parameters = Parameters::new(&config, &options.locales);
+        let routes = routing::routes(&parameters, &settings.backend_url)
+            .and_then(|routes| Table::new(&routes, &options.default_locale))
+            .map_err(|error| routing::thrown(&error))?;
+        let mut classes = ClassRegistry::new();
+        controller::declare(&mut classes).map_err(|error| thrown("LogicException", &error))?;
+        let texts = [translations::CORE, settings.translations];
+        let translator = translations::translator(&texts, &options.default_locale)?;
+        Ok(Self {
+            config: Arc::new(config),
+            routes,
+            classes: Arc::new(classes),
+            translator: Arc::new(translator),
+            settings,
+        })
+    }
+
+    /// The configuration.
+    pub const fn config(&self) -> &Arc<Config> {
+        &self.config
+    }
+
+    /// The folder with the files that visitors can read.
+    pub fn public_folder(&self) -> PathBuf {
+        let options = &self.settings.options;
+        options.project.join(&options.public_folder)
+    }
+
+    fn variable(&self, name: &str) -> String {
+        let environment = &self.settings.options.environment;
+        environment.get(name).cloned().unwrap_or_default()
+    }
+
+    /// The kernel for one request, with a new connection to the database of
+    /// `DATABASE_URL`.
+    pub fn kernel(&self) -> Outcome<Arc<Kernel>> {
+        let url = self.variable("DATABASE_URL");
+        let url = environment::resolve(&url, &self.settings.options.project);
+        let connection = doctrine::connect(&url)?;
+        let manager = doctrine::manager(connection, &self.settings.table_prefix)?;
+        self.kernel_with(Arc::new(manager))
+    }
+
+    /// The kernel for one request, with this entity manager.
+    pub fn kernel_with(&self, manager: Arc<Manager>) -> Outcome<Arc<Kernel>> {
+        let requests = RequestStack::default();
+        let context = Handle::new(RequestContext::default());
+        let options = &self.settings.options;
+        let translator = RequestTranslator::new(Arc::clone(&self.translator), requests.clone());
+        let shared = Shared {
+            translator: Arc::new(translator),
+            locales: options.locales.split('|').map(str::to_owned).collect(),
+            public_folder: self.public_folder(),
+            secret: self.variable("APP_SECRET"),
+            extensions: self.settings.extensions.clone(),
+        };
+        let urls = self.routes.urls(context.clone());
+        let services = Services::new(shared, manager, requests.clone(), urls);
+        let services = Arc::new(services);
+        let dispatcher = Arc::new(EventDispatcher::new());
+        let parts = listeners::Parts {
+            services: &services,
+            matcher: self.routes.matcher(context.clone()),
+            context,
+            classes: &self.classes,
+            default_locale: &options.default_locale,
+            table_prefix: &self.settings.table_prefix,
+        };
+        listeners::register(&dispatcher, &parts)?;
+        let resolver = ControllerResolver::new(Arc::clone(&self.classes), None);
+        let http_kernel = HttpKernel::new(
+            dispatcher,
+            Arc::new(resolver),
+            Options {
+                request_stack: Some(requests),
+                argument_resolver: Arc::new(ArgumentResolver::default()),
+                handle_all_throwables: true,
+            },
+        );
+        services.set_kernel(&(Arc::clone(&http_kernel) as KernelRef));
+        Ok(Arc::new(Kernel {
+            site: Site::new(Arc::clone(&self.config), &options.default_locale, "")
+                .with_services(Arc::clone(&services)),
+            services,
+            theme: self.settings.theme,
+            inner: http_kernel,
+        }))
+    }
+}
+
+/// Answers one request.
+pub struct Kernel {
+    inner: Arc<HttpKernel>,
+    services: Arc<Services>,
+    site: Site,
+    theme: Theme,
+}
+
+impl fmt::Debug for Kernel {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Kernel")
+            .field("site", &self.site)
+            .finish_non_exhaustive()
+    }
+}
+
+impl HttpKernelInterface for Kernel {
+    fn handle(
+        &self,
+        request: &RequestHandle,
+        request_type: i64,
+        catch: bool,
+    ) -> Result<ResponseHandle, Throwable> {
+        let host = request
+            .with_mut(Request::get_scheme_and_http_host)
+            .map_or_default(|host| host.to_string_lossy().into_owned());
+        let page = request
+            .with(|request| arr::isset(request.query().all(), "page").map_or(1, ops::to_int));
+        let site = self.site.clone().with_host_url(&host).with_page(page);
+        let environment = templating::environment(&site, &self.services, self.theme);
+        templating::set(Some(environment.map_err(controller::throwable)?));
+        let guard = site.enter();
+        let response = self.inner.handle(request, request_type, catch);
+        drop(guard);
+        templating::set(None);
+        response
+    }
+}
+
+impl RunnableKernel for Kernel {}
+
+/// The options of `framework.session`.
+fn session_options() -> PhpArray {
+    let mut options = PhpArray::new();
+    options.insert("cookie_lifetime", Value::Int(1_209_600));
+    options.insert("cookie_secure", Value::Bool(true));
+    options.insert("cookie_httponly", Value::Bool(true));
+    options.insert("cookie_samesite", "lax".into());
+    options
+}

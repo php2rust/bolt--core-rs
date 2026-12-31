@@ -3,15 +3,22 @@
 
 use std::fmt;
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 
+use php2rs_compatibility_tools::hash::{Output, hash};
+use php2rs_compatibility_tools::value::Thrown;
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::{RequestHandle, RequestStack};
+use symfony_http_kernel::http_kernel::{HttpKernelInterface, KernelRef};
+use symfony_security_core::authentication::token::storage::{
+    TokenStorage, UsageTrackingTokenStorage,
+};
 use symfony_translation_contracts::TranslatorInterface;
 
 use crate::canonical::{Canonical, Link};
 use crate::doctrine::Manager;
 use crate::entity::Outcome;
+use crate::extension::Extension;
 use crate::routing::Urls;
 use crate::widget::Widgets;
 
@@ -26,6 +33,8 @@ pub struct Shared {
     pub public_folder: PathBuf,
     /// `APP_SECRET`.
     pub secret: String,
+    /// The extensions of the site.
+    pub extensions: Vec<Extension>,
 }
 
 impl fmt::Debug for Shared {
@@ -46,6 +55,8 @@ pub struct Services {
     canonical: Mutex<Canonical>,
     widgets: Widgets,
     printed: Mutex<Vec<u8>>,
+    kernel: OnceLock<Weak<dyn HttpKernelInterface>>,
+    tokens: Arc<UsageTrackingTokenStorage>,
 }
 
 impl fmt::Debug for Services {
@@ -59,6 +70,8 @@ impl fmt::Debug for Services {
 impl Services {
     /// The services for the requests of a stack.
     pub fn new(shared: Shared, manager: Arc<Manager>, requests: RequestStack, urls: Urls) -> Self {
+        let storage = Arc::new(TokenStorage::new());
+        let tokens = Arc::new(UsageTrackingTokenStorage::new(storage, requests.clone()));
         Self {
             shared,
             manager,
@@ -67,7 +80,30 @@ impl Services {
             canonical: Mutex::default(),
             widgets: Widgets::default(),
             printed: Mutex::default(),
+            kernel: OnceLock::new(),
+            tokens,
         }
+    }
+
+    /// The kernel that handles the requests, to give it one more.
+    pub fn kernel(&self) -> Option<KernelRef> {
+        self.kernel.get().and_then(Weak::upgrade)
+    }
+
+    /// Sets the kernel, which owns these services.
+    pub fn set_kernel(&self, kernel: &KernelRef) {
+        // It is set one time, when the kernel is made.
+        let _ = self.kernel.set(Arc::downgrade(kernel));
+    }
+
+    /// Who is signed in.
+    pub const fn tokens(&self) -> &Arc<UsageTrackingTokenStorage> {
+        &self.tokens
+    }
+
+    /// The requests that the kernel handles now.
+    pub const fn requests(&self) -> &RequestStack {
+        &self.requests
     }
 
     /// The entity manager.
@@ -90,6 +126,11 @@ impl Services {
         &*self.shared.translator
     }
 
+    /// The same, to keep it.
+    pub fn shared_translator(&self) -> Arc<dyn TranslatorInterface> {
+        Arc::clone(&self.shared.translator)
+    }
+
     /// All locales of the site.
     pub fn locales(&self) -> &[String] {
         &self.shared.locales
@@ -100,9 +141,20 @@ impl Services {
         &self.shared.public_folder
     }
 
-    /// The secret of the site.
-    pub fn secret(&self) -> &str {
-        &self.shared.secret
+    /// `CommonExtension::generateSecret()`: the code in the address of the
+    /// preview of a record.
+    pub fn secret_for(&self, slug: &str) -> Outcome<String> {
+        if self.shared.secret.is_empty() {
+            return Err(Thrown::new("RuntimeException", "App secret not set", 0));
+        }
+        let text = format!("{}{slug}", self.shared.secret);
+        let code = hash(b"md5", text.as_bytes(), Output::Hex)?;
+        Ok(code.to_string_lossy().into_owned())
+    }
+
+    /// The extensions of the site.
+    pub fn extensions(&self) -> &[Extension] {
+        &self.shared.extensions
     }
 
     /// The current request, an empty one outside a request.

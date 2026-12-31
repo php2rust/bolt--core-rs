@@ -1,0 +1,388 @@
+//! Port of `src/Event/Subscriber`, with the listeners of Symfony that a page
+//! needs, in the order that `debug:event-dispatcher` shows.
+
+use std::sync::Arc;
+
+use php2rs_compatibility_tools::value::datetime::gmdate;
+use php2rs_compatibility_tools::value::{Handle, PhpArray, Thrown, Value, clock};
+use php2rs_doctrine_dbal::ParameterTypes;
+use php2rs_doctrine_orm::exception::from_dbal;
+use php2rs_doctrine_orm::run_now::run_now;
+use symfony_event_dispatcher::{
+    EventDispatcher, EventDispatcherInterface, EventObject, EventSubscriber, Listener,
+};
+use symfony_http_foundation::exception::Error as FoundationError;
+use symfony_http_foundation::request::Request;
+use symfony_http_foundation::request_stack::RequestHandle;
+use symfony_http_foundation::session::session_factory::SessionFactory;
+use symfony_http_foundation::session::session_factory_interface::SessionFactoryInterface;
+use symfony_http_foundation::session::storage::native_session_storage_factory::NativeSessionStorageFactory;
+use symfony_http_kernel::controller_resolver::ClassRegistry;
+use symfony_http_kernel::error_listener::ErrorListener;
+use symfony_http_kernel::event::{ControllerEvent, ExceptionEvent, RequestEvent, ResponseEvent};
+use symfony_http_kernel::exception::{HttpArgs, HttpException, Throwable, to_thrown};
+use symfony_http_kernel::http_kernel::KernelEvents;
+use symfony_http_kernel::locale_listener::LocaleListener;
+use symfony_http_kernel::log::logger::{Logger, Output};
+use symfony_http_kernel::response_listener::ResponseListener;
+use symfony_http_kernel::router_listener::{Matcher, Options, RouterListener};
+use symfony_http_kernel::session_listener::{
+    AbstractSessionListener, SessionResult, SessionSource,
+};
+use symfony_http_kernel::validate_request_listener::ValidateRequestListener;
+use symfony_routing::request_context::RequestContext;
+
+use crate::controller::{self, ASYNC_ZONE, BACKEND_ZONE, ERROR_ZONE, FRONTEND_ZONE, throwable};
+use crate::entity::Outcome;
+use crate::kernel::{headers, session_options};
+use crate::routing::RouteMatcher;
+use crate::services::Services;
+use crate::support::arr;
+use crate::widget::{Canonical, Header, MaintenanceMode, Snippet, Target, Zone};
+use crate::{site, templating};
+
+/// The name of the attribute with the zone of a request.
+const ZONE: &str = "zone";
+
+/// What the listeners work with.
+pub(super) struct Parts<'a> {
+    pub(super) services: &'a Arc<Services>,
+    pub(super) matcher: RouteMatcher,
+    pub(super) context: Handle<RequestContext>,
+    pub(super) classes: &'a Arc<ClassRegistry>,
+    pub(super) default_locale: &'a str,
+    pub(super) table_prefix: &'a str,
+}
+
+/// The sessions of `framework.session`.
+struct Sessions(SessionFactory);
+
+impl SessionSource for Sessions {
+    fn get_session(
+        &self,
+        _container: Option<&Arc<dyn psr_container::ContainerInterface>>,
+    ) -> SessionResult {
+        let session = self.0.create_session();
+        session
+            .map(Some)
+            .map_err(|error| Arc::new(error) as Throwable)
+    }
+}
+
+/// Adds a function that is called for an event of the type `E`.
+fn listen<E: EventObject>(
+    dispatcher: &EventDispatcher,
+    name: &str,
+    priority: i64,
+    function: impl Fn(&mut E) -> Result<(), Throwable> + Send + Sync + 'static,
+) -> Outcome<()> {
+    let listener = Listener::closure(move |event, _, _| match event.downcast_mut::<E>() {
+        Some(event) => function(event).map_err(|error| Box::new(error) as _),
+        None => Ok(()),
+    });
+    let added = dispatcher.add_listener(name, listener, priority);
+    added.map_err(|error| Thrown::new("LogicException", error.to_string(), 0))
+}
+
+/// Registers all listeners.
+pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outcome<()> {
+    symfony(dispatcher, parts)?;
+    widgets(dispatcher, parts.services)?;
+    let classes = Arc::clone(parts.classes);
+    listen(
+        dispatcher,
+        KernelEvents::REQUEST,
+        31,
+        move |event: &mut RequestEvent| {
+            set_zone(event.get_request(), &classes);
+            Ok(())
+        },
+    )?;
+    let services = Arc::clone(parts.services);
+    let prefix = parts.table_prefix.to_owned();
+    listen(
+        dispatcher,
+        KernelEvents::REQUEST,
+        30,
+        move |_: &mut RequestEvent| {
+            // As in PHP, an error does not stop the page.
+            let _ = publish_timed(&services, &prefix);
+            Ok(())
+        },
+    )?;
+    let default_locale = parts.default_locale.to_owned();
+    listen(
+        dispatcher,
+        KernelEvents::REQUEST,
+        20,
+        move |event: &mut RequestEvent| set_locale(event.get_request(), &default_locale),
+    )?;
+    let services = Arc::clone(parts.services);
+    listen(
+        dispatcher,
+        KernelEvents::REQUEST,
+        8,
+        move |event: &mut RequestEvent| {
+            // `ContextListener`: from here, a look at the user counts as a use
+            // of the session.
+            if event.is_main_request() {
+                services.tokens().enable_usage_tracking();
+            }
+            Ok(())
+        },
+    )?;
+    let classes = Arc::clone(parts.classes);
+    listen(
+        dispatcher,
+        KernelEvents::CONTROLLER,
+        0,
+        move |event: &mut ControllerEvent| check_maintenance(&event.get_request(), &classes),
+    )?;
+    listen(dispatcher, KernelEvents::EXCEPTION, 512, |event| {
+        convert_page_errors(event);
+        Ok(())
+    })
+}
+
+/// The listeners of Symfony.
+fn symfony(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outcome<()> {
+    let requests = parts.services.requests();
+    let storage = NativeSessionStorageFactory::new(session_options(), None, None, true);
+    let sessions = SessionFactory::new(requests.clone(), Arc::new(storage), None, None);
+    let session =
+        AbstractSessionListener::with_source(Sessions(sessions), None, false, session_options());
+    let router = RouterListener::new(
+        Matcher::Request(Arc::new(parts.matcher.clone())),
+        requests.clone(),
+        Options {
+            context: Some(parts.context.clone()),
+            debug: false,
+            ..Options::default()
+        },
+    )
+    .map_err(|error| to_thrown(&*error))?;
+    // The error pages of visitors, such as 404, have a lower level.
+    let logger = Logger::new(Some("critical"), Output::ErrorLog, None, None, false, 0)
+        .map_err(|error| Thrown::new("InvalidArgumentException", error.to_string(), 0))?;
+    let show = format!("{}::showAction", controller::error::CLASS);
+    let errors = ErrorListener::new(
+        show.into(),
+        Some(Arc::new(logger)),
+        false,
+        Vec::new(),
+        Vec::new(),
+    );
+    let subscribers: [Arc<dyn EventSubscriber>; 6] = [
+        Arc::new(ValidateRequestListener),
+        Arc::new(session),
+        Arc::new(router),
+        Arc::new(LocaleListener::with_default(
+            requests.clone(),
+            parts.default_locale,
+        )),
+        Arc::new(ResponseListener::new("UTF-8", false)),
+        Arc::new(errors),
+    ];
+    for subscriber in subscribers {
+        dispatcher
+            .add_subscriber(subscriber)
+            .map_err(|error| Thrown::new("LogicException", error.to_string(), 0))?;
+    }
+    Ok(())
+}
+
+/// `WidgetSubscriber` and `ProcessWidgetsQueueSubscriber`.
+fn widgets(dispatcher: &EventDispatcher, services: &Arc<Services>) -> Outcome<()> {
+    let own = Arc::clone(services);
+    listen(
+        dispatcher,
+        KernelEvents::REQUEST,
+        100,
+        move |event: &mut RequestEvent| {
+            if event.is_main_request() {
+                register_widgets(&own).map_err(throwable)?;
+            }
+            Ok(())
+        },
+    )?;
+    let own = Arc::clone(services);
+    listen(
+        dispatcher,
+        KernelEvents::RESPONSE,
+        0,
+        move |event: &mut ResponseEvent| {
+            if !event.is_main_request() {
+                return Ok(());
+            }
+            let zone = zone_of(event.get_request());
+            event.get_response().with_mut(|response| {
+                headers::add(response)
+                    .map_err(|error: FoundationError| Arc::new(error) as Throwable)?;
+                let printed = own.take_printed();
+                if !printed.is_empty() {
+                    let mut page = printed;
+                    page.extend_from_slice(
+                        response.get_content().map_or(&[], |page| page.as_bytes()),
+                    );
+                    response
+                        .set_content(Some(page.into()))
+                        .map_err(|error| Arc::new(error) as Throwable)?;
+                }
+                match templating::get() {
+                    Some(twig) => own
+                        .widgets()
+                        .process(&twig, zone, response)
+                        .map_err(throwable),
+                    None => Ok(()),
+                }
+            })
+        },
+    )
+}
+
+fn register_widgets(services: &Services) -> Outcome<()> {
+    let site = site::current()?;
+    let config = site.config();
+    let widgets = services.widgets();
+    if !config.is_on("general/omit_canonical_link") {
+        widgets.register(Arc::new(Canonical));
+    }
+    if !config.is_on("general/headers/allow_floc") {
+        widgets.register(Arc::new(Header::FLOC));
+    }
+    if config.is_on("general/headers/powered_by") {
+        widgets.register(Arc::new(Header::BOLT));
+    }
+    if !config.is_on("general/omit_meta_generator_tag") {
+        widgets.register(Arc::new(Snippet {
+            html: "<meta name=\"generator\" content=\"Bolt\">".to_owned(),
+            name: "Meta Generator tag snippet".to_owned(),
+            target: Target::EndOfHead,
+            zone: Zone::Frontend,
+        }));
+    }
+    if is_in_maintenance()? {
+        widgets.register(Arc::new(MaintenanceMode));
+    }
+    Ok(())
+}
+
+/// `$config->get('general/maintenance_mode', 'false')`: the site is also
+/// closed when it does not have the setting.
+fn is_in_maintenance() -> Outcome<bool> {
+    let setting = site::current()?.config().get("general/maintenance_mode");
+    Ok(setting.is_none_or(|setting| setting.is_truthy()))
+}
+
+fn zone_of(request: &RequestHandle) -> Zone {
+    let name = request.with(|request| request.attributes().get(ZONE, Value::Null));
+    Zone::of_name(&arr::text(&name))
+}
+
+/// `ZoneSubscriber::setZone()`.
+fn set_zone(request: &RequestHandle, classes: &ClassRegistry) {
+    if zone_of(request) == Zone::Nowhere {
+        let zone = determine_zone(request, classes);
+        request.with_mut(|request| request.attributes_mut().set(ZONE, zone.name().into()));
+    }
+}
+
+fn determine_zone(request: &RequestHandle, classes: &ClassRegistry) -> Zone {
+    if request.with(Request::is_xml_http_request) {
+        return Zone::Async;
+    }
+    let controller = request.with(|request| request.attributes().get("_controller", Value::Null));
+    if !matches!(controller, Value::String(_)) {
+        return Zone::Nowhere;
+    }
+    let controller = arr::text(&controller);
+    let name = controller.split("::").next().unwrap_or_default();
+    let Some(class) = classes.class(name.as_bytes()) else {
+        return Zone::Nowhere;
+    };
+    [
+        (BACKEND_ZONE, Zone::Backend),
+        (FRONTEND_ZONE, Zone::Frontend),
+        (ASYNC_ZONE, Zone::Async),
+        (ERROR_ZONE, Zone::Error),
+    ]
+    .into_iter()
+    .find(|(interface, _)| class.interfaces().iter().any(|held| held == interface))
+    .map_or(Zone::Nowhere, |(_, zone)| zone)
+}
+
+/// `TimedPublishSubscriber`: publishes and depublishes the records with a
+/// date that has passed.
+fn publish_timed(services: &Services, prefix: &str) -> Outcome<()> {
+    let connection = services.manager().get_connection();
+    let (mut parameters, types) = (PhpArray::new(), ParameterTypes::new());
+    let now = gmdate("Y-m-d H:i:s", clock::time());
+    parameters.insert("now", now.into());
+    for sql in [
+        format!(
+            "update {prefix}content SET status = 'published', published_at = :now \
+             WHERE status = 'timed' AND published_at < :now"
+        ),
+        format!(
+            "update {prefix}content SET status = 'held', depublished_at = :now \
+             WHERE status = 'published' AND depublished_at < :now"
+        ),
+    ] {
+        run_now(async {
+            connection
+                .execute_statement(&sql, &parameters, &types)
+                .await
+                .map_err(|error| from_dbal(&error))
+        })?;
+    }
+    Ok(())
+}
+
+/// `LocaleSubscriber`.
+fn set_locale(request: &RequestHandle, default_locale: &str) -> Result<(), Throwable> {
+    let given = request.with(|request| {
+        [request.attributes().all(), request.query().all()]
+            .into_iter()
+            .find_map(|bag| arr::isset(bag, "_locale").cloned())
+    });
+    let locale = match given {
+        Some(locale) => {
+            let session = request.with_mut(Request::get_session);
+            session
+                .and_then(|session| session.set("_locale", locale.clone()))
+                .map_err(|error| Arc::new(error) as Throwable)?;
+            arr::text(&locale)
+        }
+        None => default_locale.to_owned(),
+    };
+    controller::set_locale(request, &locale).map_err(throwable)
+}
+
+/// `MaintenanceModeSubscriber`: a visitor cannot see a public page while the
+/// site is in maintenance.
+fn check_maintenance(request: &RequestHandle, classes: &ClassRegistry) -> Result<(), Throwable> {
+    let is_public = determine_zone(request, classes) == Zone::Frontend;
+    if is_public && is_in_maintenance().map_err(throwable)? {
+        let message = "Service Unavailable (Maintenance Mode)";
+        return Err(HttpException::new(503, HttpArgs::message(message)).throwable());
+    }
+    Ok(())
+}
+
+/// The listeners of `PagerfantaBundle`: a page that a list does not have is
+/// not found.
+fn convert_page_errors(event: &mut ExceptionEvent) {
+    let thrown = to_thrown(&**event.get_throwable());
+    let is_page = [
+        "LessThan1CurrentPageException",
+        "OutOfRangeCurrentPageException",
+        "LessThan1MaxPerPageException",
+    ]
+    .iter()
+    .any(|name| thrown.class == format!("Pagerfanta\\Exception\\{name}"));
+    if is_page {
+        let mut arguments = HttpArgs::message("Page Not Found");
+        arguments.previous = Some(Arc::clone(event.get_throwable()));
+        event.set_throwable(HttpException::not_found(arguments).throwable());
+    }
+}

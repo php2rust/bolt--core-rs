@@ -1,0 +1,259 @@
+//! The Twig environment of a request: `config/packages/twig.yaml`, with the
+//! folder and the asset packages of the theme that
+//! `TwigAwareController::renderTemplate()` adds.
+
+use std::cell::RefCell;
+#[expect(
+    clippy::disallowed_types,
+    reason = "the environment takes its extensions and loaders as Rc"
+)]
+use std::rc::Rc;
+use std::sync::Arc;
+
+use bolt_build::Declarations;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
+use symfony_asset::version_strategy::{
+    EmptyVersionStrategy, JsonManifestVersionStrategy, VersionStrategyInterface,
+};
+use symfony_asset::{Package, PackageInterface, Packages, PathPackage};
+use symfony_http_foundation::url_helper::UrlHelper;
+use symfony_http_kernel::fragment::{FragmentHandler, InlineFragmentRenderer};
+use symfony_security_core::authorization::{AccessDecisionManager, AuthorizationChecker};
+use symfony_twig_bridge::app_variable::AppVariable;
+use symfony_twig_bridge::extension::security_extension::SecurityChecker;
+use symfony_twig_bridge::extension::{
+    AssetExtension, HttpFoundationExtension, HttpKernelExtension, HttpKernelRuntime,
+    RoutingExtension, SecurityExtension, TranslationExtension, WebLinkExtension,
+};
+use symfony_twig_bridge::service::thrown;
+use twig::extension::Extension;
+use twig::loader::{CompiledArrayLoader, CompiledEntry, TemplateLoader};
+use twig::runtime::{CompiledTemplate, Context};
+use twig::runtime_loader::FactoryRuntimeLoader;
+use twig::{Environment, Error, Source};
+use twig_html_extra::HtmlExtension;
+use twig_intl_extra::IntlExtension;
+use twig_string_extra::StringExtension;
+
+use crate::configuration::Config;
+use crate::entity::Outcome;
+use crate::services::Services;
+use crate::site::Site;
+use crate::support::arr;
+use crate::support::collection::wrap;
+use crate::templates;
+
+/// The compiled templates of a theme: the list that `bolt_build::compile()`
+/// writes.
+pub type Theme = &'static [CompiledEntry];
+
+/// `Bolt\Configuration\Config` as the variable `config` of the templates.
+#[derive(Debug)]
+struct ConfigObject(Arc<Config>);
+
+impl PhpObject for ConfigObject {
+    fn class(&self) -> &'static str {
+        "Bolt\\Configuration\\Config"
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn methods(&self) -> Vec<String> {
+        vec!["get".to_owned(), "has".to_owned()]
+    }
+
+    fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
+        let path = arguments.first().map_or_default(arr::text);
+        let result = match name.to_ascii_lowercase().as_str() {
+            "get" => {
+                let default = arguments.get(1).cloned().unwrap_or(Value::Null);
+                wrap(self.0.get(&path).unwrap_or(default))
+            }
+            "has" => Value::Bool(self.0.has(&path)),
+            _ => return None,
+        };
+        Some(Ok(result))
+    }
+}
+
+/// The packages of `setThemePackage()`. The default one is the theme.
+fn packages(config: &Config, services: &Services) -> Outcome<Packages> {
+    let path = |path: &str| -> Arc<dyn PackageInterface> {
+        let strategy = Arc::new(EmptyVersionStrategy);
+        Arc::new(PathPackage::new(path.as_bytes(), strategy, None))
+    };
+    let manifest = services.public_folder().join("assets/manifest.json");
+    let manifest = manifest.to_string_lossy().into_owned();
+    let manifest = JsonManifestVersionStrategy::new(manifest, None, false)
+        .map_err(|error| Thrown::new(error.class().name(), error.to_string(), 0))?;
+    let manifest: Arc<dyn VersionStrategyInterface> = Arc::new(manifest);
+    let theme = path(&format!("/theme/{}", config.text("general/theme")));
+    let named: [(&str, Arc<dyn PackageInterface>); 4] = [
+        ("bolt", Arc::new(Package::new(manifest, None))),
+        ("theme", Arc::clone(&theme)),
+        ("public", path("/")),
+        ("files", path("/files/")),
+    ];
+    let named = named.map(|(name, package)| (name.as_bytes().to_vec(), package));
+    Ok(Packages::new(Some(theme), named))
+}
+
+/// The variable `app`.
+fn app(services: &Services) -> AppVariable {
+    let app = AppVariable::new();
+    app.set_request_stack(services.requests().clone());
+    app.set_token_storage(services.tokens().clone());
+    app.set_environment("prod");
+    app.set_debug(false);
+    app
+}
+
+/// Makes the environment for the current request. The templates of the theme
+/// replace those of Bolt that have the same name.
+#[expect(clippy::disallowed_types, reason = "see the import")]
+pub fn environment(site: &Site, services: &Arc<Services>, theme: Theme) -> Outcome<Environment> {
+    let decisions = Arc::new(AccessDecisionManager::new(Vec::new(), None));
+    let checker = AuthorizationChecker::new(services.tokens().clone(), decisions);
+    let checker = SecurityChecker::with_user_checker(Arc::new(checker));
+    let translator = services.shared_translator();
+    let extensions: Vec<Rc<dyn Extension>> = vec![
+        Rc::new(AssetExtension::new(Arc::new(packages(
+            site.config(),
+            services,
+        )?))),
+        Rc::new(HtmlExtension::new(None)),
+        Rc::new(HttpFoundationExtension::new(UrlHelper::new(
+            services.requests().clone(),
+            None,
+        ))),
+        Rc::new(HttpKernelExtension),
+        Rc::new(IntlExtension::new()),
+        Rc::new(RoutingExtension::new(Box::new(
+            services.urls().for_templates(),
+        ))),
+        Rc::new(SecurityExtension::new(Some(checker), None)),
+        Rc::new(StringExtension::new()),
+        Rc::new(TranslationExtension::new(Some(translator))),
+        Rc::new(WebLinkExtension::new(services.requests().clone())),
+        Rc::new(Declarations),
+    ];
+    let make = || -> Result<Environment, Error> {
+        let environment = Environment::with_options(extensions, bolt_build::options())?;
+        environment.set_loader(Rc::new(TemplateSet::new(theme)));
+        environment.add_global("app", Value::new_object(app(services)))?;
+        let config = ConfigObject(Arc::clone(site.config()));
+        environment.add_global("config", Value::new_object(config))?;
+        environment.add_global("defaultLocale", site.default_locale().into())?;
+        Ok(environment)
+    };
+    let environment = make().map_err(|error| thrown(&error))?;
+    if let Some(kernel) = services.kernel() {
+        let renderer = Arc::new(InlineFragmentRenderer::new(kernel, None));
+        let handler = FragmentHandler::new(services.requests().clone(), vec![renderer], false);
+        let handler = Arc::new(handler);
+        let loader = FactoryRuntimeLoader::default().with(HttpKernelRuntime::CLASS, move || {
+            Ok(Rc::new(HttpKernelRuntime::new(Arc::clone(&handler), None)))
+        });
+        environment.add_runtime_loader(Rc::new(loader));
+    }
+    Ok(environment)
+}
+
+#[expect(clippy::disallowed_types, reason = "see the import")]
+mod current {
+    use super::{Environment, Rc, RefCell};
+
+    thread_local! {
+        static CURRENT: RefCell<Option<Rc<Environment>>> = const { RefCell::new(None) };
+    }
+
+    /// Sets the environment of the request that this thread handles.
+    pub fn set(environment: Option<Environment>) {
+        CURRENT.with(|current| current.replace(environment.map(Rc::new)));
+    }
+
+    /// The environment of the request.
+    pub fn get() -> Option<Rc<Environment>> {
+        CURRENT.with(|current| current.borrow().clone())
+    }
+}
+
+pub use current::{get, set};
+
+/// Why a template gave no page.
+#[derive(Debug, thiserror::Error)]
+pub enum RenderError {
+    /// `LoaderError`: there is no such template.
+    #[error("{0}")]
+    NotFound(Thrown),
+    /// Another error.
+    #[error("{0}")]
+    Other(Thrown),
+}
+
+impl From<RenderError> for Thrown {
+    fn from(error: RenderError) -> Self {
+        match error {
+            RenderError::NotFound(thrown) | RenderError::Other(thrown) => thrown,
+        }
+    }
+}
+
+/// Renders the first template of the list that the site has.
+pub fn render(names: &[String], context: Context) -> Result<Vec<u8>, RenderError> {
+    let Some(environment) = get() else {
+        let message = "There is no Twig environment";
+        return Err(RenderError::Other(Thrown::new(
+            "LogicException",
+            message,
+            0,
+        )));
+    };
+    let names = PhpArray::list(names.iter().map(|name| Value::from(name.as_str())));
+    let page = environment
+        .resolve_template(&names)
+        .and_then(|template| template.render(&environment, context));
+    page.map_err(|error| {
+        let thrown = thrown(&error);
+        if thrown.class == "Twig\\Error\\LoaderError" {
+            RenderError::NotFound(thrown)
+        } else {
+            RenderError::Other(thrown)
+        }
+    })
+}
+
+/// The templates of a theme, then those of Bolt.
+struct TemplateSet([CompiledArrayLoader; 2]);
+
+impl TemplateSet {
+    const fn new(theme: Theme) -> Self {
+        let core = templates::TEMPLATES;
+        Self([
+            CompiledArrayLoader { templates: theme },
+            CompiledArrayLoader { templates: core },
+        ])
+    }
+
+    /// The set that has the template.
+    fn set(&self, name: &[u8]) -> &CompiledArrayLoader {
+        let [theme, core] = &self.0;
+        if theme.exists(name) { theme } else { core }
+    }
+}
+
+impl TemplateLoader for TemplateSet {
+    fn compiled(
+        &self,
+        name: &[u8],
+        index: Option<i64>,
+    ) -> Result<&'static dyn CompiledTemplate, Error> {
+        self.set(name).compiled(name, index)
+    }
+
+    fn source_context(&self, name: &[u8]) -> Result<Source, Error> {
+        self.set(name).source_context(name)
+    }
+}

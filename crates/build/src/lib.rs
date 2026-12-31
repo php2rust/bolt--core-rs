@@ -8,6 +8,7 @@
 pub mod callables;
 mod dump;
 mod setcontent;
+mod translations;
 
 use std::any::Any;
 use std::collections::BTreeMap;
@@ -22,17 +23,22 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use symfony_asset::Packages;
+use symfony_http_foundation::request_stack::RequestStack;
+use symfony_http_foundation::url_helper::UrlHelper;
 use symfony_routing::request_context::RequestContext;
 use symfony_routing::route_collection::RouteCollection;
 use symfony_routing::url_generator::UrlGenerator;
 use symfony_twig_bridge::extension::{
-    AssetExtension, HttpKernelExtension, RoutingExtension, SecurityExtension, TranslationExtension,
+    AssetExtension, HttpFoundationExtension, HttpKernelExtension, RoutingExtension,
+    SecurityExtension, TranslationExtension, WebLinkExtension,
 };
+pub use translations::translations;
 use twig::compiler::{self, Compiler};
 use twig::environment::Autoescape;
 use twig::extension::Extension;
 use twig::token_parser::TokenParser;
 use twig::{Environment, EnvironmentOptions, Node, TwigCallable};
+use twig_html_extra::HtmlExtension;
 use twig_intl_extra::IntlExtension;
 use twig_string_extra::StringExtension;
 
@@ -40,8 +46,10 @@ use twig_string_extra::StringExtension;
 /// Bolt, also at run time.
 pub const EXTENSION: &str = "Bolt\\Twig";
 
-/// The extensions with the functions, filters and tags of `src/Twig`.
-struct Declarations;
+/// The extensions with the functions, filters and tags of `src/Twig`. It has
+/// no state, so the environment at run time uses it too.
+#[derive(Clone, Copy, Debug)]
+pub struct Declarations;
 
 impl Extension for Declarations {
     fn name(&self) -> &'static str {
@@ -100,12 +108,18 @@ fn environment() -> Result<Environment, twig::Error> {
     );
     let extensions: Vec<Rc<dyn Extension>> = vec![
         Rc::new(AssetExtension::new(Arc::new(Packages::new(None, [])))),
+        Rc::new(HtmlExtension::new(None)),
+        Rc::new(HttpFoundationExtension::new(UrlHelper::new(
+            RequestStack::default(),
+            None,
+        ))),
         Rc::new(HttpKernelExtension),
         Rc::new(IntlExtension::new()),
         Rc::new(RoutingExtension::new(Box::new(urls))),
         Rc::new(SecurityExtension::default()),
         Rc::new(StringExtension::new()),
         Rc::new(TranslationExtension::new(None)),
+        Rc::new(WebLinkExtension::new(RequestStack::default())),
         // The last one, because its `asset`, `date`, `length` and `title`
         // replace those of Twig and of Symfony.
         Rc::new(Declarations),
@@ -120,6 +134,9 @@ pub struct Folder<'a> {
     pub path: &'a Path,
     /// The namespaces of its templates; an empty text is the main one.
     pub prefixes: &'a [&'a str],
+    /// The templates to leave out, such as those for an extension that the
+    /// site does not have. PHP finds their errors only when it uses them.
+    pub skipped: &'a [&'a str],
 }
 
 /// Compiles the templates of the folders to the Rust code of a list named
@@ -135,6 +152,9 @@ pub fn compile(folders: &[Folder<'_>]) -> Result<String, Box<dyn Error>> {
         for path in files(folder.path)? {
             let relative = path.strip_prefix(folder.path)?.to_string_lossy();
             let relative = relative.replace('\\', "/");
+            if folder.skipped.contains(&relative.as_str()) {
+                continue;
+            }
             let source = fs::read(&path)?;
             for prefix in folder.prefixes {
                 templates
@@ -144,7 +164,8 @@ pub fn compile(folders: &[Folder<'_>]) -> Result<String, Box<dyn Error>> {
         }
     }
     let templates: Vec<(Vec<u8>, Vec<u8>)> = templates.into_iter().collect();
-    Ok(compiler::compile_set(&environment()?, &templates)?)
+    let compiled = compiler::compile_set(&environment()?, &templates);
+    Ok(compiled.map_err(|error| String::from_utf8_lossy(error.message()).into_owned())?)
 }
 
 /// The files that a theme can use as a template: Twig files and drawings.

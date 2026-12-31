@@ -63,6 +63,13 @@ impl Site {
         self
     }
 
+    /// Sets the address, when the request gives it.
+    #[must_use]
+    pub fn with_host_url(mut self, host_url: &str) -> Self {
+        host_url.clone_into(&mut self.host_url);
+        self
+    }
+
     /// Sets the number of the page that the request asks for.
     #[must_use]
     pub const fn with_page(mut self, page: i64) -> Self {

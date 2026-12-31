@@ -9,6 +9,7 @@ use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 pub mod content;
+pub mod environment;
 pub mod parser;
 pub mod path_resolver;
 

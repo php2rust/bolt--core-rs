@@ -2,11 +2,20 @@
 //! parameters that `src/Kernel.php` makes from the content types.
 
 use std::fmt;
+use std::sync::{Arc, Mutex, PoisonError};
 
-use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
-use symfony_routing::compiled_url_generator::CompiledUrlGenerator;
+use php2rs_compatibility_tools::value::{Handle, PhpArray, PhpString, Thrown, Value};
+use symfony_http_foundation::request_stack::RequestHandle;
+use symfony_http_kernel::exception::Throwable;
+use symfony_http_kernel::router_listener::RequestMatcherInterface;
+use symfony_routing::compiled_url_generator::{
+    CompiledRoutes as GeneratorRoutes, CompiledUrlGenerator,
+};
 use symfony_routing::compiled_url_generator_dumper::CompiledUrlGeneratorDumper;
+use symfony_routing::compiled_url_matcher::CompiledRoutes as MatcherRoutes;
+use symfony_routing::compiled_url_matcher_dumper::CompiledUrlMatcherDumper;
 use symfony_routing::exception::{Class, Error};
+use symfony_routing::redirectable_compiled_url_matcher::RedirectableCompiledUrlMatcher;
 use symfony_routing::request_context::RequestContext;
 use symfony_routing::route::{Arguments, Route};
 use symfony_routing::route_collection::RouteCollection;
@@ -114,48 +123,108 @@ pub enum Target {
     Address,
 }
 
-/// Makes the addresses of the routes for one request.
-pub struct Urls {
-    generator: CompiledUrlGenerator,
+/// The routes of a site, ready for all its requests.
+#[derive(Clone)]
+pub struct Table {
+    generator: GeneratorRoutes,
+    matcher: MatcherRoutes,
     /// The names of the routes, with their variables.
-    routes: Vec<(String, PhpArray)>,
+    variables: Arc<[(String, PhpArray)]>,
+    default_locale: String,
 }
 
-impl fmt::Debug for Urls {
+impl fmt::Debug for Table {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Urls")
-            .field("routes", &self.routes.len())
+        f.debug_struct("Table")
+            .field("routes", &self.variables.len())
             .finish_non_exhaustive()
     }
 }
 
-impl Urls {
-    /// The addresses for the site that `context` describes.
-    pub fn new(
-        routes: &RouteCollection,
-        context: RequestContext,
-        default_locale: &str,
-    ) -> Result<Self, Error> {
+impl Table {
+    /// Compiles the routes.
+    pub fn new(routes: &RouteCollection, default_locale: &str) -> Result<Self, Error> {
         let mut variables = Vec::new();
         for (name, route) in routes.all() {
             let compiled = route.clone().compile()?.variables().clone();
             variables.push((name.to_string_lossy().into_owned(), compiled));
         }
-        let compiled = CompiledUrlGeneratorDumper::new(routes.clone()).compiled()?;
-        let locale = Some(PhpString::from(default_locale));
         Ok(Self {
-            generator: CompiledUrlGenerator::new(compiled, context, None, locale),
-            routes: variables,
+            generator: CompiledUrlGeneratorDumper::new(routes.clone()).compiled()?,
+            matcher: CompiledUrlMatcherDumper::new(routes.clone()).get_compiled_routes()?,
+            variables: variables.into(),
+            default_locale: default_locale.to_owned(),
         })
     }
 
+    /// The addresses for the site in `context`, which the router fills for
+    /// each request.
+    pub fn urls(&self, context: Handle<RequestContext>) -> Urls {
+        let locale = Some(PhpString::from(self.default_locale.as_str()));
+        let routes = self.generator.clone();
+        let generator = CompiledUrlGenerator::new(routes, RequestContext::default(), None, locale);
+        Urls {
+            generator: Arc::new(Mutex::new(generator)),
+            context,
+            variables: Arc::clone(&self.variables),
+        }
+    }
+
+    /// Finds the routes of requests.
+    pub fn matcher(&self, context: Handle<RequestContext>) -> RouteMatcher {
+        RouteMatcher {
+            routes: self.matcher.clone(),
+            context,
+        }
+    }
+}
+
+/// `Router::matchRequest()`: a path without its last slash, or with one more,
+/// is a redirect to the right path.
+#[derive(Clone, Debug)]
+pub struct RouteMatcher {
+    routes: MatcherRoutes,
+    context: Handle<RequestContext>,
+}
+
+impl RequestMatcherInterface for RouteMatcher {
+    fn match_request(&self, request: &RequestHandle) -> Result<PhpArray, Throwable> {
+        let context = self.context.with(Clone::clone);
+        let matcher = RedirectableCompiledUrlMatcher::new(self.routes.clone(), context);
+        request
+            .with_mut(|request| matcher.match_request(request))
+            .map_err(|error| Arc::new(error) as Throwable)
+    }
+
+    fn get_context(&self) -> Option<Handle<RequestContext>> {
+        Some(self.context.clone())
+    }
+}
+
+/// Makes the addresses of the routes for one request.
+#[derive(Clone)]
+pub struct Urls {
+    generator: Arc<Mutex<CompiledUrlGenerator>>,
+    context: Handle<RequestContext>,
+    variables: Arc<[(String, PhpArray)]>,
+}
+
+impl fmt::Debug for Urls {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Urls")
+            .field("routes", &self.variables.len())
+            .finish_non_exhaustive()
+    }
+}
+
+impl Urls {
     /// Whether there is a route with this name.
     pub fn has(&self, name: &str) -> bool {
         self.variables(name).is_some()
     }
 
     fn variables(&self, name: &str) -> Option<&PhpArray> {
-        let found = self.routes.iter().find(|(route, _)| route == name);
+        let found = self.variables.iter().find(|(route, _)| route == name);
         found.map(|(_, variables)| variables)
     }
 
@@ -176,9 +245,58 @@ impl Urls {
             Target::Path => ReferenceType::AbsolutePath,
             Target::Address => ReferenceType::AbsoluteUrl,
         };
-        self.generator
-            .generate(name.as_bytes(), parameters, kind)
+        self.address(name.as_bytes(), parameters, kind)
             .map(|url| url.to_string_lossy().into_owned())
+    }
+
+    fn address(
+        &self,
+        name: &[u8],
+        parameters: PhpArray,
+        kind: ReferenceType,
+    ) -> Result<PhpString, Error> {
+        let context = self.context.with(Clone::clone);
+        let mut generator = self
+            .generator
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        generator.set_context(context);
+        generator.generate(name, parameters, kind)
+    }
+
+    /// The addresses for the functions `path()` and `url()` of templates.
+    pub fn for_templates(&self) -> TemplateUrls {
+        TemplateUrls {
+            context: self.context.with(Clone::clone),
+            urls: self.clone(),
+        }
+    }
+}
+
+/// The [`Urls`] as the routing extension of Twig takes them.
+#[derive(Debug)]
+pub struct TemplateUrls {
+    urls: Urls,
+    context: RequestContext,
+}
+
+impl UrlGeneratorInterface for TemplateUrls {
+    fn generate(
+        &self,
+        name: &[u8],
+        parameters: PhpArray,
+        reference_type: ReferenceType,
+    ) -> Result<PhpString, Error> {
+        self.urls.address(name, parameters, reference_type)
+    }
+
+    fn set_context(&mut self, context: RequestContext) {
+        self.context = context.clone();
+        self.urls.context.with_mut(|held| *held = context);
+    }
+
+    fn context(&self) -> &RequestContext {
+        &self.context
     }
 }
 

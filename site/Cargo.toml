@@ -1,0 +1,31 @@
+[package]
+name = "php2rs-bolt-project"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+# Not published before the owner's decision.
+publish = false
+description = "Unofficial Rust port of bolt/project: a site made with the port of the Bolt CMS. Not affiliated with or endorsed by the Bolt project"
+repository = "https://github.com/php2rust/bolt--core-rs"
+homepage = "https://www.php2rust.io/"
+autotests = false
+
+[[bin]]
+name = "bolt-site"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+bolt = { package = "php2rs-bolt-core", path = ".." }
+tokio.workspace = true
+# The compiled templates name them.
+twig.workspace = true
+twig_html_extra.workspace = true
+twig_intl_extra.workspace = true
+twig_string_extra.workspace = true
+symfony_twig_bridge.workspace = true
+
+[build-dependencies]
+bolt_build.workspace = true

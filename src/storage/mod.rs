@@ -88,6 +88,16 @@ impl ContentQuery {
         Ok(Self { select, directives })
     }
 
+    /// Runs the query for a page of a list: `setMaxPerPage()` and
+    /// `setCurrentPage()` on its result.
+    pub fn fetch_page(self, page: i64, per_page: i64) -> Outcome<Found> {
+        if self.select.returns_single() {
+            return self.fetch();
+        }
+        let query = self.select.into_builder().get_query()?;
+        Pager::new(query, page, per_page).map(Found::Many)
+    }
+
     /// Runs the query.
     pub fn fetch(self) -> Outcome<Found> {
         let returns_single = self.select.returns_single();

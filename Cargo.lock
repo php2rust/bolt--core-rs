@@ -1287,6 +1287,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "http-range-header"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9171a2ea8a68358193d15dd5d70c1c10a2afc3e7e4c5bc92bc9f025cebd7359c"
+
+[[package]]
 name = "httparse"
 version = "1.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2253,6 +2259,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d5848f5a9e8117cf94f2f90faac24a87ff81600ff8628c1e3deaab572e76bfa1"
 
 [[package]]
+name = "mime_guess"
+version = "2.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f7c44f8e672c00fe5308fa235f821cb4198414e1c77935c1ab6948d3fd78550e"
+dependencies = [
+ "mime",
+ "unicase",
+]
+
+[[package]]
 name = "minimal-lexical"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2732,18 +2748,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-bolt-build"
+version = "0.1.0+6.1.10"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-rustfony-asset",
+ "php2rs-rustfony-http-foundation",
+ "php2rs-rustfony-routing",
+ "php2rs-rustfony-translation",
+ "php2rs-rustfony-twig-bridge",
+ "php2rs-twigphp-html-extra",
+ "php2rs-twigphp-intl-extra",
+ "php2rs-twigphp-string-extra",
+ "php2rs-twigphp-twig",
+]
+
+[[package]]
 name = "php2rs-bolt-core"
 version = "0.1.0+6.1.10"
 dependencies = [
  "ammonia",
- "php2rs-bolt-templates",
+ "axum",
+ "php2rs-bolt-build",
  "php2rs-compatibility-tools",
  "php2rs-doctrine-collections",
  "php2rs-doctrine-dbal",
  "php2rs-doctrine-event-manager",
  "php2rs-doctrine-orm",
  "php2rs-doctrine-persistence",
+ "php2rs-php-fig-container",
  "php2rs-rustfony-asset",
+ "php2rs-rustfony-dotenv",
  "php2rs-rustfony-error-handler",
  "php2rs-rustfony-event-dispatcher",
  "php2rs-rustfony-filesystem",
@@ -2752,10 +2787,12 @@ dependencies = [
  "php2rs-rustfony-intl",
  "php2rs-rustfony-routing",
  "php2rs-rustfony-runtime",
+ "php2rs-rustfony-security-core",
  "php2rs-rustfony-translation",
  "php2rs-rustfony-translation-contracts",
  "php2rs-rustfony-twig-bridge",
  "php2rs-rustfony-yaml",
+ "php2rs-twigphp-html-extra",
  "php2rs-twigphp-intl-extra",
  "php2rs-twigphp-string-extra",
  "php2rs-twigphp-twig",
@@ -2765,18 +2802,22 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
+ "tokio",
+ "tower-http",
 ]
 
 [[package]]
-name = "php2rs-bolt-templates"
-version = "0.1.0+6.1.10"
+name = "php2rs-bolt-project"
+version = "0.1.0"
 dependencies = [
- "php2rs-rustfony-asset",
- "php2rs-rustfony-routing",
+ "php2rs-bolt-build",
+ "php2rs-bolt-core",
  "php2rs-rustfony-twig-bridge",
+ "php2rs-twigphp-html-extra",
  "php2rs-twigphp-intl-extra",
  "php2rs-twigphp-string-extra",
  "php2rs-twigphp-twig",
+ "tokio",
 ]
 
 [[package]]
@@ -3972,6 +4013,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-twigphp-html-extra"
+version = "0.1.0+3.32.0"
+source = "git+https://github.com/php2rust/twigphp--Twig-rs?branch=main#df8d15e603515fa9e577959d42c9bb3215302f97"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-rustfony-deprecation-contracts",
+ "php2rs-twigphp-twig",
+ "serde_json",
+ "symfony-mime",
+]
+
+[[package]]
 name = "php2rs-twigphp-intl-extra"
 version = "0.1.0+3.32.0"
 source = "git+https://github.com/php2rust/twigphp--Twig-rs?branch=main#df8d15e603515fa9e577959d42c9bb3215302f97"
@@ -4955,6 +5008,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "symfony-mime"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#faf738491682f19dbfc24e9a8ab269dad641cc75"
+dependencies = [
+ "php2rs-rustfony-mime",
+]
+
+[[package]]
 name = "syn"
 version = "2.0.119"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5199,6 +5260,31 @@ dependencies = [
  "tower-layer",
  "tower-service",
  "tracing",
+]
+
+[[package]]
+name = "tower-http"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+dependencies = [
+ "bitflags",
+ "bytes",
+ "futures-core",
+ "futures-util",
+ "http",
+ "http-body",
+ "http-body-util",
+ "http-range-header",
+ "httpdate",
+ "mime",
+ "mime_guess",
+ "percent-encoding",
+ "pin-project-lite",
+ "tokio",
+ "tokio-util",
+ "tower-layer",
+ "tower-service",
 ]
 
 [[package]]
@@ -5501,7 +5587,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -30,12 +30,14 @@ fn path(name: &str) -> String {
     format!("::bolt::twig::{name}")
 }
 
+// The second argument is the PHP callable. Without one, Twig refuses named
+// arguments.
 fn function(name: &str, rust: &str, parameters: Vec<Parameter>) -> TwigCallable {
-    TwigCallable::function(name, None).rust(&path(rust), parameters)
+    TwigCallable::function(name, Some(rust)).rust(&path(rust), parameters)
 }
 
 fn filter(name: &str, rust: &str, parameters: Vec<Parameter>) -> TwigCallable {
-    TwigCallable::filter(name, None).rust(&path(rust), parameters)
+    TwigCallable::filter(name, Some(rust)).rust(&path(rust), parameters)
 }
 
 /// A callable whose result is HTML.
@@ -70,7 +72,11 @@ pub fn filters() -> Vec<TwigCallable> {
 
 /// The tests.
 pub fn tests() -> Vec<TwigCallable> {
-    vec![TwigCallable::test("json", None).rust(&path("text::is_json"), vec![required("string")])]
+    vec![
+        TwigCallable::test("json", None).rust(&path("text::is_json"), vec![required("string")]),
+        TwigCallable::test("extension", None)
+            .rust(&path("extension::exists"), vec![required("name")]),
+    ]
 }
 
 fn excerpt_parameters() -> Vec<Parameter> {
@@ -235,6 +241,7 @@ fn locale_functions() -> Vec<TwigCallable> {
 }
 
 /// `HtmlExtension`, `AssetsExtension`, `CommonExtension`, `DumpExtension`,
+/// `ExtensionExtension`,
 /// `FrontendMenuExtension` and `WidgetExtension`.
 fn page_functions() -> Vec<TwigCallable> {
     vec![
@@ -258,6 +265,12 @@ fn page_functions() -> Vec<TwigCallable> {
             "page::absolute_link",
             vec![required("link")],
         ),
+        function(
+            "extension_exists",
+            "extension::exists",
+            vec![required("name")],
+        ),
+        function("extensions", "extension::all", Vec::new()),
         function("secret", "page::secret", vec![required("slug")]),
         TwigCallable::function("dump", None)
             .rust(&path("page::dump"), vec![Parameter::variadic("vars")]),
