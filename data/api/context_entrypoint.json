@@ -1,0 +1,26 @@
+{
+    "@context": {
+        "@vocab": "http://localhost/api/docs.jsonld#",
+        "hydra": "http://www.w3.org/ns/hydra/core#",
+        "error": {
+            "@id": "Entrypoint/error",
+            "@type": "@id"
+        },
+        "constraintViolation": {
+            "@id": "Entrypoint/constraintViolation",
+            "@type": "@id"
+        },
+        "content": {
+            "@id": "Entrypoint/content",
+            "@type": "@id"
+        },
+        "field": {
+            "@id": "Entrypoint/field",
+            "@type": "@id"
+        },
+        "relation": {
+            "@id": "Entrypoint/relation",
+            "@type": "@id"
+        }
+    }
+}

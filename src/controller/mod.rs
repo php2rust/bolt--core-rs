@@ -30,7 +30,8 @@ use crate::support::arr;
 use crate::support::str::PHP_WHITESPACE;
 use crate::templating::{self, RenderError};
 
-mod backend;
+mod api;
+pub(crate) mod backend;
 pub mod error;
 pub mod frontend;
 mod image;
@@ -72,6 +73,7 @@ pub fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
     backend::declare(classes)?;
     image::declare(classes)?;
     redirect::declare(classes)?;
+    api::declare(classes)?;
     error::declare(classes)
 }
 

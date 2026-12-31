@@ -19,8 +19,8 @@ the core of the Bolt CMS. It uses the ported
 The public pages of a site, the sign-in, the permissions, the dashboard and the
 lists of records are ready, and so are the editor for records, the users, the
 files, the uploads, the thumbnails, the translations and the other pages of the
-control panel. They give the same HTML as the original. The API and the console
-commands are the next parts. [PLAN.md](PLAN.md) has the phases,
+control panel. They give the same HTML as the original. The API with JSON-LD,
+JSON:API, JSON and GraphQL is ready too. The console commands are the next part. [PLAN.md](PLAN.md) has the phases,
 what is ready, and what will not be ported.
 
 ## Start a site
@@ -40,7 +40,10 @@ The control panel needs the scripts and styles of Bolt. They are not in this
 repository. Copy them to the folder `public` of the site: the folder `assets` of
 [bolt/assets](https://github.com/bolt/assets), and `Resources/public` of
 [php-translation/symfony-bundle](https://github.com/php-translation/symfony-bundle)
-as `bundles/translation`.
+as `bundles/translation`. The pages of the API for people need
+`src/Symfony/Bundle/Resources/public` of
+[api-platform/core](https://github.com/api-platform/core) as
+`bundles/apiplatform`.
 
 ## Tests
 
@@ -67,6 +70,9 @@ the files. Each one says how to use it.
 | `thumbnails.py` | The smaller copies of images, with their pixels |
 | `translations.py` | The pages with the translations, with their files |
 | `pages_of_site.py` | Logs, cache, maintenance mode, extensions, About and the widgets |
+| `api.py` | The API: records, filters, formats, errors and documents |
+| `api_writes.py` | The changes that the API makes |
+| `graphql.py` | The queries and changes of GraphQL |
 
 ## Licence
 

@@ -1,6 +1,7 @@
 //! The integration tests, as one binary.
 
 mod administration;
+mod api;
 mod configuration;
 mod editing;
 mod embeds;

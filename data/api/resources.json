@@ -1,0 +1,12 @@
+{
+    "version": "0.0.0",
+    "description": "",
+    "title": "",
+    "resourceNameCollection": [
+        "ApiPlatform\\State\\ApiResource\\Error",
+        "ApiPlatform\\Validator\\Exception\\ValidationException",
+        "Bolt\\Entity\\Content",
+        "Bolt\\Entity\\Field",
+        "Bolt\\Entity\\Relation"
+    ]
+}

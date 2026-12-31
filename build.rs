@@ -21,6 +21,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         prefixes: &["@Translation/"],
         skipped: &[],
     };
+    let api = Folder {
+        path: Path::new("templates/bundles/ApiPlatformBundle"),
+        prefixes: &["@ApiPlatform/"],
+        skipped: &[],
+    };
     let extension = |path, prefixes| Folder {
         path: Path::new(path),
         prefixes,
@@ -38,6 +43,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let folders = [
         core,
         bundle,
+        api,
         article,
         redactor,
         news,

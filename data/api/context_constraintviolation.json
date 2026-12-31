@@ -1,0 +1,27 @@
+{
+    "@context": {
+        "@vocab": "http://localhost/api/docs.jsonld#",
+        "hydra": "http://www.w3.org/ns/hydra/core#",
+        "status": "ConstraintViolation/status",
+        "errorTitle": "ConstraintViolation/errorTitle",
+        "violations": {
+            "@type": "ConstraintViolationList",
+            "@id": "ConstraintViolation/violations"
+        },
+        "detail": "ConstraintViolation/detail",
+        "message": "ConstraintViolation/message",
+        "code": "ConstraintViolation/code",
+        "file": "ConstraintViolation/file",
+        "line": "ConstraintViolation/line",
+        "description": "ConstraintViolation/description",
+        "type": "ConstraintViolation/type",
+        "title": "ConstraintViolation/title",
+        "instance": "ConstraintViolation/instance",
+        "statusCode": "ConstraintViolation/statusCode",
+        "headers": "ConstraintViolation/headers",
+        "string": "ConstraintViolation/string",
+        "trace": "ConstraintViolation/trace",
+        "previous": "ConstraintViolation/previous",
+        "traceAsString": "ConstraintViolation/traceAsString"
+    }
+}

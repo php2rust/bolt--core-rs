@@ -5,6 +5,7 @@
 extern crate self as bolt;
 
 pub mod address;
+pub mod api;
 pub mod backend_menu;
 pub mod canonical;
 pub mod configuration;
