@@ -1,0 +1,1454 @@
+{
+    "one_type": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "pages",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 14,
+            "page": 1,
+            "items": [
+                10,
+                16,
+                19,
+                6,
+                7,
+                15,
+                5,
+                8,
+                13,
+                4,
+                14,
+                2,
+                17,
+                11
+            ]
+        }
+    },
+    "singular_name": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "pages",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 14,
+            "page": 1,
+            "items": [
+                10,
+                16,
+                19,
+                6,
+                7,
+                15,
+                5,
+                8,
+                13,
+                4,
+                14,
+                2,
+                17,
+                11
+            ]
+        }
+    },
+    "two_types": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE (content.contentType = :ct0 OR content.contentType = :ct1) AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "pages",
+            "ct1": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 35,
+            "page": 1,
+            "items": [
+                10,
+                16,
+                19,
+                22,
+                31,
+                40,
+                45,
+                20,
+                6,
+                35,
+                32,
+                39,
+                34,
+                7,
+                37,
+                15,
+                5,
+                8,
+                13,
+                24
+            ]
+        }
+    },
+    "three_types": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE (content.contentType = :ct0 OR content.contentType = :ct1 OR content.contentType = :ct2) AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "ct1": "pages",
+            "ct2": "products",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 45,
+            "page": 1,
+            "items": [
+                10,
+                16,
+                19,
+                22,
+                31,
+                40,
+                45,
+                88,
+                89,
+                102,
+                20,
+                6,
+                35,
+                32,
+                39,
+                34,
+                7,
+                37,
+                93,
+                15,
+                5,
+                8,
+                13,
+                24,
+                47,
+                26,
+                29,
+                21,
+                90,
+                86,
+                33,
+                94,
+                4,
+                41,
+                99,
+                103,
+                98,
+                14,
+                2,
+                17,
+                43,
+                38,
+                44,
+                48,
+                11
+            ]
+        }
+    },
+    "types_with_space": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE (content.contentType = :ct0 OR content.contentType = :ct1) AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "pages",
+            "ct1": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 35,
+            "page": 1,
+            "items": [
+                10,
+                16,
+                19,
+                22,
+                31,
+                40,
+                45,
+                20,
+                6,
+                35,
+                32,
+                39,
+                34,
+                7,
+                37,
+                15,
+                5,
+                8,
+                13,
+                24
+            ]
+        }
+    },
+    "singleton": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "homepage",
+            "status_1": "published"
+        },
+        "found": 1
+    },
+    "singleton_multiple": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "homepage",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 1,
+            "page": 1,
+            "items": [
+                1
+            ]
+        }
+    },
+    "by_id": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id = :id_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": "29",
+            "status_1": "published"
+        },
+        "found": 29
+    },
+    "by_id_of_other_type": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id = :id_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "pages",
+            "id_1": "29",
+            "status_1": "published"
+        },
+        "found": null
+    },
+    "by_slug": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_slug LEFT JOIN fields_slug.translations translations_slug WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_slug.value, '$[0]') = :slug_1 AND fields_slug.parent IS NULL AND fields_slug.name = :field_slug) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "slug_1": "debitis-aut-quia-fugit",
+            "status_1": "published",
+            "field_slug": "slug"
+        },
+        "found": 29
+    },
+    "by_slug_multiple": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_slug LEFT JOIN fields_slug.translations translations_slug WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_slug.value, '$[0]') = :slug_1 AND fields_slug.parent IS NULL AND fields_slug.name = :field_slug) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "slug_1": "debitis-aut-quia-fugit",
+            "status_1": "published",
+            "field_slug": "slug"
+        },
+        "found": {
+            "total": 1,
+            "page": 1,
+            "items": [
+                29
+            ]
+        }
+    },
+    "by_missing_slug": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_slug LEFT JOIN fields_slug.translations translations_slug WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_slug.value, '$[0]') = :slug_1 AND fields_slug.parent IS NULL AND fields_slug.name = :field_slug) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "slug_1": "no-such-record",
+            "status_1": "published",
+            "field_slug": "slug"
+        },
+        "found": null
+    },
+    "limit": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40
+            ]
+        }
+    },
+    "limit_text": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40
+            ]
+        }
+    },
+    "limit_and_page": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 2,
+            "items": [
+                20,
+                35,
+                32,
+                39
+            ]
+        }
+    },
+    "page_too_high": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 6,
+            "items": [
+                48
+            ]
+        }
+    },
+    "latest": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40,
+                45
+            ]
+        }
+    },
+    "earliest": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.id ASC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                20,
+                21,
+                22,
+                24
+            ]
+        }
+    },
+    "random": {
+        "dql": "SELECT content, RAND(1) as HIDDEN rand FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY rand ASC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                20,
+                21,
+                22,
+                24,
+                26,
+                29,
+                31,
+                32,
+                33,
+                34,
+                35,
+                37,
+                38,
+                39,
+                40,
+                41,
+                43,
+                44,
+                45,
+                47,
+                48
+            ]
+        }
+    },
+    "single": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": 22
+    },
+    "single_latest": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": 22
+    },
+    "order_id": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.id ASC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                20,
+                21,
+                22,
+                24,
+                26
+            ]
+        }
+    },
+    "order_id_down": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.id DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                48,
+                47,
+                45,
+                44,
+                43
+            ]
+        }
+    },
+    "order_text_down": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.id DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                48,
+                47,
+                45,
+                44,
+                43
+            ]
+        }
+    },
+    "order_title": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_order_1 LEFT JOIN fields_order_1.translations translations_order_1 WHERE content.contentType = :ct0 AND content.status = :status_1 AND fields_order_1.name = :order_1 ORDER BY lower(CAST(translations_order_1.value as TEXT)) ASC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published",
+            "order_1": "title"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                48,
+                37,
+                47,
+                22,
+                29
+            ]
+        }
+    },
+    "order_title_down": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_order_1 LEFT JOIN fields_order_1.translations translations_order_1 WHERE content.contentType = :ct0 AND content.status = :status_1 AND fields_order_1.name = :order_1 ORDER BY lower(CAST(translations_order_1.value as TEXT)) DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published",
+            "order_1": "title"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                31,
+                20,
+                21,
+                43,
+                34
+            ]
+        }
+    },
+    "order_name": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_order_1 LEFT JOIN fields_order_1.translations translations_order_1 WHERE content.contentType = :ct0 AND content.status = :status_1 AND fields_order_1.name = :order_1 ORDER BY lower(CAST(translations_order_1.value as TEXT)) ASC",
+        "parameters": {
+            "ct0": "people",
+            "status_1": "published",
+            "order_1": "name"
+        },
+        "found": {
+            "total": 15,
+            "page": 1,
+            "items": [
+                55,
+                54,
+                51,
+                52,
+                57
+            ]
+        }
+    },
+    "order_two": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.author user WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY user.username ASC, content.id DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                20,
+                41,
+                39,
+                34,
+                47,
+                40,
+                31,
+                22
+            ]
+        }
+    },
+    "order_taxonomy": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.taxonomies taxonomy_1 WHERE content.contentType = :ct0 AND content.status = :status_1 AND taxonomy_1.type = :taxonomy_slug_1 ORDER BY taxonomy_1.name ASC, content.id ASC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published",
+            "taxonomy_slug_1": "categories"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                20,
+                21,
+                24,
+                33,
+                35,
+                43,
+                45,
+                22
+            ]
+        }
+    },
+    "order_taxonomy_slug": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.taxonomies taxonomy_1 WHERE content.contentType = :ct0 AND content.status = :status_1 AND taxonomy_1.type = :taxonomy_slug_1 ORDER BY taxonomy_1.slug DESC, content.id ASC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published",
+            "taxonomy_slug_1": "categories"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                29,
+                34,
+                39,
+                40,
+                41,
+                48,
+                22,
+                26
+            ]
+        }
+    },
+    "order_number": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_order_1 LEFT JOIN fields_order_1.translations translations_order_1 WHERE content.contentType = :ct0 AND content.status = :status_1 AND fields_order_1.name = :order_1 ORDER BY lower(CAST(translations_order_1.value as TEXT)) ASC, content.id ASC",
+        "parameters": {
+            "ct0": "products",
+            "status_1": "published",
+            "order_1": "price"
+        },
+        "found": {
+            "total": 10,
+            "page": 1,
+            "items": [
+                88,
+                93,
+                94,
+                103,
+                90,
+                99,
+                89,
+                86
+            ]
+        }
+    },
+    "order_unknown": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                20,
+                21,
+                22,
+                24,
+                26,
+                29,
+                31,
+                32
+            ]
+        }
+    },
+    "order_empty": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40,
+                45,
+                20,
+                35,
+                32,
+                39
+            ]
+        }
+    },
+    "status": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "draft"
+        },
+        "found": {
+            "total": 6,
+            "page": 1,
+            "items": [
+                23,
+                28,
+                30,
+                46,
+                42,
+                27
+            ]
+        }
+    },
+    "status_not": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status <> :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 9,
+            "page": 1,
+            "items": [
+                25,
+                23,
+                28,
+                30,
+                46,
+                36,
+                42,
+                27,
+                49
+            ]
+        }
+    },
+    "status_or": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.status = :status_1 OR content.status = :status_2) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "draft",
+            "status_2": "held"
+        },
+        "found": {
+            "total": 9,
+            "page": 1,
+            "items": [
+                25,
+                23,
+                28,
+                30,
+                46,
+                36,
+                42,
+                27,
+                49
+            ]
+        }
+    },
+    "ids_with_spaces": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id IN(:id_1) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": [
+                "29",
+                " 31",
+                " 34"
+            ],
+            "status_1": "published"
+        },
+        "found": {
+            "total": 3,
+            "page": 1,
+            "items": [
+                31,
+                34,
+                29
+            ]
+        }
+    },
+    "ids_multiple": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id IN(:id_1) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": [
+                "29",
+                "31",
+                "34"
+            ],
+            "status_1": "published"
+        },
+        "found": {
+            "total": 3,
+            "page": 1,
+            "items": [
+                31,
+                34,
+                29
+            ]
+        }
+    },
+    "not_ids": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id NOT IN(:id_1) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": [
+                "29",
+                "31",
+                "34"
+            ],
+            "status_1": "published"
+        },
+        "found": {
+            "total": 18,
+            "page": 1,
+            "items": [
+                22,
+                40,
+                45,
+                20,
+                35,
+                32,
+                39,
+                37,
+                24,
+                47,
+                26,
+                21,
+                33,
+                41,
+                43,
+                38,
+                44,
+                48
+            ]
+        }
+    },
+    "ids_or": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND ((content.id = :id_1 OR content.id = :id_2) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": "29",
+            "id_2": "31",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 2,
+            "page": 1,
+            "items": [
+                31,
+                29
+            ]
+        }
+    },
+    "ids_as_list": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id = :id_0_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_0_1": "29",
+            "status_1": "published"
+        },
+        "found": 29
+    },
+    "ids_as_list_of_two": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND ((content.id = :id_0_1 AND content.id = :id_1_2) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_0_1": "29",
+            "id_1_2": "31",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 0,
+            "page": 1,
+            "items": []
+        }
+    },
+    "id_second": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.status = :status_1 AND content.id = :id_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published",
+            "id_1": 29
+        },
+        "found": {
+            "total": 1,
+            "page": 1,
+            "items": [
+                29
+            ]
+        }
+    },
+    "id_above": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id > :id_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": "40",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 6,
+            "page": 1,
+            "items": [
+                45,
+                47,
+                41,
+                43,
+                44,
+                48
+            ]
+        }
+    },
+    "id_between": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND ((content.id > :id_1 AND content.id < :id_2) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": "30",
+            "id_2": "40",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 8,
+            "page": 1,
+            "items": [
+                31,
+                35,
+                32,
+                39,
+                34,
+                37,
+                33,
+                38
+            ]
+        }
+    },
+    "id_at_most": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.id <= :id_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "id_1": "25",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 4,
+            "page": 1,
+            "items": [
+                22,
+                20,
+                24,
+                21
+            ]
+        }
+    },
+    "date_after": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND (content.publishedAt > :publishedAt_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "publishedAt_1": "2026-12-01 00:00",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 5,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40,
+                45,
+                20
+            ]
+        }
+    },
+    "date_between": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND ((content.publishedAt > :publishedAt_1 AND content.publishedAt < :publishedAt_2) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "publishedAt_1": "2026-11-01 00:00",
+            "publishedAt_2": "2026-12-15 00:00",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 5,
+            "page": 1,
+            "items": [
+                35,
+                32,
+                39,
+                34,
+                37
+            ]
+        }
+    },
+    "date_is_set": {
+        "error": "Too many parameters: the query defines 2 parameters and you bound 3"
+    },
+    "author": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content INNER JOIN content.author author WHERE content.contentType = :ct0 AND (content.author = :author_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "author_1": 1,
+            "status_1": "published"
+        },
+        "found": {
+            "total": 1,
+            "page": 1,
+            "items": [
+                20
+            ]
+        }
+    },
+    "category": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content INNER JOIN content.taxonomies taxonomies_categories WHERE content.contentType = :ct0 AND (taxonomies_categories.slug = :categories_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "categories_1": "news",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 7,
+            "page": 1,
+            "items": [
+                40,
+                39,
+                34,
+                29,
+                33,
+                41,
+                48
+            ]
+        }
+    },
+    "category_not": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content INNER JOIN content.taxonomies taxonomies_categories WHERE content.contentType = :ct0 AND (taxonomies_categories.slug <> :categories_1 AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "categories_1": "news",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40,
+                45,
+                20,
+                35,
+                32,
+                39,
+                34,
+                37,
+                24,
+                47,
+                26,
+                29,
+                21,
+                33,
+                41,
+                43,
+                38,
+                44,
+                48
+            ]
+        }
+    },
+    "categories": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content INNER JOIN content.taxonomies taxonomies_categories WHERE content.contentType = :ct0 AND ((taxonomies_categories.slug = :categories_1 OR taxonomies_categories.slug = :categories_2) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "categories_1": "news",
+            "categories_2": "books",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 13,
+            "page": 1,
+            "items": [
+                40,
+                45,
+                20,
+                35,
+                39,
+                34,
+                24,
+                29,
+                21,
+                33,
+                41,
+                43,
+                48
+            ]
+        }
+    },
+    "category_and_order": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content INNER JOIN content.taxonomies taxonomies_categories LEFT JOIN content.taxonomies taxonomy_1 WHERE content.contentType = :ct0 AND (taxonomies_categories.slug = :categories_1 AND content.status = :status_1) AND taxonomy_1.type = :taxonomy_slug_1 ORDER BY taxonomy_1.name ASC, content.id ASC",
+        "parameters": {
+            "ct0": "entries",
+            "categories_1": "news",
+            "status_1": "published",
+            "taxonomy_slug_1": "categories"
+        },
+        "found": {
+            "total": 7,
+            "page": 1,
+            "items": [
+                33,
+                34,
+                48,
+                29,
+                39,
+                41,
+                40
+            ]
+        }
+    },
+    "title": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') = :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "Debitis aut quia fugit.",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 1,
+            "page": 1,
+            "items": [
+                29
+            ]
+        }
+    },
+    "title_like": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "%aut%",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 4,
+            "page": 1,
+            "items": [
+                22,
+                37,
+                47,
+                29
+            ]
+        }
+    },
+    "title_like_other_case": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "%AUT%",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 4,
+            "page": 1,
+            "items": [
+                22,
+                37,
+                47,
+                29
+            ]
+        }
+    },
+    "title_starts": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "D%",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 2,
+            "page": 1,
+            "items": [
+                29,
+                44
+            ]
+        }
+    },
+    "title_or": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((((JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_1 OR JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_2)) AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "%aut%",
+            "title_2": "%quia%",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 4,
+            "page": 1,
+            "items": [
+                22,
+                37,
+                47,
+                29
+            ]
+        }
+    },
+    "title_and": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((((JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_1 AND JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_2)) AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "%aut%",
+            "title_2": "%quia%",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 1,
+            "page": 1,
+            "items": [
+                29
+            ]
+        }
+    },
+    "title_not": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') <> :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "Debitis",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40,
+                45,
+                20,
+                35,
+                32,
+                39,
+                34,
+                37,
+                24,
+                47,
+                26,
+                29,
+                21,
+                33,
+                41,
+                43,
+                38,
+                44,
+                48
+            ]
+        }
+    },
+    "title_empty_like": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content WHERE content.contentType = :ct0 AND content.status = :status_1 ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40
+            ]
+        }
+    },
+    "title_empty": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') = :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 0,
+            "page": 1,
+            "items": []
+        }
+    },
+    "title_null": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') = :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 0,
+            "page": 1,
+            "items": []
+        }
+    },
+    "two_fields": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title LEFT JOIN content.fields fields_body LEFT JOIN fields_body.translations translations_body WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') LIKE :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND (JSON_EXTRACT(translations_body.value, '$[0]') LIKE :body_1 AND fields_body.parent IS NULL AND fields_body.name = :field_body) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "%aut%",
+            "body_1": "%ipsum%",
+            "status_1": "published",
+            "field_title": "title",
+            "field_body": "body"
+        },
+        "found": {
+            "total": 4,
+            "page": 1,
+            "items": [
+                22,
+                37,
+                47,
+                29
+            ]
+        }
+    },
+    "slug_field": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_slug LEFT JOIN fields_slug.translations translations_slug WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_slug.value, '$[0]') = :slug_1 AND fields_slug.parent IS NULL AND fields_slug.name = :field_slug) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "slug_1": "debitis-aut-quia-fugit",
+            "status_1": "published",
+            "field_slug": "slug"
+        },
+        "found": 29
+    },
+    "slug_like": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_slug LEFT JOIN fields_slug.translations translations_slug WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_slug.value, '$[0]') LIKE :slug_1 AND fields_slug.parent IS NULL AND fields_slug.name = :field_slug) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "slug_1": "%aut%",
+            "status_1": "published",
+            "field_slug": "slug"
+        },
+        "found": 22
+    },
+    "slug_or": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_slug LEFT JOIN fields_slug.translations translations_slug WHERE content.contentType = :ct0 AND ((((JSON_EXTRACT(translations_slug.value, '$[0]') = :slug_1 OR JSON_EXTRACT(translations_slug.value, '$[0]') = :slug_2)) AND fields_slug.parent IS NULL AND fields_slug.name = :field_slug) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "slug_1": "debitis-aut-quia-fugit",
+            "slug_2": "no-such-record",
+            "status_1": "published",
+            "field_slug": "slug"
+        },
+        "found": 29
+    },
+    "slug_in": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_slug LEFT JOIN fields_slug.translations translations_slug WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_slug.value, '$[0]') IN(:slug_1) AND fields_slug.parent IS NULL AND fields_slug.name = :field_slug) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "slug_1": [
+                "a",
+                "b"
+            ],
+            "status_1": "published",
+            "field_slug": "slug"
+        },
+        "found": null
+    },
+    "number_above": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_price LEFT JOIN fields_price.translations translations_price WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_price.value, '$[0]') > :price_1 AND fields_price.parent IS NULL AND fields_price.name = :field_price) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "products",
+            "price_1": "3",
+            "status_1": "published",
+            "field_price": "price"
+        },
+        "found": {
+            "total": 10,
+            "page": 1,
+            "items": [
+                88,
+                89,
+                102,
+                93,
+                90,
+                86,
+                94,
+                99,
+                103,
+                98
+            ]
+        }
+    },
+    "number_equal": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_price LEFT JOIN fields_price.translations translations_price WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_price.value, '$[0]') = :price_1 AND fields_price.parent IS NULL AND fields_price.name = :field_price) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "products",
+            "price_1": 3,
+            "status_1": "published",
+            "field_price": "price"
+        },
+        "found": {
+            "total": 0,
+            "page": 1,
+            "items": []
+        }
+    },
+    "any_field": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_anyField LEFT JOIN fields_anyField.translations translations_anyField WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_anyField.value, '$[0]') LIKE :anyField_1 AND fields_anyField.parent IS NULL) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "anyField_1": "%aut%",
+            "status_1": "published"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40,
+                45,
+                20,
+                35,
+                32,
+                39,
+                34,
+                37,
+                24,
+                47,
+                26,
+                29,
+                21,
+                33,
+                41,
+                43,
+                38,
+                44,
+                48
+            ]
+        }
+    },
+    "anything": {
+        "error": "[Semantical Error] line 0, col 507 near 'author LIKE :anything_1': Error: Invalid PathExpression. Must be a StateFieldPathExpression."
+    },
+    "anything_in_types": {
+        "error": "[Semantical Error] line 0, col 539 near 'author LIKE :anything_1': Error: Invalid PathExpression. Must be a StateFieldPathExpression."
+    },
+    "unknown_type": {
+        "error": "Tried to get content from ContentType 'nothing', but no ContentType by that name/slug exists."
+    },
+    "unknown_field": {
+        "error": "Call to a member function get() on null"
+    },
+    "mixed_operators": {
+        "error": "Mixed && and || operators are not supported"
+    },
+    "more_names": {
+        "error": "Bolt\\Storage\\FieldQueryUtils::isFieldType(): Argument #2 ($fieldname) must be of type string, array given, called in /site/vendor/bolt/core/src/Storage/SelectQuery.php on line 232"
+    },
+    "strange_text": {
+        "dql": "SELECT content FROM Bolt\\Entity\\Content content LEFT JOIN content.fields fields_title LEFT JOIN fields_title.translations translations_title WHERE content.contentType = :ct0 AND ((JSON_EXTRACT(translations_title.value, '$[0]') < :title_1 AND fields_title.parent IS NULL AND fields_title.name = :field_title) AND content.status = :status_1) ORDER BY content.publishedAt DESC",
+        "parameters": {
+            "ct0": "entries",
+            "title_1": "it's b>bold/b>!",
+            "status_1": "published",
+            "field_title": "title"
+        },
+        "found": {
+            "total": 21,
+            "page": 1,
+            "items": [
+                22,
+                31,
+                40,
+                45,
+                20,
+                35,
+                32,
+                39,
+                34,
+                37,
+                24,
+                47,
+                26,
+                29,
+                21,
+                33,
+                41,
+                43,
+                38,
+                44
+            ]
+        }
+    },
+    "zero_page": {
+        "error": ""
+    },
+    "zero_limit": {
+        "error": ""
+    }
+}

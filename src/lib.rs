@@ -9,5 +9,6 @@ mod markdown;
 pub mod repository;
 mod sanitiser;
 pub mod site;
+pub mod storage;
 pub mod support;
 mod thumbnail;
