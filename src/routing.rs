@@ -5,6 +5,7 @@ use std::fmt;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use php2rs_compatibility_tools::value::{Handle, PhpArray, PhpString, Thrown, Value};
+use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_kernel::exception::Throwable;
 use symfony_http_kernel::router_listener::RequestMatcherInterface;
@@ -187,13 +188,33 @@ pub struct RouteMatcher {
     context: Handle<RequestContext>,
 }
 
+impl RouteMatcher {
+    fn matcher(&self) -> RedirectableCompiledUrlMatcher {
+        let context = self.context.with(Clone::clone);
+        RedirectableCompiledUrlMatcher::new(self.routes.clone(), context)
+    }
+
+    /// The parameters of the route for a request.
+    pub fn find(&self, request: &mut Request) -> Result<PhpArray, Throwable> {
+        let found = self.matcher().match_request(request);
+        found.map_err(|error| Arc::new(error) as Throwable)
+    }
+
+    /// The parameters of the route for a path.
+    pub fn find_path(&self, path: &[u8]) -> Result<PhpArray, Throwable> {
+        let found = self.matcher().match_path(path);
+        found.map_err(|error| Arc::new(error) as Throwable)
+    }
+
+    /// `http` or `https`, as the current request has it.
+    pub fn scheme(&self) -> PhpString {
+        self.context.with(|context| context.scheme().clone())
+    }
+}
+
 impl RequestMatcherInterface for RouteMatcher {
     fn match_request(&self, request: &RequestHandle) -> Result<PhpArray, Throwable> {
-        let context = self.context.with(Clone::clone);
-        let matcher = RedirectableCompiledUrlMatcher::new(self.routes.clone(), context);
-        request
-            .with_mut(|request| matcher.match_request(request))
-            .map_err(|error| Arc::new(error) as Throwable)
+        request.with_mut(|request| self.find(request))
     }
 
     fn get_context(&self) -> Option<Handle<RequestContext>> {
@@ -249,7 +270,8 @@ impl Urls {
             .map(|url| url.to_string_lossy().into_owned())
     }
 
-    fn address(
+    /// The same, with all forms of an address.
+    pub fn address(
         &self,
         name: &[u8],
         parameters: PhpArray,
@@ -262,6 +284,18 @@ impl Urls {
             .unwrap_or_else(PoisonError::into_inner);
         generator.set_context(context);
         generator.generate(name, parameters, kind)
+    }
+
+    /// The path of the front controller, before the path of a route.
+    pub fn base_url(&self) -> PhpString {
+        self.context.with(|context| context.base_url().clone())
+    }
+
+    /// Changes the path of the front controller.
+    pub fn set_base_url(&self, base_url: &[u8]) {
+        self.context.with_mut(|context| {
+            context.set_base_url(base_url);
+        });
     }
 
     /// The addresses for the functions `path()` and `url()` of templates.

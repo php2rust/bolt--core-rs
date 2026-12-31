@@ -6,16 +6,17 @@ use std::path::PathBuf;
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 use symfony_twig_bridge::extension::asset_extension::AssetExtension;
-use symfony_twig_bridge::service::extension_of;
+use symfony_twig_bridge::service::{extension_of, thrown};
 use twig::runtime::{Call, Context, R};
 
 use crate::canonical::Link;
+use crate::encore::Kind;
 use crate::entity::{Content, Outcome};
 use crate::locale::html_lang;
 use crate::support::arr;
 use crate::support::collection::{COLLECTION, Collection, unwrap};
 use crate::twig::{Arguments, or_null, render};
-use crate::{menu as menus, presentation, site};
+use crate::{backend_menu, menu as menus, presentation, site};
 
 /// `getAssetUrl()`: a file of the theme, or of the public folder when the
 /// theme does not have it.
@@ -199,4 +200,34 @@ fn is_current_locale(code: &str) -> Outcome<bool> {
         None => is_name(code),
     };
     Ok(is_code && html_lang()? == code)
+}
+
+fn encore_tags(call: &Call<'_>, arguments: Vec<Value>, kind: Kind) -> R {
+    let entry = Arguments(arguments).text(0)?;
+    let services = site::current()?.services()?;
+    let assets = extension_of::<AssetExtension>(call.env, AssetExtension::CLASS)?;
+    let folder = services.public_folder();
+    let address = |file: &str| {
+        let address = assets
+            .get_asset_url(file.as_bytes(), None)
+            .map_err(|error| thrown(&error))?;
+        Ok(address.to_string_lossy().into_owned())
+    };
+    let html = services.encore().tags(folder, address, &entry, kind)?;
+    Ok(html.into())
+}
+
+/// `encore_entry_script_tags()`.
+pub fn script_tags(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    encore_tags(call, arguments, Kind::Script)
+}
+
+/// `encore_entry_link_tags()`.
+pub fn link_tags(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    encore_tags(call, arguments, Kind::Style)
+}
+
+/// `BackendMenuExtension::getAdminMenuArray()`.
+pub fn admin_menu(_: &Call<'_>, _: Vec<Value>) -> R {
+    Ok(backend_menu::build()?.into())
 }

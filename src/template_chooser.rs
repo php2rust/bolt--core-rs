@@ -41,6 +41,14 @@ fn homepage() -> Outcome<Candidates> {
     Ok(candidates)
 }
 
+/// `forLogin()`.
+pub fn for_login() -> Outcome<Vec<String>> {
+    let mut candidates = Candidates::default();
+    candidates.push_setting(site::current()?.config(), "login_template");
+    candidates.push("@bolt/security/login.html.twig");
+    Ok(candidates.0)
+}
+
 /// `forRecord()`.
 pub fn for_record(record: &Content) -> Outcome<Vec<String>> {
     let definition = record.definition()?.unwrap_or_default();

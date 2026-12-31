@@ -5,6 +5,7 @@ use php2rs_compatibility_tools::value::{PhpArray, Value};
 use super::Content;
 use crate::entity::field::Field;
 use crate::entity::{Entity, Outcome, accessors, dates, list, on, status};
+use crate::presentation;
 use crate::support::arr;
 use crate::support::collection::{COLLECTION, Collection};
 use crate::support::str::ucfirst;
@@ -64,6 +65,9 @@ fn register_record() {
     on::<Content>("getAuthorName", |this, _| match this.author()? {
         Some(author) => author.display_name().map(Value::from),
         None => Ok(Value::Null),
+    });
+    on::<Content>("getExtras", |this, _| {
+        presentation::extras(this).map(Value::from)
     });
     on::<Content>("getListFormat", |this, _| this.read("listFormat"));
     on::<Content>("getSlug", |this, call| {

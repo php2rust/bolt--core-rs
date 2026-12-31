@@ -21,7 +21,9 @@ pub mod status;
 pub mod taxonomy;
 mod user;
 
-pub use account::{LOG, RESET_PASSWORD_REQUEST, USER_AUTH_TOKEN};
+pub use account::{
+    LOG, Log, RESET_PASSWORD_REQUEST, ResetPasswordRequest, USER_AUTH_TOKEN, UserAuthToken,
+};
 pub use content::Content;
 pub use field::Field;
 pub use media::Media;

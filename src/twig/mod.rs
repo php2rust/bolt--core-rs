@@ -18,6 +18,7 @@ pub mod image;
 pub mod list;
 pub mod locale;
 pub mod page;
+pub mod php_syntax;
 pub mod record;
 pub mod related;
 pub mod text;

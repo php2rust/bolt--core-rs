@@ -5,8 +5,9 @@
 use std::cell::Cell;
 use std::sync::LazyLock;
 
+use php2rs_compatibility_tools::php_array;
 use php2rs_compatibility_tools::value::html::html_entity_decode;
-use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 use regex::{Captures, Regex};
 
 use crate::canonical::{self, Canonical, Link};
@@ -14,6 +15,7 @@ use crate::entity::field::kind::Role;
 use crate::entity::{Content, Entity, Field, Outcome};
 use crate::excerpt::{excerpt, trim_text};
 use crate::locale::local_date;
+use crate::security::voters::content as permission;
 use crate::site;
 use crate::support::arr;
 
@@ -265,7 +267,8 @@ pub fn extras(content: &Content) -> Outcome<PhpArray> {
         || "[{contenttype} Nº {id} - {status}] {title}".to_owned(),
         arr::text,
     );
-    let entries: [(&str, Value); 8] = [
+    let user_link = |kind| user_link(content, kind).map(or_null);
+    let entries: [(&str, Value); 14] = [
         ("title", any_title(content, 80)?.into()),
         ("image", image),
         (
@@ -273,29 +276,84 @@ pub fn extras(content: &Content) -> Outcome<PhpArray> {
             excerpt_of(content, &ExcerptOptions::default())?.into(),
         ),
         ("listFormat", formatted(content, &list_format, None)?.into()),
-        (
-            "link",
-            link(content, Address::Path, None)?.map_or(Value::Null, Value::from),
-        ),
+        ("link", or_null(link(content, Address::Path, None)?)),
+        ("editLink", user_link(UserLink::Edit)?),
+        ("statusLink", user_link(UserLink::Status)?),
+        ("deleteLink", user_link(UserLink::Delete)?),
+        ("duplicateLink", user_link(UserLink::Duplicate)?),
         ("icon", content.content_type_icon()?.into()),
         ("name", arr::text_of(&definition, "name").into()),
         (
             "singular_name",
             arr::text_of(&definition, "singular_name").into(),
         ),
+        ("feature", feature(content)?.into()),
+        ("contentTypeOverviewLink", user_link(UserLink::Overview)?),
     ];
     let mut extras = PhpArray::new();
     for (name, value) in entries {
-        extras.insert(name, value);
-    }
-    extras.insert("feature", feature(content)?.into());
-    let mut kept = PhpArray::new();
-    for (name, value) in &extras {
         if value.is_truthy() {
-            kept.insert(name.clone(), value.clone());
+            extras.insert(name, value);
         }
     }
-    Ok(kept)
+    Ok(extras)
+}
+
+fn or_null(text: Option<String>) -> Value {
+    text.map_or(Value::Null, Value::from)
+}
+
+/// A link of the control panel to do something with a record.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UserLink {
+    /// `getEditLink()`.
+    Edit,
+    /// `getStatusLink()`.
+    Status,
+    /// `getDeleteLink()`.
+    Delete,
+    /// `getDuplicateLink()`.
+    Duplicate,
+    /// `getContentTypeOverviewLink()`.
+    Overview,
+}
+
+impl UserLink {
+    /// The permission, the route and the name of the token that protects it.
+    const fn parts(self) -> (&'static str, &'static str, Option<&'static str>) {
+        match self {
+            Self::Edit => (permission::EDIT, "bolt_content_edit", None),
+            Self::Status => (permission::VIEW, "bolt_content_status", Some("status")),
+            Self::Delete => (permission::DELETE, "bolt_content_delete", Some("delete")),
+            Self::Duplicate => (permission::CREATE, "bolt_content_duplicate", None),
+            Self::Overview => (permission::VIEW, "bolt_content_overview", None),
+        }
+    }
+}
+
+/// The link, `None` for a visitor and for a user who may not do it.
+pub fn user_link(content: &Content, kind: UserLink) -> Outcome<Option<String>> {
+    let services = site::current()?.services()?;
+    let (permission, route, token) = kind.parts();
+    let Some(id) = content.id()? else {
+        return Ok(None);
+    };
+    if services.user().is_none() || !services.is_granted(permission, &content.value())? {
+        return Ok(None);
+    }
+    let mut parameters = match kind {
+        UserLink::Overview => php_array!["contentType" => content.content_type_slug()?],
+        _ => php_array!["id" => id],
+    };
+    if let Some(token) = token {
+        let token = services.csrf().get_token(token).map_err(|error| Thrown::new(&error.class_name(), error.message(), 0))?;
+        parameters.insert("token", token.get_value().into());
+    }
+    let link = Link {
+        route: route.to_owned(),
+        parameters,
+    };
+    canonical::link(services.urls(), &services.request(), link).map(Some)
 }
 
 /// `getImage()`: the first image of a record.

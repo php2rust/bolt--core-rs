@@ -29,12 +29,13 @@ use symfony_routing::request_context::RequestContext;
 use symfony_routing::route_collection::RouteCollection;
 use symfony_routing::url_generator::UrlGenerator;
 use symfony_twig_bridge::extension::{
-    AssetExtension, HttpFoundationExtension, HttpKernelExtension, RoutingExtension,
+    AssetExtension, CsrfExtension, FormExtension, HttpFoundationExtension, HttpKernelExtension, RoutingExtension,
     SecurityExtension, TranslationExtension, WebLinkExtension,
 };
-pub use translations::translations;
+pub use translations::{core_translations, translations};
 use twig::compiler::{self, Compiler};
 use twig::environment::Autoescape;
+use twig::expression_parser::ExpressionParser;
 use twig::extension::Extension;
 use twig::token_parser::TokenParser;
 use twig::{Environment, EnvironmentOptions, Node, TwigCallable};
@@ -66,6 +67,10 @@ impl Extension for Declarations {
 
     fn tests(&self) -> Vec<TwigCallable> {
         callables::tests()
+    }
+
+    fn expression_parsers(&self) -> Vec<ExpressionParser> {
+        callables::operators()
     }
 
     #[expect(clippy::disallowed_types, reason = "see the import")]
@@ -108,6 +113,8 @@ fn environment() -> Result<Environment, twig::Error> {
     );
     let extensions: Vec<Rc<dyn Extension>> = vec![
         Rc::new(AssetExtension::new(Arc::new(Packages::new(None, [])))),
+        Rc::new(CsrfExtension),
+        Rc::new(FormExtension::new(None)),
         Rc::new(HtmlExtension::new(None)),
         Rc::new(HttpFoundationExtension::new(UrlHelper::new(
             RequestStack::default(),

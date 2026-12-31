@@ -6,7 +6,7 @@ use std::sync::Arc;
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
 use symfony_http_foundation::header_bag::ResponseHeaderBag;
 use symfony_http_foundation::redirect_response::RedirectResponse;
-use symfony_http_foundation::request::Duplicate;
+use symfony_http_foundation::request::{Duplicate, Request};
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_foundation::response::Response;
 use symfony_http_kernel::controller::{
@@ -27,6 +27,7 @@ use crate::support::arr;
 use crate::support::str::PHP_WHITESPACE;
 use crate::templating::{self, RenderError};
 
+mod backend;
 pub mod error;
 pub mod frontend;
 mod redirect;
@@ -49,7 +50,7 @@ pub fn throwable(thrown: Thrown) -> Throwable {
 }
 
 /// An error of http-foundation as the kernel takes it.
-fn foundation(error: symfony_http_foundation::exception::Error) -> Throwable {
+pub(crate) fn foundation(error: symfony_http_foundation::exception::Error) -> Throwable {
     Arc::new(error)
 }
 
@@ -64,6 +65,7 @@ pub fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
         classes.declare_class(Class::of_kind(ClassKind::Interface, zone))?;
     }
     frontend::declare(classes)?;
+    backend::declare(classes)?;
     redirect::declare(classes)?;
     error::declare(classes)
 }
@@ -145,6 +147,18 @@ fn page_number(request: &RequestHandle) -> Outcome<i64> {
     Ok(page.map_or(1, |page| ops::to_int(&page.into())))
 }
 
+/// `addFlash()`: a message for the next page.
+pub fn add_flash(request: &RequestHandle, kind: &str, message: &str) -> Result<(), Throwable> {
+    let session = request.with_mut(Request::get_session).map_err(foundation)?;
+    let Some(messages) = session.as_flash_bag_aware() else {
+        return Ok(());
+    };
+    messages
+        .get_flash_bag()
+        .and_then(|messages| messages.add(kind, message.into()))
+        .map_err(foundation)
+}
+
 /// `$request->setLocale()`.
 pub fn set_locale(request: &RequestHandle, locale: &str) -> Outcome<()> {
     request.with_mut(|request| request.set_locale(locale));
@@ -164,9 +178,11 @@ fn render_template(
     let other = RenderError::Other;
     let site = site::current().map_err(other)?;
     let services = site.services().map_err(other)?;
-    let token = services.tokens().get_token();
-    let user = token.ok().flatten().and_then(|token| token.get_user());
-    parameters.insert("user", user.map_or(Value::Null, |user| user_value(&user)));
+    if arr::isset(parameters, "user").is_none() {
+        let token = services.tokens().get_token();
+        let user = token.ok().flatten().and_then(|token| token.get_user());
+        parameters.insert("user", user.map_or(Value::Null, |user| user_value(&user)));
+    }
     if let Some(theme) = site.config().get("theme") {
         parameters.insert("theme", crate::support::collection::wrap(theme));
     }

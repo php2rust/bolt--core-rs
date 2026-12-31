@@ -79,6 +79,7 @@ fn blocks_are_the_same_as_in_php(#[case] name: &str) {
         translations: "{}",
         table_prefix: "bolt_".to_owned(),
         backend_url: "/bolt".to_owned(),
+        remember_lifetime: 2_592_000,
         extensions: Vec::new(),
     });
     let kernel = application

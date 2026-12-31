@@ -25,6 +25,7 @@ use crate::doctrine::{self, Manager};
 use crate::entity::Outcome;
 use crate::extension::Extension;
 use crate::routing::{self, Parameters, Table};
+use crate::security::SecurityOptions;
 use crate::services::{Services, Shared};
 use crate::site::{Guard, Site};
 use crate::support::arr;
@@ -33,6 +34,9 @@ use crate::translations::{self, RequestTranslator};
 
 mod headers;
 mod listeners;
+
+/// The folder of the caches in the folder of the site.
+const CACHE: &str = "var/cache/prod/pools/app";
 
 /// What a site gives to make its program.
 #[derive(Clone)]
@@ -48,6 +52,9 @@ pub struct Settings {
     pub table_prefix: String,
     /// `bolt.backend_url`: the path of the control panel.
     pub backend_url: String,
+    /// `bolt.remember_lifetime`: for how many seconds a browser can remember
+    /// a user that signed in.
+    pub remember_lifetime: i64,
     /// The extensions of the site.
     pub extensions: Vec<Extension>,
 }
@@ -136,6 +143,13 @@ impl Application {
             public_folder: self.public_folder(),
             secret: self.variable("APP_SECRET"),
             extensions: self.settings.extensions.clone(),
+            config: Arc::clone(&self.config),
+            remember_lifetime: self.settings.remember_lifetime,
+        };
+        let security = SecurityOptions {
+            backend_url: self.settings.backend_url.clone(),
+            locales: options.locales.clone(),
+            cache_folder: options.project.join(CACHE).to_string_lossy().into_owned(),
         };
         let urls = self.routes.urls(context.clone());
         let services = Services::new(shared, manager, requests.clone(), urls);
@@ -148,6 +162,7 @@ impl Application {
             classes: &self.classes,
             default_locale: &options.default_locale,
             table_prefix: &self.settings.table_prefix,
+            security: &security,
         };
         listeners::register(&dispatcher, &parts)?;
         let resolver = ControllerResolver::new(Arc::clone(&self.classes), None);
