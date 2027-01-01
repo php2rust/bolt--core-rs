@@ -7,6 +7,7 @@ use std::path::PathBuf;
 use bolt::configuration::SiteOptions;
 use bolt::extension::Code;
 use bolt::kernel::{Application, Settings};
+use php2rs_compatibility_tools::value::PhpArray;
 use rstest::{fixture, rstest};
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
@@ -71,4 +72,18 @@ fn site() -> Application {
 #[case::html("/extensions/reference/%3Cb%3E", include_str!("data/html.html"))]
 fn the_page_is_the_same_as_in_php(site: Application, #[case] path: &str, #[case] recorded: &str) {
     assert_eq!(get(&site, path).0, recorded);
+}
+
+/// A field with `allow_twig` can use the function of the extension.
+#[rstest]
+fn twig_code_in_the_content_can_call_the_function(site: Application) {
+    let request = RequestHandle::new(Request::create("http://localhost/").unwrap());
+    let kernel = site.kernel().unwrap();
+
+    let text = kernel.with_templates(&request, |environment| {
+        let template = environment.create_template(b"{{ rot13('<b>') }}", None);
+        template.unwrap().render(environment, PhpArray::new())
+    });
+
+    assert_eq!(text.unwrap().unwrap().unwrap(), b"<o>");
 }

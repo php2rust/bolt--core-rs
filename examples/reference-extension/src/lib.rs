@@ -40,6 +40,7 @@ pub fn extension() -> Extension {
             controllers: Some(controller::declare),
             twig: Some(declarations::twig),
             templates: templates::TEMPLATES,
+            functions: templates::FUNCTIONS,
             ..Code::default()
         },
         ..Extension::default()

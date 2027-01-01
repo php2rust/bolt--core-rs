@@ -24,6 +24,8 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use jasny_twig_extensions::{ArrayExtension, PcreExtension, TextExtension};
+pub use loops::{BREAK, CONTINUE, levels};
+pub use setcontent::NODE as SETCONTENT;
 use symfony_asset::Packages;
 use symfony_http_foundation::request_stack::RequestStack;
 use symfony_http_foundation::url_helper::UrlHelper;
@@ -174,7 +176,8 @@ pub struct Folder<'a> {
 }
 
 /// Compiles the templates of the folders to the Rust code of a list named
-/// `TEMPLATES`. When two folders have a template with the same name, that of
+/// `TEMPLATES`, and of a list named `FUNCTIONS` with the functions that Twig
+/// code in the content can call. When two folders have a template with the same name, that of
 /// the first folder counts.
 ///
 /// # Errors
@@ -212,8 +215,11 @@ pub fn compile_with(
         }
     }
     let templates: Vec<(Vec<u8>, Vec<u8>)> = templates.into_iter().collect();
-    let compiled = compiler::compile_set(&environment(extensions)?, &templates);
-    Ok(compiled.map_err(|error| String::from_utf8_lossy(error.message()).into_owned())?)
+    let environment = environment(extensions)?;
+    let compiled = compiler::compile_set(&environment, &templates);
+    let compiled =
+        compiled.map_err(|error| String::from_utf8_lossy(error.message()).into_owned())?;
+    Ok(compiled + &compiler::compile_functions(&environment))
 }
 
 /// The files that a theme can use as a template: Twig files and drawings.

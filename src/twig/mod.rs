@@ -16,6 +16,7 @@ pub mod choice;
 pub mod extension;
 pub mod field;
 pub mod image;
+pub mod interpreted;
 pub mod list;
 pub mod locale;
 pub mod page;

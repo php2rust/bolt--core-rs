@@ -2,7 +2,7 @@
 //! folder and the asset packages of the theme that
 //! `TwigAwareController::renderTemplate()` adds.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 #[expect(
     clippy::disallowed_types,
     reason = "the environment takes its extensions and loaders as Rc"
@@ -35,10 +35,11 @@ use symfony_twig_bridge::form::{TwigRendererEngine, templates as form_templates}
 use symfony_twig_bridge::service::thrown;
 use twig::extension::Extension;
 use twig::extension::string_loader::StringLoaderExtension;
+use twig::interpreter::{functions, tags};
 use twig::loader::{CompiledArrayLoader, CompiledEntry, TemplateLoader};
 use twig::runtime::{CompiledTemplate, Context};
 use twig::runtime_loader::FactoryRuntimeLoader;
-use twig::{Environment, Error, Source};
+use twig::{Environment, Error, ErrorKind, Source};
 use twig_html_extra::HtmlExtension;
 use twig_intl_extra::IntlExtension;
 use twig_string_extra::StringExtension;
@@ -51,6 +52,7 @@ use crate::services::Services;
 use crate::site::Site;
 use crate::support::arr;
 use crate::support::collection::wrap;
+use crate::twig::interpreted;
 use crate::{serialiser, templates, version};
 
 /// `twig.form_themes`: the templates with the blocks of the forms.
@@ -77,6 +79,11 @@ impl Sources {
     /// then those of Symfony for forms.
     pub(crate) fn new<'a>(theme: Theme, own: impl Iterator<Item = &'a Code>) -> Self {
         let own: Vec<&Code> = own.collect();
+        functions::add(templates::FUNCTIONS);
+        for code in &own {
+            functions::add(code.functions);
+        }
+        tags::add(&interpreted::TAGS);
         let mut templates = vec![theme];
         // The site comes before its extensions.
         templates.extend(own.iter().rev().map(|code| code.templates));
@@ -389,6 +396,56 @@ pub fn render(names: &[String], context: Context) -> Result<Vec<u8>, RenderError
             RenderError::Other(thrown)
         }
     })
+}
+
+/// Renders the Twig code in the value of a field, with its record as the
+/// variable `record`. As in PHP, a text with an error in its syntax and a text
+/// that asks for a template that is not there stay as they are; another error
+/// is an error of the page. Outside a request there are no templates, so the
+/// text stays too.
+pub fn render_text(text: String, record: Value) -> Outcome<String> {
+    let Some(environment) = get() else {
+        return Ok(text);
+    };
+    let _level = TextLevel::enter()?;
+    let variables = Context::from_iter([("record", record)]);
+    let rendered = environment
+        .create_template(text.as_bytes(), None)
+        .and_then(|template| template.render(&environment, variables));
+    match rendered {
+        Ok(rendered) => Ok(String::from_utf8_lossy(&rendered).into_owned()),
+        Err(error) if matches!(error.kind(), ErrorKind::Loader | ErrorKind::Syntax) => Ok(text),
+        Err(error) => Err(thrown(&error)),
+    }
+}
+
+/// How many texts with Twig code can show each other. A text that shows
+/// itself has no end: PHP stops only its page, at `memory_limit`, but the
+/// memory of this program is that of all pages.
+const MAX_TEXT_LEVELS: usize = 100;
+
+thread_local! {
+    static TEXT_LEVELS: Cell<usize> = const { Cell::new(0) };
+}
+
+/// A text in which this thread renders Twig code, until it is dropped.
+struct TextLevel;
+
+impl TextLevel {
+    fn enter() -> Result<Self, Thrown> {
+        if TEXT_LEVELS.get() >= MAX_TEXT_LEVELS {
+            let message = "A field with Twig code shows itself.";
+            return Err(Thrown::new("LogicException", message, 0));
+        }
+        TEXT_LEVELS.set(TEXT_LEVELS.get() + 1);
+        Ok(Self)
+    }
+}
+
+impl Drop for TextLevel {
+    fn drop(&mut self) {
+        TEXT_LEVELS.set(TEXT_LEVELS.get() - 1);
+    }
 }
 
 /// Lists of templates, the most important one first.

@@ -24,9 +24,9 @@ use crate::entity::field::kind::{FieldKind, Role};
 use crate::entity::field_translation::FieldTranslation;
 use crate::entity::{Entity, Outcome, entity, on, on_class};
 use crate::error::FieldError;
-use crate::site;
 use crate::support::arr;
 use crate::support::collection::{Collection, FIELD_TYPE, unwrap};
+use crate::{site, templating};
 
 entity! {
     /// A field of a record.
@@ -290,9 +290,7 @@ impl Field {
         held = trim_zero_width_whitespace(&held);
         if !arr::is_empty(&definition, "allow_twig") && has_twig_code(&held) {
             let record = self.read("content")?;
-            if let Some(rendered) = site::current()?.render_text(&held, &record)? {
-                held = rendered;
-            }
+            held = templating::render_text(held, record)?;
         }
         if arr::is_empty(&definition, "allow_html") {
             Ok(held.into())

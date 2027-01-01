@@ -12,6 +12,7 @@ use std::sync::Arc;
 use symfony_console::command::command::Command;
 use symfony_event_dispatcher::EventDispatcher;
 use symfony_http_kernel::controller_resolver::{ClassRegistry, DeclarationError};
+use twig::interpreter::functions::NamedFunction;
 
 use crate::entity::Outcome;
 use crate::entity::field::kind::FieldKind;
@@ -53,6 +54,9 @@ pub struct Code {
     pub twig: Option<MakeTwig>,
     /// The compiled templates.
     pub templates: Theme,
+    /// The functions of `twig`, for Twig code in the content: the list
+    /// `FUNCTIONS` that `bolt_build::compile_with()` writes.
+    pub functions: &'static [NamedFunction],
     /// Makes the commands for the console.
     pub commands: Option<MakeCommands>,
     /// The own types of fields.

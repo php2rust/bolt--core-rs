@@ -170,12 +170,17 @@ fn loops_around(parser: &Parser<'_>) -> i64 {
     around
 }
 
+/// How many loops a node leaves.
+pub fn levels(node: &Node) -> usize {
+    let levels = node.attr("levels").and_then(|levels| levels.as_int());
+    let levels = levels.and_then(|levels| usize::try_from(levels).ok());
+    levels.unwrap_or_default()
+}
+
 /// `BreakNode::compile()` and `ContinueNode::compile()`.
 pub fn compile(compiler: &mut Compiler<'_>, node: &Node, class: &str) -> Result<(), Error> {
     compiler.add_debug_info(node);
-    let levels = node.attr("levels").and_then(|levels| levels.as_int());
-    let levels = levels.and_then(|levels| usize::try_from(levels).ok());
-    let levels = levels.unwrap_or_default();
+    let levels = levels(node);
     if class == CONTINUE {
         compiler.write_line("rt::loop_next(&mut context);");
         return compiler.continue_loop(levels);

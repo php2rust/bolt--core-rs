@@ -29,10 +29,11 @@ site with test content, and each remaining difference has a reason.
 
 - **Templates are compiled into the program.** The Twig port compiles templates
   when the program is built. A theme is a part of the build, so a change of a
-  theme in the browser needs a new build. Twig code in the content of a field
-  (`allow_twig: true`) needs an interpreter, which the Twig port does not have
-  yet. This is off by default in Bolt. For the same reason,
-  `template_from_string()` works only with a text that the template itself has.
+  theme in the browser needs a new build.
+- **Twig code in content** (`allow_twig: true`) and a text for
+  `template_from_string()` work as in PHP: the program reads them when it runs.
+  A field that shows itself is an error, where PHP stops at its memory limit.
+  As in PHP, a person who can change such a field can use all functions of Twig.
 - **Functions of Twig.** Themes have all functions, filters, tags and tests of
   Bolt and its packages, except for these: `knp_menu_*`, `backtrace`, the filters
   of the profiler of Symfony (such as `abbr_class` and `file_excerpt`) and the
