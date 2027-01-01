@@ -4,7 +4,13 @@
 use std::fs;
 use std::path::Path;
 
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use symfony_cache::FilesystemAdapter;
+use symfony_cache_contracts::CacheInterface;
 use symfony_filesystem::{Error, Filesystem};
+
+use crate::controller::throwable;
+use crate::entity::Outcome;
 
 /// Removes the caches as `cache:clear` does: under another name first, so that
 /// another request never sees a half of them.
@@ -34,4 +40,24 @@ pub fn clear_thumbnails(folder: &Path) -> bool {
     });
     // `count()` goes on after a folder that stays.
     kept.count() == 0
+}
+
+/// `CacheInterface::get()`: the value in the cache, which `make` gives when
+/// there is none or when it is older than `lifetime` seconds.
+pub fn remembered(
+    pool: &FilesystemAdapter,
+    key: &str,
+    lifetime: i64,
+    make: impl Fn() -> Outcome<Value>,
+) -> Outcome<Value> {
+    pool.get(
+        key.as_bytes(),
+        &mut |item, _| {
+            item.expires_after_value(&lifetime.into())?;
+            make().map_err(throwable)
+        },
+        None,
+        &mut PhpArray::new(),
+    )
+    .map_err(|error| Thrown::new("RuntimeException", error.to_string(), 0))
 }

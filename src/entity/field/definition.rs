@@ -13,6 +13,10 @@ static DEFAULTS: LazyLock<PhpArray> = LazyLock::new(|| field_defaults().unwrap_o
 
 /// `new FieldType($items)`: the items with the defaults.
 fn with_defaults(items: &PhpArray) -> PhpArray {
+    // A definition that has them already, in the same place.
+    if items.len() >= DEFAULTS.len() && DEFAULTS.keys().eq(items.keys().take(DEFAULTS.len())) {
+        return items.clone();
+    }
     PhpArray::merge(&[&DEFAULTS, items])
 }
 

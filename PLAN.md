@@ -69,7 +69,9 @@ site with test content, and each remaining difference has a reason.
   dashboard) are ported. The notices have no checks of PHP itself, such as its
   extensions. The news widget sends only the version of Bolt.
 - **Changes work at once.** PHP needs a cleared cache after a change of the
-  configuration or of a translation.
+  configuration or of a translation. The list of records for the link button of
+  an editor stays in the cache for 30 minutes, as in PHP, but a change of a
+  record makes a new one.
 - **Users.** The page after a request for a new password always leads back to
   the form. The page About has no data about PHP.
 - **Files.** The port refuses to delete the folder of a location itself, where

@@ -13,17 +13,20 @@ use php2rs_compatibility_tools::value::json::{
     self, JSON_HEX_APOS, JSON_HEX_QUOT, JSON_PRETTY_PRINT,
 };
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use symfony_cache_contracts::CacheInterface;
 use symfony_filesystem::{Filesystem, MirrorOptions, Path};
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::RequestHandle;
 use twig::Environment;
 use twig::runtime::Context;
 
+use crate::cache::remembered;
 use crate::configuration::parser;
 use crate::entity::{Content, Outcome};
 use crate::extension::{Extension, Package};
 use crate::files::failed;
 use crate::kernel::Application;
+use crate::repository::content;
 use crate::routing::Target as AddressOf;
 use crate::services::Services;
 use crate::site;
@@ -310,11 +313,32 @@ fn public_path(file: &str) -> Outcome<String> {
     Ok(format!("/{}", String::from_utf8_lossy(&relative)))
 }
 
-/// `getLinksHelper()`: the latest records, for the button of a link. PHP
-/// keeps this list for 30 minutes.
+/// `getLinks()`: the latest records, for the button of a link. The list stays
+/// in the cache for 30 minutes, as in PHP, but not after a change of a record.
 fn links(services: &Services) -> Outcome<PhpArray> {
-    let site = site::current()?;
-    let types: Vec<String> = site
+    const KEY: &str = "editor_insert_links";
+    const LIFETIME: i64 = 1800;
+    let types = linked_types()?;
+    let state = content::state(services.manager())?;
+    let locale = site::current()?.locale().unwrap_or_default().to_owned();
+    let state = format!("{locale} {types} {state}");
+    let make = || {
+        let links = latest_links(services, &types)?;
+        Ok(php_array!["state" => state.as_str(), "links" => links].into())
+    };
+    let pool = services.cache()?;
+    let mut held = arr::cast(&remembered(&pool, KEY, LIFETIME, make)?);
+    if arr::text_of(&held, "state") != state {
+        pool.delete(KEY.as_bytes())
+            .map_err(|error| Thrown::new("RuntimeException", error.to_string(), 0))?;
+        held = arr::cast(&remembered(&pool, KEY, LIFETIME, make)?);
+    }
+    Ok(arr::part(&held, "links"))
+}
+
+/// The names of the content types whose records have a page.
+fn linked_types() -> Outcome<String> {
+    let types: Vec<String> = site::current()?
         .section("contenttypes")
         .iter()
         .filter(|(_, definition)| {
@@ -323,13 +347,17 @@ fn links(services: &Services) -> Outcome<PhpArray> {
         })
         .map(|(name, _)| arr::key_text(name))
         .collect();
+    Ok(types.join(","))
+}
+
+/// `getLinksHelper()`.
+fn latest_links(services: &Services, types: &str) -> Outcome<PhpArray> {
     let parameters = php_array![
         "status" => "published",
         "returnmultiple" => true,
         "order" => "-modifiedAt",
     ];
-    let types = types.join(",");
-    let query = ContentQuery::new(services.manager(), &types, &parameters, Scope::Frontend)?;
+    let query = ContentQuery::new(services.manager(), types, &parameters, Scope::Frontend)?;
     let records = match query.fetch_page(1, MOST_LINKS)? {
         Found::Many(pager) => pager.entities::<Content>(),
         Found::One(_) => Vec::new(),

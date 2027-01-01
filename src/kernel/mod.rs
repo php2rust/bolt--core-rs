@@ -23,7 +23,7 @@ use symfony_translation_contracts::TranslatorInterface;
 
 use crate::configuration::{Config, SiteOptions, environment};
 use crate::controller;
-use crate::doctrine::{self, Manager};
+use crate::doctrine::{self, Caches, Manager};
 use crate::entity::Outcome;
 use crate::entity::field::kind;
 use crate::extension::{AddListeners, Code, Extension};
@@ -114,6 +114,7 @@ pub struct Application {
     loaded: Arc<RwLock<Arc<Loaded>>>,
     classes: Arc<ClassRegistry>,
     sources: Arc<Sources>,
+    caches: Caches,
 }
 
 impl fmt::Debug for Application {
@@ -144,6 +145,7 @@ impl Application {
             loaded: Arc::new(RwLock::new(Arc::new(loaded))),
             classes: Arc::new(classes),
             sources: Arc::new(Sources::new(settings.theme, settings.codes())),
+            caches: Caches::default(),
             settings,
         })
     }
@@ -218,7 +220,7 @@ impl Application {
         let url = environment::resolve(&url, &self.settings.options.project);
         let connection = doctrine::connect(&url)?;
         let (prefix, entities) = (&self.settings.table_prefix, self.settings.entities());
-        let manager = doctrine::manager(connection, prefix, entities)?;
+        let manager = doctrine::manager(connection, prefix, entities, &self.caches)?;
         Ok(Arc::new(manager))
     }
 
