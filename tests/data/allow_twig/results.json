@@ -1,0 +1,67 @@
+{
+    "on": {
+        "calculation": "<p>3</p>",
+        "no_code": "<p>{ 1 + 2 }</p>",
+        "escaping": "<b> <b> \\u003Ci\\u003E",
+        "record": "Debitis aut quia fugit. 29 entries",
+        "record_link": "<a href=\"/entry/debitis-aut-quia-fugit\">Debitis aut quia fugit.</a>",
+        "record_excerpt": "Est cupiditate unde consequatur provide…",
+        "image": "stock/photo-1.jpg Iure natus ipsum magnam.",
+        "thumbnail": "/thumbs/100×50×80/stock/photo-1.jpg",
+        "config": "Bolt Project Website no",
+        "application": "29 /entry/29",
+        "constant": "6.1.10",
+        "setcontent": "Debitis aut quia fugit.",
+        "setcontent_list": "20,21,22,",
+        "setcontent_where": "48,47,",
+        "setcontent_single": "29",
+        "foreach": "1:0=1 2:1=2 3:2=3 ",
+        "break": "12",
+        "break_two": "11 end",
+        "continue": "1-1 3-3 5-5 ",
+        "break_outside": "{% break %}",
+        "dump": "ab",
+        "macro": "Hello you Hello &lt;b&gt;",
+        "blocks": "AA",
+        "capture": "<b>1</b>8",
+        "apply": "BENENE",
+        "arrow": "2-3 24",
+        "verbatim": "{{ raw }}",
+        "comment": "ab",
+        "whitespace": "a1b",
+        "set": "3{&quot;a&quot;:1,&quot;b&quot;:[2,3]}",
+        "tests": "yes default 1",
+        "filters": "2024 1.234,50 hello world",
+        "packages": "a-b two axc",
+        "translation": "Save changes Save changes",
+        "translation_values": "Hi Bolt",
+        "template_from_string": "1-29",
+        "without_variables": "[]",
+        "zero_width": "​1​",
+        "accents": "É ü 2",
+        "template_not_there": "<p>{% include 'not-there.twig' %}</p>",
+        "template_not_there_ignored": "ab",
+        "parent_not_there": "{% extends 'not-there.twig' %}",
+        "syntax": "<p>{{ 1 + }}</p>",
+        "not_closed": "<p>{% if true %}</p>",
+        "unknown_function": "{{ not_there() }}",
+        "unknown_filter": "{{ 1|not_there }}",
+        "unknown_tag": "{% not_there %}",
+        "only_a_brace": "{{",
+        "sanitised": "<script>alert(1)</script><p onclick=\"a()\"><script></p>",
+        "division_by_zero": {
+            "error": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Modulo by zero\") in \"__string_template__ba7aa23ecc840aca9d9d185abf2efc5b\" at line 1."
+        },
+        "wrong_method": "",
+        "wrong_argument": {
+            "error": "Twig\\Error\\RuntimeError: The \"random\" function cannot pick from an empty sequence or mapping in \"__string_template__58fa72e1e6100a458a26647ae3f03f7d\" at line 1."
+        }
+    },
+    "sanitised": {
+        "sanitised": "<p>{{ '</p>",
+        "calculation": "<p>3</p>"
+    },
+    "off": {
+        "calculation": "<p>{{ 1 + 2 }}</p>"
+    }
+}

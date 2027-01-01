@@ -53,7 +53,7 @@ pub fn kernel() -> Arc<bolt::kernel::Kernel> {
 }
 
 /// The request for the page of a record.
-fn request() -> RequestHandle {
+pub fn request() -> RequestHandle {
     let mut request = Request::create("http://localhost:8000/entry/29").unwrap();
     let parameters = [("contentTypeSlug", "entry"), ("slugOrId", "29")];
     let attributes = request.attributes_mut();
@@ -65,6 +65,15 @@ fn request() -> RequestHandle {
     let parameters = PhpArray::from_iter(parameters);
     attributes.set("_route_params", parameters.into());
     RequestHandle::new(request)
+}
+
+/// How the program has a template.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Engine {
+    /// The build compiled it.
+    Compiled,
+    /// The program reads it when it runs, as the content of a field.
+    Interpreted,
 }
 
 /// The text of each block, or the message of its error. PHP prints a
@@ -103,11 +112,17 @@ fn render_blocks(environment: &Environment, name: &str) -> PhpArray {
 #[case::related("related")]
 #[case::symfony("symfony")]
 #[case::text("text")]
-fn blocks_are_the_same_as_in_php(#[case] name: &str) {
+fn blocks_are_the_same_as_in_php(
+    #[case] name: &str,
+    #[values(Engine::Compiled, Engine::Interpreted)] engine: Engine,
+) {
     let kernel = kernel();
     let file = format!("tests/{name}.twig");
 
-    let blocks = kernel.with_templates(&request(), |environment| render_blocks(environment, &file));
+    let blocks = kernel.with_templates(&request(), |environment| {
+        environment.interpret_templates(engine == Engine::Interpreted);
+        render_blocks(environment, &file)
+    });
 
     let recorded = recorded(&format!("templates/{name}"));
     assert_eq!(to_json(blocks.unwrap().unwrap()), to_json(recorded));

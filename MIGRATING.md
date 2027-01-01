@@ -12,7 +12,8 @@ Look at four things. They decide how much work the site needs.
 2. **The templates of the theme.** The build names each function, filter and tag
    that is missing. PLAN.md lists those that are not ported.
 3. **`allow_twig: true`** in `config/bolt/contenttypes.yaml`. Twig code in the
-   content of a field does not work in the port.
+   content of a field works. The own Twig functions of a site work there when
+   the site gives the list `FUNCTIONS`: see `functions` in `Code` below.
 4. **The editors Redactor and Article.** They need the licence and the files of
    the original site.
 
@@ -54,7 +55,8 @@ What PHP finds with its container and with attributes, a site gives in the value
 | An entity in `src/Entity` | `entities`: a function that declares the classes with `EntityClass` and gives their names |
 | A command in `src/Command` | `commands`: a function that makes them |
 | A type of field | `fields`: a function that gives one or more `FieldKind` |
-| The folder `templates` | `templates`: the list that `bolt_build::compile` makes |
+| The folder `templates` | `templates`: the list `TEMPLATES` that `bolt_build::compile` makes |
+| Own Twig functions in the content of a field | `functions`: the list `FUNCTIONS` that `bolt_build::compile_with` makes |
 
 The build script must know the own functions, filters and tags of Twig. Use
 `bolt_build::compile_with` there, with the same Twig extension.

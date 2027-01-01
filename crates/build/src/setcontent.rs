@@ -13,7 +13,7 @@ use twig::{Error, Node};
 use crate::EXTENSION;
 
 /// The class of the node.
-const NODE: &str = "Bolt\\Twig\\Node\\SetcontentNode";
+pub const NODE: &str = "Bolt\\Twig\\Node\\SetcontentNode";
 
 /// The directives with a value, by their words in the tag, in the order in
 /// which one round looks for them.

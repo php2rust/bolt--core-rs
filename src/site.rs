@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::fmt;
 use std::sync::Arc;
 
-use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::PhpArray;
 
 use crate::configuration::Config;
 use crate::entity::Outcome;
@@ -14,9 +14,6 @@ use crate::error::FieldError;
 use crate::sanitiser::Sanitiser;
 use crate::services::Services;
 use crate::support::arr;
-
-/// Renders a text with Twig code, with a record as the variable `record`.
-pub type TextRenderer = Arc<dyn Fn(&str, &Value) -> Outcome<String> + Send + Sync>;
 
 /// The site that this thread works on.
 #[derive(Clone)]
@@ -27,7 +24,6 @@ pub struct Site {
     default_locale: String,
     host_url: String,
     page: i64,
-    renderer: Option<TextRenderer>,
     services: Option<Arc<Services>>,
 }
 
@@ -51,7 +47,6 @@ impl Site {
             default_locale: default_locale.to_owned(),
             host_url: host_url.to_owned(),
             page: 1,
-            renderer: None,
             services: None,
         }
     }
@@ -74,13 +69,6 @@ impl Site {
     #[must_use]
     pub const fn with_page(mut self, page: i64) -> Self {
         self.page = page;
-        self
-    }
-
-    /// Adds the renderer for the fields with `allow_twig`.
-    #[must_use]
-    pub fn with_renderer(mut self, renderer: TextRenderer) -> Self {
-        self.renderer = Some(renderer);
         self
     }
 
@@ -135,13 +123,6 @@ impl Site {
     /// `Sanitiser::clean()`.
     pub fn sanitise(&self, html: &str) -> String {
         self.sanitiser.clean(html)
-    }
-
-    /// Renders the Twig code in the value of a field, `None` when the site
-    /// has no renderer.
-    pub fn render_text(&self, text: &str, record: &Value) -> Outcome<Option<String>> {
-        let render = self.renderer.as_ref();
-        render.map(|render| render(text, record)).transpose()
     }
 }
 
