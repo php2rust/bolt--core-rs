@@ -4,7 +4,8 @@
 use std::cmp::Ordering;
 
 use php2rs_compatibility_tools::value::dateparse::strtotime;
-use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, clock, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, Thrown, Value, clock, ops};
+use php2rs_doctrine_orm::persistent_collection;
 use twig::runtime::{Call, Context, R, core, iteration};
 
 use crate::entity::{Content, Entity, Outcome};
@@ -15,6 +16,29 @@ use crate::site;
 use crate::support::arr;
 use crate::support::collection::Collection;
 use crate::twig::{Arguments, render};
+
+/// The properties of a Doctrine collection. Bolt casts a collection to an array
+/// and so counts these, not its elements: `|length` is 9 for a collection from
+/// the database and 1 for another one.
+fn properties_of_collection(object: &dyn PhpObject) -> Option<&'static [&'static str]> {
+    if object.instance_of(persistent_collection::CLASS) {
+        Some(&[
+            "initialized",
+            "collection",
+            "snapshot",
+            "owner",
+            "association",
+            "backRefFieldName",
+            "isDirty",
+            "em",
+            "typeClass",
+        ])
+    } else if object.instance_of("Doctrine\\Common\\Collections\\ArrayCollection") {
+        Some(&["elements"])
+    } else {
+        None
+    }
+}
 
 /// `getArray()`: a page of results or another list as an array.
 fn array(call: &Call<'_>, value: &Value) -> R {
@@ -31,6 +55,10 @@ fn array(call: &Call<'_>, value: &Value) -> R {
         properties.insert("\0*\0items", collection.items().into());
         properties.insert("\0*\0escapeWhenCastingToString", false.into());
         return Ok(properties.into());
+    }
+    if let Some(names) = properties_of_collection(&**object) {
+        let properties = names.iter().map(|name| (*name, Value::Null));
+        return Ok(PhpArray::from_iter(properties).into());
     }
     if !object.instance_of("Traversable") {
         return Ok(value.clone());

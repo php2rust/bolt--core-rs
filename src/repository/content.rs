@@ -88,6 +88,17 @@ fn list(texts: &[String]) -> Value {
     PhpArray::list(texts.iter().map(|text| text.as_str().into())).into()
 }
 
+/// A text that is another one after a record is made, changed or deleted.
+pub fn state(manager: &Manager) -> Outcome<String> {
+    let dql = "SELECT COUNT(content.id), MAX(content.id), MAX(content.modifiedAt), \
+               MAX(content.publishedAt), MAX(content.depublishedAt) \
+               FROM Bolt\\Entity\\Content content";
+    let query = query(manager, dql, Vec::new());
+    let rows = run_now(query.get_scalar_result())?;
+    let row = arr::cast(&rows).values().next().map_or_default(arr::cast);
+    Ok(arr::implode(" ", &row))
+}
+
 /// `searchNaive()`: the records with a field that has the words of `term` in
 /// their order.
 pub fn search(

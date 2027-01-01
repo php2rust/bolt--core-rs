@@ -32,10 +32,11 @@ pub fn cast(value: &Value) -> PhpArray {
     }
 }
 
-/// A scalar value as a text, `""` for a value that has none.
+/// A value as a text, `""` for a value that has none. An object, such as a
+/// field of a record, gives the text of its `__toString()`.
 pub fn text(value: &Value) -> String {
     value
-        .to_php_string()
+        .to_php_string_or_stringable()
         .map_or_default(|text| text.to_string_lossy().into_owned())
 }
 

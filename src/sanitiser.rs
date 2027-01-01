@@ -79,6 +79,10 @@ impl Sanitiser {
 
     /// `clean()`.
     pub fn clean(&self, html: &str) -> String {
+        // Most titles: a text in which the parser changes nothing.
+        if !html.contains(['<', '>', '&', '\r', '\0']) {
+            return html.to_owned();
+        }
         let names = |names: &'_ [String]| -> HashSet<String> { names.iter().cloned().collect() };
         let tags = names(&self.tags);
         let mut attributes = names(&self.attributes);
@@ -105,6 +109,16 @@ impl Sanitiser {
 /// link that opens a window, without an image that has no file, and with the
 /// width of a cell as a style.
 fn in_purifier_form(html: &str) -> Result<String, RewritingError> {
+    let parts = [
+        " target=",
+        "<img",
+        " allowfullscreen=",
+        " style=",
+        " width=",
+    ];
+    if !parts.iter().any(|part| html.contains(part)) {
+        return Ok(html.replace("&nbsp;", "\u{a0}"));
+    }
     let settings = RewriteStrSettings::new()
         .append_element_content_handler(element!("a[target]", |link| {
             link.set_attribute("rel", "noreferrer noopener")?;
@@ -154,4 +168,31 @@ fn style_of(style: &str) -> String {
         format!("{name}:{value};")
     });
     properties.collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use rstest::rstest;
+
+    use super::*;
+
+    /// A comment makes the parser read the same text.
+    #[rstest]
+    #[case::words("Iure natus ipsum magnam.")]
+    #[case::quotes("\"Don't\" `x` = 'y'; 100%")]
+    #[case::spaces("  two\n\n lines\t\u{a0}and a space \u{200b}")]
+    #[case::other_letters("Ünï \u{1f600} 日本語 \u{fffd}")]
+    #[case::control("a\u{1}b\u{7f}c\u{c}")]
+    #[case::first_line("\nsecond")]
+    fn a_text_without_html_stays_the_same(#[case] text: &str) {
+        let sanitiser = Sanitiser {
+            tags: vec!["p".to_owned()],
+            attributes: Vec::new(),
+            targets: Vec::new(),
+        };
+
+        let parsed = sanitiser.clean(&format!("{text}<!-- -->"));
+
+        assert_eq!([parsed.as_str(), &sanitiser.clean(text)], [text, text]);
+    }
 }

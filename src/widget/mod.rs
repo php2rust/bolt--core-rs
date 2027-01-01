@@ -5,12 +5,11 @@ use std::fmt;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
-use symfony_cache_contracts::CacheInterface;
 use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_foundation::response::Response;
 use twig::Environment;
 
-use crate::controller::throwable;
+use crate::cache::remembered;
 use crate::entity::Outcome;
 use crate::site;
 use crate::support::arr;
@@ -228,18 +227,8 @@ fn cached(
         slug(widget.name()),
         widget.zone().name()
     );
-    let pool = site::current()?.services()?.cache()?;
-    let html = pool.get(
-        key.as_bytes(),
-        &mut |item, _| {
-            item.expires_after_value(&lifetime.into())?;
-            let html = render().map_err(throwable)?;
-            Ok(html.map_or(Value::Null, Value::from))
-        },
-        None,
-        &mut PhpArray::new(),
-    );
-    let html = html.map_err(|error| Thrown::new("RuntimeException", error.to_string(), 0))?;
+    let make = || Ok(render()?.map_or(Value::Null, Value::from));
+    let html = remembered(&site::current()?.services()?.cache()?, &key, lifetime, make)?;
     Ok((!html.is_null()).then(|| arr::text(&html)))
 }
 

@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use bolt::configuration::Config;
 use bolt::configuration::content::content_type;
-use bolt::doctrine::{self, Manager};
+use bolt::doctrine::{self, Caches, Manager};
 use bolt::site::{self, Guard, Site};
 use bolt::support::arr;
 use php2rs_compatibility_tools::value::{PhpArray, Value, json};
@@ -55,7 +55,7 @@ fn fill(manager: &Manager) {
 /// The entity manager of a new database with the rows of the site.
 pub fn manager() -> Manager {
     let connection = doctrine::connect("sqlite:///:memory:").unwrap();
-    let manager = doctrine::manager(connection, "bolt_", Vec::new()).unwrap();
+    let manager = doctrine::manager(connection, "bolt_", Vec::new(), &Caches::default()).unwrap();
     fill(&manager);
     manager
 }

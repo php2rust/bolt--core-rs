@@ -1,0 +1,31 @@
+{# The methods of `Illuminate\Support\Collection`, on parts of the configuration. #}
+{% block sort %}{{ config.get('taxonomies/groups/options').sort|json_encode|raw }} {{ config.get('taxonomies/groups/options').sortDesc|json_encode|raw }}{% endblock %}
+{% block sort_keys %}{{ config.get('taxonomies/groups/options').sortKeys.keys|json_encode|raw }} {{ config.get('taxonomies/groups/options').sortKeysDesc.keys|json_encode|raw }}{% endblock %}
+{% block sort_by %}{{ config.get('contenttypes').sortBy('name').keys|json_encode|raw }} {{ config.get('contenttypes').sortByDesc('singular_slug').keys|json_encode|raw }}{% endblock %}
+{% block reverse %}{{ config.get('taxonomies').reverse.keys|json_encode|raw }}{% endblock %}
+{% block flip %}{{ config.get('taxonomies/groups/options').flip|json_encode|raw }}{% endblock %}
+{% block flatten %}{{ config.get('taxonomies').pluck('options').flatten|json_encode|raw }} {{ config.get('taxonomies').pluck('options').flatten(1)|length }}{% endblock %}
+{% block collapse %}{{ config.get('taxonomies').pluck('options').filter.collapse|json_encode|raw }}{% endblock %}
+{% block pluck %}{{ config.get('contenttypes').pluck('name')|json_encode|raw }} {{ config.get('contenttypes').pluck('name', 'singular_slug')|json_encode|raw }} {{ config.get('taxonomies').pluck('options.main')|json_encode|raw }}{% endblock %}
+{% block key_by %}{{ config.get('contenttypes').keyBy('singular_name').keys|json_encode|raw }}{% endblock %}
+{% block group_by %}{% for name, group in config.get('contenttypes').groupBy('viewless') %}{{ name }}: {{ group.pluck('slug').implode(', ') }}; {% endfor %}{% endblock %}
+{% block group_by_keys %}{% for name, group in config.get('contenttypes').groupBy('singleton', true) %}{{ name }}: {{ group.keys.join(', ', ' and ') }}; {% endfor %}{% endblock %}
+{% block unique %}{{ config.get('contenttypes').pluck('viewless').unique|json_encode|raw }} {{ config.get('contenttypes').unique('singleton').keys|json_encode|raw }}{% endblock %}
+{% block where %}{{ config.get('contenttypes').where('singleton', true).keys|json_encode|raw }} {{ config.get('contenttypes').where('viewless').keys|json_encode|raw }} {{ config.get('contenttypes').where('slug', '>', 'f').keys|json_encode|raw }} {{ config.get('contenttypes').where('slug', '!=', 'pages').keys|json_encode|raw }}{% endblock %}
+{% block where_in %}{{ config.get('contenttypes').whereIn('slug', ['pages', 'entries']).keys|json_encode|raw }} {{ config.get('contenttypes').whereNotIn('slug', ['pages', 'entries']).keys|json_encode|raw }}{% endblock %}
+{% block where_null %}{{ config.get('contenttypes').whereNull('icon_one').count }} {{ config.get('contenttypes').whereNotNull('taxonomy').keys|json_encode|raw }}{% endblock %}
+{% block first_where %}{{ config.get('contenttypes').firstWhere('slug', 'pages').name }} {{ config.get('contenttypes').firstWhere('slug', 'none')|json_encode }}{% endblock %}
+{% block only %}{{ config.get('taxonomies/groups').only('slug', 'behaves_like')|json_encode|raw }} {{ config.get('taxonomies/groups').only(['slug'])|json_encode|raw }}{% endblock %}
+{% block except %}{{ config.get('taxonomies/groups/options').except('main')|json_encode|raw }} {{ config.get('taxonomies/groups/options').except(['main', 'meta'])|json_encode|raw }}{% endblock %}
+{% block merge %}{{ config.get('taxonomies/groups/options').merge({main: 'x', y: 'z'})|json_encode|raw }} {{ config.get('taxonomies/groups/options').union({main: 'x', y: 'z'})|json_encode|raw }} {{ config.get('taxonomies/groups/options').concat(['a'])|json_encode|raw }}{% endblock %}
+{% block diff %}{{ config.get('taxonomies/groups/options').diff(['Meta group'])|json_encode|raw }} {{ config.get('taxonomies/groups/options').intersect(['Meta group'])|json_encode|raw }} {{ config.get('taxonomies/groups/options').diffKeys({main: 1})|json_encode|raw }} {{ config.get('taxonomies/groups/options').intersectByKeys({main: 1})|json_encode|raw }}{% endblock %}
+{% block take %}{{ config.get('taxonomies/groups/options').take(2)|json_encode|raw }} {{ config.get('taxonomies/groups/options').take(-1)|json_encode|raw }} {{ config.get('taxonomies/groups/options').skip(1)|json_encode|raw }} {{ config.get('taxonomies/groups/options').forPage(2, 2)|json_encode|raw }}{% endblock %}
+{% block chunk %}{% for chunk in config.get('taxonomies/groups/options').chunk(2) %}{{ chunk.implode(', ') }}; {% endfor %}{% endblock %}
+{% block implode %}{{ config.get('contenttypes').implode('name', ', ') }} {{ config.get('taxonomies/groups/options').join(', ', ' and ') }}{% endblock %}
+{% block search %}{{ config.get('taxonomies/groups/options').search('Meta group') }} {{ config.get('taxonomies/groups/options').search('none')|json_encode }}{% endblock %}
+{% block contains %}{{ config.get('contenttypes').contains('slug', 'pages')|json_encode }} {{ config.get('contenttypes').doesntContain('slug', 'pages')|json_encode }} {{ config.get('taxonomies/groups/options').contains('none')|json_encode }} {{ config.get('taxonomies/groups').hasAny('slug', 'none')|json_encode }}{% endblock %}
+{% block key_empty %}{{ config.get('taxonomies/groups').isKeyEmpty('required')|json_encode }} {{ config.get('taxonomies/groups').isKeyNotEmpty('slug')|json_encode }} {{ config.get('taxonomies/groups').isKeyEmpty('none')|json_encode }}{% endblock %}
+{% block numbers %}{{ config.get('contenttypes').sum('listing_records') }} {{ config.get('contenttypes').max('listing_records') }} {{ config.get('contenttypes').min('listing_records') }} {{ config.get('contenttypes').avg('listing_records') }}{% endblock %}
+{% block filter %}{{ config.get('taxonomies/groups').filter.keys|json_encode|raw }}{% endblock %}
+{% block json %}{{ config.get('taxonomies/groups/options').toJson|raw }}{% endblock %}
+{% block unknown %}{{ config.get('taxonomies').doesNotExist }}{% endblock %}
