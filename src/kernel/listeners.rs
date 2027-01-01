@@ -39,6 +39,7 @@ use crate::controller::{self, ASYNC_ZONE, BACKEND_ZONE, ERROR_ZONE, FRONTEND_ZON
 use crate::editing::subscriber;
 use crate::entity::Outcome;
 use crate::events::{listen, subscribe};
+use crate::extension::AddListeners;
 use crate::kernel::{headers, session_options};
 use crate::routing::RouteMatcher;
 use crate::security::{self, SecurityOptions};
@@ -57,6 +58,8 @@ pub(super) struct Parts<'a> {
     pub(super) default_locale: &'a str,
     pub(super) table_prefix: &'a str,
     pub(super) security: &'a SecurityOptions,
+    /// The listeners of the extensions and of the site.
+    pub(super) own: &'a [AddListeners],
 }
 
 /// The sessions of `framework.session`.
@@ -160,7 +163,9 @@ pub(super) fn register(dispatcher: &EventDispatcher, parts: &Parts<'_>) -> Outco
     listen(dispatcher, KernelEvents::EXCEPTION, 512, |event| {
         convert_page_errors(event);
         Ok(())
-    })
+    })?;
+    let mut own = parts.own.iter();
+    own.try_for_each(|add| add(dispatcher, parts.services))
 }
 
 /// The listeners of Symfony.
@@ -238,7 +243,7 @@ fn widgets(dispatcher: &EventDispatcher, services: &Arc<Services>) -> Outcome<()
             for widget in extensions.filter_map(|extension| extension.widget) {
                 own.widgets().register(widget());
             }
-            Ok(())
+            own.initialize_extensions().map_err(throwable)
         },
     )?;
     let own = Arc::clone(services);
@@ -250,7 +255,7 @@ fn widgets(dispatcher: &EventDispatcher, services: &Arc<Services>) -> Outcome<()
             if !event.is_main_request() {
                 return Ok(());
             }
-            let zone = zone_of(event.get_request());
+            let zone = Zone::of_request(event.get_request());
             event.get_response().with_mut(|response| {
                 headers::add(response)
                     .map_err(|error: FoundationError| Arc::new(error) as Throwable)?;
@@ -310,14 +315,9 @@ fn is_in_maintenance() -> Outcome<bool> {
     Ok(setting.is_none_or(|setting| setting.is_truthy()))
 }
 
-fn zone_of(request: &RequestHandle) -> Zone {
-    let name = request.with(|request| request.attributes().get(ZONE, Value::Null));
-    Zone::of_name(&arr::text(&name))
-}
-
 /// `ZoneSubscriber::setZone()`.
 fn set_zone(request: &RequestHandle, classes: &ClassRegistry) {
-    if zone_of(request) == Zone::Nowhere {
+    if Zone::of_request(request) == Zone::Nowhere {
         let zone = determine_zone(request, classes);
         request.with_mut(|request| request.attributes_mut().set(ZONE, zone.name().into()));
     }
@@ -376,7 +376,7 @@ fn publish_timed(services: &Services, prefix: &str) -> Outcome<()> {
 
 /// The language of the control panel for the user, `None` for a public page.
 fn backend_locale(request: &RequestHandle) -> Result<Option<String>, Throwable> {
-    if zone_of(request) != Zone::Backend {
+    if Zone::of_request(request) != Zone::Backend {
         return Ok(None);
     }
     let session = request.with_mut(Request::get_session);

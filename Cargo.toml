@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/build", "crates/doctrine-fixtures", "crates/doctrine-migrations", "crates/faker", "crates/twig-extensions", "site"]
+members = ["crates/build", "crates/doctrine-fixtures", "crates/doctrine-migrations", "crates/faker", "crates/twig-extensions", "examples/reference-extension", "site"]
 
 [workspace.dependencies]
 bolt_build = { package = "php2rs-bolt-build", path = "crates/build" }

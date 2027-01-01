@@ -37,9 +37,8 @@ pub fn extension() -> Extension {
         class: "Bolt\\WeatherWidget\\Extension".to_owned(),
         name: "Dashboard Weather Widget".to_owned(),
         default_config: Some(include_str!("weather.yaml")),
-        menu: None,
         widget: Some(|| Arc::new(Weather)),
-        install: None,
+        ..Extension::default()
     }
 }
 

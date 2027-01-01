@@ -48,6 +48,12 @@ as `bundles/translation`. The pages of the API for people need
 [api-platform/core](https://github.com/api-platform/core) as
 `bundles/apiplatform`.
 
+## Move a site to the port
+
+[MIGRATING.md](MIGRATING.md) has the steps for a site that runs with PHP, with
+its own code and extensions. `examples/reference-extension` is an extension to
+copy.
+
 ## Parts for other projects
 
 These crates do not depend on Bolt:

@@ -4,6 +4,7 @@
 
 use std::sync::Arc;
 
+use bolt::extension::Code;
 use bolt::kernel::{Application, Settings};
 use bolt::rich_text::RichText;
 use bolt::site;
@@ -39,6 +40,7 @@ pub fn application() -> Application {
         extensions: [RichText::Article, RichText::Redactor]
             .map(RichText::extension)
             .to_vec(),
+        code: Code::default(),
     });
     application.unwrap()
 }

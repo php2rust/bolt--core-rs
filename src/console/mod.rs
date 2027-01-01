@@ -267,6 +267,9 @@ pub fn application(site: &Application) -> Result<ConsoleApplication> {
         application.add_command(Command::with_handler(handler, None)?)?;
     }
     packages::add(&mut application, site)?;
+    for command in site.commands()? {
+        application.add_command(command)?;
+    }
     Ok(application)
 }
 

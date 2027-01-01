@@ -1,0 +1,5 @@
+extension_reference:
+  path: '/extensions/reference/{name}'
+  controller: 'AcmeCorp\ReferenceExtension\Controller\Controller::index'
+  defaults:
+    name: foo

@@ -25,6 +25,7 @@ use symfony_yaml::Flags;
 
 use crate::api;
 use crate::configuration::Config;
+use crate::extension::Code;
 use crate::support::arr;
 
 /// The routes that the controllers of Bolt have in their attributes.
@@ -75,47 +76,101 @@ impl Parameters {
     }
 }
 
+/// The names that the definition of a route can have.
+const KEYS: [&str; 8] = [
+    "path",
+    "controller",
+    "defaults",
+    "requirements",
+    "methods",
+    "host",
+    "schemes",
+    "options",
+];
+
+/// An error in the definition of a route.
+fn invalid(message: String) -> Error {
+    Error::new(Class::InvalidArgument, message)
+}
+
+/// One route, as `YamlFileLoader` reads it.
+fn route(name: &str, definition: &PhpArray, parameters: &Parameters) -> Result<Route, Error> {
+    for (key, _) in definition {
+        let key = arr::key_text(key);
+        if !KEYS.contains(&key.as_str()) {
+            let message = format!("The route \"{name}\" has the unsupported key \"{key}\".");
+            return Err(invalid(message));
+        }
+    }
+    let path = arr::text_of(definition, "path");
+    if path.is_empty() {
+        let message = format!("You must define a \"path\" for the route \"{name}\".");
+        return Err(invalid(message));
+    }
+    // A text is the same as a list with one entry.
+    let part = |name| arr::isset(definition, name).map_or_default(arr::cast);
+    let texts = |name| part(name).values().map(arr::text).collect::<Vec<_>>();
+    let mut defaults = part("defaults");
+    if let Some(controller) = arr::isset(definition, "controller") {
+        defaults.insert("_controller", controller.clone());
+    }
+    let mut requirements = PhpArray::new();
+    for (name, requirement) in &part("requirements") {
+        requirements.insert(name.clone(), parameters.resolve(requirement));
+    }
+    let arguments = Arguments {
+        defaults,
+        requirements,
+        options: part("options"),
+        ..Arguments::default()
+    };
+    let mut route = Route::with(path, arguments)?;
+    route.set_methods(texts("methods"));
+    route.set_schemes(texts("schemes"));
+    if let Some(host) = arr::isset(definition, "host") {
+        route.set_host(arr::text(host))?;
+    }
+    Ok(route)
+}
+
 /// The routes of a file.
 fn read(yaml: &str, parameters: &Parameters) -> Result<RouteCollection, Error> {
     let definitions = symfony_yaml::parse(yaml.as_bytes(), Flags::default())
-        .map_err(|error| Error::new(Class::InvalidArgument, error.to_string()))?;
+        .map_err(|error| invalid(error.to_string()))?;
     let mut routes = RouteCollection::new();
     for (name, definition) in &arr::cast(&definitions) {
-        let definition = arr::cast(definition);
-        let part = |name| arr::isset(&definition, name).map_or_default(arr::cast);
-        let mut requirements = PhpArray::new();
-        for (name, requirement) in &part("requirements") {
-            requirements.insert(name.clone(), parameters.resolve(requirement));
-        }
-        let methods = part("methods").values().map(arr::text).collect::<Vec<_>>();
-        let mut route = Route::with(
-            arr::text_of(&definition, "path"),
-            Arguments {
-                defaults: part("defaults"),
-                requirements,
-                ..Arguments::default()
-            },
-        )?;
-        route.set_methods(methods);
-        routes.add(arr::key_text(name), route, 0);
+        let name = arr::key_text(name);
+        let route = route(&name, &arr::cast(definition), parameters)?;
+        routes.add(name, route, 0);
     }
     Ok(routes)
 }
 
 /// All routes, in the order in which a request is compared with them.
-/// `backend` is the setting `bolt.backend_url`.
-pub fn routes(parameters: &Parameters, backend: &str) -> Result<RouteCollection, Error> {
+/// `backend` is the setting `bolt.backend_url`, and `own` has the code of the
+/// extensions and then that of the site.
+pub fn routes(
+    parameters: &Parameters,
+    backend: &str,
+    own: &[&Code],
+) -> Result<RouteCollection, Error> {
     let mut all = RouteCollection::new();
-    for (yaml, prefix) in [
+    let in_async = || format!("{backend}/async");
+    let bolt = [
         (API, api::PREFIX.to_owned()),
         (API_ENTRY, backend.to_owned()),
         (BACKEND, backend.to_owned()),
-        (ASYNC, format!("{backend}/async")),
-        (RICH_TEXT, format!("{backend}/async")),
+        (ASYNC, in_async()),
+        (RICH_TEXT, in_async()),
         (IMAGES, String::new()),
         (TRANSLATION, backend.to_owned()),
-        (FRONTEND, String::new()),
-    ] {
+    ];
+    let without_prefix = |yaml| (yaml, String::new());
+    let first = own.iter().map(|code| without_prefix(code.routes));
+    let last = own.iter().map(|code| without_prefix(code.last_routes));
+    let files = bolt.into_iter().chain(first);
+    let files = files.chain([without_prefix(FRONTEND)]).chain(last);
+    for (yaml, prefix) in files {
         let mut routes = read(yaml, parameters)?;
         if !prefix.is_empty() {
             routes.add_prefix(prefix.as_bytes(), &PhpArray::new(), &PhpArray::new())?;

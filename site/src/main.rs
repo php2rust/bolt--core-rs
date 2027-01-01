@@ -12,7 +12,7 @@ use std::process::ExitCode;
 use std::{env, io};
 
 use bolt::configuration::{SiteOptions, environment};
-use bolt::extension::{news, notices, weather};
+use bolt::extension::{Code, news, notices, weather};
 use bolt::kernel::{Application, Settings};
 use bolt::rich_text::RichText;
 use bolt::{console, server};
@@ -41,12 +41,15 @@ fn settings(project: PathBuf) -> Result<Settings, Box<dyn Error>> {
         backend_url: "/bolt".to_owned(),
         remember_lifetime: 2_592_000,
         extensions: vec![
+            #[cfg(feature = "reference-extension")]
+            reference_extension::extension(),
             RichText::Article.extension(),
             notices::extension(),
             news::extension(),
             RichText::Redactor.extension(),
             weather::extension(),
         ],
+        code: Code::default(),
     })
 }
 

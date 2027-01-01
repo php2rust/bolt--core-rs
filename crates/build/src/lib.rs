@@ -120,14 +120,14 @@ pub fn options() -> EnvironmentOptions {
 
 /// The environment that compiles the templates.
 #[expect(clippy::disallowed_types, reason = "see the import")]
-fn environment() -> Result<Environment, twig::Error> {
+fn environment(own: &[Rc<dyn Extension>]) -> Result<Environment, twig::Error> {
     let urls = UrlGenerator::new(
         RouteCollection::default(),
         RequestContext::default(),
         None,
         None,
     );
-    let extensions: Vec<Rc<dyn Extension>> = vec![
+    let mut extensions: Vec<Rc<dyn Extension>> = vec![
         Rc::new(AssetExtension::new(Arc::new(Packages::new(None, [])))),
         Rc::new(CsrfExtension),
         Rc::new(FormExtension::new(None)),
@@ -157,6 +157,7 @@ fn environment() -> Result<Environment, twig::Error> {
         // replace those of Twig and of Symfony.
         Rc::new(Declarations),
     ];
+    extensions.extend(own.iter().cloned());
     Environment::with_options(extensions, options())
 }
 
@@ -180,6 +181,20 @@ pub struct Folder<'a> {
 ///
 /// A folder cannot be read, or a template has an error.
 pub fn compile(folders: &[Folder<'_>]) -> Result<String, Box<dyn Error>> {
+    compile_with(folders, &[])
+}
+
+/// The same for templates that use the functions, filters or tags of other
+/// Twig extensions, which are not in Bolt.
+///
+/// # Errors
+///
+/// As for [`compile`].
+#[expect(clippy::disallowed_types, reason = "see the import")]
+pub fn compile_with(
+    folders: &[Folder<'_>],
+    extensions: &[Rc<dyn Extension>],
+) -> Result<String, Box<dyn Error>> {
     let mut templates = BTreeMap::new();
     for folder in folders {
         for path in files(folder.path)? {
@@ -197,7 +212,7 @@ pub fn compile(folders: &[Folder<'_>]) -> Result<String, Box<dyn Error>> {
         }
     }
     let templates: Vec<(Vec<u8>, Vec<u8>)> = templates.into_iter().collect();
-    let compiled = compiler::compile_set(&environment()?, &templates);
+    let compiled = compiler::compile_set(&environment(extensions)?, &templates);
     Ok(compiled.map_err(|error| String::from_utf8_lossy(error.message()).into_owned())?)
 }
 

@@ -89,11 +89,7 @@ impl Widget for Header {
 }
 
 /// Renders the template of a widget.
-pub(crate) fn render(
-    twig: &Environment,
-    template: &str,
-    context: Context,
-) -> Outcome<Option<String>> {
+pub fn render(twig: &Environment, template: &str, context: Context) -> Outcome<Option<String>> {
     let html = twig
         .render(template.as_bytes(), context)
         .map_err(|error| symfony_twig_bridge::service::thrown(&error))?;

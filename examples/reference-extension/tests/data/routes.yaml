@@ -1,0 +1,11 @@
+first:
+  path: /page/hello
+  controller: 'App\Controller\HelloController::hello'
+  defaults:
+    name: first
+hello:
+  path: '/hello/{name}'
+  controller: 'App\Controller\HelloController::hello'
+  requirements:
+    name: '[a-z]+'
+  methods: GET

@@ -46,6 +46,7 @@ use twig_string_extra::StringExtension;
 use crate::configuration::Config;
 use crate::controller::parameter;
 use crate::entity::Outcome;
+use crate::extension::{Code, MakeTwig};
 use crate::services::Services;
 use crate::site::Site;
 use crate::support::arr;
@@ -62,6 +63,30 @@ const FORM_THEMES: [&str; 3] = [
 /// The compiled templates of a theme: the list that `bolt_build::compile()`
 /// writes.
 pub type Theme = &'static [CompiledEntry];
+
+/// Where the templates and the functions of a site come from.
+pub(crate) struct Sources {
+    /// The templates, the most important list first.
+    templates: Vec<Theme>,
+    /// Make the Twig extensions that are not in Bolt.
+    extensions: Vec<MakeTwig>,
+}
+
+impl Sources {
+    /// The templates of the theme, then those of `own`, then those of Bolt,
+    /// then those of Symfony for forms.
+    pub(crate) fn new<'a>(theme: Theme, own: impl Iterator<Item = &'a Code>) -> Self {
+        let own: Vec<&Code> = own.collect();
+        let mut templates = vec![theme];
+        // The site comes before its extensions.
+        templates.extend(own.iter().rev().map(|code| code.templates));
+        templates.extend([templates::TEMPLATES, form_templates::templates()]);
+        Self {
+            templates,
+            extensions: own.iter().filter_map(|code| code.twig).collect(),
+        }
+    }
+}
 
 /// `Bolt\Configuration\Config` as the variable `config` of the templates.
 #[derive(Debug)]
@@ -201,17 +226,16 @@ fn app(services: &Services) -> App {
     App(app)
 }
 
-/// Makes the environment for the current request. The templates of the theme
-/// replace those of Bolt that have the same name.
+/// Makes the environment for the current request.
 #[expect(clippy::disallowed_types, reason = "see the import")]
-pub fn environment(
+pub(crate) fn environment(
     site: &Site,
     services: &Arc<Services>,
-    theme: Theme,
+    sources: &Sources,
 ) -> Outcome<Rc<Environment>> {
     let checker = SecurityChecker::with_user_checker(Arc::clone(&services.access().checker) as _);
     let translator = services.shared_translator();
-    let extensions: Vec<Rc<dyn Extension>> = vec![
+    let mut extensions: Vec<Rc<dyn Extension>> = vec![
         Rc::new(AssetExtension::new(Arc::new(packages(
             site.config(),
             services,
@@ -242,9 +266,10 @@ pub fn environment(
         Rc::new(TextExtension),
         Rc::new(Declarations),
     ];
+    extensions.extend(sources.extensions.iter().map(|make| make()));
     let make = || -> Result<Environment, Error> {
         let environment = Environment::with_options(extensions, bolt_build::options())?;
-        environment.set_loader(Rc::new(TemplateSet::new(theme)));
+        environment.set_loader(Rc::new(TemplateSet::new(&sources.templates)));
         environment.add_global("app", Value::new_object(app(services)))?;
         let config = ConfigObject(Arc::clone(site.config()));
         environment.add_global("config", Value::new_object(config))?;
@@ -366,32 +391,21 @@ pub fn render(names: &[String], context: Context) -> Result<Vec<u8>, RenderError
     })
 }
 
-/// The templates of a theme, then those of Bolt, then those of Symfony for
-/// forms.
-struct TemplateSet([CompiledArrayLoader; 3]);
+/// Lists of templates, the most important one first.
+struct TemplateSet(Vec<CompiledArrayLoader>);
 
 impl TemplateSet {
-    fn new(theme: Theme) -> Self {
-        let core = templates::TEMPLATES;
-        Self([
-            CompiledArrayLoader { templates: theme },
-            CompiledArrayLoader { templates: core },
-            CompiledArrayLoader {
-                templates: form_templates::templates(),
-            },
-        ])
+    fn new(lists: &[Theme]) -> Self {
+        let loaders = lists
+            .iter()
+            .map(|&templates| CompiledArrayLoader { templates });
+        Self(loaders.collect())
     }
 
-    /// The set that has the template.
+    /// The list that has the template.
     fn set(&self, name: &[u8]) -> &CompiledArrayLoader {
-        let [first, others @ ..] = &self.0;
-        let mut others = others.iter();
-        let mut other = || others.find(|set| set.exists(name));
-        if first.exists(name) {
-            first
-        } else {
-            other().unwrap_or(first)
-        }
+        const NONE: &CompiledArrayLoader = &CompiledArrayLoader { templates: &[] };
+        self.0.iter().find(|set| set.exists(name)).unwrap_or(NONE)
     }
 }
 

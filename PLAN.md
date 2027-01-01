@@ -57,7 +57,8 @@ site with test content, and each remaining difference has a reason.
   can be saved again.
 - **The editor option `allowEmptyString`** of a constraint, which the example
   configuration of Bolt has, does not exist in Symfony 6.4 or later. Remove it.
-- **Extensions in PHP** cannot run. An extension must be ported too. The three
+- **Extensions in PHP** cannot run. An extension must be ported too, and so must
+  the code in `src` of a site: [MIGRATING.md](MIGRATING.md) says how. The three
   that `bolt/project` installs (news, weather and configuration notices on the
   dashboard) are ported. The notices have no checks of PHP itself, such as its
   extensions. The news widget sends only the version of Bolt.

@@ -15,6 +15,7 @@ use php2rs_doctrine_orm::mapping::driver::AttributeDriver;
 use php2rs_doctrine_orm::mapping::driver::attribute_driver::Paths;
 use php2rs_doctrine_orm::mapping::naming_strategy::UnderscoreNamingStrategy;
 use php2rs_doctrine_orm::tools::SchemaTool;
+use php2rs_doctrine_persistence::mapping::AbstractClassMetadataFactory as _;
 use php2rs_doctrine_persistence::mapping::driver::ClassNames;
 
 pub mod dialect;
@@ -58,11 +59,13 @@ pub fn connect(url: &str) -> Outcome<Arc<Connection>> {
 }
 
 /// Makes the entity manager for a connection. `prefix` is the start of the
-/// names of the tables, such as `bolt_`.
-pub fn manager(connection: Arc<Connection>, prefix: &str) -> Outcome<Manager> {
+/// names of the tables, such as `bolt_`, and `own` has the names of the
+/// entities that are not in Bolt.
+pub fn manager(connection: Arc<Connection>, prefix: &str, own: Vec<String>) -> Outcome<Manager> {
     entity::declare();
     let configuration = Configuration::new();
-    let classes = Paths::Locator(Arc::new(ClassNames::new(entity::classes())));
+    let classes = [entity::classes(), own].concat();
+    let classes = Paths::Locator(Arc::new(ClassNames::new(classes)));
     configuration.set_metadata_driver_impl(Arc::new(AttributeDriver::new(classes, true)?));
     configuration.enable_native_lazy_objects(true)?;
     configuration.set_naming_strategy(Arc::new(UnderscoreNamingStrategy::default()));
@@ -78,9 +81,6 @@ pub fn manager(connection: Arc<Connection>, prefix: &str) -> Outcome<Manager> {
 /// The SQL that makes the tables of all entities, as
 /// `doctrine:schema:create` has it.
 pub fn schema(manager: &Manager) -> Outcome<Vec<String>> {
-    let classes = entity::classes()
-        .iter()
-        .map(|class| manager.get_class_metadata(class))
-        .collect::<Outcome<Vec<_>>>()?;
+    let classes = manager.get_metadata_factory().get_all_metadata()?;
     SchemaTool::new(manager).get_create_schema_sql(&classes)
 }

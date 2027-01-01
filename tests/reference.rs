@@ -55,7 +55,7 @@ fn fill(manager: &Manager) {
 /// The entity manager of a new database with the rows of the site.
 pub fn manager() -> Manager {
     let connection = doctrine::connect("sqlite:///:memory:").unwrap();
-    let manager = doctrine::manager(connection, "bolt_").unwrap();
+    let manager = doctrine::manager(connection, "bolt_", Vec::new()).unwrap();
     fill(&manager);
     manager
 }

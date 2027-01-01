@@ -103,6 +103,10 @@ It also has ports of parts of these packages:
   with its lists of words
     Copyright (c) 2011 François Zaninotto. MIT licence:
     licenses/fakerphp-faker.txt.
+  acmecorp/reference-extension 2.0.0
+  (https://github.com/bolt/reference-extension), in
+  examples/reference-extension, with its templates
+    MIT licence: licenses/acmecorp-reference-extension.txt.
 
 resources/uap-core/regexes.yaml is a copy from ua-parser/uap-core
 (https://github.com/ua-parser/uap-core), Copyright 2009 Google Inc., under the
