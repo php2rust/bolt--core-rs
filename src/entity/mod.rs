@@ -12,7 +12,7 @@ use symfony_doctrine_bridge::entity_classes;
 mod account;
 pub mod content;
 pub(crate) mod dates;
-mod declaration;
+pub mod declaration;
 pub mod field;
 pub mod field_translation;
 mod list;
@@ -87,6 +87,7 @@ pub trait Entity: Sized {
 }
 
 /// Makes the type `$name` for the entities of the PHP class `$class`.
+#[macro_export]
 macro_rules! entity {
     ($(#[$doc:meta])* $name:ident, $class:literal) => {
         $(#[$doc])*
@@ -106,10 +107,10 @@ macro_rules! entity {
         }
     };
 }
-use entity;
+pub(crate) use entity;
 
 /// Registers the body of the method `$name` of the class of `T`.
-fn on<T: Entity>(
+pub fn on<T: Entity>(
     name: &str,
     body: impl Fn(&T, Call<'_>) -> Outcome<Value> + Send + Sync + 'static,
 ) {
@@ -117,7 +118,7 @@ fn on<T: Entity>(
 }
 
 /// The same for the class `class`, a child of the class of `T`.
-fn on_class<T: Entity>(
+pub fn on_class<T: Entity>(
     class: &str,
     name: &str,
     body: impl Fn(&T, Call<'_>) -> Outcome<Value> + Send + Sync + 'static,
@@ -128,7 +129,7 @@ fn on_class<T: Entity>(
 
 /// Registers `get...()` and `set...()` for properties that have no other
 /// rules, by the names of the properties.
-fn accessors<T: Entity>(names: &[&'static str]) {
+pub fn accessors<T: Entity>(names: &[&'static str]) {
     for &name in names {
         let suffix = crate::support::str::ucfirst(name);
         on::<T>(&format!("get{suffix}"), move |this, _| this.read(name));

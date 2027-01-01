@@ -45,17 +45,14 @@ pub(super) fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationErro
 }
 
 /// The services of the request.
-pub(crate) fn services() -> Result<Arc<Services>, Throwable> {
+pub fn services() -> Result<Arc<Services>, Throwable> {
     site::current()
         .and_then(|site| site.services())
         .map_err(throwable)
 }
 
 /// `denyAccessUnlessGranted()`.
-pub(crate) fn deny_access_unless_granted(
-    attribute: &str,
-    subject: &Value,
-) -> Result<(), Throwable> {
+pub fn deny_access_unless_granted(attribute: &str, subject: &Value) -> Result<(), Throwable> {
     if services()?
         .is_granted(attribute, subject)
         .map_err(throwable)?

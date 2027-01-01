@@ -3575,6 +3575,7 @@ version = "0.1.0"
 dependencies = [
  "php2rs-bolt-build",
  "php2rs-bolt-core",
+ "php2rs-bolt-reference-extension",
  "php2rs-compatibility-tools",
  "php2rs-doctrine-dbal",
  "php2rs-doctrine-orm",
@@ -3587,6 +3588,27 @@ dependencies = [
  "rstest",
  "tempfile",
  "tokio",
+]
+
+[[package]]
+name = "php2rs-bolt-reference-extension"
+version = "0.1.0+2.0.0"
+dependencies = [
+ "php2rs-bolt-build",
+ "php2rs-bolt-core",
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-orm",
+ "php2rs-jasny-twig-extensions",
+ "php2rs-rustfony-console",
+ "php2rs-rustfony-event-dispatcher",
+ "php2rs-rustfony-http-foundation",
+ "php2rs-rustfony-http-kernel",
+ "php2rs-rustfony-twig-bridge",
+ "php2rs-twigphp-html-extra",
+ "php2rs-twigphp-intl-extra",
+ "php2rs-twigphp-string-extra",
+ "php2rs-twigphp-twig",
+ "rstest",
 ]
 
 [[package]]

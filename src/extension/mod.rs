@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Value, php_array};
 use symfony_filesystem::Filesystem;
+use twig::Environment;
 
 use crate::backend_menu::Item;
 use crate::configuration::Config;
@@ -13,13 +14,16 @@ use crate::files::failed;
 use crate::kernel::Application;
 use crate::support::collection::{COLLECTION, Collection};
 use crate::support::str::slug;
-use crate::widget::Widget;
+use crate::widget::{Widget, boxed, render};
 use crate::{services, site};
 
+mod code;
 mod fetch;
 pub mod news;
 pub mod notices;
 pub mod weather;
+
+pub use code::{AddListeners, Code, DeclareControllers, MakeCommands, MakeFields, MakeTwig};
 
 /// `ExtensionBackendMenuInterface::addItems()`.
 pub type AddToMenu = fn(&mut Item) -> Outcome<()>;
@@ -59,8 +63,9 @@ impl Package {
     }
 }
 
-/// `ExtensionInterface`: what a site knows about an extension.
-#[derive(Clone, Debug)]
+/// `ExtensionInterface`: what a site knows about an extension. Only the class
+/// and the name must be there: `..Extension::default()` gives the others.
+#[derive(Clone, Debug, Default)]
 pub struct Extension {
     /// `getComposerPackage()`.
     pub package: Option<Package>,
@@ -77,6 +82,11 @@ pub struct Extension {
     pub widget: Option<fn() -> Arc<dyn Widget>>,
     /// `install()`: what `extensions:configure` does for the extension.
     pub install: Option<fn(&Application) -> Outcome<()>>,
+    /// `initialize()`: runs for each controller, before it makes its page. It
+    /// can add more widgets and listeners, and read the request.
+    pub initialize: Option<AddListeners>,
+    /// Its routes, controllers, functions for templates and other code.
+    pub code: Code,
 }
 
 impl Extension {
@@ -118,6 +128,21 @@ impl Extension {
             .filter(|name| Path::new(&folder).join(name).is_file())
             .map(|name| format!("{parent}/{name}"))
             .collect())
+    }
+
+    /// `BaseWidget::run()`: the HTML of a widget of this extension. The
+    /// template also gets the variable `extension`.
+    pub fn render_widget(
+        &self,
+        twig: &Environment,
+        widget: &str,
+        template: &str,
+        parameters: &PhpArray,
+    ) -> Outcome<Option<String>> {
+        let mut context = parameters.clone();
+        context.insert("extension", self.value());
+        let html = render(twig, template, context)?;
+        Ok(html.map(|html| boxed(widget, &html)))
     }
 
     /// The extension as a value for a template.

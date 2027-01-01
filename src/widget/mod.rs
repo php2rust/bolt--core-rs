@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 use symfony_cache_contracts::CacheInterface;
+use symfony_http_foundation::request_stack::RequestHandle;
 use symfony_http_foundation::response::Response;
 use twig::Environment;
 
@@ -18,8 +19,7 @@ use crate::support::str::slug;
 mod bolt;
 mod injector;
 
-pub(crate) use bolt::render;
-pub use bolt::{Canonical, Header, MaintenanceMode, Snippet};
+pub use bolt::{Canonical, Header, MaintenanceMode, Snippet, render};
 pub use injector::Target;
 
 /// The name of the attribute with the zone of a request.
@@ -53,6 +53,12 @@ impl Zone {
             Self::Everywhere => "everywhere",
             Self::Nowhere => "nowhere",
         }
+    }
+
+    /// `getFromRequest()`.
+    pub fn of_request(request: &RequestHandle) -> Self {
+        let name = request.with(|request| request.attributes().get(ZONE, Value::Null));
+        Self::of_name(&arr::text(&name))
     }
 
     /// The zone with this name, [`Nowhere`](Self::Nowhere) for another name.
@@ -239,7 +245,7 @@ fn cached(
 
 /// The HTML of a widget with the element that `BaseWidget::run()` puts around
 /// it.
-pub(crate) fn boxed(name: &str, html: &str) -> String {
+pub fn boxed(name: &str, html: &str) -> String {
     let id = slug(name);
     format!("<div class=\"widget\" id=\"widget-{id}\" name=\"{name}\">{html}</div>")
 }

@@ -8,6 +8,7 @@ use std::sync::{Arc, PoisonError, RwLock};
 use std::time::SystemTime;
 
 use php2rs_compatibility_tools::value::{Handle, PhpArray, Thrown, Value, ops};
+use symfony_console::command::command::Command;
 use symfony_event_dispatcher::EventDispatcher;
 use symfony_http_foundation::request::Request;
 use symfony_http_foundation::request_stack::{RequestHandle, RequestStack};
@@ -24,13 +25,14 @@ use crate::configuration::{Config, SiteOptions, environment};
 use crate::controller;
 use crate::doctrine::{self, Manager};
 use crate::entity::Outcome;
-use crate::extension::Extension;
+use crate::entity::field::kind;
+use crate::extension::{AddListeners, Code, Extension};
 use crate::routing::{self, Parameters, Table};
 use crate::security::SecurityOptions;
 use crate::services::{Services, Shared};
 use crate::site::{Guard, Site};
 use crate::support::arr;
-use crate::templating::{self, Theme};
+use crate::templating::{self, Sources, Theme};
 use crate::translations::files::Folder;
 use crate::translations::{self, RequestTranslator};
 
@@ -56,6 +58,22 @@ pub struct Settings {
     pub remember_lifetime: i64,
     /// The extensions of the site.
     pub extensions: Vec<Extension>,
+    /// The own code of the site, `src` of PHP.
+    pub code: Code,
+}
+
+impl Settings {
+    /// The code of the extensions, and then that of the site.
+    fn codes(&self) -> impl Iterator<Item = &Code> {
+        let extensions = self.extensions.iter().map(|extension| &extension.code);
+        extensions.chain([&self.code])
+    }
+
+    /// The names of the entities that are not in Bolt.
+    fn entities(&self) -> Vec<String> {
+        let declare = self.codes().filter_map(|code| code.entities);
+        declare.flat_map(|declare| declare()).collect()
+    }
 }
 
 /// What the files of the configuration say.
@@ -73,7 +91,8 @@ impl Loaded {
         let config = Config::load(options)
             .map_err(|error| thrown("Bolt\\Exception\\ConfigurationException", &error))?;
         let parameters = Parameters::new(&config, &options.locales);
-        let routes = routing::routes(&parameters, &settings.backend_url)
+        let own: Vec<&Code> = settings.codes().collect();
+        let routes = routing::routes(&parameters, &settings.backend_url, &own)
             .and_then(|routes| Table::new(&routes, &options.default_locale))
             .map_err(|error| routing::thrown(&error))?;
         let folder = Folder::of(&options.project);
@@ -94,6 +113,7 @@ pub struct Application {
     settings: Settings,
     loaded: Arc<RwLock<Arc<Loaded>>>,
     classes: Arc<ClassRegistry>,
+    sources: Arc<Sources>,
 }
 
 impl fmt::Debug for Application {
@@ -111,12 +131,19 @@ fn thrown(class: &str, error: &dyn std::error::Error) -> Thrown {
 impl Application {
     /// Reads the configuration, and makes what all requests share.
     pub fn new(settings: Settings) -> Outcome<Self> {
+        // The entities are declared later, with all types of fields.
+        let fields = settings.codes().filter_map(|code| code.fields);
+        fields.flat_map(|make| make()).for_each(kind::register);
         let loaded = Loaded::new(&settings)?;
         let mut classes = ClassRegistry::new();
-        controller::declare(&mut classes).map_err(|error| thrown("LogicException", &error))?;
+        let declare = settings.codes().filter_map(|code| code.controllers);
+        for declare in std::iter::once(controller::declare as fn(&mut _) -> _).chain(declare) {
+            declare(&mut classes).map_err(|error| thrown("LogicException", &error))?;
+        }
         Ok(Self {
             loaded: Arc::new(RwLock::new(Arc::new(loaded))),
             classes: Arc::new(classes),
+            sources: Arc::new(Sources::new(settings.theme, settings.codes())),
             settings,
         })
     }
@@ -154,6 +181,13 @@ impl Application {
         &self.settings.extensions
     }
 
+    /// The own commands of the extensions and of the site.
+    pub(crate) fn commands(&self) -> symfony_console::exception::Result<Vec<Command>> {
+        let make = self.settings.codes().filter_map(|code| code.commands);
+        let commands = make.map(|make| make(self)).collect::<Result<Vec<_>, _>>();
+        Ok(commands?.into_iter().flatten().collect())
+    }
+
     /// The folder with the files that visitors can read.
     pub fn public_folder(&self) -> PathBuf {
         let options = &self.settings.options;
@@ -183,7 +217,8 @@ impl Application {
         let url = self.variable("DATABASE_URL");
         let url = environment::resolve(&url, &self.settings.options.project);
         let connection = doctrine::connect(&url)?;
-        let manager = doctrine::manager(connection, &self.settings.table_prefix)?;
+        let (prefix, entities) = (&self.settings.table_prefix, self.settings.entities());
+        let manager = doctrine::manager(connection, prefix, entities)?;
         Ok(Arc::new(manager))
     }
 
@@ -218,6 +253,11 @@ impl Application {
         let services = Arc::new(services);
         let dispatcher = Arc::new(EventDispatcher::new());
         services.set_dispatcher(&dispatcher);
+        let own: Vec<AddListeners> = self
+            .settings
+            .codes()
+            .filter_map(|code| code.listeners)
+            .collect();
         let parts = listeners::Parts {
             services: &services,
             matcher: loaded.routes.matcher(context.clone()),
@@ -226,6 +266,7 @@ impl Application {
             default_locale: &options.default_locale,
             table_prefix: &self.settings.table_prefix,
             security: &security,
+            own: &own,
         };
         listeners::register(&dispatcher, &parts)?;
         let resolver = ControllerResolver::new(Arc::clone(&self.classes), None);
@@ -243,7 +284,7 @@ impl Application {
             site: Site::new(Arc::clone(&loaded.config), &options.default_locale, "")
                 .with_services(Arc::clone(&services)),
             services,
-            theme: self.settings.theme,
+            sources: Arc::clone(&self.sources),
             inner: http_kernel,
         }))
     }
@@ -268,7 +309,7 @@ pub struct Kernel {
     inner: Arc<HttpKernel>,
     services: Arc<Services>,
     site: Site,
-    theme: Theme,
+    sources: Arc<Sources>,
 }
 
 impl fmt::Debug for Kernel {
@@ -325,7 +366,7 @@ impl Kernel {
         let page = request
             .with(|request| arr::isset(request.query().all(), "page").map_or(1, ops::to_int));
         let site = self.site.clone().with_host_url(&host).with_page(page);
-        let environment = templating::environment(&site, &self.services, self.theme);
+        let environment = templating::environment(&site, &self.services, &self.sources);
         templating::set(Some(environment?));
         Ok(site.enter())
     }

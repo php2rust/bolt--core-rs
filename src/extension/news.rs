@@ -43,9 +43,8 @@ pub fn extension() -> Extension {
         class: "Bolt\\NewsWidget\\Extension".to_owned(),
         name: "Dashboard News Widget".to_owned(),
         default_config: None,
-        menu: None,
         widget: Some(|| Arc::new(News)),
-        install: None,
+        ..Extension::default()
     }
 }
 

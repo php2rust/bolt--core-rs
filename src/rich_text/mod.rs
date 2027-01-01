@@ -107,7 +107,6 @@ impl RichText {
             class: class.to_owned(),
             name,
             default_config: Some(self.files().0),
-            menu: None,
             widget: Some(match self {
                 Self::Article => || Arc::new(Injector(Self::Article)),
                 Self::Redactor => || Arc::new(Injector(Self::Redactor)),
@@ -116,6 +115,7 @@ impl RichText {
                 Self::Article => |site| Self::Article.install(site),
                 Self::Redactor => |site| Self::Redactor.install(site),
             }),
+            ..Extension::default()
         }
     }
 

@@ -21,7 +21,12 @@ path = "tests/main.rs"
 [lints]
 workspace = true
 
+[features]
+# Adds the example extension of `examples/reference-extension`.
+reference-extension = ["dep:reference_extension"]
+
 [dependencies]
+reference_extension = { package = "php2rs-bolt-reference-extension", path = "../examples/reference-extension", optional = true }
 bolt = { package = "php2rs-bolt-core", path = ".." }
 tokio.workspace = true
 # The compiled templates name them.

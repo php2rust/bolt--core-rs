@@ -105,9 +105,8 @@ pub fn extension() -> Extension {
         class: "Bolt\\ConfigurationNoticesWidget\\Extension".to_owned(),
         name: "Bolt Configuration Notices Widget".to_owned(),
         default_config: Some(include_str!("notices_config.yaml")),
-        menu: None,
         widget: Some(|| Arc::new(Notices)),
-        install: None,
+        ..Extension::default()
     }
 }
 

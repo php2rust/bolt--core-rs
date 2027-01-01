@@ -178,6 +178,18 @@ impl Services {
         let _ = self.dispatcher.set(Arc::downgrade(dispatcher));
     }
 
+    /// `initialize()` of each extension.
+    pub(crate) fn initialize_extensions(self: &Arc<Self>) -> Outcome<()> {
+        let Some(dispatcher) = self.dispatcher.get().and_then(Weak::upgrade) else {
+            return Ok(());
+        };
+        let mut all = self.extensions().iter();
+        all.try_for_each(|extension| match extension.initialize {
+            Some(initialize) => initialize(&dispatcher, self),
+            None => Ok(()),
+        })
+    }
+
     /// `$dispatcher->dispatch()`: calls the listeners for an event.
     pub fn dispatch(&self, event: &mut dyn EventObject, name: &str) -> Result<(), Throwable> {
         match self.dispatcher.get().and_then(Weak::upgrade) {

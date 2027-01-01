@@ -37,6 +37,8 @@ pub mod frontend;
 mod image;
 mod redirect;
 
+pub use backend::{deny_access_unless_granted, services};
+
 /// `FrontendZoneInterface`: the controllers of the public pages.
 pub const FRONTEND_ZONE: &str = "Bolt\\Controller\\Frontend\\FrontendZoneInterface";
 /// `BackendZoneInterface`: the controllers of the control panel.
@@ -60,7 +62,7 @@ pub(crate) fn foundation(error: symfony_http_foundation::exception::Error) -> Th
 }
 
 /// `NotFoundHttpException`.
-fn not_found(message: &str) -> Throwable {
+pub fn not_found(message: &str) -> Throwable {
     HttpException::not_found(HttpArgs::message(message)).throwable()
 }
 
@@ -78,39 +80,43 @@ pub fn declare(classes: &mut ClassRegistry) -> Result<(), DeclarationError> {
 }
 
 /// A class with one or more actions.
-fn class(name: &str, zone: Option<&str>, methods: Vec<Method>) -> Class {
+pub fn class(name: &str, zone: Option<&str>, methods: Vec<Method>) -> Class {
     let class = Class::new(name).implements(zone);
     methods.into_iter().fold(class, Class::with_method)
 }
 
 /// The arguments that the kernel gives to an action.
-struct Arguments<'a>(&'a [Value]);
+#[derive(Clone, Copy, Debug)]
+pub struct Arguments<'a>(&'a [Value]);
 
 impl Arguments<'_> {
     /// The first one: the request.
-    fn request(&self) -> Result<RequestHandle, Throwable> {
+    pub fn request(&self) -> Result<RequestHandle, Throwable> {
         self.0
             .first()
             .and_then(as_request)
             .ok_or_else(|| throwable(Thrown::new("TypeError", "The action has no request", 0)))
     }
 
-    fn value(&self, index: usize) -> &Value {
+    /// The argument at a place, `null` when there is none.
+    pub fn value(&self, index: usize) -> &Value {
         self.0.get(index).unwrap_or(&Value::Null)
     }
 
-    fn text(&self, index: usize) -> String {
+    /// An argument as a text.
+    pub fn text(&self, index: usize) -> String {
         arr::text(self.value(index))
     }
 
-    fn optional_text(&self, index: usize) -> Option<String> {
+    /// An argument as a text, `None` for `null`.
+    pub fn optional_text(&self, index: usize) -> Option<String> {
         let value = self.value(index);
         (!value.is_null()).then(|| arr::text(value))
     }
 }
 
 /// A public method that is an action. Its first parameter is the request.
-fn action(
+pub fn action(
     name: &str,
     parameters: Vec<Parameter>,
     body: impl Fn(&Arguments<'_>) -> Page + Send + Sync + 'static,
@@ -180,7 +186,7 @@ fn set_flash(request: &RequestHandle, kind: &str, message: &str) -> Result<(), T
 
 /// `CsrfTrait::validateCsrf()`: refuses a request without the token of the
 /// session.
-fn validate_csrf(request: &RequestHandle, id: &str) -> Result<(), Throwable> {
+pub fn validate_csrf(request: &RequestHandle, id: &str) -> Result<(), Throwable> {
     let token = parameter(request, "_csrf_token").or_else(|| parameter(request, "token"));
     let token = CsrfToken::new(id, token.as_ref().map(arr::text).as_deref());
     let services = site::current().and_then(|site| site.services());
@@ -201,7 +207,7 @@ pub fn set_locale(request: &RequestHandle, locale: &str) -> Outcome<()> {
 
 /// `TwigAwareController::render()`: a page made with the first template that
 /// the site has.
-fn render(templates: &[String], mut parameters: PhpArray) -> Page {
+pub fn render(templates: &[String], mut parameters: PhpArray) -> Page {
     render_template(templates, &mut parameters).map_err(|error| throwable(error.into()))
 }
 
@@ -226,15 +232,21 @@ fn render_template(
     Ok(response)
 }
 
+/// `AbstractController::render()` of Symfony: the template gets only these parameters.
+pub fn render_only(template: &str, parameters: PhpArray) -> Page {
+    let page = templating::render(&[template.to_owned()], parameters);
+    response(page.map_err(|error| throwable(error.into()))?, 200)
+}
+
 /// `new Response()`.
-fn response(content: Vec<u8>, status: i64) -> Page {
+pub fn response(content: Vec<u8>, status: i64) -> Page {
     let headers = ResponseHeaderBag::new([("", ""); 0]).map_err(foundation)?;
     let response = Response::new(Some(content), status, headers).map_err(foundation)?;
     Ok(ResponseHandle::new(response))
 }
 
 /// `new JsonResponse()`.
-fn json(data: impl Into<Value>, status: i64) -> Page {
+pub fn json(data: impl Into<Value>, status: i64) -> Page {
     let response = JsonResponse::new(data.into(), status, [("", ""); 0], false);
     let response = response.map_err(|error| Arc::new(error) as Throwable)?;
     Ok(ResponseHandle::new(response.into()))
@@ -252,7 +264,7 @@ fn refused_token() -> Page {
 }
 
 /// `generateUrl()`.
-fn url(name: &str, parameters: PhpArray) -> Result<String, Throwable> {
+pub fn url(name: &str, parameters: PhpArray) -> Result<String, Throwable> {
     let services = site::current().and_then(|site| site.services());
     services
         .map_err(throwable)?
@@ -262,14 +274,14 @@ fn url(name: &str, parameters: PhpArray) -> Result<String, Throwable> {
 }
 
 /// `redirectToRoute()`.
-fn redirect_to_route(name: &str, parameters: PhpArray) -> Page {
+pub fn redirect_to_route(name: &str, parameters: PhpArray) -> Page {
     let url = url(name, parameters)?;
     let redirect = RedirectResponse::new(url, 302, [("", ""); 0]).map_err(foundation)?;
     Ok(ResponseHandle::new(redirect.into()))
 }
 
 /// `forward()`: lets another action make the page.
-fn forward(request: &RequestHandle, controller: &str, mut path: PhpArray) -> Page {
+pub fn forward(request: &RequestHandle, controller: &str, mut path: PhpArray) -> Page {
     path.insert("_controller", controller.into());
     let services = site::current().and_then(|site| site.services());
     let kernel = services
