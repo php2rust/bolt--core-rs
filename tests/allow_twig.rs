@@ -88,5 +88,8 @@ fn a_field_that_shows_itself_is_an_error() {
     });
 
     let message = error.unwrap().unwrap().to_string();
-    assert!(message.contains("A field with Twig code shows itself."));
+    assert_eq!(
+        message,
+        "LogicException: A field with Twig code shows itself."
+    );
 }

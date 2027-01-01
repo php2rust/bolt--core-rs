@@ -415,7 +415,15 @@ pub fn render_text(text: String, record: Value) -> Outcome<String> {
     match rendered {
         Ok(rendered) => Ok(String::from_utf8_lossy(&rendered).into_owned()),
         Err(error) if matches!(error.kind(), ErrorKind::Loader | ErrorKind::Syntax) => Ok(text),
-        Err(error) => Err(thrown(&error)),
+        Err(error) => {
+            let error = thrown(&error);
+            // One message, not one in another for each level.
+            Err(if error.to_string().contains(SHOWS_ITSELF) {
+                shows_itself()
+            } else {
+                error
+            })
+        }
     }
 }
 
@@ -423,6 +431,12 @@ pub fn render_text(text: String, record: Value) -> Outcome<String> {
 /// itself has no end: PHP stops only its page, at `memory_limit`, but the
 /// memory of this program is that of all pages.
 const MAX_TEXT_LEVELS: usize = 100;
+
+const SHOWS_ITSELF: &str = "A field with Twig code shows itself.";
+
+fn shows_itself() -> Thrown {
+    Thrown::new("LogicException", SHOWS_ITSELF, 0)
+}
 
 thread_local! {
     static TEXT_LEVELS: Cell<usize> = const { Cell::new(0) };
@@ -434,8 +448,7 @@ struct TextLevel;
 impl TextLevel {
     fn enter() -> Result<Self, Thrown> {
         if TEXT_LEVELS.get() >= MAX_TEXT_LEVELS {
-            let message = "A field with Twig code shows itself.";
-            return Err(Thrown::new("LogicException", message, 0));
+            return Err(shows_itself());
         }
         TEXT_LEVELS.set(TEXT_LEVELS.get() + 1);
         Ok(Self)
