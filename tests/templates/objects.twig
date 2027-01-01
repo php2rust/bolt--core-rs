@@ -1,0 +1,440 @@
+{# A field, a record or a user in the place of a text. Compared with PHP, block by
+   block: tests/templates.rs. #}
+{% block slug %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|slug }}
+{% endblock %}
+
+{% block ucwords %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|ucwords }}
+{% endblock %}
+
+{% block excerpt %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|excerpt(12) }}
+{% endblock %}
+
+{% block excerpt_focus %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|excerpt(12, false, entry.field('slug')) }}
+{% endblock %}
+
+{% block markdown %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|markdown }}
+{% endblock %}
+
+{% block plaintext %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|plaintext }}
+{% endblock %}
+
+{% block safestring %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|safestring }}
+{% endblock %}
+
+{% block title_case %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|title_case }}
+{% endblock %}
+
+{% block shy %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|shy }}
+{% endblock %}
+
+{% block url_decode %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug')|url_decode }}
+{% endblock %}
+
+{% block preg_replace %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|preg_replace('/a/', 'o') }}
+{% endblock %}
+
+{% block preg_replace_with %}
+    {% set entry = 29|record %}
+    {{ 'a b'|preg_replace('/a/', entry.field('slug')) }}
+{% endblock %}
+
+{% block sanitise %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|sanitise }}
+{% endblock %}
+
+{% block json_decode %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|json_decode|json_encode|raw }}
+{% endblock %}
+
+{% block date %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|date }}
+{% endblock %}
+
+{% block localdate_format %}
+    {% set entry = 29|record %}
+    {{ '2024-03-05 10:11:12'|localdate(entry.field('slug')) }}
+{% endblock %}
+
+{% block flag %}
+    {% set entry = 29|record %}
+    {{ flag(entry.field('slug')) }}
+{% endblock %}
+
+{% block locale %}
+    {% set entry = 29|record %}
+    {{ locale(entry.field('slug'))|json_encode|raw }}
+{% endblock %}
+
+{% block translate %}
+    {% set entry = 29|record %}
+    {{ __(entry.field('title')) }}
+{% endblock %}
+
+{% block translate_parameter %}
+    {% set entry = 29|record %}
+    {{ __('Hello %name%', {'%name%': entry.field('title')}) }}
+{% endblock %}
+
+{% block trans_parameter %}
+    {% set entry = 29|record %}
+    {{ 'Hello %name%'|trans({'%name%': entry.field('title')}) }}
+{% endblock %}
+
+{% block trans %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|trans }}
+{% endblock %}
+
+{% block absolute_link %}
+    {% set entry = 29|record %}
+    {{ absolute_link(entry.field('slug')) }}
+{% endblock %}
+
+{% block thumbnail %}
+    {% set entry = 29|record %}
+    {{ thumbnail(entry.field('image'), 100, 50) }}
+{% endblock %}
+
+{% block thumbnail_of_text %}
+    {% set entry = 29|record %}
+    {{ thumbnail(entry.field('slug'), 100, 50) }}
+{% endblock %}
+
+{% block showimage %}
+    {% set entry = 29|record %}
+    {{ showimage(entry.field('image'), 100, 50) }}
+{% endblock %}
+
+{% block showimage_alt %}
+    {% set entry = 29|record %}
+    {{ showimage('foo.jpg', 100, 50, null, entry.field('title')) }}
+{% endblock %}
+
+{% block popup %}
+    {% set entry = 29|record %}
+    {{ popup(entry.field('image'), 100, 50) }}
+{% endblock %}
+
+{% block svg %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug')|svg }}
+{% endblock %}
+
+{% block media %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug')|media is null ? 'none' : 'media' }}
+{% endblock %}
+
+{% block asset %}
+    {% set entry = 29|record %}
+    {{ asset(entry.field('slug')) }}
+{% endblock %}
+
+{% block asset_files %}
+    {% set entry = 29|record %}
+    {{ asset(entry.field('slug'), 'files') }}
+{% endblock %}
+
+{% block path %}
+    {% set entry = 29|record %}
+    {{ path('record', {contentTypeSlug: 'entry', slugOrId: entry.field('slug')}) }}
+{% endblock %}
+
+{% block canonical %}
+    {% set entry = 29|record %}
+    {{ canonical('record', {contentTypeSlug: 'entry', slugOrId: entry.field('slug')}) }}
+{% endblock %}
+
+{% block placeholders %}
+    {% set entry = 29|record %}
+    {{ '{foo} bar'|placeholders({foo: entry.field('title')}) }}
+{% endblock %}
+
+{% block join %}
+    {% set entry = 29|record %}
+    {{ [entry.field('title'), entry.field('slug')]|join(', ') }}
+{% endblock %}
+
+{% block join_glue %}
+    {% set entry = 29|record %}
+    {{ ['a', 'b']|join(entry.field('slug')) }}
+{% endblock %}
+
+{% block replace %}
+    {% set entry = 29|record %}
+    {{ 'a b'|replace({b: entry.field('slug')}) }}
+{% endblock %}
+
+{% block split %}
+    {% set entry = 29|record %}
+    {{ 'a-b'|split(entry.field('slug'))|json_encode|raw }}
+{% endblock %}
+
+{% block split_field %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug')|split('-')|json_encode|raw }}
+{% endblock %}
+
+{% block equal %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug') == 'debitis-aut-quia-fugit' ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block is_in %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug') in ['a', 'debitis-aut-quia-fugit'] ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block contains %}
+    {% set entry = 29|record %}
+    {{ 'aut' in entry.field('slug') ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block starts_with_text %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug') starts with 'deb' ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block matches_pattern %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug') matches '/^deb/' ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block upper %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|upper }}
+{% endblock %}
+
+{% block length %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|length }}
+{% endblock %}
+
+{% block striptags %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|striptags }}
+{% endblock %}
+
+{% block escape_js %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|e('js') }}
+{% endblock %}
+
+{% block escape_attr %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|e('html_attr') }}
+{% endblock %}
+
+{% block trim %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|trim('.') }}
+{% endblock %}
+
+{% block slice %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|slice(0, 7) }}
+{% endblock %}
+
+{% block url_encode %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|url_encode }}
+{% endblock %}
+
+{% block concat %}
+    {% set entry = 29|record %}
+    {{ 'a ' ~ entry.field('slug') }}
+{% endblock %}
+
+{% block default %}
+    {% set entry = 29|record %}
+    {{ entry.field('title')|default('x') }}
+{% endblock %}
+
+{% block format %}
+    {% set entry = 29|record %}
+    {{ '%s'|format(entry.field('slug')) }}
+{% endblock %}
+
+{% block reverse %}
+    {% set entry = 29|record %}
+    {{ entry.field('slug')|reverse }}
+{% endblock %}
+
+{% block key %}
+    {% set entry = 29|record %}
+    {% set names = {'debitis-aut-quia-fugit': 1} %}
+    {{ names[entry.field('slug')]|default('none') }}
+{% endblock %}
+
+{% block collect_join %}
+    {% set entry = 29|record %}
+    {{ entry.fields.slice(0, 2).join('; ') }}
+{% endblock %}
+
+{% block collect_implode %}
+    {% set entry = 29|record %}
+    {{ entry.fields.slice(0, 2).implode(entry.field('slug')) }}
+{% endblock %}
+
+{% block query_slug %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entries' where {slug: entry.field('slug')} %}
+    {% for one in found %}
+    {{ one.id }} {% endfor %}
+{% endblock %}
+
+{% block query_title %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entries' where {title: entry.field('title')} %}
+    {% for one in found %}
+    {{ one.id }} {% endfor %}
+{% endblock %}
+
+{% block query_not %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entries' where {slug: '!' ~ entry.field('slug')} order 'id' limit 3 %}
+    {% for one in found %}
+    {{ one.id }} {% endfor %}
+{% endblock %}
+
+{% block query_address %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entry/' ~ entry.field('slug') %}
+    {{ found.id }}
+{% endblock %}
+
+{% block query_author %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entries' where {author: entry.author} order 'id' limit 3 %}
+    {% for one in found %}
+    {{ one.id }} {% endfor %}
+{% endblock %}
+
+{% block query_date %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entries' where {createdAt: '<=' ~ entry.createdAt|date('Y-m-d H:i:s')} order 'id' limit 3 %}
+    {% for one in found %}
+    {{ one.id }} {% endfor %}
+{% endblock %}
+
+{% block order_by_field %}
+    {% set entry = 29|record %}
+    {% setcontent found = 'entries' order 'id' limit 4 %}
+    {% for one in found|order(entry.field('slug')) %}
+    {{ one.id }} {% endfor %}
+{% endblock %}
+
+{% block field_of_field %}
+    {% set entry = 29|record %}
+    {{ entry.field(entry.field('slug')) is null ? 'none' : 'field' }}
+{% endblock %}
+
+{% block has_field %}
+    {% set entry = 29|record %}
+    {{ entry.hasField(entry.field('title')) ? 'yes' : 'no' }}
+{% endblock %}
+
+{% block length_of_taxonomies %}
+    {% set entry = 29|record %}
+    {{ entry.taxonomies|length }}
+{% endblock %}
+
+{% block length_of_fields %}
+    {% set entry = 29|record %}
+    {{ entry.fields|length }}
+{% endblock %}
+
+{% block length_of_relations %}
+    {% set entry = 29|record %}
+    {{ entry.relationsFromThisContent|length }}
+{% endblock %}
+
+{% block length_of_translations %}
+    {% set entry = 29|record %}
+    {{ entry.field('title').translations|length }}
+{% endblock %}
+
+{% block length_of_slice %}
+    {% set entry = 29|record %}
+    {{ entry.fields.slice(0, 2)|length }}
+{% endblock %}
+
+{% block length_of_filtered %}
+    {% set entry = 29|record %}
+    {{ entry.fields|filter(one => one.name == 'title')|length }}
+{% endblock %}
+
+{% block length_of_record %}
+    {% set entry = 29|record %}
+    {{ entry|length }}
+{% endblock %}
+
+{% block shuffle_taxonomies %}
+    {% set entry = 29|record %}
+    {{ entry.taxonomies|shuffle|length }}
+{% endblock %}
+
+{% block taxonomies %}
+    {% set entry = 29|record %}
+    {{ entry.taxonomies(entry.field('slug'))|length }}
+{% endblock %}
+
+{% block related %}
+    {% set entry = 29|record %}
+    {{ entry|related(entry.field('slug'))|length }}
+{% endblock %}
+
+{% block getuser %}
+    {% set entry = 29|record %}
+    {{ getuser(entry.field('slug')) is null ? 'none' : 'user' }}
+{% endblock %}
+
+{% block menu %}
+    {% set entry = 29|record %}
+    {{ menu(entry.field('slug')) }}
+{% endblock %}
+
+{% block status %}
+    {% set entry = 29|record %}
+    {{ entry.status|title_case }}
+{% endblock %}
+
+{% block record_as_text %}
+    {% set entry = 29|record %}
+    {{ entry|slug }}
+{% endblock %}
+
+{% block record_in_text %}
+    {% set entry = 29|record %}
+    {{ 'a ' ~ entry }}
+{% endblock %}
+
+{% block author_as_text %}
+    {% set entry = 29|record %}
+    {{ entry.author|slug }}
+{% endblock %}

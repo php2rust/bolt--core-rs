@@ -43,7 +43,8 @@ site with test content, and each remaining difference has a reason.
   has the methods that read it. Those that need a PHP function as an argument,
   that change the collection, and a few rare ones, such as `median` and `zip`,
   are not ported.
-- **Dates.** `localdate` of a date field works. In PHP it gives error 500.
+- **Dates.** `localdate` of a date field uses the text of the field. In PHP it gives
+  error 500.
 - **HTML and SVG clean-up** uses Rust libraries, because the licences of the
   original libraries do not permit a translation under the MIT licence.
 - **A repeated code in a date format**, such as `MMMM`, gives a repeated text. In

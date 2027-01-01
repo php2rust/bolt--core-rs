@@ -4,8 +4,10 @@
 
 use std::sync::Arc;
 
+use bolt::entity::{Entity, Field};
 use bolt::extension::Code;
 use bolt::kernel::{Application, Settings};
+use bolt::locale::local_date;
 use bolt::rich_text::RichText;
 use bolt::site;
 use php2rs_compatibility_tools::value::{PhpArray, PhpString, Value};
@@ -95,6 +97,7 @@ fn render_blocks(environment: &Environment, name: &str) -> PhpArray {
 #[case::jasny("jasny")]
 #[case::lists("lists")]
 #[case::loops("loops")]
+#[case::objects("objects")]
 #[case::pages("pages")]
 #[case::records("records")]
 #[case::related("related")]
@@ -108,4 +111,20 @@ fn blocks_are_the_same_as_in_php(#[case] name: &str) {
 
     let recorded = recorded(&format!("templates/{name}"));
     assert_eq!(to_json(blocks.unwrap().unwrap()), to_json(recorded));
+}
+
+/// Carbon refuses the field, so PHP answers with an error. The port reads the
+/// text of the field.
+#[rstest]
+fn a_date_field_is_shown_as_a_local_date() {
+    let kernel = kernel();
+    let definition = PhpArray::from_iter([("type", Value::from("date"))]);
+
+    let text = kernel.with_templates(&request(), |_| {
+        let field = Field::from_definition(&definition, "date", "Date").unwrap();
+        field.set_value("1974-10-11T11:12:00+00:00".into()).unwrap();
+        local_date(&field.value(), Some("F j, Y H:i"), Some("en"), None).unwrap()
+    });
+
+    assert_eq!(text.unwrap().unwrap(), "October 11, 1974 11:12");
 }

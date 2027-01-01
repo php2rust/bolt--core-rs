@@ -7,7 +7,7 @@ use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value, ops}
 use twig::Error;
 use twig::runtime::{Call, R};
 
-use crate::arguments::{Arguments, cast, text};
+use crate::arguments::{Arguments, text};
 
 /// The error of a filter for a pattern that is wrong, or that takes too long.
 fn wrong(pattern: &str) -> Error {
@@ -123,7 +123,10 @@ fn assert_no_eval(patterns: &[PhpString]) -> R<()> {
 
 /// The members of a list, or one value, as texts.
 fn texts(value: &Value) -> Result<Vec<PhpString>, Thrown> {
-    cast(value).values().map(ops::to_string).collect()
+    match value {
+        Value::Array(members) => members.values().map(ops::to_string).collect(),
+        value => Ok(vec![ops::to_string(value)?]),
+    }
 }
 
 /// The patterns with their replacements, and the limit.
