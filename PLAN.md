@@ -39,6 +39,11 @@ site with test content, and each remaining difference has a reason.
   `doctrine_*` filters. `redirect()` gives an answer with the headers of all
   other pages, where PHP stops the program. An empty list as YAML is `{}`, as in
   Symfony 8, not `{  }`.
+- **Collections.** The configuration in a template is a collection of Laravel. It
+  has the methods that read it. Those that need a PHP function as an argument,
+  that change the collection, and a few rare ones, such as `median` and `zip`,
+  are not ported.
+- **Dates.** `localdate` of a date field works. In PHP it gives error 500.
 - **HTML and SVG clean-up** uses Rust libraries, because the licences of the
   original libraries do not permit a translation under the MIT licence.
 - **A repeated code in a date format**, such as `MMMM`, gives a repeated text. In

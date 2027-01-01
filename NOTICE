@@ -103,6 +103,10 @@ It also has ports of parts of these packages:
   with its lists of words
     Copyright (c) 2011 François Zaninotto. MIT licence:
     licenses/fakerphp-faker.txt.
+  illuminate/collections 12.78.0 (https://github.com/illuminate/collections),
+  in src/support/collection
+    Copyright (c) Taylor Otwell. MIT licence:
+    licenses/illuminate-collections.txt.
   acmecorp/reference-extension 2.0.0
   (https://github.com/bolt/reference-extension), in
   examples/reference-extension, with its templates

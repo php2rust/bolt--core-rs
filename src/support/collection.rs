@@ -4,11 +4,12 @@
 
 use std::sync::{Arc, PoisonError, RwLock};
 
-use php2rs_compatibility_tools::value::compare::loose_equals;
 use php2rs_compatibility_tools::value::iteration::{PairsIterator, PhpIterator};
 use php2rs_compatibility_tools::value::{
     Key, Object, PhpArray, PhpObject, PhpString, Thrown, Value, ops,
 };
+
+mod methods;
 
 /// The class of the parts of the configuration.
 pub const DEEP_COLLECTION: &str = "Bolt\\Collection\\DeepCollection";
@@ -103,18 +104,10 @@ impl Collection {
             "isempty" => Value::Bool(items.is_empty()),
             "isnotempty" => Value::Bool(!items.is_empty()),
             "count" => count(&items),
-            "contains" => {
-                let needle = argument(0);
-                Value::Bool(items.values().any(|item| loose_equals(item, &needle)))
-            }
             "slice" => {
                 let length = argument(1);
                 let length = (!length.is_null()).then(|| ops::to_int(&length));
                 new(items.slice(ops::to_int(&argument(0)), length, true))
-            }
-            "implode" => {
-                let glue = argument(0).to_php_string().unwrap_or_default();
-                super::arr::implode(&glue.to_string_lossy(), &items).into()
             }
             "put" => {
                 if let Some(key) = Key::from_value(&argument(0)) {
@@ -183,19 +176,19 @@ impl PhpObject for Collection {
     }
 
     fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
-        self.call(name, arguments).map(Ok)
+        // A content type gives the value with the name of an unknown method.
+        methods::call(&self.items(), &name.to_ascii_lowercase(), arguments)
+            .or_else(|| self.call(name, arguments).map(Ok))
     }
 
     /// The names that a template can use without `()`.
     fn methods(&self) -> Vec<String> {
         [
             "all",
-            "contains",
             "count",
             "first",
             "get",
             "has",
-            "implode",
             "isEmpty",
             "isNotEmpty",
             "keys",
@@ -204,8 +197,10 @@ impl PhpObject for Collection {
             "toArray",
             "values",
         ]
+        .into_iter()
+        .chain(methods::NAMES)
         .map(str::to_owned)
-        .to_vec()
+        .collect()
     }
 
     fn offset_exists(&self, offset: &Value) -> Option<Result<bool, Thrown>> {

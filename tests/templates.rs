@@ -89,6 +89,7 @@ fn render_blocks(environment: &Environment, name: &str) -> PhpArray {
 }
 
 #[rstest]
+#[case::collections("collections")]
 #[case::fields("fields")]
 #[case::images("images")]
 #[case::jasny("jasny")]
